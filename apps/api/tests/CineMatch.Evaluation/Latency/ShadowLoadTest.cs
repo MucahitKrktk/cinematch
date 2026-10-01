@@ -49,7 +49,7 @@ public static class ShadowLoadTest
         var results = new List<LoadRun>();
         for (var round = 0; round < rounds; round++)
             foreach (var scenario in scenarios)
-                foreach (var config in round % 2 == 0 ? configs : configs.Reverse())
+                foreach (var config in round % 2 == 0 ? configs : configs.AsEnumerable().Reverse())
                 {
                     var run = await RunOneAsync(connectionString, scenario, config);
                     Console.WriteLine(run);
