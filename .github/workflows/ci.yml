@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Nothing secret or local may be tracked: env files, keys, dumps, tokens in source.
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ops/check-repo-hygiene.sh
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore CineMatch.sln
+      - run: dotnet build CineMatch.sln -c Release --no-restore
+      # Integration tests start disposable PostgreSQL containers (Testcontainers; Docker is available on the runner).
+      - run: dotnet test CineMatch.sln -c Release --no-build --logger "console;verbosity=normal"
+      - name: Vulnerable NuGet packages (direct and transitive)
+        run: |
+          dotnet list CineMatch.sln package --vulnerable --include-transitive | tee audit.txt
+          ! grep -q "has the following vulnerable packages" audit.txt
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Vulnerable npm packages (high and critical, incl. dev tooling)
+        run: npm audit --audit-level=high
+
+  # The release gate: the real Docker images (this is also the Docker build check) started with docker compose,
+  # then the browser suite, the production smoke, a load smoke and a backup/restore drill against that stack.
+  release-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Build the images and start the stack (throwaway secrets, built-in catalog)
+        run: ops/stack.sh up
+      - name: Production smoke
+        env:
+          COMPOSE_PROJECT: cmgate
+          COMPOSE_ENV_FILE: .stack.env
+        run: ops/smoke.sh
+      - name: Install Playwright and Chromium
+        working-directory: apps/web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: End-to-end and accessibility suite
+        working-directory: apps/web
+        env:
+          CI: "true"
+          E2E_BASE_URL: http://localhost:8088
+        run: npx playwright test
+      - name: Load smoke
+        run: node ops/load-smoke.mjs
+      - name: Backup and restore drill
+        env:
+          COMPOSE_PROJECT: cmgate
+          COMPOSE_ENV_FILE: .stack.env
+        run: ops/restore-drill.sh
+      - name: Container logs (on failure)
+        if: failure()
+        env:
+          COMPOSE_PROJECT: cmgate
+          COMPOSE_ENV_FILE: .stack.env
+        run: docker compose -p cmgate --env-file .stack.env logs --no-color --tail 300
+      - name: Playwright report (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7
+      - name: Tear the stack down
+        if: always()
+        run: ops/stack.sh down

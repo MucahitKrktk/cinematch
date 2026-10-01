@@ -1,0 +1,32 @@
+{
+  "V1VsPopularity": {
+    "Candidate": "V1",
+    "Baseline": "Popularity",
+    "Dataset": "synthetic-12k",
+    "Surface": "Home",
+    "Users": 1891,
+    "BaselineNdcg": 0.010585157140363005,
+    "CandidateNdcg": 0.011098286435928981,
+    "Delta": 0.0005131292955659757,
+    "RelativeLift": 0.04847630401341199,
+    "CiLow": -0.002332577899390786,
+    "CiHigh": 0.0034797231822402143
+  },
+  "MatchCalibration": [
+    {
+      "Bucket": "70\u201379",
+      "Items": 423,
+      "RelevantRate": 0.004728132387706856
+    },
+    {
+      "Bucket": "80\u201389",
+      "Items": 26418,
+      "RelevantRate": 0.001892648951472481
+    },
+    {
+      "Bucket": "90\u201399",
+      "Items": 67709,
+      "RelevantRate": 0.00769469346763355
+    }
+  ]
+}

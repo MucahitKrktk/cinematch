@@ -1,0 +1,146 @@
+[
+  {
+    "Surface": "Home",
+    "User": "perf-new",
+    "Interactions": 0,
+    "Runs": 40,
+    "P50Ms": 15.9,
+    "P95Ms": 23.9,
+    "MaxMs": 44.6
+  },
+  {
+    "Surface": "Swipe",
+    "User": "perf-new",
+    "Interactions": 0,
+    "Runs": 40,
+    "P50Ms": 14.2,
+    "P95Ms": 20.1,
+    "MaxMs": 26.1
+  },
+  {
+    "Surface": "ForYou",
+    "User": "perf-new",
+    "Interactions": 0,
+    "Runs": 40,
+    "P50Ms": 13.6,
+    "P95Ms": 19.1,
+    "MaxMs": 20.8
+  },
+  {
+    "Surface": "Similar",
+    "User": "perf-new",
+    "Interactions": 0,
+    "Runs": 40,
+    "P50Ms": 15.5,
+    "P95Ms": 24.2,
+    "MaxMs": 26.5
+  },
+  {
+    "Surface": "Home",
+    "User": "perf-light",
+    "Interactions": 8,
+    "Runs": 40,
+    "P50Ms": 15.4,
+    "P95Ms": 18.4,
+    "MaxMs": 24.5
+  },
+  {
+    "Surface": "Swipe",
+    "User": "perf-light",
+    "Interactions": 8,
+    "Runs": 40,
+    "P50Ms": 13.4,
+    "P95Ms": 19.5,
+    "MaxMs": 27.9
+  },
+  {
+    "Surface": "ForYou",
+    "User": "perf-light",
+    "Interactions": 8,
+    "Runs": 40,
+    "P50Ms": 11.1,
+    "P95Ms": 16.7,
+    "MaxMs": 17.7
+  },
+  {
+    "Surface": "Similar",
+    "User": "perf-light",
+    "Interactions": 8,
+    "Runs": 40,
+    "P50Ms": 10.4,
+    "P95Ms": 12.3,
+    "MaxMs": 21.5
+  },
+  {
+    "Surface": "Home",
+    "User": "perf-mature",
+    "Interactions": 297,
+    "Runs": 40,
+    "P50Ms": 20.1,
+    "P95Ms": 28.1,
+    "MaxMs": 30.3
+  },
+  {
+    "Surface": "Swipe",
+    "User": "perf-mature",
+    "Interactions": 297,
+    "Runs": 40,
+    "P50Ms": 18.8,
+    "P95Ms": 27.5,
+    "MaxMs": 31.3
+  },
+  {
+    "Surface": "ForYou",
+    "User": "perf-mature",
+    "Interactions": 297,
+    "Runs": 40,
+    "P50Ms": 16.3,
+    "P95Ms": 18.6,
+    "MaxMs": 25.2
+  },
+  {
+    "Surface": "Similar",
+    "User": "perf-mature",
+    "Interactions": 297,
+    "Runs": 40,
+    "P50Ms": 17,
+    "P95Ms": 22.4,
+    "MaxMs": 27.8
+  },
+  {
+    "Surface": "Home",
+    "User": "perf-heavy",
+    "Interactions": 2644,
+    "Runs": 40,
+    "P50Ms": 47,
+    "P95Ms": 62.6,
+    "MaxMs": 64.1
+  },
+  {
+    "Surface": "Swipe",
+    "User": "perf-heavy",
+    "Interactions": 2644,
+    "Runs": 40,
+    "P50Ms": 51.9,
+    "P95Ms": 64.8,
+    "MaxMs": 83.4
+  },
+  {
+    "Surface": "ForYou",
+    "User": "perf-heavy",
+    "Interactions": 2644,
+    "Runs": 40,
+    "P50Ms": 49.6,
+    "P95Ms": 59.3,
+    "MaxMs": 69.5
+  },
+  {
+    "Surface": "Similar",
+    "User": "perf-heavy",
+    "Interactions": 2644,
+    "Runs": 40,
+    "P50Ms": 43.9,
+    "P95Ms": 55.2,
+    "MaxMs": 60.9
+  }
+]

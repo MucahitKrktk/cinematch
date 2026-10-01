@@ -1,0 +1,113 @@
+{
+  "Results": [
+    {
+      "Surface": "Home",
+      "User": "perf-new",
+      "Interactions": 0,
+      "Runs": 40,
+      "P50Ms": 5.8,
+      "P95Ms": 9.5,
+      "MaxMs": 11.8
+    },
+    {
+      "Surface": "Swipe",
+      "User": "perf-new",
+      "Interactions": 0,
+      "Runs": 40,
+      "P50Ms": 4.8,
+      "P95Ms": 6.4,
+      "MaxMs": 7.8
+    },
+    {
+      "Surface": "ForYou",
+      "User": "perf-new",
+      "Interactions": 0,
+      "Runs": 40,
+      "P50Ms": 6.2,
+      "P95Ms": 7.7,
+      "MaxMs": 9
+    },
+    {
+      "Surface": "Home",
+      "User": "perf-light",
+      "Interactions": 8,
+      "Runs": 40,
+      "P50Ms": 8.6,
+      "P95Ms": 11.3,
+      "MaxMs": 13.3
+    },
+    {
+      "Surface": "Swipe",
+      "User": "perf-light",
+      "Interactions": 8,
+      "Runs": 40,
+      "P50Ms": 6.4,
+      "P95Ms": 9.1,
+      "MaxMs": 10.3
+    },
+    {
+      "Surface": "ForYou",
+      "User": "perf-light",
+      "Interactions": 8,
+      "Runs": 40,
+      "P50Ms": 6.3,
+      "P95Ms": 14.1,
+      "MaxMs": 16.9
+    },
+    {
+      "Surface": "Home",
+      "User": "perf-mature",
+      "Interactions": 297,
+      "Runs": 40,
+      "P50Ms": 10.5,
+      "P95Ms": 20.2,
+      "MaxMs": 36.5
+    },
+    {
+      "Surface": "Swipe",
+      "User": "perf-mature",
+      "Interactions": 297,
+      "Runs": 40,
+      "P50Ms": 10.2,
+      "P95Ms": 14.4,
+      "MaxMs": 18.5
+    },
+    {
+      "Surface": "ForYou",
+      "User": "perf-mature",
+      "Interactions": 297,
+      "Runs": 40,
+      "P50Ms": 11.3,
+      "P95Ms": 20.8,
+      "MaxMs": 22.8
+    },
+    {
+      "Surface": "Home",
+      "User": "perf-heavy",
+      "Interactions": 2644,
+      "Runs": 40,
+      "P50Ms": 30.9,
+      "P95Ms": 47.8,
+      "MaxMs": 61.3
+    },
+    {
+      "Surface": "Swipe",
+      "User": "perf-heavy",
+      "Interactions": 2644,
+      "Runs": 40,
+      "P50Ms": 17.6,
+      "P95Ms": 26.8,
+      "MaxMs": 32.8
+    },
+    {
+      "Surface": "ForYou",
+      "User": "perf-heavy",
+      "Interactions": 2644,
+      "Runs": 40,
+      "P50Ms": 16.8,
+      "P95Ms": 32.6,
+      "MaxMs": 34.1
+    }
+  ],
+  "CatalogStatsBuildMs": 1021.4
+}

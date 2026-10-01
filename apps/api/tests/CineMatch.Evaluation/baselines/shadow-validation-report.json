@@ -1,0 +1,3996 @@
+{
+  "analytics": {
+    "MinSample": 30,
+    "Requests": 0,
+    "Groups": [
+      {
+        "Surface": "All",
+        "Evidence": "All",
+        "Requests": 0,
+        "ServedLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "ShadowLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "RankCorrelation": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "MeanTailShare": null,
+        "MeanSourceShare": {
+          "Popular": null,
+          "Genre": null,
+          "Director": null,
+          "Cast": null,
+          "Attributes": null,
+          "Trend": null,
+          "Neighbor": null,
+          "Exploration": null
+        },
+        "NoMatchShare": null,
+        "EarlyLabelShare": null,
+        "PersonalizedLabelShare": null,
+        "ShadowConfidence": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        }
+      },
+      {
+        "Surface": "Home",
+        "Evidence": "All",
+        "Requests": 0,
+        "ServedLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "ShadowLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "RankCorrelation": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "MeanTailShare": null,
+        "MeanSourceShare": {
+          "Popular": null,
+          "Genre": null,
+          "Director": null,
+          "Cast": null,
+          "Attributes": null,
+          "Trend": null,
+          "Neighbor": null,
+          "Exploration": null
+        },
+        "NoMatchShare": null,
+        "EarlyLabelShare": null,
+        "PersonalizedLabelShare": null,
+        "ShadowConfidence": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        }
+      },
+      {
+        "Surface": "Swipe",
+        "Evidence": "All",
+        "Requests": 0,
+        "ServedLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "ShadowLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "RankCorrelation": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "MeanTailShare": null,
+        "MeanSourceShare": {
+          "Popular": null,
+          "Genre": null,
+          "Director": null,
+          "Cast": null,
+          "Attributes": null,
+          "Trend": null,
+          "Neighbor": null,
+          "Exploration": null
+        },
+        "NoMatchShare": null,
+        "EarlyLabelShare": null,
+        "PersonalizedLabelShare": null,
+        "ShadowConfidence": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        }
+      },
+      {
+        "Surface": "ForYou",
+        "Evidence": "All",
+        "Requests": 0,
+        "ServedLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "ShadowLatencyMs": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "RankCorrelation": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "MeanTailShare": null,
+        "MeanSourceShare": {
+          "Popular": null,
+          "Genre": null,
+          "Director": null,
+          "Cast": null,
+          "Attributes": null,
+          "Trend": null,
+          "Neighbor": null,
+          "Exploration": null
+        },
+        "NoMatchShare": null,
+        "EarlyLabelShare": null,
+        "PersonalizedLabelShare": null,
+        "ShadowConfidence": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        }
+      }
+    ],
+    "ByConfidence": [
+      {
+        "Range": "0\u20130.25",
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Requests": 0
+      },
+      {
+        "Range": "0.25\u20130.5",
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Requests": 0
+      },
+      {
+        "Range": "0.5\u20130.75",
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Requests": 0
+      },
+      {
+        "Range": "0.75\u20131",
+        "Overlap": {
+          "N": 0,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Requests": 0
+      }
+    ],
+    "Snapshots": [],
+    "Health": {
+      "Samples": 0,
+      "CoveredHours": 0,
+      "ShadowDropped": {
+        "Count": 0,
+        "N": 0,
+        "MinSample": 30,
+        "Sufficient": false,
+        "Rate": null,
+        "Low": null,
+        "High": null
+      },
+      "ShadowNoSnapshot": {
+        "Count": 0,
+        "N": 0,
+        "MinSample": 30,
+        "Sufficient": false,
+        "Rate": null,
+        "Low": null,
+        "High": null
+      },
+      "ShadowStale": {
+        "Count": 0,
+        "N": 0,
+        "MinSample": 30,
+        "Sufficient": false,
+        "Rate": null,
+        "Low": null,
+        "High": null
+      },
+      "ShadowFailed": {
+        "Count": 0,
+        "N": 0,
+        "MinSample": 30,
+        "Sufficient": false,
+        "Rate": null,
+        "Low": null,
+        "High": null
+      },
+      "ShadowCompleted": {
+        "Count": 0,
+        "N": 0,
+        "MinSample": 30,
+        "Sufficient": false,
+        "Rate": null,
+        "Low": null,
+        "High": null
+      },
+      "ImpressionListsDropped": {
+        "Count": 0,
+        "N": 0,
+        "MinSample": 30,
+        "Sufficient": false,
+        "Rate": null,
+        "Low": null,
+        "High": null
+      },
+      "ImpressionWriteFailed": {
+        "Count": 0,
+        "N": 0,
+        "MinSample": 30,
+        "Sufficient": false,
+        "Rate": null,
+        "Low": null,
+        "High": null
+      },
+      "ObserverFailures": 0,
+      "ShadowQueueMax": 0,
+      "ImpressionQueueMax": 0,
+      "ManagedMemoryMegabytes": {
+        "N": 0,
+        "Mean": null,
+        "P50": null,
+        "P95": null
+      },
+      "SnapshotTitles": null,
+      "SnapshotRebuilds": 0,
+      "SnapshotFailures": 0
+    }
+  },
+  "outcomes": [
+    {
+      "Window": "1.00:00:00",
+      "AsOfUtc": "2026-09-30T09:28:45.845414Z",
+      "MinSample": 30,
+      "PairedMoments": 0,
+      "ServedMoments": 0,
+      "ShadowMoments": 0,
+      "Groups": [
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "All",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Home",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Swipe",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "ForYou",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        }
+      ],
+      "ServedItemsBeforeImpression": 0,
+      "ServedItems": 0
+    },
+    {
+      "Window": "7.00:00:00",
+      "AsOfUtc": "2026-09-30T09:28:45.845414Z",
+      "MinSample": 30,
+      "PairedMoments": 0,
+      "ServedMoments": 0,
+      "ShadowMoments": 0,
+      "Groups": [
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "All",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Home",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Swipe",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "ForYou",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 0,
+          "Immature": 0,
+          "Ineligible": 0,
+          "Eligible": 0,
+          "Liked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "AnyOutcome": {
+            "Count": 0,
+            "N": 0,
+            "MinSample": 30,
+            "Sufficient": false,
+            "Rate": null,
+            "Low": null,
+            "High": null
+          },
+          "HoursToFirstOutcome": {
+            "N": 0,
+            "Mean": null,
+            "P50": null,
+            "P95": null
+          }
+        }
+      ],
+      "ServedItemsBeforeImpression": 0,
+      "ServedItems": 0
+    }
+  ],
+  "quality": {
+    "ExcludedTestUsers": 0,
+    "ExcludedBotUsers": 0,
+    "Checks": [
+      {
+        "Name": "Duplicate impressions (same user, title, surface, moment)",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 30,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0.005,
+        "Status": "InsufficientData",
+        "Note": "a retry or double write would inflate counts"
+      },
+      {
+        "Name": "Impression lists dropped (queue full)",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 30,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0.01,
+        "Status": "InsufficientData",
+        "Note": "dropped lists are missing impressions"
+      },
+      {
+        "Name": "Shadow requests dropped (queue full)",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 30,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0.01,
+        "Status": "InsufficientData",
+        "Note": "sampled requests that got no comparison"
+      },
+      {
+        "Name": "Shadow jobs stale (older than MaxJobAge)",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 30,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0.02,
+        "Status": "InsufficientData",
+        "Note": "the backlog was too long for the comparison to be meaningful"
+      },
+      {
+        "Name": "Shadow requests without a snapshot",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 30,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0.05,
+        "Status": "InsufficientData",
+        "Note": "expected only right after startup or a first build"
+      },
+      {
+        "Name": "Shadow jobs failed",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 30,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0.01,
+        "Status": "InsufficientData",
+        "Note": "errors while computing or storing a comparison"
+      },
+      {
+        "Name": "Observer failures (counted)",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 1,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0,
+        "Status": "Pass",
+        "Note": "the measurement hook must never fail"
+      },
+      {
+        "Name": "Served items already evaluated before the moment (interaction-before-impression)",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 30,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": null,
+        "Status": "Info",
+        "Note": "excluded from outcome rates; Home hides most of them by rule, Discover \u0022Sana \u00F6zel\u0022 does not"
+      }
+    ],
+    "SmallGroups": 28,
+    "Groups": 28,
+    "AllPass": false
+  },
+  "assessment": {
+    "Verdict": "NotEnoughData",
+    "Criteria": [
+      {
+        "Group": "Safety",
+        "Name": "Shadow job failure rate",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "n/a (n=0)",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Shadow drop rate (queue full)",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "n/a (n=0)",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Stale shadow jobs",
+        "Requirement": "\u2264 2 % (n \u2265 30)",
+        "Measured": "n/a (n=0)",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Sampled requests without a snapshot",
+        "Requirement": "\u2264 5 % (n \u2265 30)",
+        "Measured": "n/a (n=0)",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Impression lists dropped",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "n/a (n=0)",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Impression write failures",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "n/a (n=0)",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Observer failures",
+        "Requirement": "= 0",
+        "Measured": "0",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Shadow queue depth",
+        "Requirement": "peak \u2264 50 % of 256",
+        "Measured": "peak 0",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "V2 shadow latency (incl. loading the user\u0027s state)",
+        "Requirement": "p95 \u003C 150 ms",
+        "Measured": "n=0 (\u003C 30)",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Request latency with shadow on vs off (paced load test, worst-case 100 % sampling)",
+        "Requirement": "p50 \u2264 \u002B2 ms; p95 \u2264 \u002B120 ms (twice the noise, at least 10) and noise sd \u2264 25 ms to be resolvable",
+        "Measured": "p50 -3.4 ms, p95 -26.3 ms, noise sd 60 ms \u2014 too noisy to resolve p95",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "V2 snapshot memory",
+        "Requirement": "\u2264 100 MB",
+        "Measured": "27 MB",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Data",
+        "Name": "Comparisons with evidence 1\u20139",
+        "Requirement": "\u2265 300",
+        "Measured": "0",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Data",
+        "Name": "Comparisons with evidence 10\u201349",
+        "Requirement": "\u2265 300",
+        "Measured": "0",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Data",
+        "Name": "Comparisons with evidence 50\u002B",
+        "Requirement": "\u2265 300",
+        "Measured": "0",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Data",
+        "Name": "Days of health coverage",
+        "Requirement": "\u2265 14 days",
+        "Measured": "0.0 days",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Data",
+        "Name": "Mature eligible V2-only suggestions with later likes",
+        "Requirement": "\u2265 2000 items and \u2265 50 likes",
+        "Measured": "0 items, 0 likes",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Behaviour",
+        "Name": "Cold start: V2 shows no personal match",
+        "Requirement": "\u2265 99 % of cold-start titles unlabelled",
+        "Measured": "n=0",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Context (not a gate)",
+        "Name": "Later-like rate: V2-only suggestions (never shown) vs V1-only titles (shown)",
+        "Requirement": "context only",
+        "Measured": "V2-only n/a (n=0) vs V1-only n/a (n=0)",
+        "Status": "Info"
+      },
+      {
+        "Group": "Context (not a gate)",
+        "Name": "Under saturation (closed-loop burst, all workers busy) with shadow 5 %",
+        "Requirement": "context only",
+        "Measured": "request p50 \u002B7.6 ms (\u002B10%), 0 % of shadow jobs dropped by the full queue",
+        "Status": "Info"
+      },
+      {
+        "Group": "Context (not a gate)",
+        "Name": "Under saturation (closed-loop burst, all workers busy) with shadow 100 %",
+        "Requirement": "context only",
+        "Measured": "request p50 \u002B21.5 ms (\u002B28%), 69 % of shadow jobs dropped by the full queue",
+        "Status": "Info"
+      }
+    ]
+  },
+  "sufficiency": {
+    "Rows": 0,
+    "Usable": 0,
+    "UsableConfident": 0,
+    "PositivesConfident": 0,
+    "Users": 0,
+    "RequiredConfident": 10000,
+    "RequiredPositives": 250,
+    "EnoughToConsiderFitting": false
+  }
+}

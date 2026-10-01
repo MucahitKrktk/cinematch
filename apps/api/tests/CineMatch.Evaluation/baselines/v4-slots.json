@@ -1,0 +1,954 @@
+{
+  "ClassHitRates": [
+    {
+      "Engine": "B2",
+      "Positions": "1\u201310",
+      "Slot": "-",
+      "Lane": "head",
+      "Items": 5981,
+      "HitRate": 0.012706905199799364
+    },
+    {
+      "Engine": "B2",
+      "Positions": "1\u201310",
+      "Slot": "-",
+      "Lane": "tail",
+      "Items": 11118,
+      "HitRate": 0.013671523655333693
+    },
+    {
+      "Engine": "B2",
+      "Positions": "1\u201310",
+      "Slot": "E",
+      "Lane": "head",
+      "Items": 632,
+      "HitRate": 0.004746835443037975
+    },
+    {
+      "Engine": "B2",
+      "Positions": "1\u201310",
+      "Slot": "E",
+      "Lane": "tail",
+      "Items": 1179,
+      "HitRate": 0.0016963528413910093
+    },
+    {
+      "Engine": "B2",
+      "Positions": "11\u201320",
+      "Slot": "-",
+      "Lane": "head",
+      "Items": 6493,
+      "HitRate": 0.014631141229015864
+    },
+    {
+      "Engine": "B2",
+      "Positions": "11\u201320",
+      "Slot": "-",
+      "Lane": "tail",
+      "Items": 10606,
+      "HitRate": 0.011880067886102207
+    },
+    {
+      "Engine": "B2",
+      "Positions": "11\u201320",
+      "Slot": "E",
+      "Lane": "head",
+      "Items": 555,
+      "HitRate": 0.005405405405405406
+    },
+    {
+      "Engine": "B2",
+      "Positions": "11\u201320",
+      "Slot": "E",
+      "Lane": "tail",
+      "Items": 1256,
+      "HitRate": 0.004777070063694267
+    },
+    {
+      "Engine": "B3",
+      "Positions": "1\u201310",
+      "Slot": "D",
+      "Lane": "head",
+      "Items": 751,
+      "HitRate": 0.005326231691078562
+    },
+    {
+      "Engine": "B3",
+      "Positions": "1\u201310",
+      "Slot": "D",
+      "Lane": "tail",
+      "Items": 3031,
+      "HitRate": 0.019135598812273176
+    },
+    {
+      "Engine": "B3",
+      "Positions": "1\u201310",
+      "Slot": "E",
+      "Lane": "head",
+      "Items": 489,
+      "HitRate": 0
+    },
+    {
+      "Engine": "B3",
+      "Positions": "1\u201310",
+      "Slot": "E",
+      "Lane": "tail",
+      "Items": 1322,
+      "HitRate": 0.0037821482602118004
+    },
+    {
+      "Engine": "B3",
+      "Positions": "1\u201310",
+      "Slot": "R",
+      "Lane": "head",
+      "Items": 12023,
+      "HitRate": 0.015803044165349747
+    },
+    {
+      "Engine": "B3",
+      "Positions": "1\u201310",
+      "Slot": "R",
+      "Lane": "tail",
+      "Items": 1294,
+      "HitRate": 0.012364760432766615
+    },
+    {
+      "Engine": "B3",
+      "Positions": "11\u201320",
+      "Slot": "D",
+      "Lane": "head",
+      "Items": 255,
+      "HitRate": 0.00392156862745098
+    },
+    {
+      "Engine": "B3",
+      "Positions": "11\u201320",
+      "Slot": "D",
+      "Lane": "tail",
+      "Items": 3527,
+      "HitRate": 0.014459880918627729
+    },
+    {
+      "Engine": "B3",
+      "Positions": "11\u201320",
+      "Slot": "E",
+      "Lane": "head",
+      "Items": 340,
+      "HitRate": 0
+    },
+    {
+      "Engine": "B3",
+      "Positions": "11\u201320",
+      "Slot": "E",
+      "Lane": "tail",
+      "Items": 1471,
+      "HitRate": 0.004078857919782461
+    },
+    {
+      "Engine": "B3",
+      "Positions": "11\u201320",
+      "Slot": "R",
+      "Lane": "head",
+      "Items": 13317,
+      "HitRate": 0.011338890140422017
+    }
+  ],
+  "Sensitivity": [
+    {
+      "Name": "B3 (default)",
+      "Description": "RRRRRDRDRE, tail floor 0.75",
+      "Home": {
+        "Engine": "B3 (default)",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.017383599385947943,
+        "RecallAt20": 0.028403471628000686,
+        "NdcgAt10": 0.01817888038856608,
+        "HitRateAt10": 0.12109994711792703,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7767881835147836,
+        "CatalogCoverage": 0.0845,
+        "PopularityPercentile": 94.01466772430948,
+        "ExposureGini": 0.9838566367001584,
+        "Novelty": 5.912022445092273,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "B3 (default)",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.01817888038856608,
+        "Delta": -8.266928389098496E-05,
+        "RelativeLift": -0.004526958849262977,
+        "CiLow": -0.0020176878940255413,
+        "CiHigh": 0.001876379719467807
+      },
+      "VsV1": {
+        "Candidate": "B3 (default)",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.01817888038856608,
+        "Delta": 0.006099075923319709,
+        "RelativeLift": 0.5048985636205258,
+        "CiLow": 0.00348745928192007,
+        "CiHigh": 0.008994109437647318
+      }
+    },
+    {
+      "Name": "first draft",
+      "Description": "RRRDRRRDRE, no tail floor (first B3 run)",
+      "Home": {
+        "Engine": "first draft",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.013720084784002195,
+        "RecallAt20": 0.02907718900394047,
+        "NdcgAt10": 0.015087811414399119,
+        "HitRateAt10": 0.10047593865679534,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7525542600846661,
+        "CatalogCoverage": 0.10766666666666666,
+        "PopularityPercentile": 88.47160673365181,
+        "ExposureGini": 0.9793433985545565,
+        "Novelty": 6.303862408826097,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "first draft",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.015087811414399119,
+        "Delta": -0.0031737382580579562,
+        "RelativeLift": -0.173793479468215,
+        "CiLow": -0.005885320781285179,
+        "CiHigh": -0.0004335550976223441
+      },
+      "VsV1": {
+        "Candidate": "first draft",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.015087811414399119,
+        "Delta": 0.0030080069491527387,
+        "RelativeLift": 0.24901122843559112,
+        "CiLow": 0.00017955372413848303,
+        "CiHigh": 0.005985268089447608
+      }
+    },
+    {
+      "Name": "pattern RRRDRRRDRE",
+      "Description": "RRRDRRRDRE, tail floor 0.75",
+      "Home": {
+        "Engine": "pattern RRRDRRRDRE",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.017647557283899686,
+        "RecallAt20": 0.028299827038052748,
+        "NdcgAt10": 0.018424307121596463,
+        "HitRateAt10": 0.12321523003701745,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7745979703356753,
+        "CatalogCoverage": 0.08325,
+        "PopularityPercentile": 94.09978450555387,
+        "ExposureGini": 0.9840504406839414,
+        "Novelty": 5.905681373928157,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "pattern RRRDRRRDRE",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.018424307121596463,
+        "Delta": 0.0001627574491393931,
+        "RelativeLift": 0.008912575989368062,
+        "CiLow": -0.0018172976371532512,
+        "CiHigh": 0.002208003839107821
+      },
+      "VsV1": {
+        "Candidate": "pattern RRRDRRRDRE",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.018424307121596463,
+        "Delta": 0.00634450265635009,
+        "RelativeLift": 0.525215675022161,
+        "CiLow": 0.0037190844414423017,
+        "CiHigh": 0.009276877249348545
+      }
+    },
+    {
+      "Name": "pattern RRRRRRDRDE",
+      "Description": "RRRRRRDRDE, tail floor 0.75",
+      "Home": {
+        "Engine": "pattern RRRRRRDRDE",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.017436509636436566,
+        "RecallAt20": 0.028458693071580353,
+        "NdcgAt10": 0.01813511981564781,
+        "HitRateAt10": 0.12057112638815441,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7785089214015727,
+        "CatalogCoverage": 0.08558333333333333,
+        "PopularityPercentile": 93.90429975321854,
+        "ExposureGini": 0.9836114665961571,
+        "Novelty": 5.918247805931666,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "pattern RRRRRRDRDE",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.01813511981564781,
+        "Delta": -0.0001264298568092654,
+        "RelativeLift": -0.0069232819271604785,
+        "CiLow": -0.001989622796266968,
+        "CiHigh": 0.0018413541908525273
+      },
+      "VsV1": {
+        "Candidate": "pattern RRRRRRDRDE",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.01813511981564781,
+        "Delta": 0.00605531535040143,
+        "RelativeLift": 0.5012759409990936,
+        "CiLow": 0.0034779873093085402,
+        "CiHigh": 0.008914531846491564
+      }
+    },
+    {
+      "Name": "tail floor off",
+      "Description": "default pattern, no tail floor",
+      "Home": {
+        "Engine": "tail floor off",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.013699174174258706,
+        "RecallAt20": 0.02868431039186566,
+        "NdcgAt10": 0.014985191149503127,
+        "HitRateAt10": 0.09888947646747752,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7584975055889905,
+        "CatalogCoverage": 0.10741666666666666,
+        "PopularityPercentile": 88.47667283624308,
+        "ExposureGini": 0.9794384805217697,
+        "Novelty": 6.302409037030593,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "tail floor off",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.014985191149503127,
+        "Delta": -0.0032763585229539406,
+        "RelativeLift": -0.17941295134966004,
+        "CiLow": -0.00600494288111441,
+        "CiHigh": -0.0005076619304044494
+      },
+      "VsV1": {
+        "Candidate": "tail floor off",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.014985191149503127,
+        "Delta": 0.0029053866842567505,
+        "RelativeLift": 0.24051603588580878,
+        "CiLow": 5.7909384516203326E-05,
+        "CiHigh": 0.005781942090839772
+      }
+    },
+    {
+      "Name": "tail floor 0.5",
+      "Description": "default pattern, tail floor 0.5",
+      "Home": {
+        "Engine": "tail floor 0.5",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.013699174174258706,
+        "RecallAt20": 0.02865125909625487,
+        "NdcgAt10": 0.014985191149503127,
+        "HitRateAt10": 0.09888947646747752,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7585129784918246,
+        "CatalogCoverage": 0.1075,
+        "PopularityPercentile": 88.48671778600514,
+        "ExposureGini": 0.9794234620130442,
+        "Novelty": 6.301909841567971,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "tail floor 0.5",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.014985191149503127,
+        "Delta": -0.0032763585229539406,
+        "RelativeLift": -0.17941295134966004,
+        "CiLow": -0.00600494288111441,
+        "CiHigh": -0.0005076619304044494
+      },
+      "VsV1": {
+        "Candidate": "tail floor 0.5",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.014985191149503127,
+        "Delta": 0.0029053866842567505,
+        "RelativeLift": 0.24051603588580878,
+        "CiLow": 5.7909384516203326E-05,
+        "CiHigh": 0.005781942090839772
+      }
+    },
+    {
+      "Name": "tail floor 1.0 (strict lanes)",
+      "Description": "default pattern, tail only through D/E",
+      "Home": {
+        "Engine": "tail floor 1.0 (strict lanes)",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.017383599385947943,
+        "RecallAt20": 0.028403471628000686,
+        "NdcgAt10": 0.01817888038856608,
+        "HitRateAt10": 0.12109994711792703,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7767881835147836,
+        "CatalogCoverage": 0.0845,
+        "PopularityPercentile": 94.01466772430948,
+        "ExposureGini": 0.9838566367001584,
+        "Novelty": 5.912022445092273,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "tail floor 1.0 (strict lanes)",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.01817888038856608,
+        "Delta": -8.266928389098496E-05,
+        "RelativeLift": -0.004526958849262977,
+        "CiLow": -0.0020176878940255413,
+        "CiHigh": 0.001876379719467807
+      },
+      "VsV1": {
+        "Candidate": "tail floor 1.0 (strict lanes)",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.01817888038856608,
+        "Delta": 0.006099075923319709,
+        "RelativeLift": 0.5048985636205258,
+        "CiLow": 0.00348745928192007,
+        "CiHigh": 0.008994109437647318
+      }
+    },
+    {
+      "Name": "no D, no E",
+      "Description": "relevance slots only",
+      "Home": {
+        "Engine": "no D, no E",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.017103721476924714,
+        "RecallAt20": 0.026091893503726454,
+        "NdcgAt10": 0.018019026055914173,
+        "HitRateAt10": 0.1195134849286092,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.7430036178053095,
+        "CatalogCoverage": 0.04816666666666667,
+        "PopularityPercentile": 97.19364269346164,
+        "ExposureGini": 0.98938878018685,
+        "Novelty": 5.707178861014661,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 53,
+          "P90": 56,
+          "Max": 63
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "no D, no E",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.018019026055914173,
+        "Delta": -0.00024252361654289608,
+        "RelativeLift": -0.01328056057086336,
+        "CiLow": -0.0019235050595939969,
+        "CiHigh": 0.0015022135001462292
+      },
+      "VsV1": {
+        "Candidate": "no D, no E",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.018019026055914173,
+        "Delta": 0.005939221590667799,
+        "RelativeLift": 0.49166537486223,
+        "CiLow": 0.0034355539059208367,
+        "CiHigh": 0.008685779823848756
+      }
+    }
+  ],
+  "FamilyDiagnostics": [
+    {
+      "Name": "diag B1",
+      "Description": "13B.1 reference",
+      "Home": {
+        "Engine": "diag B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.016651244406228585,
+        "RecallAt20": 0.024651240286827556,
+        "NdcgAt10": 0.01826154967245707,
+        "HitRateAt10": 0.11422527763088314,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.6929637184211488,
+        "CatalogCoverage": 0.03258333333333333,
+        "PopularityPercentile": 98.03946589106421,
+        "ExposureGini": 0.9911540366649039,
+        "Novelty": 5.667671242374882,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 61
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "diag B1",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.01826154967245707,
+        "Delta": 0,
+        "RelativeLift": 0,
+        "CiLow": 0,
+        "CiHigh": 0
+      },
+      "VsV1": {
+        "Candidate": "diag B1",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.01826154967245707,
+        "Delta": 0.006181745207210695,
+        "RelativeLift": 0.5117421581612178,
+        "CiLow": 0.0037392666580551405,
+        "CiHigh": 0.008786300599911331
+      }
+    },
+    {
+      "Name": "diag genreOnly",
+      "Description": "genre family only",
+      "Home": {
+        "Engine": "diag genreOnly",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.01891879871733749,
+        "RecallAt20": 0.032905299278042616,
+        "NdcgAt10": 0.019735269414867165,
+        "HitRateAt10": 0.1195134849286092,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.6152742732911963,
+        "CatalogCoverage": 0.028333333333333332,
+        "PopularityPercentile": 98.12441653446149,
+        "ExposureGini": 0.991247620306716,
+        "Novelty": 5.63080674949167,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 53,
+          "P90": 55,
+          "Max": 58
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "diag genreOnly",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.019735269414867165,
+        "Delta": 0.0014737197424100814,
+        "RelativeLift": 0.08070069456552283,
+        "CiLow": -0.0007090855838980239,
+        "CiHigh": 0.0036700045123022255
+      },
+      "VsV1": {
+        "Candidate": "diag genreOnly",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.019735269414867165,
+        "Delta": 0.0076554649496207786,
+        "RelativeLift": 0.6337408003288106,
+        "CiLow": 0.005190488355674572,
+        "CiHigh": 0.010255573148271782
+      }
+    },
+    {
+      "Name": "diag personal0.4",
+      "Description": "lower personal weight",
+      "Home": {
+        "Engine": "diag personal0.4",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.010739980552700661,
+        "RecallAt20": 0.01642240903244427,
+        "NdcgAt10": 0.012049176105133567,
+        "HitRateAt10": 0.07033315705975675,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.8666093357843746,
+        "CatalogCoverage": 0.01,
+        "PopularityPercentile": 98.28990304953483,
+        "ExposureGini": 0.9982762206945177,
+        "Novelty": 5.59233479168896,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 51,
+          "P90": 54,
+          "Max": 60
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "diag personal0.4",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.012049176105133567,
+        "Delta": -0.0062123735673234965,
+        "RelativeLift": -0.34018873966064833,
+        "CiLow": -0.0085116373828309,
+        "CiHigh": -0.004263897245759825
+      },
+      "VsV1": {
+        "Candidate": "diag personal0.4",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.012049176105133567,
+        "Delta": -3.062836011280159E-05,
+        "RelativeLift": -0.0025355013155154496,
+        "CiLow": -0.0023074424092763956,
+        "CiHigh": 0.0023598181194033345
+      }
+    },
+    {
+      "Name": "diag personal1.0",
+      "Description": "higher personal weight",
+      "Home": {
+        "Engine": "diag personal1.0",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.01847973868527788,
+        "RecallAt20": 0.029135791500630014,
+        "NdcgAt10": 0.01954278663892032,
+        "HitRateAt10": 0.12004230565838181,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.6310032764501313,
+        "CatalogCoverage": 0.035916666666666666,
+        "PopularityPercentile": 97.98262295081999,
+        "ExposureGini": 0.9871782830953639,
+        "Novelty": 5.6803842778607425,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 62
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "diag personal1.0",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.01954278663892032,
+        "Delta": 0.0012812369664632387,
+        "RelativeLift": 0.07016036368455962,
+        "CiLow": -7.407788661588527E-06,
+        "CiHigh": 0.00257594404559145
+      },
+      "VsV1": {
+        "Candidate": "diag personal1.0",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.01954278663892032,
+        "Delta": 0.007462982173673923,
+        "RelativeLift": 0.617806537775089,
+        "CiLow": 0.004788860915688436,
+        "CiHigh": 0.010284103359961019
+      }
+    },
+    {
+      "Name": "diag saturation",
+      "Description": "evidence saturation on",
+      "Home": {
+        "Engine": "diag saturation",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "RecallAt10": 0.016821111641379113,
+        "RecallAt20": 0.02573748836056982,
+        "NdcgAt10": 0.018563486876435057,
+        "HitRateAt10": 0.11686938127974617,
+        "NegativeHitAt10": 0,
+        "UsersWithNegatives": 1160,
+        "IntraListDiversity": 0.6931730083184339,
+        "CatalogCoverage": 0.03358333333333333,
+        "PopularityPercentile": 98.053616693109,
+        "ExposureGini": 0.9908280274986778,
+        "Novelty": 5.6587320567696535,
+        "MatchPercentTop10": {
+          "Min": 0,
+          "Median": 54,
+          "P90": 56,
+          "Max": 61
+        },
+        "RelevantInTop500Pool": 0.1424594828652728
+      },
+      "VsB1": {
+        "Candidate": "diag saturation",
+        "Baseline": "B1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.01826154967245707,
+        "CandidateNdcg": 0.018563486876435057,
+        "Delta": 0.00030193720397798544,
+        "RelativeLift": 0.01653404061504054,
+        "CiLow": -0.0006144143202118445,
+        "CiHigh": 0.0012455104503245093
+      },
+      "VsV1": {
+        "Candidate": "diag saturation",
+        "Baseline": "V1",
+        "Dataset": "synthetic-12k",
+        "Surface": "Home",
+        "Users": 1891,
+        "BaselineNdcg": 0.012079804465246376,
+        "CandidateNdcg": 0.018563486876435057,
+        "Delta": 0.0064836824111886805,
+        "RelativeLift": 0.5367373644037243,
+        "CiLow": 0.0040350612105406174,
+        "CiHigh": 0.008980497631799611
+      }
+    }
+  ],
+  "AffinityDeciles": [
+    {
+      "Decile": 1,
+      "Items": 9055,
+      "AffinityMin": -0.10349957247487591,
+      "AffinityMax": 0.009978867690903243,
+      "MatchMin": 45,
+      "MatchMax": 50,
+      "RelevantRate": 0.000883489784649365
+    },
+    {
+      "Decile": 2,
+      "Items": 9055,
+      "AffinityMin": 0.009986848749282969,
+      "AffinityMax": 0.02840656333529458,
+      "MatchMin": 50,
+      "MatchMax": 51,
+      "RelevantRate": 0.0033130866924351186
+    },
+    {
+      "Decile": 3,
+      "Items": 9055,
+      "AffinityMin": 0.028410393514233884,
+      "AffinityMax": 0.03990185277748148,
+      "MatchMin": 51,
+      "MatchMax": 52,
+      "RelevantRate": 0.009718387631143015
+    },
+    {
+      "Decile": 4,
+      "Items": 9055,
+      "AffinityMin": 0.039901968175595735,
+      "AffinityMax": 0.049406808325094836,
+      "MatchMin": 52,
+      "MatchMax": 52,
+      "RelevantRate": 0.01071231363887355
+    },
+    {
+      "Decile": 5,
+      "Items": 9055,
+      "AffinityMin": 0.0494094884959894,
+      "AffinityMax": 0.05833798545860276,
+      "MatchMin": 52,
+      "MatchMax": 53,
+      "RelevantRate": 0.009939260077305357
+    },
+    {
+      "Decile": 6,
+      "Items": 9055,
+      "AffinityMin": 0.05833812188749338,
+      "AffinityMax": 0.06737260088549053,
+      "MatchMin": 53,
+      "MatchMax": 53,
+      "RelevantRate": 0.011043622308117063
+    },
+    {
+      "Decile": 7,
+      "Items": 9055,
+      "AffinityMin": 0.06737316802810876,
+      "AffinityMax": 0.07734212866371583,
+      "MatchMin": 53,
+      "MatchMax": 54,
+      "RelevantRate": 0.011595803423522915
+    },
+    {
+      "Decile": 8,
+      "Items": 9055,
+      "AffinityMin": 0.07734382628924824,
+      "AffinityMax": 0.08943168505766,
+      "MatchMin": 54,
+      "MatchMax": 54,
+      "RelevantRate": 0.01258972943125345
+    },
+    {
+      "Decile": 9,
+      "Items": 9055,
+      "AffinityMin": 0.08943264069480052,
+      "AffinityMax": 0.10686674118442863,
+      "MatchMin": 54,
+      "MatchMax": 55,
+      "RelevantRate": 0.013252346769740474
+    },
+    {
+      "Decile": 10,
+      "Items": 9055,
+      "AffinityMin": 0.10686676025651677,
+      "AffinityMax": 0.3150594176381167,
+      "MatchMin": 55,
+      "MatchMax": 65,
+      "RelevantRate": 0.01082274986195472
+    }
+  ]
+}

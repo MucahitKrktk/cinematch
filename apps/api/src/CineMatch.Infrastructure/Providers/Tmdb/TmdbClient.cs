@@ -1,0 +1,46 @@
+using System.Globalization;
+using System.Net;
+using System.Net.Http.Json;
+using CineMatch.Application.Abstractions.Providers;
+using CineMatch.Domain.Catalog;
+using Microsoft.Extensions.Options;
+
+namespace CineMatch.Infrastructure.Providers.Tmdb;
+
+/// <summary>Typed HTTP client for the few TMDB v3 endpoints CineMatch needs.</summary>
+internal sealed class TmdbClient(HttpClient http, IOptions<TmdbOptions> options)
+{
+    private readonly TmdbOptions _options = options.Value;
+
+    public async Task<TmdbListResponse> GetListAsync(string path, int page, CancellationToken cancellationToken)
+    {
+        var url = $"{path}?language={_options.Language}&region={_options.Region}&include_adult=false&page={page.ToString(CultureInfo.InvariantCulture)}";
+        return await GetAsync<TmdbListResponse>(url, cancellationToken)
+            ?? throw new HttpRequestException($"TMDB list {path} returned no content.");
+    }
+
+    public Task<TmdbDetails?> GetDetailsAsync(MediaType type, int id, string language, bool withAppendices, CancellationToken cancellationToken)
+    {
+        var kind = type == MediaType.Movie ? "movie" : "tv";
+        var append = withAppendices ? "&append_to_response=credits,external_ids" : "";
+        return GetAsync<TmdbDetails>($"{kind}/{id.ToString(CultureInfo.InvariantCulture)}?language={language}{append}", cancellationToken);
+    }
+
+    public Task<TmdbWatchProviders?> GetWatchProvidersAsync(MediaType type, int id, CancellationToken cancellationToken) =>
+        GetAsync<TmdbWatchProviders>($"{(type == MediaType.Movie ? "movie" : "tv")}/{id.ToString(CultureInfo.InvariantCulture)}/watch/providers", cancellationToken);
+
+    private async Task<T?> GetAsync<T>(string url, CancellationToken cancellationToken) where T : class
+    {
+        using var response = await http.GetAsync(url, cancellationToken);
+        switch (response.StatusCode)
+        {
+            case HttpStatusCode.NotFound:
+                return null;
+            case HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden:
+                throw new CatalogProviderException($"TMDB rejected the configured credentials ({(int)response.StatusCode}).", isFatal: true);
+        }
+
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<T>(TmdbJson.Options, cancellationToken);
+    }
+}

@@ -1,0 +1,40 @@
+# env
+.env
+.env.*
+!.env.example
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# dotnet
+bin/
+obj/
+*.user
+TestResults/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# playwright
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+apps/web/playwright/.cache/
+
+# local operations output (backups, drills): never commit data
+backups/
+*.dump
+*.sql.gz
+
+# other local-only files
+.claude/
+*.pages
+*.log
+.dotnet-tools-cache/
+
+.stack.env

@@ -1,0 +1,59 @@
+# Rendered at container start by the nginx image (envsubst, restricted to TRUSTED_* by NGINX_ENVSUBST_FILTER) into conf.d/default.conf.
+
+# Real client address. When TLS is terminated by another proxy/load balancer in front of this container, set TRUSTED_PROXY_CIDR
+# to that proxy's address range: nginx then takes the client from its X-Forwarded-For. The default trusts nobody, so a client can
+# never choose its own address (the API's per-IP rate limits and login lockout depend on it).
+set_real_ip_from ${TRUSTED_PROXY_CIDR};
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+
+# "https" when the browser reached the outer proxy over TLS (only then is HSTS meaningful), otherwise this hop's own scheme.
+map $http_x_forwarded_proto $forwarded_proto {
+  default $scheme;
+  https   https;
+}
+map $forwarded_proto $hsts_header {
+  default "";
+  https   "max-age=31536000";
+}
+
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+  index index.html;
+  server_tokens off;
+
+  gzip on;
+  gzip_comp_level 5;
+  gzip_min_length 1024;
+  gzip_vary on;
+  gzip_types text/css application/javascript application/json image/svg+xml text/plain;
+
+  include /etc/nginx/snippets/security-headers.conf;
+
+  location /api/ {
+    proxy_pass http://api:8080;
+    proxy_set_header Host $host;
+    # Exactly one entry — what this proxy believes the client address is — so nothing the client sent can reach the API's
+    # forwarded-header handling (it trusts only the last entry).
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $forwarded_proto;
+  }
+
+  # Hashed file names: cache forever.
+  location /assets/ {
+    include /etc/nginx/snippets/security-headers.conf;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+  }
+
+  # The entry document must be revalidated, or a deploy leaves browsers requesting deleted chunk hashes.
+  location = /index.html {
+    include /etc/nginx/snippets/security-headers.conf;
+    add_header Cache-Control "no-cache";
+  }
+
+  location / {
+    try_files $uri /index.html;
+  }
+}

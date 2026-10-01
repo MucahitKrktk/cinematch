@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — see docs/DESIGN_SYSTEM.md                          */
+/* ------------------------------------------------------------------ */
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/*
+ * Metric-matched fallbacks while the web fonts load (font-display: swap). Without them the wider fallbacks wrap
+ * headlines onto extra lines and the page jumps when the fonts arrive (measured CLS 0.18 on Discover, mobile).
+ * size-adjust = web font advance width ÷ fallback advance width, measured on UI copy; ascent/descent keep
+ * Cormorant's 0.92 / 0.29 em after scaling.
+ */
+@font-face {
+  font-family: 'Cormorant Fallback Georgia';
+  src: local('Georgia');
+  size-adjust: 75.6%;
+  ascent-override: 121.7%;
+  descent-override: 38.4%;
+}
+@font-face {
+  font-family: 'Cormorant Fallback Times';
+  src: local('Times New Roman'), local('Times');
+  size-adjust: 90.6%;
+  ascent-override: 101.5%;
+  descent-override: 32%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 105.2%;
+  ascent-override: 92.2%;
+  descent-override: 22.8%;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0a0b0d;
+  --sidebar: #0c0d10;
+  --surface: #131418;
+  --surface-raised: #1b1c21;
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.13);
+  --fg: #f3ece1;
+  --fg-muted: #a39d94;
+  --fg-subtle: #8c867e; /* ≥ 4.5:1 on every dark surface (WCAG AA small text) */
+  --emphasis: #d9c7ad;
+  --overlay-hover: rgb(255 255 255 / 0.045);
+  --overlay-active: rgb(255 255 255 / 0.075);
+  --glass: rgb(18 19 23 / 0.62);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #f5f2ec;
+  --sidebar: #efebe4;
+  --surface: #ffffff;
+  --surface-raised: #f9f7f3;
+  --line: rgb(28 22 16 / 0.08);
+  --line-strong: rgb(28 22 16 / 0.15);
+  --fg: #1c1915;
+  --fg-muted: #5f5850;
+  --fg-subtle: #706a62; /* ≥ 4.5:1 on canvas, sidebar and surfaces */
+  --emphasis: #7d5f36; /* the light accent (#d9c7ad) is 1.5:1 on the light canvas */
+  --overlay-hover: rgb(28 22 16 / 0.04);
+  --overlay-active: rgb(28 22 16 / 0.07);
+  --glass: rgb(255 255 255 / 0.7);
+}
+
+/* Registered so ambient artwork colour can transition smoothly. */
+@property --ambient {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-overlay-hover: var(--overlay-hover);
+  --color-overlay-active: var(--overlay-active);
+  --color-glass: var(--glass);
+}
+
+@theme {
+  /* Theme-independent: text/controls placed on artwork, and semantic accents. */
+  --color-media-fg: #f5efe6;
+  --color-media-muted: #c9c1b6;
+  --color-media-scrim: #08090b;
+  --color-cream: #f3e9da;
+  --color-cream-fg: #16130f;
+  /* Italic headline accent: themed on canvas; fixed on artwork (text over images stays light in both themes). */
+  --color-emphasis: var(--emphasis);
+  --color-media-emphasis: #d9c7ad;
+  --color-match: #6fdc9c;
+  --color-match-bg: rgb(46 160 98 / 0.22);
+  --color-star: #f4b740;
+  --color-like: #3fbf7f;
+  --color-dislike: #e5484d;
+  --color-skip: #9a948c;
+  --color-watchlist: #4c8dff;
+  --color-alert: #e5484d;
+
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant Fallback Georgia', 'Cormorant Fallback Times', serif;
+
+  --text-display: clamp(2.5rem, 3.7vw, 3.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.01em;
+  --text-section: 1.375rem;
+  --text-section--line-height: 1.2;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.3em;
+
+  --radius-card: 10px;
+  --radius-control: 12px;
+
+  --shadow-card: 0 18px 40px -24px rgb(0 0 0 / 0.75);
+  --shadow-lift: 0 24px 48px -20px rgb(0 0 0 / 0.8);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --animate-page-in: page-in var(--motion-page) var(--ease-emphasized) both;
+  --animate-fade-in: fade-in var(--motion-slow) var(--ease-standard) both;
+  --animate-rise-in: rise-in var(--motion-slow) var(--ease-emphasized) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+:root {
+  /* Motion durations (mirrored in src/shared/motion/tokens.ts). */
+  --motion-instant: 90ms;
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
+  --motion-page: 380ms;
+  --motion-poster: 640ms;
+  --motion-crossfade: 1100ms;
+
+  --topbar-h: 76px;
+  --sidebar-w: 196px;
+  --gutter: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  :root { --gutter: 2.125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-page: 1ms;
+    --motion-slow: 1ms;
+    --motion-poster: 1ms;
+    --motion-crossfade: 1ms;
+  }
+  *, *::before, *::after {
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-shimmer { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(243 233 218 / 0.25);
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--fg) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Smoothly retints surfaces when the ambient artwork colour changes. */
+@utility ambient-transition {
+  transition: --ambient var(--motion-crossfade) var(--ease-standard);
+}

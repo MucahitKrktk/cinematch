@@ -1,0 +1,1316 @@
+{
+  "V1": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "None\u00D762",
+      "NdcgAt10": 0.017485987108424802,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 92,
+        "Median": 93,
+        "P90": 95,
+        "Max": 95
+      },
+      "MatchAllCandidates": {
+        "Min": 57,
+        "Median": 74,
+        "P90": 84,
+        "Max": 95
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "Low\u00D753, Medium\u00D79",
+      "NdcgAt10": 0.025662931813377098,
+      "RecallAt10": 0.007299281647279056,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8210035842293911,
+      "TopGenreShare": 0.3838709677419356,
+      "PopularityPercentile": 98.38854838709679,
+      "MatchTop10": {
+        "Min": 82,
+        "Median": 88,
+        "P90": 91,
+        "Max": 94
+      },
+      "MatchAllCandidates": {
+        "Min": 56,
+        "Median": 75,
+        "P90": 82,
+        "Max": 94
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "Medium\u00D754, Low\u00D78",
+      "NdcgAt10": 0.015525198988227828,
+      "RecallAt10": 0.007833771515604698,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.6577837514934288,
+      "TopGenreShare": 0.5451612903225806,
+      "PopularityPercentile": 98.23587365591393,
+      "MatchTop10": {
+        "Min": 83,
+        "Median": 90,
+        "P90": 93,
+        "Max": 96
+      },
+      "MatchAllCandidates": {
+        "Min": 54,
+        "Median": 78,
+        "P90": 85,
+        "Max": 96
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "High\u00D742, Medium\u00D720",
+      "NdcgAt10": 0.018953064967707746,
+      "RecallAt10": 0.0068962245869238275,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.5641995221027479,
+      "TopGenreShare": 0.5967741935483872,
+      "PopularityPercentile": 98.13259408602153,
+      "MatchTop10": {
+        "Min": 85,
+        "Median": 94.5,
+        "P90": 96,
+        "Max": 98
+      },
+      "MatchAllCandidates": {
+        "Min": 52,
+        "Median": 81,
+        "P90": 91,
+        "Max": 98
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "High\u00D762",
+      "NdcgAt10": 0.02407743890502196,
+      "RecallAt10": 0.007472371832555987,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.6918697729988055,
+      "TopGenreShare": 0.4822580645161292,
+      "PopularityPercentile": 98.21080645161281,
+      "MatchTop10": {
+        "Min": 91,
+        "Median": 96,
+        "P90": 97,
+        "Max": 98
+      },
+      "MatchAllCandidates": {
+        "Min": 51,
+        "Median": 87,
+        "P90": 94,
+        "Max": 98
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "High\u00D762",
+      "NdcgAt10": 0.02439646853663506,
+      "RecallAt10": 0.008525140138520139,
+      "HitRateAt10": 0.22580645161290322,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8633452807646358,
+      "TopGenreShare": 0.29677419354838724,
+      "PopularityPercentile": 98.46309139784935,
+      "MatchTop10": {
+        "Min": 94,
+        "Median": 98,
+        "P90": 98,
+        "Max": 98
+      },
+      "MatchAllCandidates": {
+        "Min": 51,
+        "Median": 93,
+        "P90": 96,
+        "Max": 98
+      }
+    }
+  ],
+  "B1": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.017485987108424802,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.023500586534540964,
+      "RecallAt10": 0.0071546994891421075,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8955811571940602,
+      "TopGenreShare": 0.2693548387096775,
+      "PopularityPercentile": 98.46280913978497,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 52,
+        "Max": 57
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.014417858099868681,
+      "RecallAt10": 0.005048367256277216,
+      "HitRateAt10": 0.14516129032258066,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8662715480457416,
+      "TopGenreShare": 0.31129032258064526,
+      "PopularityPercentile": 98.29631720430109,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 51,
+        "P90": 54,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 42,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.01928121900680471,
+      "RecallAt10": 0.007308097082747865,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8015198839392388,
+      "TopGenreShare": 0.4096774193548387,
+      "PopularityPercentile": 98.1602419354839,
+      "MatchTop10": {
+        "Min": 49,
+        "Median": 52.5,
+        "P90": 56,
+        "Max": 60
+      },
+      "MatchAllCandidates": {
+        "Min": 42,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.015670133697701785,
+      "RecallAt10": 0.004851567498953484,
+      "HitRateAt10": 0.14516129032258066,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.6807945041816008,
+      "TopGenreShare": 0.5274193548387096,
+      "PopularityPercentile": 97.91744623655904,
+      "MatchTop10": {
+        "Min": 50,
+        "Median": 54,
+        "P90": 56,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 42,
+        "Median": 50,
+        "P90": 52,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.018095625568640774,
+      "RecallAt10": 0.008435662615306665,
+      "HitRateAt10": 0.20967741935483872,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.5538709677419354,
+      "TopGenreShare": 0.6290322580645161,
+      "PopularityPercentile": 97.9073387096773,
+      "MatchTop10": {
+        "Min": 52,
+        "Median": 55,
+        "P90": 56,
+        "Max": 58
+      },
+      "MatchAllCandidates": {
+        "Min": 43,
+        "Median": 50,
+        "P90": 53,
+        "Max": 58
+      }
+    }
+  ],
+  "B2": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.01805955822757739,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.020839544841756326,
+      "RecallAt10": 0.007643458042416789,
+      "HitRateAt10": 0.20967741935483872,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8925413893155827,
+      "TopGenreShare": 0.2645161290322581,
+      "PopularityPercentile": 96.34888440860225,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 53,
+        "Max": 61
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.011162110560200233,
+      "RecallAt10": 0.003646862549834015,
+      "HitRateAt10": 0.0967741935483871,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8531899641577063,
+      "TopGenreShare": 0.3129032258064516,
+      "PopularityPercentile": 94.94856182795714,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 52,
+        "P90": 55,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.016501677647728506,
+      "RecallAt10": 0.005310048860276238,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7868663594470049,
+      "TopGenreShare": 0.39032258064516123,
+      "PopularityPercentile": 92.47760752688181,
+      "MatchTop10": {
+        "Min": 49,
+        "Median": 53,
+        "P90": 56,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 51,
+        "P90": 53,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.014539953179905361,
+      "RecallAt10": 0.005471888345792356,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7045280764635605,
+      "TopGenreShare": 0.4564516129032257,
+      "PopularityPercentile": 89.04676075268823,
+      "MatchTop10": {
+        "Min": 50,
+        "Median": 54,
+        "P90": 57,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 45,
+        "Median": 51,
+        "P90": 53,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.021438964279321748,
+      "RecallAt10": 0.008401496366806286,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.6669235364396656,
+      "TopGenreShare": 0.4741935483870967,
+      "PopularityPercentile": 85.67646505376342,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 53,
+        "P90": 54,
+        "Max": 55
+      },
+      "MatchAllCandidates": {
+        "Min": 48,
+        "Median": 51,
+        "P90": 52,
+        "Max": 55
+      }
+    }
+  ],
+  "B3": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.01759477499008522,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.021565817093489224,
+      "RecallAt10": 0.0071546994891421075,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9075558969107358,
+      "TopGenreShare": 0.2532258064516129,
+      "PopularityPercentile": 97.41327956989251,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 52,
+        "Max": 56
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.012269950317827984,
+      "RecallAt10": 0.00508706955561827,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8803106332138588,
+      "TopGenreShare": 0.2822580645161291,
+      "PopularityPercentile": 96.54733870967748,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 51,
+        "P90": 54,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 43,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.016059467626702996,
+      "RecallAt10": 0.006177442651898774,
+      "HitRateAt10": 0.14516129032258066,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8422845195425841,
+      "TopGenreShare": 0.34354838709677427,
+      "PopularityPercentile": 95.94760752688182,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 52,
+        "P90": 55,
+        "Max": 60
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 53,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.012139613820139384,
+      "RecallAt10": 0.00435840207252888,
+      "HitRateAt10": 0.0967741935483871,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7533094384707288,
+      "TopGenreShare": 0.4338709677419355,
+      "PopularityPercentile": 93.96245967741933,
+      "MatchTop10": {
+        "Min": 50,
+        "Median": 54,
+        "P90": 57,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 53,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.021745983875349918,
+      "RecallAt10": 0.007775900466599709,
+      "HitRateAt10": 0.20967741935483872,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7064814814814817,
+      "TopGenreShare": 0.4645161290322579,
+      "PopularityPercentile": 92.27982526881712,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 53,
+        "P90": 54,
+        "Max": 55
+      },
+      "MatchAllCandidates": {
+        "Min": 47,
+        "Median": 50,
+        "P90": 52,
+        "Max": 55
+      }
+    }
+  ],
+  "B3-hybrid": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.01805955822757739,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.020839544841756326,
+      "RecallAt10": 0.007643458042416789,
+      "HitRateAt10": 0.20967741935483872,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8925413893155827,
+      "TopGenreShare": 0.2645161290322581,
+      "PopularityPercentile": 96.34888440860225,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 53,
+        "Max": 61
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.011162110560200233,
+      "RecallAt10": 0.003646862549834015,
+      "HitRateAt10": 0.0967741935483871,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8531899641577063,
+      "TopGenreShare": 0.3129032258064516,
+      "PopularityPercentile": 94.94856182795714,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 52,
+        "P90": 55,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.016501677647728506,
+      "RecallAt10": 0.005310048860276238,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7868663594470049,
+      "TopGenreShare": 0.39032258064516123,
+      "PopularityPercentile": 92.47760752688181,
+      "MatchTop10": {
+        "Min": 49,
+        "Median": 53,
+        "P90": 56,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 51,
+        "P90": 53,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.014539953179905361,
+      "RecallAt10": 0.005471888345792356,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7045280764635605,
+      "TopGenreShare": 0.4564516129032257,
+      "PopularityPercentile": 89.04676075268823,
+      "MatchTop10": {
+        "Min": 50,
+        "Median": 54,
+        "P90": 57,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 45,
+        "Median": 51,
+        "P90": 53,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.021438964279321748,
+      "RecallAt10": 0.008401496366806286,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.6669235364396656,
+      "TopGenreShare": 0.4741935483870967,
+      "PopularityPercentile": 85.67646505376342,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 53,
+        "P90": 54,
+        "Max": 55
+      },
+      "MatchAllCandidates": {
+        "Min": 48,
+        "Median": 51,
+        "P90": 52,
+        "Max": 55
+      }
+    }
+  ],
+  "B3-coreScale": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.01759477499008522,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.021565817093489224,
+      "RecallAt10": 0.0071546994891421075,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9065403652500427,
+      "TopGenreShare": 0.2564516129032258,
+      "PopularityPercentile": 97.43461021505381,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 52,
+        "Max": 56
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.012609756003591129,
+      "RecallAt10": 0.00508706955561827,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8812843488649937,
+      "TopGenreShare": 0.2822580645161291,
+      "PopularityPercentile": 96.56450268817208,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 51,
+        "P90": 54,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 43,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.01666785605475505,
+      "RecallAt10": 0.0067150770605009244,
+      "HitRateAt10": 0.16129032258064516,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8396919269499916,
+      "TopGenreShare": 0.3483870967741936,
+      "PopularityPercentile": 95.88073924731195,
+      "MatchTop10": {
+        "Min": 49,
+        "Median": 52,
+        "P90": 55,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 53,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.012248401701799796,
+      "RecallAt10": 0.004215793476082687,
+      "HitRateAt10": 0.11290322580645161,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7556690561529273,
+      "TopGenreShare": 0.43548387096774194,
+      "PopularityPercentile": 94.13404569892477,
+      "MatchTop10": {
+        "Min": 50,
+        "Median": 54,
+        "P90": 56,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 53,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.021745983875349918,
+      "RecallAt10": 0.007775900466599709,
+      "HitRateAt10": 0.20967741935483872,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7095997610513743,
+      "TopGenreShare": 0.4596774193548385,
+      "PopularityPercentile": 92.70350806451604,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 53,
+        "P90": 54,
+        "Max": 55
+      },
+      "MatchAllCandidates": {
+        "Min": 47,
+        "Median": 50,
+        "P90": 52,
+        "Max": 55
+      }
+    }
+  ],
+  "B3-floor": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.01759477499008522,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.021535531068082082,
+      "RecallAt10": 0.007643458042416789,
+      "HitRateAt10": 0.20967741935483872,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8972213688342722,
+      "TopGenreShare": 0.25322580645161297,
+      "PopularityPercentile": 96.29635752688182,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 53,
+        "Max": 57
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.011385571000650503,
+      "RecallAt10": 0.004034929491381432,
+      "HitRateAt10": 0.0967741935483871,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8659557945041815,
+      "TopGenreShare": 0.30000000000000004,
+      "PopularityPercentile": 94.70724462365607,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 52,
+        "P90": 54.10000000000002,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.01672355926281622,
+      "RecallAt10": 0.005630069341587042,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8119653524492232,
+      "TopGenreShare": 0.3774193548387097,
+      "PopularityPercentile": 92.42224462365603,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 53,
+        "P90": 56,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 51,
+        "P90": 53,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.01388231555450656,
+      "RecallAt10": 0.004983129792517674,
+      "HitRateAt10": 0.11290322580645161,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7458422939068101,
+      "TopGenreShare": 0.4387096774193548,
+      "PopularityPercentile": 88.82092741935492,
+      "MatchTop10": {
+        "Min": 50,
+        "Median": 54,
+        "P90": 57,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 45,
+        "Median": 51,
+        "P90": 53,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.020936895149534715,
+      "RecallAt10": 0.007438024046270563,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.6986379928315414,
+      "TopGenreShare": 0.464516129032258,
+      "PopularityPercentile": 85.36662634408596,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 53,
+        "P90": 54,
+        "Max": 55
+      },
+      "MatchAllCandidates": {
+        "Min": 48,
+        "Median": 51,
+        "P90": 52,
+        "Max": 55
+      }
+    }
+  ],
+  "B3-explore": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.01759477499008522,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.021565817093489224,
+      "RecallAt10": 0.0071546994891421075,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9068117426181942,
+      "TopGenreShare": 0.25806451612903225,
+      "PopularityPercentile": 97.49356182795704,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 52,
+        "Max": 56
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.011243808572683601,
+      "RecallAt10": 0.004530896029478115,
+      "HitRateAt10": 0.11290322580645161,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8826634237924555,
+      "TopGenreShare": 0.2983870967741936,
+      "PopularityPercentile": 96.99650537634415,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 51,
+        "P90": 54,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 43,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.016059467626702996,
+      "RecallAt10": 0.006397096495841042,
+      "HitRateAt10": 0.14516129032258066,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8354983785628948,
+      "TopGenreShare": 0.3741935483870968,
+      "PopularityPercentile": 96.53969086021516,
+      "MatchTop10": {
+        "Min": 49,
+        "Median": 53,
+        "P90": 55,
+        "Max": 60
+      },
+      "MatchAllCandidates": {
+        "Min": 43,
+        "Median": 50,
+        "P90": 53,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.014191897310428147,
+      "RecallAt10": 0.005370419782838811,
+      "HitRateAt10": 0.12903225806451613,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7417562724014338,
+      "TopGenreShare": 0.44999999999999996,
+      "PopularityPercentile": 94.93297043010749,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 54,
+        "P90": 57,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 53,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.023798267365638684,
+      "RecallAt10": 0.008739042321582171,
+      "HitRateAt10": 0.22580645161290322,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7040501792114697,
+      "TopGenreShare": 0.4806451612903224,
+      "PopularityPercentile": 93.87451612903214,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 53,
+        "P90": 54,
+        "Max": 55
+      },
+      "MatchAllCandidates": {
+        "Min": 47,
+        "Median": 50,
+        "P90": 52,
+        "Max": 55
+      }
+    }
+  ],
+  "B3-diversity": [
+    {
+      "Signals": 0,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D762 (c\u0304 0.00)",
+      "NdcgAt10": 0.01759477499008522,
+      "RecallAt10": 0.006665940935867424,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.9174074074074083,
+      "TopGenreShare": 0.3000000000000004,
+      "PopularityPercentile": 98.4958333333336,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      }
+    },
+    {
+      "Signals": 5,
+      "Users": 62,
+      "Confidence": "NotEnoughEvidence\u00D736, LowConfidence\u00D726 (c\u0304 0.22)",
+      "NdcgAt10": 0.021698258147710245,
+      "RecallAt10": 0.0071546994891421075,
+      "HitRateAt10": 0.1935483870967742,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8976591568527053,
+      "TopGenreShare": 0.2661290322580646,
+      "PopularityPercentile": 98.27631720430115,
+      "MatchTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 52,
+        "Max": 57
+      },
+      "MatchAllCandidates": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 51,
+        "Max": 61
+      }
+    },
+    {
+      "Signals": 10,
+      "Users": 62,
+      "Confidence": "LowConfidence\u00D762 (c\u0304 0.35)",
+      "NdcgAt10": 0.014407183332485694,
+      "RecallAt10": 0.005604540782417371,
+      "HitRateAt10": 0.16129032258064516,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8669286567673665,
+      "TopGenreShare": 0.3016129032258065,
+      "PopularityPercentile": 97.537809139785,
+      "MatchTop10": {
+        "Min": 47,
+        "Median": 51,
+        "P90": 54,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 43,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 20,
+      "Users": 62,
+      "Confidence": "Confident\u00D743, LowConfidence\u00D719 (c\u0304 0.52)",
+      "NdcgAt10": 0.017197094540469283,
+      "RecallAt10": 0.006804064824683349,
+      "HitRateAt10": 0.1774193548387097,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.8112689878818913,
+      "TopGenreShare": 0.37580645161290327,
+      "PopularityPercentile": 97.14803763440862,
+      "MatchTop10": {
+        "Min": 48,
+        "Median": 52,
+        "P90": 55,
+        "Max": 60
+      },
+      "MatchAllCandidates": {
+        "Min": 43,
+        "Median": 50,
+        "P90": 52,
+        "Max": 60
+      }
+    },
+    {
+      "Signals": 50,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.74)",
+      "NdcgAt10": 0.011786923590359077,
+      "RecallAt10": 0.0037389774394943538,
+      "HitRateAt10": 0.11290322580645161,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.7220489844683395,
+      "TopGenreShare": 0.4451612903225806,
+      "PopularityPercentile": 96.07428763440856,
+      "MatchTop10": {
+        "Min": 50,
+        "Median": 54,
+        "P90": 56,
+        "Max": 59
+      },
+      "MatchAllCandidates": {
+        "Min": 44,
+        "Median": 50,
+        "P90": 52,
+        "Max": 59
+      }
+    },
+    {
+      "Signals": 500,
+      "Users": 62,
+      "Confidence": "Confident\u00D762 (c\u0304 0.97)",
+      "NdcgAt10": 0.0236661551046163,
+      "RecallAt10": 0.009113586078478867,
+      "HitRateAt10": 0.20967741935483872,
+      "NegativeHitAt10": 0,
+      "IntraListDiversity": 0.6737753882915174,
+      "TopGenreShare": 0.46774193548387083,
+      "PopularityPercentile": 95.43689516129024,
+      "MatchTop10": {
+        "Min": 51,
+        "Median": 53,
+        "P90": 54,
+        "Max": 55
+      },
+      "MatchAllCandidates": {
+        "Min": 47,
+        "Median": 50,
+        "P90": 52,
+        "Max": 55
+      }
+    }
+  ]
+}

@@ -1,0 +1,4688 @@
+{
+  "analytics": {
+    "MinSample": 30,
+    "Requests": 1000,
+    "Groups": [
+      {
+        "Surface": "All",
+        "Evidence": "All",
+        "Requests": 1000,
+        "ServedLatencyMs": {
+          "N": 1000,
+          "Mean": 21.220723029136657,
+          "P50": 13.977200031280518,
+          "P95": 34.37338581085201
+        },
+        "ShadowLatencyMs": {
+          "N": 1000,
+          "Mean": 3.5527311075925825,
+          "P50": 2.8413000106811523,
+          "P95": 5.900950193405144
+        },
+        "Overlap": {
+          "N": 1000,
+          "Mean": 0.23988333654776214,
+          "P50": 0.20000000298023224,
+          "P95": 0.5416666865348816
+        },
+        "RankCorrelation": {
+          "N": 578,
+          "Mean": 0.2636337433442164,
+          "P50": 0.4000000059604645,
+          "P95": 1
+        },
+        "MeanTailShare": 0.4573666666666655,
+        "MeanSourceShare": {
+          "Popular": 0.5426333333333354,
+          "Genre": 0.5066166666666663,
+          "Director": 0.0016000000000000007,
+          "Cast": 0,
+          "Attributes": 0.2158416666666664,
+          "Trend": 0,
+          "Neighbor": 0.16229999999999942,
+          "Exploration": 0.039216666666666754
+        },
+        "NoMatchShare": 0.014,
+        "EarlyLabelShare": 0.216,
+        "PersonalizedLabelShare": 0.77,
+        "ShadowConfidence": {
+          "N": 1000,
+          "Mean": 0.7012562109678984,
+          "P50": 0.7920407354831696,
+          "P95": 0.9239942699670791
+        }
+      },
+      {
+        "Surface": "All",
+        "Evidence": "0",
+        "Requests": 1,
+        "ServedLatencyMs": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "ShadowLatencyMs": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Overlap": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "RankCorrelation": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "MeanTailShare": null,
+        "MeanSourceShare": {
+          "Popular": null,
+          "Genre": null,
+          "Director": null,
+          "Cast": null,
+          "Attributes": null,
+          "Trend": null,
+          "Neighbor": null,
+          "Exploration": null
+        },
+        "NoMatchShare": null,
+        "EarlyLabelShare": null,
+        "PersonalizedLabelShare": null,
+        "ShadowConfidence": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        }
+      },
+      {
+        "Surface": "All",
+        "Evidence": "1\u20139",
+        "Requests": 206,
+        "ServedLatencyMs": {
+          "N": 206,
+          "Mean": 15.241919443445298,
+          "P50": 12.437700271606445,
+          "P95": 25.22730016708374
+        },
+        "ShadowLatencyMs": {
+          "N": 206,
+          "Mean": 2.7040271811114933,
+          "P50": 2.31974995136261,
+          "P95": 4.096374869346619
+        },
+        "Overlap": {
+          "N": 206,
+          "Mean": 0.4074433700913943,
+          "P50": 0.4000000059604645,
+          "P95": 0.6666666865348816
+        },
+        "RankCorrelation": {
+          "N": 196,
+          "Mean": 0.3323500484741312,
+          "P50": 0.4285714328289032,
+          "P95": 1
+        },
+        "MeanTailShare": 0.419012944983819,
+        "MeanSourceShare": {
+          "Popular": 0.5809870550161806,
+          "Genre": 0.6189320388349515,
+          "Director": 0.0016990291262135922,
+          "Cast": 0,
+          "Attributes": 0.07989482200647245,
+          "Trend": 0,
+          "Neighbor": 0.11250000000000002,
+          "Exploration": 0.05121359223300966
+        },
+        "NoMatchShare": 0.06310679611650485,
+        "EarlyLabelShare": 0.9271844660194175,
+        "PersonalizedLabelShare": 0.009708737864077669,
+        "ShadowConfidence": {
+          "N": 206,
+          "Mean": 0.34234444760871163,
+          "P50": 0.3441801965236664,
+          "P95": 0.44621100276708603
+        }
+      },
+      {
+        "Surface": "All",
+        "Evidence": "10\u201349",
+        "Requests": 330,
+        "ServedLatencyMs": {
+          "N": 330,
+          "Mean": 20.80264726118608,
+          "P50": 12.660999774932861,
+          "P95": 32.1299153327942
+        },
+        "ShadowLatencyMs": {
+          "N": 330,
+          "Mean": 3.1598875724908075,
+          "P50": 2.5566999912261963,
+          "P95": 5.12561495304108
+        },
+        "Overlap": {
+          "N": 330,
+          "Mean": 0.2304292967260787,
+          "P50": 0.20000000298023224,
+          "P95": 0.4812500044703488
+        },
+        "RankCorrelation": {
+          "N": 193,
+          "Mean": 0.2731846747678642,
+          "P50": 0.440559446811676,
+          "P95": 1
+        },
+        "MeanTailShare": 0.4697222222222233,
+        "MeanSourceShare": {
+          "Popular": 0.5302777777777768,
+          "Genre": 0.5390909090909087,
+          "Director": 0.003484848484848485,
+          "Cast": 0,
+          "Attributes": 0.1959848484848485,
+          "Trend": 0,
+          "Neighbor": 0.16929292929292952,
+          "Exploration": 0.040454545454545444
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0.07575757575757576,
+        "PersonalizedLabelShare": 0.9242424242424242,
+        "ShadowConfidence": {
+          "N": 330,
+          "Mean": 0.6702114628119902,
+          "P50": 0.6848872303962708,
+          "P95": 0.8071161270141601
+        }
+      },
+      {
+        "Surface": "All",
+        "Evidence": "50\u002B",
+        "Requests": 463,
+        "ServedLatencyMs": {
+          "N": 463,
+          "Mean": 24.198814962646615,
+          "P50": 15.498200416564941,
+          "P95": 40.19521865844726
+        },
+        "ShadowLatencyMs": {
+          "N": 463,
+          "Mean": 4.211759415352576,
+          "P50": 3.1812000274658203,
+          "P95": 7.424230146408077
+        },
+        "Overlap": {
+          "N": 463,
+          "Mean": 0.17086033342852705,
+          "P50": 0.1666666716337204,
+          "P95": 0.4000000059604645
+        },
+        "RankCorrelation": {
+          "N": 188,
+          "Mean": 0.17877813835846298,
+          "P50": 0.3571428656578064,
+          "P95": 1
+        },
+        "MeanTailShare": 0.4666126709863228,
+        "MeanSourceShare": {
+          "Popular": 0.5333873290136771,
+          "Genre": 0.43459323254139726,
+          "Director": 0.00021598272138228944,
+          "Cast": 0,
+          "Attributes": 0.29094672426205886,
+          "Trend": 0,
+          "Neighbor": 0.17982361411087128,
+          "Exploration": 0.033081353491720644
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0,
+        "PersonalizedLabelShare": 1,
+        "ShadowConfidence": {
+          "N": 463,
+          "Mean": 0.8845863326836868,
+          "P50": 0.8892725706100464,
+          "P95": 0.9274550557136536
+        }
+      },
+      {
+        "Surface": "Home",
+        "Evidence": "All",
+        "Requests": 500,
+        "ServedLatencyMs": {
+          "N": 500,
+          "Mean": 20.462132217407227,
+          "P50": 13.662799835205078,
+          "P95": 32.416119956970185
+        },
+        "ShadowLatencyMs": {
+          "N": 500,
+          "Mean": 3.3141794118881225,
+          "P50": 2.778249979019165,
+          "P95": 5.266164875030517
+        },
+        "Overlap": {
+          "N": 500,
+          "Mean": 0.2538000049293041,
+          "P50": 0.20000000298023224,
+          "P95": 0.5
+        },
+        "RankCorrelation": {
+          "N": 239,
+          "Mean": 0.27769476150369043,
+          "P50": 0.5,
+          "P95": 1
+        },
+        "MeanTailShare": 0.35640000000000255,
+        "MeanSourceShare": {
+          "Popular": 0.6436000000000001,
+          "Genre": 0.5057999999999995,
+          "Director": 0.0015999999999999999,
+          "Cast": 0,
+          "Attributes": 0.20559999999999998,
+          "Trend": 0,
+          "Neighbor": 0.16980000000000026,
+          "Exploration": 0.03139999999999992
+        },
+        "NoMatchShare": 0.018,
+        "EarlyLabelShare": 0.218,
+        "PersonalizedLabelShare": 0.764,
+        "ShadowConfidence": {
+          "N": 500,
+          "Mean": 0.7057392075359822,
+          "P50": 0.7944996356964111,
+          "P95": 0.9248771369457245
+        }
+      },
+      {
+        "Surface": "Home",
+        "Evidence": "0",
+        "Requests": 1,
+        "ServedLatencyMs": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "ShadowLatencyMs": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Overlap": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "RankCorrelation": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "MeanTailShare": null,
+        "MeanSourceShare": {
+          "Popular": null,
+          "Genre": null,
+          "Director": null,
+          "Cast": null,
+          "Attributes": null,
+          "Trend": null,
+          "Neighbor": null,
+          "Exploration": null
+        },
+        "NoMatchShare": null,
+        "EarlyLabelShare": null,
+        "PersonalizedLabelShare": null,
+        "ShadowConfidence": {
+          "N": 1,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        }
+      },
+      {
+        "Surface": "Home",
+        "Evidence": "1\u20139",
+        "Requests": 100,
+        "ServedLatencyMs": {
+          "N": 100,
+          "Mean": 15.577717008590698,
+          "P50": 12.131549835205078,
+          "P95": 22.25054006576537
+        },
+        "ShadowLatencyMs": {
+          "N": 100,
+          "Mean": 2.781815001964569,
+          "P50": 2.286850094795227,
+          "P95": 3.808824896812439
+        },
+        "Overlap": {
+          "N": 100,
+          "Mean": 0.4370000073313713,
+          "P50": 0.4000000059604645,
+          "P95": 0.6050000220537183
+        },
+        "RankCorrelation": {
+          "N": 95,
+          "Mean": 0.3135338379364265,
+          "P50": 0.4285714328289032,
+          "P95": 1
+        },
+        "MeanTailShare": 0.3309999999999997,
+        "MeanSourceShare": {
+          "Popular": 0.6690000000000005,
+          "Genre": 0.6260000000000006,
+          "Director": 0.002,
+          "Cast": 0,
+          "Attributes": 0.08199999999999996,
+          "Trend": 0,
+          "Neighbor": 0.12599999999999992,
+          "Exploration": 0.044000000000000004
+        },
+        "NoMatchShare": 0.08,
+        "EarlyLabelShare": 0.91,
+        "PersonalizedLabelShare": 0.01,
+        "ShadowConfidence": {
+          "N": 100,
+          "Mean": 0.3407143999636173,
+          "P50": 0.3449947237968445,
+          "P95": 0.44640828818082806
+        }
+      },
+      {
+        "Surface": "Home",
+        "Evidence": "10\u201349",
+        "Requests": 162,
+        "ServedLatencyMs": {
+          "N": 162,
+          "Mean": 20.568624714274467,
+          "P50": 12.314749717712402,
+          "P95": 31.785035705566397
+        },
+        "ShadowLatencyMs": {
+          "N": 162,
+          "Mean": 2.790692600203149,
+          "P50": 2.5221999883651733,
+          "P95": 4.10318489074707
+        },
+        "Overlap": {
+          "N": 162,
+          "Mean": 0.2611111164736895,
+          "P50": 0.30000001192092896,
+          "P95": 0.5
+        },
+        "RankCorrelation": {
+          "N": 87,
+          "Mean": 0.2606732349457412,
+          "P50": 0.5,
+          "P95": 1
+        },
+        "MeanTailShare": 0.360493827160493,
+        "MeanSourceShare": {
+          "Popular": 0.6395061728395054,
+          "Genre": 0.5382716049382714,
+          "Director": 0.0030864197530864196,
+          "Cast": 0,
+          "Attributes": 0.18456790123456793,
+          "Trend": 0,
+          "Neighbor": 0.17962962962962964,
+          "Exploration": 0.030864197530864192
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0.1111111111111111,
+        "PersonalizedLabelShare": 0.8888888888888888,
+        "ShadowConfidence": {
+          "N": 162,
+          "Mean": 0.67096475796935,
+          "P50": 0.6933055222034454,
+          "P95": 0.8033659905195235
+        }
+      },
+      {
+        "Surface": "Home",
+        "Evidence": "50\u002B",
+        "Requests": 237,
+        "ServedLatencyMs": {
+          "N": 237,
+          "Mean": 22.486137148700184,
+          "P50": 15.340999603271484,
+          "P95": 39.42072067260741
+        },
+        "ShadowLatencyMs": {
+          "N": 237,
+          "Mean": 3.8984050821151413,
+          "P50": 3.1540000438690186,
+          "P95": 7.084380054473872
+        },
+        "Overlap": {
+          "N": 237,
+          "Mean": 0.1691983158263979,
+          "P50": 0.20000000298023224,
+          "P95": 0.4000000059604645
+        },
+        "RankCorrelation": {
+          "N": 56,
+          "Mean": 0.23214285794113362,
+          "P50": 0.5,
+          "P95": 1
+        },
+        "MeanTailShare": 0.3658227848101267,
+        "MeanSourceShare": {
+          "Popular": 0.6341772151898717,
+          "Genre": 0.4350210970464134,
+          "Director": 0.0004219409282700422,
+          "Cast": 0,
+          "Attributes": 0.27299578059071755,
+          "Trend": 0,
+          "Neighbor": 0.1822784810126585,
+          "Exploration": 0.026582278481012633
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0,
+        "PersonalizedLabelShare": 1,
+        "ShadowConfidence": {
+          "N": 237,
+          "Mean": 0.886505793167066,
+          "P50": 0.8906790018081665,
+          "P95": 0.9275051951408386
+        }
+      },
+      {
+        "Surface": "Swipe",
+        "Evidence": "All",
+        "Requests": 300,
+        "ServedLatencyMs": {
+          "N": 300,
+          "Mean": 20.981026350657146,
+          "P50": 14.352649688720703,
+          "P95": 32.54819126129153
+        },
+        "ShadowLatencyMs": {
+          "N": 300,
+          "Mean": 3.9198490035533906,
+          "P50": 2.835700035095215,
+          "P95": 6.20624499320984
+        },
+        "Overlap": {
+          "N": 300,
+          "Mean": 0.14133333548903465,
+          "P50": 0.10000000149011612,
+          "P95": 0.3499999940395355
+        },
+        "RankCorrelation": {
+          "N": 143,
+          "Mean": 0.2709440919407806,
+          "P50": 0.4285714328289032,
+          "P95": 1
+        },
+        "MeanTailShare": 0.7500000000000002,
+        "MeanSourceShare": {
+          "Popular": 0.24999999999999986,
+          "Genre": 0.5685,
+          "Director": 0.001833333333333333,
+          "Cast": 0,
+          "Attributes": 0.2875000000000001,
+          "Trend": 0,
+          "Neighbor": 0.1705000000000001,
+          "Exploration": 0.05950000000000011
+        },
+        "NoMatchShare": 0.01,
+        "EarlyLabelShare": 0.21333333333333335,
+        "PersonalizedLabelShare": 0.7766666666666666,
+        "ShadowConfidence": {
+          "N": 300,
+          "Mean": 0.6938278588155905,
+          "P50": 0.7760875523090363,
+          "P95": 0.9229958772659301
+        }
+      },
+      {
+        "Surface": "Swipe",
+        "Evidence": "1\u20139",
+        "Requests": 64,
+        "ServedLatencyMs": {
+          "N": 64,
+          "Mean": 14.020659387111664,
+          "P50": 12.358449935913086,
+          "P95": 23.88730583190917
+        },
+        "ShadowLatencyMs": {
+          "N": 64,
+          "Mean": 2.398623427376151,
+          "P50": 2.187999963760376,
+          "P95": 3.841775035858154
+        },
+        "Overlap": {
+          "N": 64,
+          "Mean": 0.27187500207219273,
+          "P50": 0.25,
+          "P95": 0.44999998807907104
+        },
+        "RankCorrelation": {
+          "N": 59,
+          "Mean": 0.3290920962532193,
+          "P50": 0.4000000059604645,
+          "P95": 0.9099999785423273
+        },
+        "MeanTailShare": 0.6609375000000001,
+        "MeanSourceShare": {
+          "Popular": 0.3390625000000001,
+          "Genre": 0.6820312500000001,
+          "Director": 0.0023437500000000003,
+          "Cast": 0,
+          "Attributes": 0.09453124999999998,
+          "Trend": 0,
+          "Neighbor": 0.11640624999999995,
+          "Exploration": 0.07265624999999998
+        },
+        "NoMatchShare": 0.046875,
+        "EarlyLabelShare": 0.9375,
+        "PersonalizedLabelShare": 0.015625,
+        "ShadowConfidence": {
+          "N": 64,
+          "Mean": 0.34440056583844125,
+          "P50": 0.3354443460702896,
+          "P95": 0.4731107145547866
+        }
+      },
+      {
+        "Surface": "Swipe",
+        "Evidence": "10\u201349",
+        "Requests": 108,
+        "ServedLatencyMs": {
+          "N": 108,
+          "Mean": 23.056873047793353,
+          "P50": 13.53315019607544,
+          "P95": 52.07663078308087
+        },
+        "ShadowLatencyMs": {
+          "N": 108,
+          "Mean": 3.7253564684479326,
+          "P50": 2.5462499856948853,
+          "P95": 7.409780097007736
+        },
+        "Overlap": {
+          "N": 108,
+          "Mean": 0.11759259513820763,
+          "P50": 0.10000000149011612,
+          "P95": 0.2825000077486034
+        },
+        "RankCorrelation": {
+          "N": 46,
+          "Mean": 0.35559006278281624,
+          "P50": 0.5,
+          "P95": 1
+        },
+        "MeanTailShare": 0.7421296296296298,
+        "MeanSourceShare": {
+          "Popular": 0.25787037037037036,
+          "Genre": 0.5921296296296297,
+          "Director": 0.0037037037037037034,
+          "Cast": 0,
+          "Attributes": 0.2583333333333334,
+          "Trend": 0,
+          "Neighbor": 0.16990740740740745,
+          "Exploration": 0.05879629629629622
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0.037037037037037035,
+        "PersonalizedLabelShare": 0.9629629629629629,
+        "ShadowConfidence": {
+          "N": 108,
+          "Mean": 0.6770369385679563,
+          "P50": 0.6998880803585052,
+          "P95": 0.807361900806427
+        }
+      },
+      {
+        "Surface": "Swipe",
+        "Evidence": "50\u002B",
+        "Requests": 128,
+        "ServedLatencyMs": {
+          "N": 128,
+          "Mean": 22.70971418172121,
+          "P50": 15.418450355529785,
+          "P95": 33.647120857238754
+        },
+        "ShadowLatencyMs": {
+          "N": 128,
+          "Mean": 4.84456486813724,
+          "P50": 3.0632500648498535,
+          "P95": 6.395304989814758
+        },
+        "Overlap": {
+          "N": 128,
+          "Mean": 0.09609375186846592,
+          "P50": 0.10000000149011612,
+          "P95": 0.20000000298023224
+        },
+        "RankCorrelation": {
+          "N": 38,
+          "Mean": 0.07819548896268795,
+          "P50": 0.20000000298023224,
+          "P95": 1
+        },
+        "MeanTailShare": 0.8011718750000001,
+        "MeanSourceShare": {
+          "Popular": 0.198828125,
+          "Genre": 0.491796875,
+          "Director": 0,
+          "Cast": 0,
+          "Attributes": 0.40859375000000003,
+          "Trend": 0,
+          "Neighbor": 0.19804687499999998,
+          "Exploration": 0.05351562499999993
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0,
+        "PersonalizedLabelShare": 1,
+        "ShadowConfidence": {
+          "N": 128,
+          "Mean": 0.8827088442631066,
+          "P50": 0.8884207904338837,
+          "P95": 0.9267369717359543
+        }
+      },
+      {
+        "Surface": "ForYou",
+        "Evidence": "All",
+        "Requests": 200,
+        "ServedLatencyMs": {
+          "N": 200,
+          "Mean": 23.476745076179505,
+          "P50": 14.323200225830078,
+          "P95": 36.70718460083002
+        },
+        "ShadowLatencyMs": {
+          "N": 200,
+          "Mean": 3.5984335029125214,
+          "P50": 3.0242000818252563,
+          "P95": 7.27332978248596
+        },
+        "Overlap": {
+          "N": 200,
+          "Mean": 0.3529166671819985,
+          "P50": 0.3333333432674408,
+          "P95": 0.6270833343267433
+        },
+        "RankCorrelation": {
+          "N": 196,
+          "Mean": 0.24115433931654814,
+          "P50": 0.29393939673900604,
+          "P95": 0.8005494624376297
+        },
+        "MeanTailShare": 0.27083333333333304,
+        "MeanSourceShare": {
+          "Popular": 0.7291666666666665,
+          "Genre": 0.41583333333333306,
+          "Director": 0.0012499999999999998,
+          "Cast": 0,
+          "Attributes": 0.13395833333333326,
+          "Trend": 0,
+          "Neighbor": 0.13125,
+          "Exploration": 0.028333333333333342
+        },
+        "NoMatchShare": 0.01,
+        "EarlyLabelShare": 0.215,
+        "PersonalizedLabelShare": 0.775,
+        "ShadowConfidence": {
+          "N": 200,
+          "Mean": 0.7011912477761507,
+          "P50": 0.8094720542430878,
+          "P95": 0.9203898549079895
+        }
+      },
+      {
+        "Surface": "ForYou",
+        "Evidence": "1\u20139",
+        "Requests": 42,
+        "ServedLatencyMs": {
+          "N": 42,
+          "Mean": 16.303369136083695,
+          "P50": 13.063300132751465,
+          "P95": 34.98523178100584
+        },
+        "ShadowLatencyMs": {
+          "N": 42,
+          "Mean": 2.9841952323913574,
+          "P50": 2.553399920463562,
+          "P95": 4.2714200258255
+        },
+        "Overlap": {
+          "N": 42,
+          "Mean": 0.5436507945968991,
+          "P50": 0.5625,
+          "P95": 0.7083333134651184
+        },
+        "RankCorrelation": {
+          "N": 42,
+          "Mean": 0.37948717185783953,
+          "P50": 0.488095223903656,
+          "P95": 0.800568315386772
+        },
+        "MeanTailShare": 0.25992063492063494,
+        "MeanSourceShare": {
+          "Popular": 0.740079365079365,
+          "Genre": 0.5059523809523809,
+          "Director": 0,
+          "Cast": 0,
+          "Attributes": 0.052579365079365094,
+          "Trend": 0,
+          "Neighbor": 0.07440476190476192,
+          "Exploration": 0.035714285714285726
+        },
+        "NoMatchShare": 0.047619047619047616,
+        "EarlyLabelShare": 0.9523809523809523,
+        "PersonalizedLabelShare": 0,
+        "ShadowConfidence": {
+          "N": 42,
+          "Mean": 0.34309238088982447,
+          "P50": 0.3474978804588318,
+          "P95": 0.43960185050964357
+        }
+      },
+      {
+        "Surface": "ForYou",
+        "Evidence": "10\u201349",
+        "Requests": 60,
+        "ServedLatencyMs": {
+          "N": 60,
+          "Mean": 17.376901721954347,
+          "P50": 12.376699924468994,
+          "P95": 23.90084991455078
+        },
+        "ShadowLatencyMs": {
+          "N": 60,
+          "Mean": 3.1388699849446615,
+          "P50": 2.6575000286102295,
+          "P95": 5.513994836807246
+        },
+        "Overlap": {
+          "N": 60,
+          "Mean": 0.35069444626569746,
+          "P50": 0.375,
+          "P95": 0.4604166761040686
+        },
+        "RankCorrelation": {
+          "N": 60,
+          "Mean": 0.22814879836514593,
+          "P50": 0.2261904776096344,
+          "P95": 0.8183333307504653
+        },
+        "MeanTailShare": 0.27430555555555547,
+        "MeanSourceShare": {
+          "Popular": 0.7256944444444446,
+          "Genre": 0.44583333333333325,
+          "Director": 0.004166666666666667,
+          "Cast": 0,
+          "Attributes": 0.11458333333333333,
+          "Trend": 0,
+          "Neighbor": 0.1402777777777778,
+          "Exploration": 0.03333333333333333
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0.05,
+        "PersonalizedLabelShare": 0.95,
+        "ShadowConfidence": {
+          "N": 60,
+          "Mean": 0.6558917095263799,
+          "P50": 0.6443201899528503,
+          "P95": 0.8082659333944321
+        }
+      },
+      {
+        "Surface": "ForYou",
+        "Evidence": "50\u002B",
+        "Requests": 98,
+        "ServedLatencyMs": {
+          "N": 98,
+          "Mean": 30.285647022480866,
+          "P50": 16.059800148010254,
+          "P95": 87.61207904815517
+        },
+        "ShadowLatencyMs": {
+          "N": 98,
+          "Mean": 4.143043895157016,
+          "P50": 3.3588000535964966,
+          "P95": 8.308245325088492
+        },
+        "Overlap": {
+          "N": 98,
+          "Mean": 0.27253401313661313,
+          "P50": 0.2916666567325592,
+          "P95": 0.4229166597127911
+        },
+        "RankCorrelation": {
+          "N": 94,
+          "Mean": 0.18764746155431297,
+          "P50": 0.2673160284757614,
+          "P95": 0.800000011920929
+        },
+        "MeanTailShare": 0.2733843537414967,
+        "MeanSourceShare": {
+          "Popular": 0.7266156462585035,
+          "Genre": 0.35884353741496594,
+          "Director": 0,
+          "Cast": 0,
+          "Attributes": 0.1806972789115646,
+          "Trend": 0,
+          "Neighbor": 0.1500850340136054,
+          "Exploration": 0.022108843537414973
+        },
+        "NoMatchShare": 0,
+        "EarlyLabelShare": 0,
+        "PersonalizedLabelShare": 1,
+        "ShadowConfidence": {
+          "N": 98,
+          "Mean": 0.8823966019007624,
+          "P50": 0.8876233994960785,
+          "P95": 0.9283975929021835
+        }
+      }
+    ],
+    "ByConfidence": [
+      {
+        "Range": "0\u20130.25",
+        "Overlap": {
+          "N": 20,
+          "Mean": null,
+          "P50": null,
+          "P95": null
+        },
+        "Requests": 20
+      },
+      {
+        "Range": "0.25\u20130.5",
+        "Overlap": {
+          "N": 210,
+          "Mean": 0.385952385568193,
+          "P50": 0.4000000059604645,
+          "P95": 0.6000000238418579
+        },
+        "Requests": 210
+      },
+      {
+        "Range": "0.5\u20130.75",
+        "Overlap": {
+          "N": 210,
+          "Mean": 0.22472222615920362,
+          "P50": 0.20000000298023224,
+          "P95": 0.4583333432674408
+        },
+        "Requests": 210
+      },
+      {
+        "Range": "0.75\u20131",
+        "Overlap": {
+          "N": 560,
+          "Mean": 0.1785714310261288,
+          "P50": 0.1666666716337204,
+          "P95": 0.4000000059604645
+        },
+        "Requests": 560
+      }
+    ],
+    "Snapshots": [
+      {
+        "Version": "11880:639263550594211720:639263550594211720:639263550611613290:",
+        "Requests": 1000,
+        "Share": 1
+      }
+    ],
+    "Health": {
+      "Samples": 23,
+      "CoveredHours": 0.012777777777777779,
+      "ShadowDropped": {
+        "Count": 0,
+        "N": 1000,
+        "MinSample": 30,
+        "Sufficient": true,
+        "Rate": 0,
+        "Low": 2.168404344971009E-19,
+        "High": 0.0038267585456940676
+      },
+      "ShadowNoSnapshot": {
+        "Count": 0,
+        "N": 1000,
+        "MinSample": 30,
+        "Sufficient": true,
+        "Rate": 0,
+        "Low": 2.168404344971009E-19,
+        "High": 0.0038267585456940676
+      },
+      "ShadowStale": {
+        "Count": 0,
+        "N": 1000,
+        "MinSample": 30,
+        "Sufficient": true,
+        "Rate": 0,
+        "Low": 2.168404344971009E-19,
+        "High": 0.0038267585456940676
+      },
+      "ShadowFailed": {
+        "Count": 0,
+        "N": 1000,
+        "MinSample": 30,
+        "Sufficient": true,
+        "Rate": 0,
+        "Low": 2.168404344971009E-19,
+        "High": 0.0038267585456940676
+      },
+      "ShadowCompleted": {
+        "Count": 1000,
+        "N": 1000,
+        "MinSample": 30,
+        "Sufficient": true,
+        "Rate": 1,
+        "Low": 0.9961732414543059,
+        "High": 1
+      },
+      "ImpressionListsDropped": {
+        "Count": 0,
+        "N": 1000,
+        "MinSample": 30,
+        "Sufficient": true,
+        "Rate": 0,
+        "Low": 2.168404344971009E-19,
+        "High": 0.0038267585456940676
+      },
+      "ImpressionWriteFailed": {
+        "Count": 0,
+        "N": 1000,
+        "MinSample": 30,
+        "Sufficient": true,
+        "Rate": 0,
+        "Low": 2.168404344971009E-19,
+        "High": 0.0038267585456940676
+      },
+      "ObserverFailures": 0,
+      "ShadowQueueMax": 9,
+      "ImpressionQueueMax": 20,
+      "ManagedMemoryMegabytes": {
+        "N": 23,
+        "Mean": 52.82785929804263,
+        "P50": 52.831024169921875,
+        "P95": 62.46310501098632
+      },
+      "SnapshotTitles": 11880,
+      "SnapshotRebuilds": 0,
+      "SnapshotFailures": 0
+    }
+  },
+  "outcomes": [
+    {
+      "Window": "00:15:00",
+      "AsOfUtc": "2026-09-30T09:28:39.109914Z",
+      "MinSample": 30,
+      "PairedMoments": 1000,
+      "ServedMoments": 1000,
+      "ShadowMoments": 1000,
+      "Groups": [
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 15800,
+          "Immature": 0,
+          "Ineligible": 739,
+          "Eligible": 15061,
+          "Liked": {
+            "Count": 1076,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07144279928291614,
+            "Low": 0.06743771609954369,
+            "High": 0.0756664423322296
+          },
+          "Disliked": {
+            "Count": 333,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.022110085651683157,
+            "Low": 0.01988074235849895,
+            "High": 0.024583147999032762
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0002549949756710725
+          },
+          "SwipeLiked": {
+            "Count": 401,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.026625058097071906,
+            "Low": 0.024172235256121465,
+            "High": 0.02931929740161001
+          },
+          "SwipeDisliked": {
+            "Count": 122,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.00810039174025629,
+            "Low": 0.006788965803687269,
+            "High": 0.00966268153410692
+          },
+          "AnyOutcome": {
+            "Count": 1402,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.09308810835933869,
+            "Low": 0.0885509493538784,
+            "High": 0.09783278834061733
+          },
+          "HoursToFirstOutcome": {
+            "N": 1402,
+            "Mean": 0.10507366286554913,
+            "P50": 0.09487795138888888,
+            "P95": 0.23523611111111115
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 15800,
+          "Immature": 0,
+          "Ineligible": 739,
+          "Eligible": 15061,
+          "Liked": {
+            "Count": 1076,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07144279928291614,
+            "Low": 0.06743771609954369,
+            "High": 0.0756664423322296
+          },
+          "Disliked": {
+            "Count": 333,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.022110085651683157,
+            "Low": 0.01988074235849895,
+            "High": 0.024583147999032762
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0002549949756710725
+          },
+          "SwipeLiked": {
+            "Count": 401,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.026625058097071906,
+            "Low": 0.024172235256121465,
+            "High": 0.02931929740161001
+          },
+          "SwipeDisliked": {
+            "Count": 122,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.00810039174025629,
+            "Low": 0.006788965803687269,
+            "High": 0.00966268153410692
+          },
+          "AnyOutcome": {
+            "Count": 1402,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.09308810835933869,
+            "Low": 0.0885509493538784,
+            "High": 0.09783278834061733
+          },
+          "HoursToFirstOutcome": {
+            "N": 1402,
+            "Mean": 0.10507366286554913,
+            "P50": 0.09487795138888888,
+            "P95": 0.23523611111111115
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 15800,
+          "Immature": 0,
+          "Ineligible": 447,
+          "Eligible": 15353,
+          "Liked": {
+            "Count": 669,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04357454569139582,
+            "Low": 0.04045791576901192,
+            "High": 0.046919521998652944
+          },
+          "Disliked": {
+            "Count": 74,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.00481990490457891,
+            "Low": 0.0038414050525103012,
+            "High": 0.006046139810660879
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 2.710505431213761E-20,
+            "High": 0.0002501464179064227
+          },
+          "SwipeLiked": {
+            "Count": 64,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.004168566403960138,
+            "Low": 0.003266054739438469,
+            "High": 0.005319138982480717
+          },
+          "SwipeDisliked": {
+            "Count": 17,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0011072754510519118,
+            "Low": 0.0006914716494366975,
+            "High": 0.001772671708598116
+          },
+          "AnyOutcome": {
+            "Count": 741,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04826418289585097,
+            "Low": 0.04498554878767197,
+            "High": 0.05176881719700724
+          },
+          "HoursToFirstOutcome": {
+            "N": 741,
+            "Mean": 0.10640562735417605,
+            "P50": 0.09559156555555555,
+            "P95": 0.235
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "All",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 3811,
+          "Immature": 0,
+          "Ineligible": 177,
+          "Eligible": 3634,
+          "Liked": {
+            "Count": 262,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0720968629609246,
+            "Low": 0.06413161830383224,
+            "High": 0.08096581511857345
+          },
+          "Disliked": {
+            "Count": 74,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.020363236103467255,
+            "Low": 0.016252180566941894,
+            "High": 0.025487257667947565
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010559720440585997
+          },
+          "SwipeLiked": {
+            "Count": 64,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.017611447440836543,
+            "Low": 0.01381628639637058,
+            "High": 0.022425386137055248
+          },
+          "SwipeDisliked": {
+            "Count": 17,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.004678040726472207,
+            "Low": 0.002922853224925039,
+            "High": 0.007479320511621731
+          },
+          "AnyOutcome": {
+            "Count": 334,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.09190974133186572,
+            "Low": 0.08294282237034489,
+            "High": 0.10173852410259895
+          },
+          "HoursToFirstOutcome": {
+            "N": 334,
+            "Mean": 0.10533997110861608,
+            "P50": 0.09281856777777778,
+            "P95": 0.23713888888888887
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 11989,
+          "Immature": 0,
+          "Ineligible": 562,
+          "Eligible": 11427,
+          "Liked": {
+            "Count": 814,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07123479478428284,
+            "Low": 0.06666139880168238,
+            "High": 0.07609637320935554
+          },
+          "Disliked": {
+            "Count": 259,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.022665616522271812,
+            "Low": 0.020092878768623305,
+            "High": 0.02555918112201988
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00033606090112564237
+          },
+          "SwipeLiked": {
+            "Count": 337,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.029491555088824714,
+            "Low": 0.026544248559860283,
+            "High": 0.0327551006017573
+          },
+          "SwipeDisliked": {
+            "Count": 105,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.009188763454975058,
+            "Low": 0.0075967724029054,
+            "High": 0.011110639439916541
+          },
+          "AnyOutcome": {
+            "Count": 1068,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.09346285114203202,
+            "Low": 0.08826165625395538,
+            "High": 0.09893728851128122
+          },
+          "HoursToFirstOutcome": {
+            "N": 1068,
+            "Mean": 0.10499037920151888,
+            "P50": 0.09640583375,
+            "P95": 0.2336111111111111
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 11989,
+          "Immature": 0,
+          "Ineligible": 270,
+          "Eligible": 11719,
+          "Liked": {
+            "Count": 407,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.034729925761583756,
+            "Low": 0.031564461819320884,
+            "High": 0.03820031848159281
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "AnyOutcome": {
+            "Count": 407,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.034729925761583756,
+            "Low": 0.031564461819320884,
+            "High": 0.03820031848159281
+          },
+          "HoursToFirstOutcome": {
+            "N": 407,
+            "Mean": 0.10728014623873872,
+            "P50": 0.10253524694444445,
+            "P95": 0.23372222222222222
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 5000,
+          "Immature": 0,
+          "Ineligible": 225,
+          "Eligible": 4775,
+          "Liked": {
+            "Count": 370,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0774869109947644,
+            "Low": 0.07023862760703925,
+            "High": 0.08541446640780714
+          },
+          "Disliked": {
+            "Count": 116,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02429319371727749,
+            "Low": 0.02029382634875338,
+            "High": 0.029057352364864245
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "AnyOutcome": {
+            "Count": 483,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.10115183246073299,
+            "Low": 0.0929174058849626,
+            "High": 0.11002748509460368
+          },
+          "HoursToFirstOutcome": {
+            "N": 483,
+            "Mean": 0.1072246580124224,
+            "P50": 0.09336732722222223,
+            "P95": 0.2388611111111111
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 5000,
+          "Immature": 0,
+          "Ineligible": 225,
+          "Eligible": 4775,
+          "Liked": {
+            "Count": 370,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0774869109947644,
+            "Low": 0.07023862760703925,
+            "High": 0.08541446640780714
+          },
+          "Disliked": {
+            "Count": 116,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02429319371727749,
+            "Low": 0.02029382634875338,
+            "High": 0.029057352364864245
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "AnyOutcome": {
+            "Count": 483,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.10115183246073299,
+            "Low": 0.0929174058849626,
+            "High": 0.11002748509460368
+          },
+          "HoursToFirstOutcome": {
+            "N": 483,
+            "Mean": 0.1072246580124224,
+            "P50": 0.09336732722222223,
+            "P95": 0.2388611111111111
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 5000,
+          "Immature": 0,
+          "Ineligible": 128,
+          "Eligible": 4872,
+          "Liked": {
+            "Count": 231,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04741379310344827,
+            "Low": 0.041794479749228175,
+            "High": 0.05374625159115831
+          },
+          "Disliked": {
+            "Count": 31,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.006362889983579639,
+            "Low": 0.00448632561740748,
+            "High": 0.00901728384909116
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 5.421010862427522E-20,
+            "High": 0.0007878555760460221
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 5.421010862427522E-20,
+            "High": 0.0007878555760460221
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 5.421010862427522E-20,
+            "High": 0.0007878555760460221
+          },
+          "AnyOutcome": {
+            "Count": 262,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.05377668308702791,
+            "Low": 0.047786836678071556,
+            "High": 0.06046964855276754
+          },
+          "HoursToFirstOutcome": {
+            "N": 262,
+            "Mean": 0.10589991172709924,
+            "P50": 0.09196218180555554,
+            "P95": 0.23691666666666666
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Home",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 1269,
+          "Immature": 0,
+          "Ineligible": 50,
+          "Eligible": 1219,
+          "Liked": {
+            "Count": 95,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07793273174733388,
+            "Low": 0.06417558570418556,
+            "High": 0.09434165908945259
+          },
+          "Disliked": {
+            "Count": 31,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02543068088597211,
+            "Low": 0.01797279389150838,
+            "High": 0.03587021118744142
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.003141420217147625
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.003141420217147625
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.003141420217147625
+          },
+          "AnyOutcome": {
+            "Count": 126,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.10336341263330599,
+            "Low": 0.08750100994849364,
+            "High": 0.12171781970694667
+          },
+          "HoursToFirstOutcome": {
+            "N": 126,
+            "Mean": 0.11147482326940038,
+            "P50": 0.09861111111111112,
+            "P95": 0.24027777777777776
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 3731,
+          "Immature": 0,
+          "Ineligible": 175,
+          "Eligible": 3556,
+          "Liked": {
+            "Count": 275,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07733408323959505,
+            "Low": 0.0690034746755421,
+            "High": 0.08657689745017169
+          },
+          "Disliked": {
+            "Count": 85,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.023903262092238472,
+            "Low": 0.01937305378782578,
+            "High": 0.0294609914608991
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010791095405982502
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010791095405982502
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010791095405982502
+          },
+          "AnyOutcome": {
+            "Count": 357,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.10039370078740158,
+            "Low": 0.0909433450745401,
+            "High": 0.11070649444018996
+          },
+          "HoursToFirstOutcome": {
+            "N": 357,
+            "Mean": 0.10572459968643014,
+            "P50": 0.0925,
+            "P95": 0.23705555555555555
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 3731,
+          "Immature": 0,
+          "Ineligible": 78,
+          "Eligible": 3653,
+          "Liked": {
+            "Count": 136,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0372296742403504,
+            "Low": 0.03156036022215755,
+            "High": 0.04387125528071459
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "AnyOutcome": {
+            "Count": 136,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0372296742403504,
+            "Low": 0.03156036022215755,
+            "High": 0.04387125528071459
+          },
+          "HoursToFirstOutcome": {
+            "N": 136,
+            "Mean": 0.10073492015114383,
+            "P50": 0.09057298152777778,
+            "P95": 0.21930555555555553
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 6000,
+          "Immature": 0,
+          "Ineligible": 266,
+          "Eligible": 5734,
+          "Liked": {
+            "Count": 401,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06993372863620509,
+            "Low": 0.06361643859412093,
+            "High": 0.07682687352179286
+          },
+          "Disliked": {
+            "Count": 122,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02127659574468085,
+            "Low": 0.017849535616991447,
+            "High": 0.025344662176270263
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0006694954729622258
+          },
+          "SwipeLiked": {
+            "Count": 401,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06993372863620509,
+            "Low": 0.06361643859412093,
+            "High": 0.07682687352179286
+          },
+          "SwipeDisliked": {
+            "Count": 122,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02127659574468085,
+            "Low": 0.017849535616991447,
+            "High": 0.025344662176270263
+          },
+          "AnyOutcome": {
+            "Count": 521,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0908615277293338,
+            "Low": 0.08369372523748872,
+            "High": 0.09857716293117866
+          },
+          "HoursToFirstOutcome": {
+            "N": 521,
+            "Mean": 0.10471032992802308,
+            "P50": 0.09586961805555555,
+            "P95": 0.23083333333333333
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 6000,
+          "Immature": 0,
+          "Ineligible": 266,
+          "Eligible": 5734,
+          "Liked": {
+            "Count": 401,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06993372863620509,
+            "Low": 0.06361643859412093,
+            "High": 0.07682687352179286
+          },
+          "Disliked": {
+            "Count": 122,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02127659574468085,
+            "Low": 0.017849535616991447,
+            "High": 0.025344662176270263
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0006694954729622258
+          },
+          "SwipeLiked": {
+            "Count": 401,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06993372863620509,
+            "Low": 0.06361643859412093,
+            "High": 0.07682687352179286
+          },
+          "SwipeDisliked": {
+            "Count": 122,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02127659574468085,
+            "Low": 0.017849535616991447,
+            "High": 0.025344662176270263
+          },
+          "AnyOutcome": {
+            "Count": 521,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0908615277293338,
+            "Low": 0.08369372523748872,
+            "High": 0.09857716293117866
+          },
+          "HoursToFirstOutcome": {
+            "N": 521,
+            "Mean": 0.10471032992802308,
+            "P50": 0.09586961805555555,
+            "P95": 0.23083333333333333
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 6000,
+          "Immature": 0,
+          "Ineligible": 128,
+          "Eligible": 5872,
+          "Liked": {
+            "Count": 253,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0430858310626703,
+            "Low": 0.0381841760476706,
+            "High": 0.04858492118701976
+          },
+          "Disliked": {
+            "Count": 17,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0028950953678474113,
+            "Low": 0.0018083971900893653,
+            "High": 0.004631779786452247
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0006537717037088637
+          },
+          "SwipeLiked": {
+            "Count": 64,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.010899182561307902,
+            "Low": 0.008544964373273064,
+            "High": 0.013892921298747325
+          },
+          "SwipeDisliked": {
+            "Count": 17,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0028950953678474113,
+            "Low": 0.0018083971900893653,
+            "High": 0.004631779786452247
+          },
+          "AnyOutcome": {
+            "Count": 269,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04581062670299728,
+            "Low": 0.040753513142355854,
+            "High": 0.0514616125844124
+          },
+          "HoursToFirstOutcome": {
+            "N": 269,
+            "Mean": 0.1111846576796778,
+            "P50": 0.1063888888888889,
+            "P95": 0.23583333333333334
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Swipe",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 848,
+          "Immature": 0,
+          "Ineligible": 36,
+          "Eligible": 812,
+          "Liked": {
+            "Count": 64,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07881773399014778,
+            "Low": 0.06220515058812541,
+            "High": 0.09939666241863278
+          },
+          "Disliked": {
+            "Count": 17,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.020935960591133004,
+            "Low": 0.013111835349103294,
+            "High": 0.03327151336326202
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.004708585031414698
+          },
+          "SwipeLiked": {
+            "Count": 64,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07881773399014778,
+            "Low": 0.06220515058812541,
+            "High": 0.09939666241863278
+          },
+          "SwipeDisliked": {
+            "Count": 17,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.020935960591133004,
+            "Low": 0.013111835349103294,
+            "High": 0.03327151336326202
+          },
+          "AnyOutcome": {
+            "Count": 80,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.09852216748768473,
+            "Low": 0.07987554090929169,
+            "High": 0.12094957909130236
+          },
+          "HoursToFirstOutcome": {
+            "N": 80,
+            "Mean": 0.1013470148576389,
+            "P50": 0.09003577513888888,
+            "P95": 0.22305555555555556
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 5152,
+          "Immature": 0,
+          "Ineligible": 230,
+          "Eligible": 4922,
+          "Liked": {
+            "Count": 337,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06846810239739944,
+            "Low": 0.061743984867164155,
+            "High": 0.07586528748551122
+          },
+          "Disliked": {
+            "Count": 105,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.021332791548151157,
+            "Low": 0.01765380088007126,
+            "High": 0.02575836751112608
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007798584086318585
+          },
+          "SwipeLiked": {
+            "Count": 337,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06846810239739944,
+            "Low": 0.061743984867164155,
+            "High": 0.07586528748551122
+          },
+          "SwipeDisliked": {
+            "Count": 105,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.021332791548151157,
+            "Low": 0.01765380088007126,
+            "High": 0.02575836751112608
+          },
+          "AnyOutcome": {
+            "Count": 441,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.08959772450223487,
+            "Low": 0.0819355834529697,
+            "High": 0.09789997688243718
+          },
+          "HoursToFirstOutcome": {
+            "N": 441,
+            "Mean": 0.10532045511085922,
+            "P50": 0.09777777777777778,
+            "P95": 0.2325
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 5152,
+          "Immature": 0,
+          "Ineligible": 92,
+          "Eligible": 5060,
+          "Liked": {
+            "Count": 189,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03735177865612648,
+            "Low": 0.03246823795561681,
+            "High": 0.04293725449154453
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "AnyOutcome": {
+            "Count": 189,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03735177865612648,
+            "Low": 0.03246823795561681,
+            "High": 0.04293725449154453
+          },
+          "HoursToFirstOutcome": {
+            "N": 189,
+            "Mean": 0.11534873929747204,
+            "P50": 0.1103125375,
+            "P95": 0.2416111111111111
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 4800,
+          "Immature": 0,
+          "Ineligible": 248,
+          "Eligible": 4552,
+          "Liked": {
+            "Count": 305,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06700351493848858,
+            "Low": 0.060099173907754044,
+            "High": 0.07463805617839275
+          },
+          "Disliked": {
+            "Count": 95,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02086994727592267,
+            "Low": 0.017103410270458412,
+            "High": 0.025444483599600554
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "AnyOutcome": {
+            "Count": 398,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.08743409490333919,
+            "Low": 0.07957228175025761,
+            "High": 0.09599165437444236
+          },
+          "HoursToFirstOutcome": {
+            "N": 398,
+            "Mean": 0.10293890358040209,
+            "P50": 0.09376480930555556,
+            "P95": 0.23090277777777768
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 4800,
+          "Immature": 0,
+          "Ineligible": 248,
+          "Eligible": 4552,
+          "Liked": {
+            "Count": 305,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06700351493848858,
+            "Low": 0.060099173907754044,
+            "High": 0.07463805617839275
+          },
+          "Disliked": {
+            "Count": 95,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02086994727592267,
+            "Low": 0.017103410270458412,
+            "High": 0.025444483599600554
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "AnyOutcome": {
+            "Count": 398,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.08743409490333919,
+            "Low": 0.07957228175025761,
+            "High": 0.09599165437444236
+          },
+          "HoursToFirstOutcome": {
+            "N": 398,
+            "Mean": 0.10293890358040209,
+            "P50": 0.09376480930555556,
+            "P95": 0.23090277777777768
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 4800,
+          "Immature": 0,
+          "Ineligible": 191,
+          "Eligible": 4609,
+          "Liked": {
+            "Count": 185,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04013885875461055,
+            "Low": 0.034844532516619287,
+            "High": 0.04619910668357986
+          },
+          "Disliked": {
+            "Count": 26,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0056411369060533735,
+            "Low": 0.003852648174526254,
+            "High": 0.00825300500672109
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008327749643118299
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008327749643118299
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008327749643118299
+          },
+          "AnyOutcome": {
+            "Count": 210,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04556302885658494,
+            "Low": 0.03991170167920678,
+            "High": 0.051971243498814976
+          },
+          "HoursToFirstOutcome": {
+            "N": 210,
+            "Mean": 0.10091485752910054,
+            "P50": 0.088768335,
+            "P95": 0.23145833333333327
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "ForYou",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 1694,
+          "Immature": 0,
+          "Ineligible": 91,
+          "Eligible": 1603,
+          "Liked": {
+            "Count": 103,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.06425452276980662,
+            "Low": 0.05326182472647073,
+            "High": 0.07733068502081347
+          },
+          "Disliked": {
+            "Count": 26,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.016219588271990017,
+            "Low": 0.011092470280954721,
+            "High": 0.023659843690439535
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0023906894236911673
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0023906894236911673
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0023906894236911673
+          },
+          "AnyOutcome": {
+            "Count": 128,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.07985028072364317,
+            "Low": 0.06756326705903233,
+            "High": 0.0941461893687356
+          },
+          "HoursToFirstOutcome": {
+            "N": 128,
+            "Mean": 0.10179657366970486,
+            "P50": 0.09239629819444445,
+            "P95": 0.2319166666666666
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 3106,
+          "Immature": 0,
+          "Ineligible": 157,
+          "Eligible": 2949,
+          "Liked": {
+            "Count": 202,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0684977958630044,
+            "Low": 0.05993103849685681,
+            "High": 0.07818726706087183
+          },
+          "Disliked": {
+            "Count": 69,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.023397761953204477,
+            "Low": 0.018530420964477823,
+            "High": 0.029505161323449554
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 1.0842021724855044E-19,
+            "High": 0.0013009363810379997
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 1.0842021724855044E-19,
+            "High": 0.0013009363810379997
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 1.0842021724855044E-19,
+            "High": 0.0013009363810379997
+          },
+          "AnyOutcome": {
+            "Count": 270,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.09155645981688708,
+            "Low": 0.08167214502941991,
+            "High": 0.1025034927264026
+          },
+          "HoursToFirstOutcome": {
+            "N": 270,
+            "Mean": 0.10348045257510288,
+            "P50": 0.09572690416666667,
+            "P95": 0.22952777777777775
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 3106,
+          "Immature": 0,
+          "Ineligible": 100,
+          "Eligible": 3006,
+          "Liked": {
+            "Count": 82,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.027278775781769793,
+            "Low": 0.022031454729985897,
+            "High": 0.033732764473665994
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "AnyOutcome": {
+            "Count": 82,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.027278775781769793,
+            "Low": 0.022031454729985897,
+            "High": 0.033732764473665994
+          },
+          "HoursToFirstOutcome": {
+            "N": 82,
+            "Mean": 0.09953852013888889,
+            "P50": 0.08612944611111112,
+            "P95": 0.22811111111111115
+          }
+        }
+      ],
+      "ServedItemsBeforeImpression": 739,
+      "ServedItems": 15800
+    },
+    {
+      "Window": "00:06:00",
+      "AsOfUtc": "2026-09-30T09:28:39.109914Z",
+      "MinSample": 30,
+      "PairedMoments": 1000,
+      "ServedMoments": 1000,
+      "ShadowMoments": 1000,
+      "Groups": [
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 15800,
+          "Immature": 0,
+          "Ineligible": 739,
+          "Eligible": 15061,
+          "Liked": {
+            "Count": 570,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03784609255693513,
+            "Low": 0.03491447801561773,
+            "High": 0.041013400947021994
+          },
+          "Disliked": {
+            "Count": 169,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.011221034459863223,
+            "Low": 0.009659036489819963,
+            "High": 0.01303230479075936
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0002549949756710725
+          },
+          "SwipeLiked": {
+            "Count": 209,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.013876900604209548,
+            "Low": 0.012128747967349592,
+            "High": 0.015872971136876655
+          },
+          "SwipeDisliked": {
+            "Count": 64,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.00424938583095412,
+            "Low": 0.0033294021172499766,
+            "High": 0.005422197376256175
+          },
+          "AnyOutcome": {
+            "Count": 736,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04886793705597238,
+            "Low": 0.04553835961180905,
+            "High": 0.05242758731896542
+          },
+          "HoursToFirstOutcome": {
+            "N": 736,
+            "Mean": 0.05031065344542575,
+            "P50": 0.051269116805555556,
+            "P95": 0.09444444444444444
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 15800,
+          "Immature": 0,
+          "Ineligible": 739,
+          "Eligible": 15061,
+          "Liked": {
+            "Count": 570,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03784609255693513,
+            "Low": 0.03491447801561773,
+            "High": 0.041013400947021994
+          },
+          "Disliked": {
+            "Count": 169,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.011221034459863223,
+            "Low": 0.009659036489819963,
+            "High": 0.01303230479075936
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0002549949756710725
+          },
+          "SwipeLiked": {
+            "Count": 209,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.013876900604209548,
+            "Low": 0.012128747967349592,
+            "High": 0.015872971136876655
+          },
+          "SwipeDisliked": {
+            "Count": 64,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.00424938583095412,
+            "Low": 0.0033294021172499766,
+            "High": 0.005422197376256175
+          },
+          "AnyOutcome": {
+            "Count": 736,
+            "N": 15061,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04886793705597238,
+            "Low": 0.04553835961180905,
+            "High": 0.05242758731896542
+          },
+          "HoursToFirstOutcome": {
+            "N": 736,
+            "Mean": 0.05031065344542575,
+            "P50": 0.051269116805555556,
+            "P95": 0.09444444444444444
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 15800,
+          "Immature": 0,
+          "Ineligible": 447,
+          "Eligible": 15353,
+          "Liked": {
+            "Count": 347,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.022601445971471373,
+            "Low": 0.020367113050007164,
+            "High": 0.02507461796934346
+          },
+          "Disliked": {
+            "Count": 36,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0023448186022275775,
+            "Low": 0.0016942765191277026,
+            "High": 0.0032443340072859
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 2.710505431213761E-20,
+            "High": 0.0002501464179064227
+          },
+          "SwipeLiked": {
+            "Count": 37,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.002409952452289455,
+            "Low": 0.0017490050793899318,
+            "High": 0.0033198405611488705
+          },
+          "SwipeDisliked": {
+            "Count": 10,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0006513385006187716,
+            "Low": 0.00035384323038850396,
+            "High": 0.0011986543287699132
+          },
+          "AnyOutcome": {
+            "Count": 382,
+            "N": 15353,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.024881130723637075,
+            "Low": 0.022533567112286237,
+            "High": 0.02746639290144637
+          },
+          "HoursToFirstOutcome": {
+            "N": 382,
+            "Mean": 0.05149218279377544,
+            "P50": 0.052239569722222226,
+            "P95": 0.09282418377777778
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "All",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 3811,
+          "Immature": 0,
+          "Ineligible": 177,
+          "Eligible": 3634,
+          "Liked": {
+            "Count": 147,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.040451293340671435,
+            "Low": 0.03451604775939278,
+            "High": 0.04735708009618117
+          },
+          "Disliked": {
+            "Count": 36,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.009906439185470555,
+            "Low": 0.0071643439741952055,
+            "High": 0.013683584595132461
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010559720440585997
+          },
+          "SwipeLiked": {
+            "Count": 37,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.010181618051733628,
+            "Low": 0.007395889072352619,
+            "High": 0.014001816067121413
+          },
+          "SwipeDisliked": {
+            "Count": 10,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.00275178866263071,
+            "Low": 0.0014954298629359388,
+            "High": 0.00505830788258629
+          },
+          "AnyOutcome": {
+            "Count": 182,
+            "N": 3634,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.050082553659878924,
+            "Low": 0.04345393360815641,
+            "High": 0.05766137420254026
+          },
+          "HoursToFirstOutcome": {
+            "N": 182,
+            "Mean": 0.05135719127899877,
+            "P50": 0.05267288722222223,
+            "P95": 0.09526388888888888
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 11989,
+          "Immature": 0,
+          "Ineligible": 562,
+          "Eligible": 11427,
+          "Liked": {
+            "Count": 423,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03701758991861381,
+            "Low": 0.03370852032946979,
+            "High": 0.040637840079632365
+          },
+          "Disliked": {
+            "Count": 133,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.011639100376301741,
+            "Low": 0.009830187224182359,
+            "High": 0.013776251536425263
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00033606090112564237
+          },
+          "SwipeLiked": {
+            "Count": 172,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.015052069659578192,
+            "Low": 0.012976999605564156,
+            "High": 0.017453083790530663
+          },
+          "SwipeDisliked": {
+            "Count": 54,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0047256497768443165,
+            "Low": 0.003623902725693384,
+            "High": 0.0061602815168760715
+          },
+          "AnyOutcome": {
+            "Count": 554,
+            "N": 11427,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.048481666229106504,
+            "Low": 0.044693110112285564,
+            "High": 0.05257369766217104
+          },
+          "HoursToFirstOutcome": {
+            "N": 554,
+            "Mean": 0.04996684498746494,
+            "P50": 0.050730531527777775,
+            "P95": 0.0936574625416667
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "All",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 11989,
+          "Immature": 0,
+          "Ineligible": 270,
+          "Eligible": 11719,
+          "Liked": {
+            "Count": 200,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.01706630258554484,
+            "Low": 0.014874648916146553,
+            "High": 0.01957446142095037
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.00032769008220150304
+          },
+          "AnyOutcome": {
+            "Count": 200,
+            "N": 11719,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.01706630258554484,
+            "Low": 0.014874648916146553,
+            "High": 0.01957446142095037
+          },
+          "HoursToFirstOutcome": {
+            "N": 200,
+            "Mean": 0.051615025072222244,
+            "P50": 0.05099009069444445,
+            "P95": 0.0913888888888889
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 5000,
+          "Immature": 0,
+          "Ineligible": 225,
+          "Eligible": 4775,
+          "Liked": {
+            "Count": 194,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0406282722513089,
+            "Low": 0.03538786602442165,
+            "High": 0.04660720793917961
+          },
+          "Disliked": {
+            "Count": 60,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.012565445026178011,
+            "Low": 0.009774925339890182,
+            "High": 0.016139610630149445
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "AnyOutcome": {
+            "Count": 252,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.05277486910994764,
+            "Low": 0.04678509327994721,
+            "High": 0.05948364638235982
+          },
+          "HoursToFirstOutcome": {
+            "N": 252,
+            "Mean": 0.05129856058090828,
+            "P50": 0.05322722916666667,
+            "P95": 0.09234722222222222
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 5000,
+          "Immature": 0,
+          "Ineligible": 225,
+          "Eligible": 4775,
+          "Liked": {
+            "Count": 194,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0406282722513089,
+            "Low": 0.03538786602442165,
+            "High": 0.04660720793917961
+          },
+          "Disliked": {
+            "Count": 60,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.012565445026178011,
+            "Low": 0.009774925339890182,
+            "High": 0.016139610630149445
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008038473162060637
+          },
+          "AnyOutcome": {
+            "Count": 252,
+            "N": 4775,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.05277486910994764,
+            "Low": 0.04678509327994721,
+            "High": 0.05948364638235982
+          },
+          "HoursToFirstOutcome": {
+            "N": 252,
+            "Mean": 0.05129856058090828,
+            "P50": 0.05322722916666667,
+            "P95": 0.09234722222222222
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 5000,
+          "Immature": 0,
+          "Ineligible": 128,
+          "Eligible": 4872,
+          "Liked": {
+            "Count": 125,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.025656814449917898,
+            "Low": 0.021576889068692595,
+            "High": 0.03048416767853334
+          },
+          "Disliked": {
+            "Count": 12,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0024630541871921183,
+            "Low": 0.0014095638926236006,
+            "High": 0.004300518995855693
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 5.421010862427522E-20,
+            "High": 0.0007878555760460221
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 5.421010862427522E-20,
+            "High": 0.0007878555760460221
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 5.421010862427522E-20,
+            "High": 0.0007878555760460221
+          },
+          "AnyOutcome": {
+            "Count": 137,
+            "N": 4872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.028119868637110017,
+            "Low": 0.02383657682370241,
+            "High": 0.03314670723595679
+          },
+          "HoursToFirstOutcome": {
+            "N": 137,
+            "Mean": 0.051665125719789144,
+            "P50": 0.0525,
+            "P95": 0.09105555555555554
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Home",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 1269,
+          "Immature": 0,
+          "Ineligible": 50,
+          "Eligible": 1219,
+          "Liked": {
+            "Count": 52,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04265791632485644,
+            "Low": 0.03267734699705627,
+            "High": 0.05551189298827562
+          },
+          "Disliked": {
+            "Count": 12,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.009844134536505332,
+            "Low": 0.005640134116303727,
+            "High": 0.017127706047347965
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.003141420217147625
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.003141420217147625
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.003141420217147625
+          },
+          "AnyOutcome": {
+            "Count": 64,
+            "N": 1219,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.052502050861361775,
+            "Low": 0.04132816371649568,
+            "High": 0.06648749621534028
+          },
+          "HoursToFirstOutcome": {
+            "N": 64,
+            "Mean": 0.04877362252170137,
+            "P50": 0.05182290305555555,
+            "P95": 0.09075
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 3731,
+          "Immature": 0,
+          "Ineligible": 175,
+          "Eligible": 3556,
+          "Liked": {
+            "Count": 142,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03993250843644545,
+            "Low": 0.033977826575782716,
+            "High": 0.04688011673603884
+          },
+          "Disliked": {
+            "Count": 48,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.013498312710911136,
+            "Low": 0.010196402772753143,
+            "High": 0.01785019987361073
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010791095405982502
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010791095405982502
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010791095405982502
+          },
+          "AnyOutcome": {
+            "Count": 188,
+            "N": 3556,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.052868391451068614,
+            "Low": 0.04598425356582031,
+            "High": 0.06071753730569329
+          },
+          "HoursToFirstOutcome": {
+            "N": 188,
+            "Mean": 0.05215811396276594,
+            "P50": 0.05404331416666666,
+            "P95": 0.09240277777777778
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Home",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 3731,
+          "Immature": 0,
+          "Ineligible": 78,
+          "Eligible": 3653,
+          "Liked": {
+            "Count": 73,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.019983575143717493,
+            "Low": 0.01592414054908735,
+            "High": 0.025051510314140282
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0010504854871316138
+          },
+          "AnyOutcome": {
+            "Count": 73,
+            "N": 3653,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.019983575143717493,
+            "Low": 0.01592414054908735,
+            "High": 0.025051510314140282
+          },
+          "HoursToFirstOutcome": {
+            "N": 73,
+            "Mean": 0.05420014222222222,
+            "P50": 0.0539247125,
+            "P95": 0.09127777777777776
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 6000,
+          "Immature": 0,
+          "Ineligible": 266,
+          "Eligible": 5734,
+          "Liked": {
+            "Count": 209,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03644925008719916,
+            "Low": 0.03190063799573429,
+            "High": 0.04161855243577376
+          },
+          "Disliked": {
+            "Count": 64,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.011161492849668643,
+            "Low": 0.008750835778295541,
+            "High": 0.014226700256135264
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0006694954729622258
+          },
+          "SwipeLiked": {
+            "Count": 209,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03644925008719916,
+            "Low": 0.03190063799573429,
+            "High": 0.04161855243577376
+          },
+          "SwipeDisliked": {
+            "Count": 64,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.011161492849668643,
+            "Low": 0.008750835778295541,
+            "High": 0.014226700256135264
+          },
+          "AnyOutcome": {
+            "Count": 272,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04743634461109173,
+            "Low": 0.04223082076914215,
+            "High": 0.053247847090061536
+          },
+          "HoursToFirstOutcome": {
+            "N": 272,
+            "Mean": 0.05074637251021242,
+            "P50": 0.051962334444444445,
+            "P95": 0.09458460069444444
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 6000,
+          "Immature": 0,
+          "Ineligible": 266,
+          "Eligible": 5734,
+          "Liked": {
+            "Count": 209,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03644925008719916,
+            "Low": 0.03190063799573429,
+            "High": 0.04161855243577376
+          },
+          "Disliked": {
+            "Count": 64,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.011161492849668643,
+            "Low": 0.008750835778295541,
+            "High": 0.014226700256135264
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0006694954729622258
+          },
+          "SwipeLiked": {
+            "Count": 209,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03644925008719916,
+            "Low": 0.03190063799573429,
+            "High": 0.04161855243577376
+          },
+          "SwipeDisliked": {
+            "Count": 64,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.011161492849668643,
+            "Low": 0.008750835778295541,
+            "High": 0.014226700256135264
+          },
+          "AnyOutcome": {
+            "Count": 272,
+            "N": 5734,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04743634461109173,
+            "Low": 0.04223082076914215,
+            "High": 0.053247847090061536
+          },
+          "HoursToFirstOutcome": {
+            "N": 272,
+            "Mean": 0.05074637251021242,
+            "P50": 0.051962334444444445,
+            "P95": 0.09458460069444444
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 6000,
+          "Immature": 0,
+          "Ineligible": 128,
+          "Eligible": 5872,
+          "Liked": {
+            "Count": 116,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.019754768392370572,
+            "Low": 0.016496827709389178,
+            "High": 0.023640650561884323
+          },
+          "Disliked": {
+            "Count": 10,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0017029972752043597,
+            "Low": 0.0009253192263742127,
+            "High": 0.003132220284883327
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0006537717037088637
+          },
+          "SwipeLiked": {
+            "Count": 37,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.006301089918256131,
+            "Low": 0.004575028521788103,
+            "High": 0.008672684069850861
+          },
+          "SwipeDisliked": {
+            "Count": 10,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0017029972752043597,
+            "Low": 0.0009253192263742127,
+            "High": 0.003132220284883327
+          },
+          "AnyOutcome": {
+            "Count": 125,
+            "N": 5872,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.021287465940054495,
+            "Low": 0.017896540538353156,
+            "High": 0.025304328759714147
+          },
+          "HoursToFirstOutcome": {
+            "N": 125,
+            "Mean": 0.050322946986666665,
+            "P50": 0.05003524166666667,
+            "P95": 0.093194284
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "Swipe",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 848,
+          "Immature": 0,
+          "Ineligible": 36,
+          "Eligible": 812,
+          "Liked": {
+            "Count": 37,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04556650246305419,
+            "Low": 0.03323710962354183,
+            "High": 0.06217537283111832
+          },
+          "Disliked": {
+            "Count": 10,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.012315270935960592,
+            "Low": 0.006702948678985132,
+            "High": 0.022520203223576986
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.004708585031414698
+          },
+          "SwipeLiked": {
+            "Count": 37,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04556650246305419,
+            "Low": 0.03323710962354183,
+            "High": 0.06217537283111832
+          },
+          "SwipeDisliked": {
+            "Count": 10,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.012315270935960592,
+            "Low": 0.006702948678985132,
+            "High": 0.022520203223576986
+          },
+          "AnyOutcome": {
+            "Count": 46,
+            "N": 812,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.05665024630541872,
+            "Low": 0.042738129497366675,
+            "High": 0.07473746314132615
+          },
+          "HoursToFirstOutcome": {
+            "N": 46,
+            "Mean": 0.0526838063888889,
+            "P50": 0.05473821555555555,
+            "P95": 0.09403640465277777
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 5152,
+          "Immature": 0,
+          "Ineligible": 230,
+          "Eligible": 4922,
+          "Liked": {
+            "Count": 172,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.034945144250304754,
+            "Low": 0.03016666715324496,
+            "High": 0.040448975226827506
+          },
+          "Disliked": {
+            "Count": 54,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.010971149939049168,
+            "Low": 0.008418665575985643,
+            "High": 0.014286380823679893
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007798584086318585
+          },
+          "SwipeLiked": {
+            "Count": 172,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.034945144250304754,
+            "Low": 0.03016666715324496,
+            "High": 0.040448975226827506
+          },
+          "SwipeDisliked": {
+            "Count": 54,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.010971149939049168,
+            "Low": 0.008418665575985643,
+            "High": 0.014286380823679893
+          },
+          "AnyOutcome": {
+            "Count": 226,
+            "N": 4922,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04591629418935392,
+            "Low": 0.04041469750294173,
+            "High": 0.05212613286816441
+          },
+          "HoursToFirstOutcome": {
+            "N": 226,
+            "Mean": 0.050352027561455265,
+            "P50": 0.051421974583333335,
+            "P95": 0.09467803819444444
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "Swipe",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 5152,
+          "Immature": 0,
+          "Ineligible": 92,
+          "Eligible": 5060,
+          "Liked": {
+            "Count": 79,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.015612648221343874,
+            "Low": 0.012545874269730138,
+            "High": 0.01941434016341486
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0007586056776241679
+          },
+          "AnyOutcome": {
+            "Count": 79,
+            "N": 5060,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.015612648221343874,
+            "Low": 0.012545874269730138,
+            "High": 0.01941434016341486
+          },
+          "HoursToFirstOutcome": {
+            "N": 79,
+            "Mean": 0.04894826936005626,
+            "P50": 0.049166666666666664,
+            "P95": 0.09013888888888888
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "all",
+          "Exposed": true,
+          "Listed": 4800,
+          "Immature": 0,
+          "Ineligible": 248,
+          "Eligible": 4552,
+          "Liked": {
+            "Count": 167,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.036687170474516695,
+            "Low": 0.03160497931045862,
+            "High": 0.04255068697654474
+          },
+          "Disliked": {
+            "Count": 45,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.009885764499121265,
+            "Low": 0.0073966131858015875,
+            "High": 0.013201438728045982
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "AnyOutcome": {
+            "Count": 212,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04657293497363796,
+            "Low": 0.04082441542207068,
+            "High": 0.053086108625522925
+          },
+          "HoursToFirstOutcome": {
+            "N": 212,
+            "Mean": 0.04857731295597485,
+            "P50": 0.046560837638888894,
+            "P95": 0.09526620449999999
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": true,
+          "Listed": 4800,
+          "Immature": 0,
+          "Ineligible": 248,
+          "Eligible": 4552,
+          "Liked": {
+            "Count": 167,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.036687170474516695,
+            "Low": 0.03160497931045862,
+            "High": 0.04255068697654474
+          },
+          "Disliked": {
+            "Count": 45,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.009885764499121265,
+            "Low": 0.0073966131858015875,
+            "High": 0.013201438728045982
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008431941532573182
+          },
+          "AnyOutcome": {
+            "Count": 212,
+            "N": 4552,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04657293497363796,
+            "Low": 0.04082441542207068,
+            "High": 0.053086108625522925
+          },
+          "HoursToFirstOutcome": {
+            "N": 212,
+            "Mean": 0.04857731295597485,
+            "P50": 0.046560837638888894,
+            "P95": 0.09526620449999999
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "paired-moments",
+          "Exposed": false,
+          "Listed": 4800,
+          "Immature": 0,
+          "Ineligible": 191,
+          "Eligible": 4609,
+          "Liked": {
+            "Count": 106,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.022998481232371446,
+            "Low": 0.019051769194856426,
+            "High": 0.027739663115423273
+          },
+          "Disliked": {
+            "Count": 14,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.0030375352571056628,
+            "Low": 0.0018103026717685067,
+            "High": 0.005092483640123985
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008327749643118299
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008327749643118299
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0008327749643118299
+          },
+          "AnyOutcome": {
+            "Count": 120,
+            "N": 4609,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.02603601648947711,
+            "Low": 0.021818410219454867,
+            "High": 0.031043033438405497
+          },
+          "HoursToFirstOutcome": {
+            "N": 120,
+            "Mean": 0.05251269358564814,
+            "P50": 0.05444444444444445,
+            "P95": 0.0956592095
+          }
+        },
+        {
+          "Engine": "both",
+          "Surface": "ForYou",
+          "Subset": "shared",
+          "Exposed": true,
+          "Listed": 1694,
+          "Immature": 0,
+          "Ineligible": 91,
+          "Eligible": 1603,
+          "Liked": {
+            "Count": 58,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.03618215845290081,
+            "Low": 0.028093173129547046,
+            "High": 0.04648883259286642
+          },
+          "Disliked": {
+            "Count": 14,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.008733624454148471,
+            "Low": 0.005209536842918344,
+            "High": 0.01460664272184372
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0023906894236911673
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0023906894236911673
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0023906894236911673
+          },
+          "AnyOutcome": {
+            "Count": 72,
+            "N": 1603,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.044915782907049284,
+            "Low": 0.03581844909808644,
+            "High": 0.056189046765397925
+          },
+          "HoursToFirstOutcome": {
+            "N": 72,
+            "Mean": 0.0528061371875,
+            "P50": 0.05335133833333333,
+            "P95": 0.09708560956944444
+          }
+        },
+        {
+          "Engine": "v1",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": true,
+          "Listed": 3106,
+          "Immature": 0,
+          "Ineligible": 157,
+          "Eligible": 2949,
+          "Liked": {
+            "Count": 109,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.036961681926076635,
+            "Low": 0.030732493940374493,
+            "High": 0.044395636699372805
+          },
+          "Disliked": {
+            "Count": 31,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.010512037978975925,
+            "Low": 0.0074155693294888645,
+            "High": 0.014882092024209578
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 1.0842021724855044E-19,
+            "High": 0.0013009363810379997
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 1.0842021724855044E-19,
+            "High": 0.0013009363810379997
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 1.0842021724855044E-19,
+            "High": 0.0013009363810379997
+          },
+          "AnyOutcome": {
+            "Count": 140,
+            "N": 2949,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.04747371990505256,
+            "Low": 0.04036990704367928,
+            "High": 0.055754948568728466
+          },
+          "HoursToFirstOutcome": {
+            "N": 140,
+            "Mean": 0.04640248906547619,
+            "P50": 0.042807115416666666,
+            "P95": 0.09231032741666664
+          }
+        },
+        {
+          "Engine": "v2-b3",
+          "Surface": "ForYou",
+          "Subset": "only",
+          "Exposed": false,
+          "Listed": 3106,
+          "Immature": 0,
+          "Ineligible": 100,
+          "Eligible": 3006,
+          "Liked": {
+            "Count": 48,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.015968063872255488,
+            "Low": 0.012065187547186426,
+            "High": 0.02110647954733398
+          },
+          "Disliked": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "Watchlisted": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "SwipeLiked": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "SwipeDisliked": {
+            "Count": 0,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0,
+            "Low": 0,
+            "High": 0.0012762994110406736
+          },
+          "AnyOutcome": {
+            "Count": 48,
+            "N": 3006,
+            "MinSample": 30,
+            "Sufficient": true,
+            "Rate": 0.015968063872255488,
+            "Low": 0.012065187547186426,
+            "High": 0.02110647954733398
+          },
+          "HoursToFirstOutcome": {
+            "N": 48,
+            "Mean": 0.05207252818287037,
+            "P50": 0.05656228361111111,
+            "P95": 0.0913888888888889
+          }
+        }
+      ],
+      "ServedItemsBeforeImpression": 739,
+      "ServedItems": 15800
+    }
+  ],
+  "quality": {
+    "ExcludedTestUsers": 0,
+    "ExcludedBotUsers": 0,
+    "Checks": [
+      {
+        "Name": "Duplicate impressions (same user, title, surface, moment)",
+        "Value": {
+          "Count": 0,
+          "N": 15800,
+          "MinSample": 30,
+          "Sufficient": true,
+          "Rate": 0,
+          "Low": 0,
+          "High": 0.00024307121096416801
+        },
+        "MaxAllowed": 0.005,
+        "Status": "Pass",
+        "Note": "a retry or double write would inflate counts"
+      },
+      {
+        "Name": "Impression lists dropped (queue full)",
+        "Value": {
+          "Count": 0,
+          "N": 1000,
+          "MinSample": 30,
+          "Sufficient": true,
+          "Rate": 0,
+          "Low": 2.168404344971009E-19,
+          "High": 0.0038267585456940676
+        },
+        "MaxAllowed": 0.01,
+        "Status": "Pass",
+        "Note": "dropped lists are missing impressions"
+      },
+      {
+        "Name": "Shadow requests dropped (queue full)",
+        "Value": {
+          "Count": 0,
+          "N": 1000,
+          "MinSample": 30,
+          "Sufficient": true,
+          "Rate": 0,
+          "Low": 2.168404344971009E-19,
+          "High": 0.0038267585456940676
+        },
+        "MaxAllowed": 0.01,
+        "Status": "Pass",
+        "Note": "sampled requests that got no comparison"
+      },
+      {
+        "Name": "Shadow jobs stale (older than MaxJobAge)",
+        "Value": {
+          "Count": 0,
+          "N": 1000,
+          "MinSample": 30,
+          "Sufficient": true,
+          "Rate": 0,
+          "Low": 2.168404344971009E-19,
+          "High": 0.0038267585456940676
+        },
+        "MaxAllowed": 0.02,
+        "Status": "Pass",
+        "Note": "the backlog was too long for the comparison to be meaningful"
+      },
+      {
+        "Name": "Shadow requests without a snapshot",
+        "Value": {
+          "Count": 0,
+          "N": 1000,
+          "MinSample": 30,
+          "Sufficient": true,
+          "Rate": 0,
+          "Low": 2.168404344971009E-19,
+          "High": 0.0038267585456940676
+        },
+        "MaxAllowed": 0.05,
+        "Status": "Pass",
+        "Note": "expected only right after startup or a first build"
+      },
+      {
+        "Name": "Shadow jobs failed",
+        "Value": {
+          "Count": 0,
+          "N": 1000,
+          "MinSample": 30,
+          "Sufficient": true,
+          "Rate": 0,
+          "Low": 2.168404344971009E-19,
+          "High": 0.0038267585456940676
+        },
+        "MaxAllowed": 0.01,
+        "Status": "Pass",
+        "Note": "errors while computing or storing a comparison"
+      },
+      {
+        "Name": "Observer failures (counted)",
+        "Value": {
+          "Count": 0,
+          "N": 0,
+          "MinSample": 1,
+          "Sufficient": false,
+          "Rate": null,
+          "Low": null,
+          "High": null
+        },
+        "MaxAllowed": 0,
+        "Status": "Pass",
+        "Note": "the measurement hook must never fail"
+      },
+      {
+        "Name": "Served items already evaluated before the moment (interaction-before-impression)",
+        "Value": {
+          "Count": 739,
+          "N": 15800,
+          "MinSample": 30,
+          "Sufficient": true,
+          "Rate": 0.046772151898734175,
+          "Low": 0.043588483481309115,
+          "High": 0.05017615359992056
+        },
+        "MaxAllowed": null,
+        "Status": "Info",
+        "Note": "excluded from outcome rates; Home hides most of them by rule, Discover \u0022Sana \u00F6zel\u0022 does not"
+      }
+    ],
+    "SmallGroups": 2,
+    "Groups": 42,
+    "AllPass": true
+  },
+  "assessment": {
+    "Verdict": "NotEnoughData",
+    "Criteria": [
+      {
+        "Group": "Safety",
+        "Name": "Shadow job failure rate",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "0.00 % (0/1000)",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Shadow drop rate (queue full)",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "0.00 % (0/1000)",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Stale shadow jobs",
+        "Requirement": "\u2264 2 % (n \u2265 30)",
+        "Measured": "0.00 % (0/1000)",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Sampled requests without a snapshot",
+        "Requirement": "\u2264 5 % (n \u2265 30)",
+        "Measured": "0.00 % (0/1000)",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Impression lists dropped",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "0.00 % (0/1000)",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Impression write failures",
+        "Requirement": "\u2264 1 % (n \u2265 30)",
+        "Measured": "0.00 % (0/1000)",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Observer failures",
+        "Requirement": "= 0",
+        "Measured": "0",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Shadow queue depth",
+        "Requirement": "peak \u2264 50 % of 256",
+        "Measured": "peak 9",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "V2 shadow latency (incl. loading the user\u0027s state)",
+        "Requirement": "p95 \u003C 150 ms",
+        "Measured": "p95 6 ms (n=1000)",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Safety",
+        "Name": "Request latency with shadow on vs off (paced load test, worst-case 100 % sampling)",
+        "Requirement": "p50 \u2264 \u002B2 ms; p95 \u2264 \u002B120 ms (twice the noise, at least 10) and noise sd \u2264 25 ms to be resolvable",
+        "Measured": "p50 -3.4 ms, p95 -26.3 ms, noise sd 60 ms \u2014 too noisy to resolve p95",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Safety",
+        "Name": "V2 snapshot memory",
+        "Requirement": "\u2264 100 MB",
+        "Measured": "27 MB",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Data",
+        "Name": "Comparisons with evidence 1\u20139",
+        "Requirement": "\u2265 300",
+        "Measured": "206",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Data",
+        "Name": "Comparisons with evidence 10\u201349",
+        "Requirement": "\u2265 300",
+        "Measured": "330",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Data",
+        "Name": "Comparisons with evidence 50\u002B",
+        "Requirement": "\u2265 300",
+        "Measured": "463",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Data",
+        "Name": "Days of health coverage",
+        "Requirement": "\u2265 14 days",
+        "Measured": "0.0 days",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Data",
+        "Name": "Mature eligible V2-only suggestions with later likes",
+        "Requirement": "\u2265 2000 items and \u2265 50 likes",
+        "Measured": "11719 items, 407 likes",
+        "Status": "Pass"
+      },
+      {
+        "Group": "Behaviour",
+        "Name": "Cold start: V2 shows no personal match",
+        "Requirement": "\u2265 99 % of cold-start titles unlabelled",
+        "Measured": "n=1",
+        "Status": "InsufficientData"
+      },
+      {
+        "Group": "Context (not a gate)",
+        "Name": "Later-like rate: V2-only suggestions (never shown) vs V1-only titles (shown)",
+        "Requirement": "context only",
+        "Measured": "V2-only 3.47 % (n=11719) vs V1-only 7.12 % (n=11427)",
+        "Status": "Info"
+      },
+      {
+        "Group": "Context (not a gate)",
+        "Name": "Under saturation (closed-loop burst, all workers busy) with shadow 5 %",
+        "Requirement": "context only",
+        "Measured": "request p50 \u002B7.6 ms (\u002B10%), 0 % of shadow jobs dropped by the full queue",
+        "Status": "Info"
+      },
+      {
+        "Group": "Context (not a gate)",
+        "Name": "Under saturation (closed-loop burst, all workers busy) with shadow 100 %",
+        "Requirement": "context only",
+        "Measured": "request p50 \u002B21.5 ms (\u002B28%), 69 % of shadow jobs dropped by the full queue",
+        "Status": "Info"
+      }
+    ]
+  },
+  "sufficiency": {
+    "Rows": 15800,
+    "Usable": 15061,
+    "UsableConfident": 11881,
+    "PositivesConfident": 825,
+    "Users": 1000,
+    "RequiredConfident": 10000,
+    "RequiredPositives": 250,
+    "EnoughToConsiderFitting": true
+  }
+}

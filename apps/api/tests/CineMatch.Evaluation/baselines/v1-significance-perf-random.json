@@ -1,0 +1,13 @@
+{
+  "Candidate": "V1",
+  "Baseline": "Popularity",
+  "Dataset": "perf-random",
+  "Surface": "Home",
+  "Users": 1871,
+  "BaselineNdcg": 0.0009723987939213962,
+  "CandidateNdcg": 0.0014233234672298444,
+  "Delta": 0.0004509246733084483,
+  "RelativeLift": 0.4637240154217003,
+  "CiLow": -0.0006681046712704181,
+  "CiHigh": 0.0016308277186981566
+}

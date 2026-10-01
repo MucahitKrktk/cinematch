@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline recommendation benchmark (Phase 13A). Not part of production and not a test project: it runs the
+    production recommendation code in-process against isolated data and writes baseline reports.
+    See README.md.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CineMatch.Application\CineMatch.Application.csproj" />
+    <ProjectReference Include="..\..\src\CineMatch.Infrastructure\CineMatch.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Committed persona baseline; the regression tests compare the current engine against it. -->
+    <EmbeddedResource Include="baselines\persona-baseline.v1.json" LogicalName="persona-baseline.v1.json" Condition="Exists('baselines\persona-baseline.v1.json')" />
+  </ItemGroup>
+
+</Project>

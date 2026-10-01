@@ -1,0 +1,15 @@
+{
+  "Titles": 11880,
+  "ProbeP50Ms": 5,
+  "ProbeP95Ms": 58.4,
+  "BuildMs": 503,
+  "RetainedMegabytes": 29.4,
+  "MegabytesAfterFiveRefreshes": 28.2,
+  "ReaderP95IdleMs": 1.15,
+  "ReaderP95DuringRefreshMs": 1.41,
+  "MaxReaderStallMs": 49.33,
+  "ReaderCalls": 3864,
+  "ReplacedSnapshotCollected": true,
+  "ObserverHandOffMicroseconds": 0.03,
+  "ObserverHandOffFullQueueMicroseconds": 0.02
+}

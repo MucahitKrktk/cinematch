@@ -1,0 +1,64 @@
+import { Play, Shuffle } from 'lucide-react'
+import { Link } from 'react-router'
+import { routes } from '@/shared/config/routes'
+import { buttonVariants } from '@/shared/ui/buttonVariants'
+import type { RecommendedMedia } from '../api/homeFeed'
+import type { Rotation } from '../hooks/useRotatingIndex'
+import { HeroBackdrop } from './HeroBackdrop'
+import { HeroCaption } from './HeroCaption'
+import { MoodChips } from './MoodChips'
+
+interface HomeHeroProps {
+  featured: readonly RecommendedMedia[]
+  rotation: Rotation
+}
+
+export function HomeHero({ featured, rotation }: HomeHeroProps) {
+  const items = featured.map((f) => f.media)
+
+  return (
+    <section
+      aria-labelledby="home-hero-title"
+      onPointerEnter={rotation.pause}
+      onPointerLeave={rotation.resume}
+      onFocusCapture={rotation.pause}
+      onBlurCapture={rotation.resume}
+      className="relative isolate -mt-(--topbar-h) overflow-hidden"
+    >
+      <HeroBackdrop items={items} activeIndex={rotation.index} />
+
+      <div className="relative flex min-h-[27rem] flex-col justify-end gap-8 px-(--gutter) pt-[calc(var(--topbar-h)+1.5rem)] pb-7 md:flex-row md:items-end md:justify-between min-[1800px]:min-h-[32rem]">
+        <div className="animate-rise-in">
+          <p className="text-eyebrow font-medium text-media-muted uppercase">Bu gece sana özel</p>
+          <h1 id="home-hero-title" className="mt-4 font-display text-display font-semibold text-media-fg">
+            Farklı dünyalara
+            <br />
+            <em className="font-medium text-media-emphasis">hazır mısın?</em>
+          </h1>
+          <p className="mt-5 max-w-[23rem] text-[17px] leading-snug text-media-muted">
+            Zevkine göre seçilmiş filmlerle, yeni hikayeler seni bekliyor.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to={routes.tonight} className={buttonVariants({ variant: 'primary' })}>
+              <Play aria-hidden className="fill-current" />
+              Bana bir şey seç
+            </Link>
+            <Link to={routes.swipe} className={buttonVariants({ variant: 'secondary' })}>
+              <Shuffle aria-hidden />
+              Film Swipe
+            </Link>
+          </div>
+
+          <div className="mt-5">
+            <MoodChips />
+          </div>
+        </div>
+
+        <div className="hidden md:block">
+          <HeroCaption items={items} activeIndex={rotation.index} onSelect={rotation.select} />
+        </div>
+      </div>
+    </section>
+  )
+}

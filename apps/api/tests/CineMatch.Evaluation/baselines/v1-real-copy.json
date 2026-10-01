@@ -1,0 +1,98 @@
+[
+  {
+    "Engine": "V1",
+    "Dataset": "real-copy",
+    "Surface": "Home",
+    "Users": 13,
+    "RecallAt10": 0,
+    "RecallAt20": 0.2403846153846154,
+    "NdcgAt10": 0,
+    "HitRateAt10": 0,
+    "NegativeHitAt10": 0,
+    "UsersWithNegatives": 8,
+    "IntraListDiversity": 0.40255596255596254,
+    "CatalogCoverage": 0.042212518195050945,
+    "PopularityPercentile": 72.344642257306,
+    "ExposureGini": 0.9759489418878065,
+    "Novelty": 2.975278575892659,
+    "MatchPercentTop10": {
+      "Min": 88,
+      "Median": 91,
+      "P90": 93,
+      "Max": 94
+    },
+    "RelevantInTop500Pool": 1
+  },
+  {
+    "Engine": "V1",
+    "Dataset": "real-copy",
+    "Surface": "Swipe",
+    "Users": 13,
+    "RecallAt10": 0.019230769230769232,
+    "RecallAt20": 0.25961538461538464,
+    "NdcgAt10": 0.02531431103731082,
+    "HitRateAt10": 0.07692307692307693,
+    "NegativeHitAt10": 0.125,
+    "UsersWithNegatives": 8,
+    "IntraListDiversity": 0.7271225071225071,
+    "CatalogCoverage": 0.043668122270742356,
+    "PopularityPercentile": 73.51696338595904,
+    "ExposureGini": 0.9769342738775053,
+    "Novelty": 3.2073549220575988,
+    "MatchPercentTop10": {
+      "Min": 82,
+      "Median": 91,
+      "P90": 93,
+      "Max": 94
+    },
+    "RelevantInTop500Pool": 1
+  },
+  {
+    "Engine": "V1",
+    "Dataset": "real-copy",
+    "Surface": "ForYou",
+    "Users": 13,
+    "RecallAt10": 0,
+    "RecallAt20": 0.2403846153846154,
+    "NdcgAt10": 0,
+    "HitRateAt10": 0,
+    "NegativeHitAt10": 0,
+    "UsersWithNegatives": 8,
+    "IntraListDiversity": 0.3972853072853073,
+    "CatalogCoverage": 0.042212518195050945,
+    "PopularityPercentile": 72.7242190124286,
+    "ExposureGini": 0.9759489418878065,
+    "Novelty": 2.9919703066729846,
+    "MatchPercentTop10": {
+      "Min": 88,
+      "Median": 91,
+      "P90": 93,
+      "Max": 94
+    },
+    "RelevantInTop500Pool": 1
+  },
+  {
+    "Engine": "Popularity",
+    "Dataset": "real-copy",
+    "Surface": "Home",
+    "Users": 13,
+    "RecallAt10": 0,
+    "RecallAt20": 0,
+    "NdcgAt10": 0,
+    "HitRateAt10": 0,
+    "NegativeHitAt10": 0,
+    "UsersWithNegatives": 8,
+    "IntraListDiversity": 0.8068376068376067,
+    "CatalogCoverage": 0.020378457059679767,
+    "PopularityPercentile": 99.3225842570822,
+    "ExposureGini": 0.9850856567013773,
+    "Novelty": 3.4381241528268283,
+    "MatchPercentTop10": {
+      "Min": 0,
+      "Median": 0,
+      "P90": 0,
+      "Max": 0
+    },
+    "RelevantInTop500Pool": 1
+  }
+]

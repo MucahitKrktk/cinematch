@@ -1,0 +1,213 @@
+{
+  "Results": [
+    {
+      "Engine": "V1",
+      "Dataset": "real-copy",
+      "Surface": "Home",
+      "Users": 13,
+      "RecallAt10": 0.009615384615384616,
+      "RecallAt20": 0.2403846153846154,
+      "NdcgAt10": 0.005624372187993072,
+      "HitRateAt10": 0.07692307692307693,
+      "NegativeHitAt10": 0,
+      "UsersWithNegatives": 8,
+      "IntraListDiversity": 0.3954334554334554,
+      "CatalogCoverage": 0.040446304044630406,
+      "PopularityPercentile": 73.0393734577835,
+      "ExposureGini": 0.9769552623109108,
+      "Novelty": 2.982970883584967,
+      "MatchPercentTop10": {
+        "Min": 88,
+        "Median": 91,
+        "P90": 93,
+        "Max": 94
+      },
+      "RelevantInTop500Pool": 1
+    },
+    {
+      "Engine": "V1",
+      "Dataset": "real-copy",
+      "Surface": "Swipe",
+      "Users": 13,
+      "RecallAt10": 0.019230769230769232,
+      "RecallAt20": 0.25961538461538464,
+      "NdcgAt10": 0.02508150317012054,
+      "HitRateAt10": 0.07692307692307693,
+      "NegativeHitAt10": 0.125,
+      "UsersWithNegatives": 8,
+      "IntraListDiversity": 0.731054131054131,
+      "CatalogCoverage": 0.04184100418410042,
+      "PopularityPercentile": 76.63018989378826,
+      "ExposureGini": 0.9778993670207059,
+      "Novelty": 3.2073549220575988,
+      "MatchPercentTop10": {
+        "Min": 73,
+        "Median": 91,
+        "P90": 93,
+        "Max": 94
+      },
+      "RelevantInTop500Pool": 1
+    },
+    {
+      "Engine": "V1",
+      "Dataset": "real-copy",
+      "Surface": "ForYou",
+      "Users": 13,
+      "RecallAt10": 0,
+      "RecallAt20": 0.2403846153846154,
+      "NdcgAt10": 0,
+      "HitRateAt10": 0,
+      "NegativeHitAt10": 0,
+      "UsersWithNegatives": 8,
+      "IntraListDiversity": 0.3937240537240537,
+      "CatalogCoverage": 0.040446304044630406,
+      "PopularityPercentile": 73.527518506598,
+      "ExposureGini": 0.9769552623109108,
+      "Novelty": 2.9919703066729846,
+      "MatchPercentTop10": {
+        "Min": 88,
+        "Median": 91,
+        "P90": 93,
+        "Max": 94
+      },
+      "RelevantInTop500Pool": 1
+    },
+    {
+      "Engine": "Popularity",
+      "Dataset": "real-copy",
+      "Surface": "Home",
+      "Users": 13,
+      "RecallAt10": 0,
+      "RecallAt20": 0,
+      "NdcgAt10": 0,
+      "HitRateAt10": 0,
+      "NegativeHitAt10": 0,
+      "UsersWithNegatives": 8,
+      "IntraListDiversity": 0.8068376068376067,
+      "CatalogCoverage": 0.019525801952580194,
+      "PopularityPercentile": 99.34770947323251,
+      "ExposureGini": 0.985709687801738,
+      "Novelty": 3.4381241528268283,
+      "MatchPercentTop10": {
+        "Min": 0,
+        "Median": 0,
+        "P90": 0,
+        "Max": 0
+      },
+      "RelevantInTop500Pool": 1
+    },
+    {
+      "Engine": "V2",
+      "Dataset": "real-copy",
+      "Surface": "Home",
+      "Users": 13,
+      "RecallAt10": 0.009615384615384616,
+      "RecallAt20": 0.009615384615384616,
+      "NdcgAt10": 0.006930769896335976,
+      "HitRateAt10": 0.07692307692307693,
+      "NegativeHitAt10": 0,
+      "UsersWithNegatives": 8,
+      "IntraListDiversity": 0.7875600325600327,
+      "CatalogCoverage": 0.03765690376569038,
+      "PopularityPercentile": 71.75088509816545,
+      "ExposureGini": 0.9776633408432571,
+      "Novelty": 3.1031328065065638,
+      "MatchPercentTop10": {
+        "Min": 0,
+        "Median": 53,
+        "P90": 57,
+        "Max": 58
+      },
+      "RelevantInTop500Pool": 1
+    },
+    {
+      "Engine": "V2",
+      "Dataset": "real-copy",
+      "Surface": "Swipe",
+      "Users": 13,
+      "RecallAt10": 0.009615384615384616,
+      "RecallAt20": 0.25961538461538464,
+      "NdcgAt10": 0.012276082855761258,
+      "HitRateAt10": 0.07692307692307693,
+      "NegativeHitAt10": 0,
+      "UsersWithNegatives": 8,
+      "IntraListDiversity": 0.7953968253968251,
+      "CatalogCoverage": 0.03347280334728033,
+      "PopularityPercentile": 72.83767836069096,
+      "ExposureGini": 0.9796159210385151,
+      "Novelty": 3.4381241528268283,
+      "MatchPercentTop10": {
+        "Min": 0,
+        "Median": 51,
+        "P90": 56,
+        "Max": 57
+      },
+      "RelevantInTop500Pool": 1
+    },
+    {
+      "Engine": "V2",
+      "Dataset": "real-copy",
+      "Surface": "ForYou",
+      "Users": 13,
+      "RecallAt10": 0.009615384615384616,
+      "RecallAt20": 0.009615384615384616,
+      "NdcgAt10": 0.006485710327375823,
+      "HitRateAt10": 0.07692307692307693,
+      "NegativeHitAt10": 0,
+      "UsersWithNegatives": 8,
+      "IntraListDiversity": 0.7869617419617422,
+      "CatalogCoverage": 0.03626220362622036,
+      "PopularityPercentile": 71.65969316596932,
+      "ExposureGini": 0.9778564531702607,
+      "Novelty": 3.0599427307826006,
+      "MatchPercentTop10": {
+        "Min": 0,
+        "Median": 53,
+        "P90": 57,
+        "Max": 58
+      },
+      "RelevantInTop500Pool": 1
+    }
+  ],
+  "Comparisons": [
+    {
+      "Candidate": "V2",
+      "Baseline": "V1",
+      "Dataset": "real-copy",
+      "Surface": "Home",
+      "Users": 13,
+      "BaselineNdcg": 0.005624372187993072,
+      "CandidateNdcg": 0.006930769896335976,
+      "Delta": 0.0013063977083429034,
+      "RelativeLift": 0.2322744058673438,
+      "CiLow": 0,
+      "CiHigh": 0.00391919312502871
+    },
+    {
+      "Candidate": "V2",
+      "Baseline": "Popularity",
+      "Dataset": "real-copy",
+      "Surface": "Home",
+      "Users": 13,
+      "BaselineNdcg": 0,
+      "CandidateNdcg": 0.006930769896335976,
+      "Delta": 0.006930769896335976,
+      "RelativeLift": "NaN",
+      "CiLow": 0,
+      "CiHigh": 0.02079230968900793
+    },
+    {
+      "Candidate": "V1",
+      "Baseline": "Popularity",
+      "Dataset": "real-copy",
+      "Surface": "Home",
+      "Users": 13,
+      "BaselineNdcg": 0,
+      "CandidateNdcg": 0.005624372187993072,
+      "Delta": 0.005624372187993072,
+      "RelativeLift": "NaN",
+      "CiLow": 0,
+      "CiHigh": 0.016873116563979218
+    }
+  ]
+}

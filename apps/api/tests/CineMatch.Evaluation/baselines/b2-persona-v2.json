@@ -1,0 +1,856 @@
+{
+  "V2": [
+    {
+      "Persona": "cold-start",
+      "Check": "no-personal-claim",
+      "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "match 0\u20130"
+    },
+    {
+      "Persona": "cold-start",
+      "Check": "diverse-start",
+      "Expectation": "\u0130lk \u00F6neriler en az 4 farkl\u0131 birincil t\u00FCrden",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7 primary genres"
+    },
+    {
+      "Persona": "director-fan",
+      "Check": "other-films-surface",
+      "Expectation": "Ayn\u0131 y\u00F6netmenin 4 filmini be\u011Fenene kalan filmlerinden biri Home top-20\u0027de",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "9 well-known titles (Aksiyon/Dram/Komedi/Animasyon), 5 held out; best rank none"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "relevant",
+      "Expectation": "10 korku be\u011Fenisi: top-10\u0027un en az yar\u0131s\u0131 korku",
+      "Passed": true,
+      "Value": 6,
+      "Detail": "6/10 horror"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "not-locked-in",
+      "Expectation": "Top-10 en az 3 farkl\u0131 birincil t\u00FCr i\u00E7erir (tek t\u00FCre kilitlenmez)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 primary genres"
+    },
+    {
+      "Persona": "mixed-taste",
+      "Check": "covers-all-tastes",
+      "Expectation": "Komedi \u002B bilim kurgu \u002B belgesel sevene top-10 \u00FC\u00E7 t\u00FCr\u00FCn hepsini i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3/3 tastes covered"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "avoids-disliked",
+      "Expectation": "Yaln\u0131zca korku/western be\u011Fenmeyene top-10\u0027da bu t\u00FCrler birincil olarak yok",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "0 disliked-genre titles"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "keeps-quality",
+      "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
+      "Passed": true,
+      "Value": -0.15,
+      "Detail": "mean rating 8.53 vs cold 8.68"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "match-scale",
+      "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
+      "Passed": true,
+      "Value": 54,
+      "Detail": "max match 54 vs cold 0"
+    },
+    {
+      "Persona": "five-drama-dislikes",
+      "Check": "drama-not-wiped",
+      "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5/20 contain Dram (pool share 46 %)"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "still-explores",
+      "Expectation": "3.000 etkile\u015Fimli kullan\u0131c\u0131ya Swipe\u0027ta h\u00E2l\u00E2 ke\u015Fif kart\u0131 gelir (20\u0027de \u2265 1)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 exploration cards"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "diverse",
+      "Expectation": "A\u011F\u0131r kullan\u0131c\u0131n\u0131n top-10\u0027u en az 3 birincil t\u00FCr i\u00E7erir",
+      "Passed": true,
+      "Value": 4,
+      "Detail": "4 primary genres"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "home-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Home top-10\u0027da tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "swipe-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Swipe\u0027ta tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "taste-drift",
+      "Check": "recent-taste-leads",
+      "Expectation": "Bir y\u0131l \u00F6nce korku, bu ay komedi be\u011Fenene top-10\u0027da komedi korkudan fazlad\u0131r",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "comedy 9 vs horror 2"
+    }
+  ],
+  "V2-candidates": [
+    {
+      "Persona": "cold-start",
+      "Check": "no-personal-claim",
+      "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "match 0\u20130"
+    },
+    {
+      "Persona": "cold-start",
+      "Check": "diverse-start",
+      "Expectation": "\u0130lk \u00F6neriler en az 4 farkl\u0131 birincil t\u00FCrden",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7 primary genres"
+    },
+    {
+      "Persona": "director-fan",
+      "Check": "other-films-surface",
+      "Expectation": "Ayn\u0131 y\u00F6netmenin 4 filmini be\u011Fenene kalan filmlerinden biri Home top-20\u0027de",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "9 well-known titles (Aksiyon/Dram/Komedi/Animasyon), 5 held out; best rank none"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "relevant",
+      "Expectation": "10 korku be\u011Fenisi: top-10\u0027un en az yar\u0131s\u0131 korku",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5/10 horror"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "not-locked-in",
+      "Expectation": "Top-10 en az 3 farkl\u0131 birincil t\u00FCr i\u00E7erir (tek t\u00FCre kilitlenmez)",
+      "Passed": true,
+      "Value": 6,
+      "Detail": "6 primary genres"
+    },
+    {
+      "Persona": "mixed-taste",
+      "Check": "covers-all-tastes",
+      "Expectation": "Komedi \u002B bilim kurgu \u002B belgesel sevene top-10 \u00FC\u00E7 t\u00FCr\u00FCn hepsini i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3/3 tastes covered"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "avoids-disliked",
+      "Expectation": "Yaln\u0131zca korku/western be\u011Fenmeyene top-10\u0027da bu t\u00FCrler birincil olarak yok",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "0 disliked-genre titles"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "keeps-quality",
+      "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
+      "Passed": true,
+      "Value": -0.15,
+      "Detail": "mean rating 8.53 vs cold 8.68"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "match-scale",
+      "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
+      "Passed": true,
+      "Value": 54,
+      "Detail": "max match 54 vs cold 0"
+    },
+    {
+      "Persona": "five-drama-dislikes",
+      "Check": "drama-not-wiped",
+      "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
+      "Passed": true,
+      "Value": 6,
+      "Detail": "6/20 contain Dram (pool share 46 %)"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "still-explores",
+      "Expectation": "3.000 etkile\u015Fimli kullan\u0131c\u0131ya Swipe\u0027ta h\u00E2l\u00E2 ke\u015Fif kart\u0131 gelir (20\u0027de \u2265 1)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 exploration cards"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "diverse",
+      "Expectation": "A\u011F\u0131r kullan\u0131c\u0131n\u0131n top-10\u0027u en az 3 birincil t\u00FCr i\u00E7erir",
+      "Passed": true,
+      "Value": 4,
+      "Detail": "4 primary genres"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "home-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Home top-10\u0027da tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "swipe-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Swipe\u0027ta tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "taste-drift",
+      "Check": "recent-taste-leads",
+      "Expectation": "Bir y\u0131l \u00F6nce korku, bu ay komedi be\u011Fenene top-10\u0027da komedi korkudan fazlad\u0131r",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "comedy 6 vs horror 3"
+    }
+  ],
+  "V2-rerank": [
+    {
+      "Persona": "cold-start",
+      "Check": "no-personal-claim",
+      "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "match 0\u20130"
+    },
+    {
+      "Persona": "cold-start",
+      "Check": "diverse-start",
+      "Expectation": "\u0130lk \u00F6neriler en az 4 farkl\u0131 birincil t\u00FCrden",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7 primary genres"
+    },
+    {
+      "Persona": "director-fan",
+      "Check": "other-films-surface",
+      "Expectation": "Ayn\u0131 y\u00F6netmenin 4 filmini be\u011Fenene kalan filmlerinden biri Home top-20\u0027de",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "9 well-known titles (Aksiyon/Dram/Komedi/Animasyon), 5 held out; best rank none"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "relevant",
+      "Expectation": "10 korku be\u011Fenisi: top-10\u0027un en az yar\u0131s\u0131 korku",
+      "Passed": true,
+      "Value": 9,
+      "Detail": "9/10 horror"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "not-locked-in",
+      "Expectation": "Top-10 en az 3 farkl\u0131 birincil t\u00FCr i\u00E7erir (tek t\u00FCre kilitlenmez)",
+      "Passed": false,
+      "Value": 2,
+      "Detail": "2 primary genres"
+    },
+    {
+      "Persona": "mixed-taste",
+      "Check": "covers-all-tastes",
+      "Expectation": "Komedi \u002B bilim kurgu \u002B belgesel sevene top-10 \u00FC\u00E7 t\u00FCr\u00FCn hepsini i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3/3 tastes covered"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "avoids-disliked",
+      "Expectation": "Yaln\u0131zca korku/western be\u011Fenmeyene top-10\u0027da bu t\u00FCrler birincil olarak yok",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "0 disliked-genre titles"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "keeps-quality",
+      "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
+      "Passed": true,
+      "Value": -0.17,
+      "Detail": "mean rating 8.51 vs cold 8.68"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "match-scale",
+      "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
+      "Passed": true,
+      "Value": 54,
+      "Detail": "max match 54 vs cold 0"
+    },
+    {
+      "Persona": "five-drama-dislikes",
+      "Check": "drama-not-wiped",
+      "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5/20 contain Dram (pool share 46 %)"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "still-explores",
+      "Expectation": "3.000 etkile\u015Fimli kullan\u0131c\u0131ya Swipe\u0027ta h\u00E2l\u00E2 ke\u015Fif kart\u0131 gelir (20\u0027de \u2265 1)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 exploration cards"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "diverse",
+      "Expectation": "A\u011F\u0131r kullan\u0131c\u0131n\u0131n top-10\u0027u en az 3 birincil t\u00FCr i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3 primary genres"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "home-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Home top-10\u0027da tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "swipe-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Swipe\u0027ta tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "taste-drift",
+      "Check": "recent-taste-leads",
+      "Expectation": "Bir y\u0131l \u00F6nce korku, bu ay komedi be\u011Fenene top-10\u0027da komedi korkudan fazlad\u0131r",
+      "Passed": true,
+      "Value": 9,
+      "Detail": "comedy 10 vs horror 1"
+    }
+  ],
+  "V2-saturation": [
+    {
+      "Persona": "cold-start",
+      "Check": "no-personal-claim",
+      "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "match 0\u20130"
+    },
+    {
+      "Persona": "cold-start",
+      "Check": "diverse-start",
+      "Expectation": "\u0130lk \u00F6neriler en az 4 farkl\u0131 birincil t\u00FCrden",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7 primary genres"
+    },
+    {
+      "Persona": "director-fan",
+      "Check": "other-films-surface",
+      "Expectation": "Ayn\u0131 y\u00F6netmenin 4 filmini be\u011Fenene kalan filmlerinden biri Home top-20\u0027de",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "9 well-known titles (Aksiyon/Dram/Komedi/Animasyon), 5 held out; best rank none"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "relevant",
+      "Expectation": "10 korku be\u011Fenisi: top-10\u0027un en az yar\u0131s\u0131 korku",
+      "Passed": true,
+      "Value": 6,
+      "Detail": "6/10 horror"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "not-locked-in",
+      "Expectation": "Top-10 en az 3 farkl\u0131 birincil t\u00FCr i\u00E7erir (tek t\u00FCre kilitlenmez)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 primary genres"
+    },
+    {
+      "Persona": "mixed-taste",
+      "Check": "covers-all-tastes",
+      "Expectation": "Komedi \u002B bilim kurgu \u002B belgesel sevene top-10 \u00FC\u00E7 t\u00FCr\u00FCn hepsini i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3/3 tastes covered"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "avoids-disliked",
+      "Expectation": "Yaln\u0131zca korku/western be\u011Fenmeyene top-10\u0027da bu t\u00FCrler birincil olarak yok",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "0 disliked-genre titles"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "keeps-quality",
+      "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
+      "Passed": true,
+      "Value": -0.15,
+      "Detail": "mean rating 8.53 vs cold 8.68"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "match-scale",
+      "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
+      "Passed": true,
+      "Value": 54,
+      "Detail": "max match 54 vs cold 0"
+    },
+    {
+      "Persona": "five-drama-dislikes",
+      "Check": "drama-not-wiped",
+      "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5/20 contain Dram (pool share 46 %)"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "still-explores",
+      "Expectation": "3.000 etkile\u015Fimli kullan\u0131c\u0131ya Swipe\u0027ta h\u00E2l\u00E2 ke\u015Fif kart\u0131 gelir (20\u0027de \u2265 1)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 exploration cards"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "diverse",
+      "Expectation": "A\u011F\u0131r kullan\u0131c\u0131n\u0131n top-10\u0027u en az 3 birincil t\u00FCr i\u00E7erir",
+      "Passed": true,
+      "Value": 4,
+      "Detail": "4 primary genres"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "home-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Home top-10\u0027da tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "swipe-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Swipe\u0027ta tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "taste-drift",
+      "Check": "recent-taste-leads",
+      "Expectation": "Bir y\u0131l \u00F6nce korku, bu ay komedi be\u011Fenene top-10\u0027da komedi korkudan fazlad\u0131r",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "comedy 9 vs horror 2"
+    }
+  ],
+  "V2-exploration": [
+    {
+      "Persona": "cold-start",
+      "Check": "no-personal-claim",
+      "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "match 0\u20130"
+    },
+    {
+      "Persona": "cold-start",
+      "Check": "diverse-start",
+      "Expectation": "\u0130lk \u00F6neriler en az 4 farkl\u0131 birincil t\u00FCrden",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7 primary genres"
+    },
+    {
+      "Persona": "director-fan",
+      "Check": "other-films-surface",
+      "Expectation": "Ayn\u0131 y\u00F6netmenin 4 filmini be\u011Fenene kalan filmlerinden biri Home top-20\u0027de",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "9 well-known titles (Aksiyon/Dram/Komedi/Animasyon), 5 held out; best rank none"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "relevant",
+      "Expectation": "10 korku be\u011Fenisi: top-10\u0027un en az yar\u0131s\u0131 korku",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7/10 horror"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "not-locked-in",
+      "Expectation": "Top-10 en az 3 farkl\u0131 birincil t\u00FCr i\u00E7erir (tek t\u00FCre kilitlenmez)",
+      "Passed": true,
+      "Value": 4,
+      "Detail": "4 primary genres"
+    },
+    {
+      "Persona": "mixed-taste",
+      "Check": "covers-all-tastes",
+      "Expectation": "Komedi \u002B bilim kurgu \u002B belgesel sevene top-10 \u00FC\u00E7 t\u00FCr\u00FCn hepsini i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3/3 tastes covered"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "avoids-disliked",
+      "Expectation": "Yaln\u0131zca korku/western be\u011Fenmeyene top-10\u0027da bu t\u00FCrler birincil olarak yok",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "0 disliked-genre titles"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "keeps-quality",
+      "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
+      "Passed": true,
+      "Value": -0.17,
+      "Detail": "mean rating 8.51 vs cold 8.68"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "match-scale",
+      "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
+      "Passed": true,
+      "Value": 54,
+      "Detail": "max match 54 vs cold 0"
+    },
+    {
+      "Persona": "five-drama-dislikes",
+      "Check": "drama-not-wiped",
+      "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5/20 contain Dram (pool share 46 %)"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "still-explores",
+      "Expectation": "3.000 etkile\u015Fimli kullan\u0131c\u0131ya Swipe\u0027ta h\u00E2l\u00E2 ke\u015Fif kart\u0131 gelir (20\u0027de \u2265 1)",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "0 exploration cards"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "diverse",
+      "Expectation": "A\u011F\u0131r kullan\u0131c\u0131n\u0131n top-10\u0027u en az 3 birincil t\u00FCr i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3 primary genres"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "home-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Home top-10\u0027da tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "swipe-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Swipe\u0027ta tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "taste-drift",
+      "Check": "recent-taste-leads",
+      "Expectation": "Bir y\u0131l \u00F6nce korku, bu ay komedi be\u011Fenene top-10\u0027da komedi korkudan fazlad\u0131r",
+      "Passed": true,
+      "Value": 6,
+      "Detail": "comedy 8 vs horror 2"
+    }
+  ],
+  "V2-tasteSlot": [
+    {
+      "Persona": "cold-start",
+      "Check": "no-personal-claim",
+      "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "match 0\u20130"
+    },
+    {
+      "Persona": "cold-start",
+      "Check": "diverse-start",
+      "Expectation": "\u0130lk \u00F6neriler en az 4 farkl\u0131 birincil t\u00FCrden",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7 primary genres"
+    },
+    {
+      "Persona": "director-fan",
+      "Check": "other-films-surface",
+      "Expectation": "Ayn\u0131 y\u00F6netmenin 4 filmini be\u011Fenene kalan filmlerinden biri Home top-20\u0027de",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "9 well-known titles (Aksiyon/Dram/Komedi/Animasyon), 5 held out; best rank none"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "relevant",
+      "Expectation": "10 korku be\u011Fenisi: top-10\u0027un en az yar\u0131s\u0131 korku",
+      "Passed": true,
+      "Value": 6,
+      "Detail": "6/10 horror"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "not-locked-in",
+      "Expectation": "Top-10 en az 3 farkl\u0131 birincil t\u00FCr i\u00E7erir (tek t\u00FCre kilitlenmez)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 primary genres"
+    },
+    {
+      "Persona": "mixed-taste",
+      "Check": "covers-all-tastes",
+      "Expectation": "Komedi \u002B bilim kurgu \u002B belgesel sevene top-10 \u00FC\u00E7 t\u00FCr\u00FCn hepsini i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3/3 tastes covered"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "avoids-disliked",
+      "Expectation": "Yaln\u0131zca korku/western be\u011Fenmeyene top-10\u0027da bu t\u00FCrler birincil olarak yok",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "0 disliked-genre titles"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "keeps-quality",
+      "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
+      "Passed": true,
+      "Value": -0.15,
+      "Detail": "mean rating 8.53 vs cold 8.68"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "match-scale",
+      "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
+      "Passed": true,
+      "Value": 54,
+      "Detail": "max match 54 vs cold 0"
+    },
+    {
+      "Persona": "five-drama-dislikes",
+      "Check": "drama-not-wiped",
+      "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5/20 contain Dram (pool share 46 %)"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "still-explores",
+      "Expectation": "3.000 etkile\u015Fimli kullan\u0131c\u0131ya Swipe\u0027ta h\u00E2l\u00E2 ke\u015Fif kart\u0131 gelir (20\u0027de \u2265 1)",
+      "Passed": true,
+      "Value": 5,
+      "Detail": "5 exploration cards"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "diverse",
+      "Expectation": "A\u011F\u0131r kullan\u0131c\u0131n\u0131n top-10\u0027u en az 3 birincil t\u00FCr i\u00E7erir",
+      "Passed": true,
+      "Value": 4,
+      "Detail": "4 primary genres"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "home-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Home top-10\u0027da tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "swipe-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Swipe\u0027ta tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "taste-drift",
+      "Check": "recent-taste-leads",
+      "Expectation": "Bir y\u0131l \u00F6nce korku, bu ay komedi be\u011Fenene top-10\u0027da komedi korkudan fazlad\u0131r",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "comedy 9 vs horror 2"
+    }
+  ],
+  "V2-none": [
+    {
+      "Persona": "cold-start",
+      "Check": "no-personal-claim",
+      "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "match 0\u20130"
+    },
+    {
+      "Persona": "cold-start",
+      "Check": "diverse-start",
+      "Expectation": "\u0130lk \u00F6neriler en az 4 farkl\u0131 birincil t\u00FCrden",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7 primary genres"
+    },
+    {
+      "Persona": "director-fan",
+      "Check": "other-films-surface",
+      "Expectation": "Ayn\u0131 y\u00F6netmenin 4 filmini be\u011Fenene kalan filmlerinden biri Home top-20\u0027de",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "9 well-known titles (Aksiyon/Dram/Komedi/Animasyon), 5 held out; best rank none"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "relevant",
+      "Expectation": "10 korku be\u011Fenisi: top-10\u0027un en az yar\u0131s\u0131 korku",
+      "Passed": true,
+      "Value": 7,
+      "Detail": "7/10 horror"
+    },
+    {
+      "Persona": "genre-lover",
+      "Check": "not-locked-in",
+      "Expectation": "Top-10 en az 3 farkl\u0131 birincil t\u00FCr i\u00E7erir (tek t\u00FCre kilitlenmez)",
+      "Passed": true,
+      "Value": 4,
+      "Detail": "4 primary genres"
+    },
+    {
+      "Persona": "mixed-taste",
+      "Check": "covers-all-tastes",
+      "Expectation": "Komedi \u002B bilim kurgu \u002B belgesel sevene top-10 \u00FC\u00E7 t\u00FCr\u00FCn hepsini i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3/3 tastes covered"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "avoids-disliked",
+      "Expectation": "Yaln\u0131zca korku/western be\u011Fenmeyene top-10\u0027da bu t\u00FCrler birincil olarak yok",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "0 disliked-genre titles"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "keeps-quality",
+      "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
+      "Passed": true,
+      "Value": -0.17,
+      "Detail": "mean rating 8.51 vs cold 8.68"
+    },
+    {
+      "Persona": "negative-only",
+      "Check": "match-scale",
+      "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
+      "Passed": true,
+      "Value": 54,
+      "Detail": "max match 54 vs cold 0"
+    },
+    {
+      "Persona": "five-drama-dislikes",
+      "Check": "drama-not-wiped",
+      "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
+      "Passed": true,
+      "Value": 6,
+      "Detail": "6/20 contain Dram (pool share 46 %)"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "still-explores",
+      "Expectation": "3.000 etkile\u015Fimli kullan\u0131c\u0131ya Swipe\u0027ta h\u00E2l\u00E2 ke\u015Fif kart\u0131 gelir (20\u0027de \u2265 1)",
+      "Passed": false,
+      "Value": 0,
+      "Detail": "0 exploration cards"
+    },
+    {
+      "Persona": "heavy-user",
+      "Check": "diverse",
+      "Expectation": "A\u011F\u0131r kullan\u0131c\u0131n\u0131n top-10\u0027u en az 3 birincil t\u00FCr i\u00E7erir",
+      "Passed": true,
+      "Value": 3,
+      "Detail": "3 primary genres"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "home-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Home top-10\u0027da tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "repeated-skip",
+      "Check": "swipe-respects-skips",
+      "Expectation": "3 kez ge\u00E7ilen yap\u0131m Swipe\u0027ta tekrar \u00E7\u0131kmaz",
+      "Passed": true,
+      "Value": 0,
+      "Detail": "gone"
+    },
+    {
+      "Persona": "taste-drift",
+      "Check": "recent-taste-leads",
+      "Expectation": "Bir y\u0131l \u00F6nce korku, bu ay komedi be\u011Fenene top-10\u0027da komedi korkudan fazlad\u0131r",
+      "Passed": true,
+      "Value": 4,
+      "Detail": "comedy 8 vs horror 4"
+    }
+  ]
+}

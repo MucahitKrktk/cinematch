@@ -1,0 +1,105 @@
+import { Link } from 'react-router'
+import { env } from '@/shared/config/env'
+import { routes } from '@/shared/config/routes'
+import { LegalDocument } from './LegalDocument'
+
+export const LEGAL_UPDATED = '1 Ekim 2026'
+
+export function PrivacyPage() {
+  return (
+    <LegalDocument
+      eyebrow="Yasal"
+      title="Gizlilik Politikası"
+      updated={LEGAL_UPDATED}
+      intro="CineMatch, sana film ve dizi önerebilmek için yalnızca gerekli verileri işler. Bu sayfa hangi verileri neden tuttuğumuzu, ne kadar süre sakladığımızı ve haklarını nasıl kullanabileceğini anlatır (6698 sayılı KVKK kapsamında)."
+      sections={[
+        {
+          heading: 'Hangi verileri işliyoruz?',
+          body: (
+            <ul>
+              <li><strong>Hesap bilgilerin:</strong> e-posta adresin, görünen adın ve şifren. Şifren yalnızca geri döndürülemez (hash’lenmiş) biçimde saklanır; kimse göremez.</li>
+              <li><strong>Kullanım verilerin:</strong> beğendiğin, beğenmediğin, izlediğin, izleyeceklerine eklediğin ve favorilediğin yapımlar, verdiğin puanlar, oluşturduğun listeler, takip ettiğin üyeler ve zevk profilin.</li>
+              <li><strong>Öneri kayıtları:</strong> sana hangi yapımların, hangi sırayla önerildiği. Bu kayıtlar 30 gün sonra otomatik silinir.</li>
+              <li><strong>Teknik veriler:</strong> güvenlik ve hata ayıklama için sunucu günlüklerinde IP adresin ve istek bilgileri tutulur.</li>
+            </ul>
+          ),
+        },
+        {
+          heading: 'Bu verileri neden kullanıyoruz?',
+          body: (
+            <ul>
+              <li>Hesabını açmak, oturumunu yönetmek ve güvende tutmak (sözleşmenin kurulması ve ifası).</li>
+              <li>Sana kişiselleştirilmiş öneriler sunmak ve kütüphaneni, listelerini ve zevk profilini göstermek.</li>
+              <li>Şifre sıfırlama gibi hesabınla ilgili işlem e-postaları göndermek. Pazarlama e-postası göndermiyoruz.</li>
+              <li>Hizmeti bozulmalara ve kötüye kullanıma karşı korumak (meşru menfaat).</li>
+            </ul>
+          ),
+        },
+        {
+          heading: 'Çerezler ve izleme',
+          body: (
+            <>
+              <p>
+                CineMatch yalnızca bir <strong>zorunlu çerez</strong> kullanır: oturumunu açık tutan, JavaScript’in erişemediği (httpOnly) bir oturum çerezi. Reklam, analiz ya da izleme çerezi kullanmıyoruz; verilerini reklam amacıyla kimseyle paylaşmıyoruz.
+              </p>
+              <p>Tema tercihin gibi ayarlar yalnızca tarayıcında saklanır, sunucuya gönderilmez.</p>
+            </>
+          ),
+        },
+        {
+          heading: 'Üçüncü taraflar',
+          body: (
+            <>
+              <p>
+                Film ve dizi bilgileri ile görseller <strong>TMDB</strong>’den (The Movie Database) alınır. Afişler tarayıcın tarafından doğrudan TMDB’nin görsel sunucusundan yüklenir; bu sırada IP adresin TMDB’ye ulaşır. Hesap bilgilerini TMDB ile paylaşmayız. Bu ürün TMDB API’sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.
+              </p>
+              <p>Şifre sıfırlama e-postaları, e-posta gönderim hizmeti sağlayıcımız üzerinden iletilir.</p>
+            </>
+          ),
+        },
+        {
+          heading: 'Ne kadar süre saklıyoruz?',
+          body: (
+            <ul>
+              <li>Hesap ve kullanım verilerin, hesabını silene kadar saklanır.</li>
+              <li>Hesabını sildiğinde hesabına bağlı tüm veriler hemen ve kalıcı olarak silinir.</li>
+              <li>Öneri kayıtları 30 gün, süresi dolan oturum kayıtları ve şifre sıfırlama bağlantıları kısa süre sonra otomatik silinir.</li>
+            </ul>
+          ),
+        },
+        {
+          heading: 'Haklarını nasıl kullanırsın?',
+          body: (
+            <>
+              <p>KVKK’nın 11. maddesi uyarınca verilerine erişme, düzeltme, silme ve işlenmesine itiraz etme hakkına sahipsin. Bunların çoğunu doğrudan kendin yapabilirsin:</p>
+              <ul>
+                <li>
+                  <strong>Verilerine erişim:</strong> <Link to={routes.settings} className="text-fg underline underline-offset-4">Ayarlar</Link> sayfasından tüm verilerini JSON dosyası olarak indir.
+                </li>
+                <li><strong>Düzeltme:</strong> görünen adını Ayarlar sayfasından güncelle.</li>
+                <li><strong>Silme:</strong> Ayarlar sayfasından hesabını kalıcı olarak sil.</li>
+              </ul>
+              {env.VITE_CONTACT_EMAIL && (
+                <p>
+                  Diğer talepler ve sorular için: <a href={`mailto:${env.VITE_CONTACT_EMAIL}`} className="text-fg underline underline-offset-4">{env.VITE_CONTACT_EMAIL}</a>
+                </p>
+              )}
+            </>
+          ),
+        },
+        {
+          heading: 'Güvenlik',
+          body: <p>Bağlantılar şifrelenir, şifreler hash’lenerek saklanır, oturumlar kısa ömürlü anahtarlarla yönetilir ve giriş denemeleri sınırlandırılır. Hiçbir sistem tamamen risksizdir; bir güvenlik sorunu fark edersen bize bildirmeni rica ederiz.</p>,
+        },
+        {
+          heading: 'Değişiklikler',
+          body: (
+            <p>
+              Bu politikayı güncellersek yukarıdaki tarihi değiştiririz. Önemli değişiklikleri uygulama içinde duyururuz. Kullanım şartları için <Link to={routes.terms} className="text-fg underline underline-offset-4">Kullanım Koşulları</Link>’na bak.
+            </p>
+          ),
+        },
+      ]}
+    />
+  )
+}

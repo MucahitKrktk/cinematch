@@ -1,0 +1,41 @@
+import type { MatchConfidence, RecommendationReason } from './model'
+
+const lower = (value: string) => value.toLocaleLowerCase('tr')
+
+function joinGenres(genres: readonly string[]) {
+  const names = genres.map(lower)
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} ve ${names.at(-1)}` : (names[0] ?? '')
+}
+
+/** Turkish sentence for the API's structured reason. */
+export function reasonText(reason: RecommendationReason, confidence: MatchConfidence): string {
+  const sentence = (() => {
+    switch (reason.kind) {
+      case 'TasteMatch': {
+        const liked = `${joinGenres(reason.genres)} filmlerini seviyorsun`
+        return reason.similarTitle ? `${liked} ve ${reason.similarTitle} gibi filmleri beğendin.` : `${liked}.`
+      }
+      case 'Exploration':
+        return reason.genres[0]
+          ? `Keşif önerisi: ${lower(reason.genres[0])} tarafında yeni bir şey dene.`
+          : 'Keşif önerisi: zevkinin biraz dışına çık.'
+      case 'HighlyRated':
+        return 'Yüksek puanlı ve çok sevilen bir yapım.'
+      case 'Popular':
+        return 'Bu aralar çok konuşuluyor.'
+    }
+  })()
+
+  return confidence === 'None' || confidence === 'Low' ? `${sentence} Seni tanıdıkça bu oran netleşecek.` : sentence
+}
+
+export function progressCopy(confidence: MatchConfidence) {
+  switch (confidence) {
+    case 'High':
+      return { title: 'Seni iyi tanıyoruz', body: 'Öneriler artık zevkine göre şekilleniyor.' }
+    case 'Medium':
+      return { title: 'Zevkin netleşiyor', body: 'Her kararın önerilerini biraz daha keskinleştiriyor.' }
+    default:
+      return { title: 'Zevkini tanıyoruz…', body: 'Daha iyi öneriler için birkaç film daha değerlendir.' }
+  }
+}

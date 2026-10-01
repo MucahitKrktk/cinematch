@@ -1,0 +1,33 @@
+using CineMatch.Domain.Common;
+
+namespace CineMatch.Domain.Reviews;
+
+public sealed class Review : Entity, IAuditable
+{
+    public const int MaxBodyLength = 5000;
+
+    private Review() { }
+
+    public Guid UserId { get; private set; }
+    public Guid MediaId { get; private set; }
+    public string Body { get; private set; } = null!;
+    public bool ContainsSpoilers { get; private set; }
+    public DateTime CreatedAtUtc { get; set; }
+    public DateTime UpdatedAtUtc { get; set; }
+
+    public static Review Write(Guid userId, Guid mediaId, string body, bool containsSpoilers)
+    {
+        var review = new Review { UserId = userId, MediaId = mediaId };
+        review.Edit(body, containsSpoilers);
+        return review;
+    }
+
+    public void Edit(string body, bool containsSpoilers)
+    {
+        var trimmed = body.Trim();
+        if (trimmed.Length == 0 || trimmed.Length > MaxBodyLength)
+            throw new DomainException($"Review body must be 1-{MaxBodyLength} characters.");
+        Body = trimmed;
+        ContainsSpoilers = containsSpoilers;
+    }
+}
