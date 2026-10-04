@@ -34,6 +34,7 @@ if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"
 }
 
 app.UseForwardedHeaders();
+app.UseMiddleware<NoIndexMiddleware>();
 // Outside the exception handler, so a 500 it writes is counted too. /health is excluded: its own 503 is the signal, not a failure to count.
 app.Use(async (context, next) =>
 {

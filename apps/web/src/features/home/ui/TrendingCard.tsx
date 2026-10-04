@@ -9,7 +9,7 @@ export function TrendingCard({ item }: { item: RankedMedia }) {
   return (
     <div role="listitem" className="snap-start">
       <Link
-        to={routes.movie(media.id)}
+        to={routes.media(media)}
         className="group relative block aspect-[1.37] overflow-hidden rounded-card border border-line bg-surface transition-[border-color] duration-(--motion-base) ease-standard hover:border-white/25"
       >
         <Artwork

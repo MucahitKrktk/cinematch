@@ -36,7 +36,7 @@ export function TrendRow({ item, onWatchlistChange }: { item: TrendItem; onWatch
       </span>
       <span className="min-w-0 flex-1">
         <Link
-          to={routes.movie(media.id)}
+          to={routes.media(media)}
           aria-label={`${rank}. sıra: ${media.title}`}
           className="block truncate text-[15px] font-medium text-fg after:absolute after:inset-0 after:rounded-card after:content-['']"
         >

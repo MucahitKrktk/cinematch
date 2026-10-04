@@ -12,6 +12,8 @@ using CineMatch.Application.Abstractions;
 using CineMatch.Application.Catalog;
 using CineMatch.Infrastructure.Artwork;
 using CineMatch.Infrastructure.Catalog;
+using CineMatch.Infrastructure.Seo;
+using CineMatch.Application.Seo;
 using CineMatch.Infrastructure.Providers.Development;
 using CineMatch.Infrastructure.Recommendations;
 using CineMatch.Infrastructure.Providers.Tmdb;
@@ -99,6 +101,9 @@ public static class DependencyInjection
     private static void AddCatalog(IServiceCollection services, IConfiguration configuration, IHostEnvironment environment)
     {
         services.AddOptions<CatalogSyncOptions>().Bind(configuration.GetSection(CatalogSyncOptions.SectionName));
+        services.AddOptions<SeoOptions>().Bind(configuration.GetSection(SeoOptions.SectionName));
+        services.AddHttpClient(IndexHtmlTemplate.HttpClientName, http => http.Timeout = TimeSpan.FromSeconds(3));
+        services.AddSingleton<IIndexHtmlTemplate, IndexHtmlTemplate>();
         services.AddOptions<ArtworkOptions>().Bind(configuration.GetSection(ArtworkOptions.SectionName));
         services.AddSingleton<IArtworkUrlResolver, ArtworkUrlResolver>();
         services.AddSingleton<IDistributedLock, PostgresDistributedLock>();

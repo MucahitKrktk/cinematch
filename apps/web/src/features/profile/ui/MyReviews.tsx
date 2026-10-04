@@ -61,12 +61,12 @@ function MyReviewRow({ review }: { review: MyReview }) {
   const [revealed, setRevealed] = useState(!review.containsSpoilers)
   return (
     <li className="flex gap-4 rounded-card border border-line bg-surface/40 p-3.5 sm:p-4">
-      <Link to={routes.movie(review.mediaId)} aria-hidden tabIndex={-1} className="w-14 shrink-0 sm:w-16">
+      <Link to={routes.media({ id: review.mediaId, type: review.type, title: review.title })} aria-hidden tabIndex={-1} className="w-14 shrink-0 sm:w-16">
         <Artwork src={review.posterSmallUrl} alt="" className="aspect-[2/3] w-full rounded-lg" />
       </Link>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <Link to={`${routes.movie(review.mediaId)}#detail-audience`} className="font-medium text-fg hover:underline">
+          <Link to={`${routes.media({ id: review.mediaId, type: review.type, title: review.title })}#detail-audience`} className="font-medium text-fg hover:underline">
             {review.title}
             {review.year && <span className="font-normal text-fg-muted"> ({review.year})</span>}
           </Link>
@@ -87,7 +87,7 @@ function MyReviewRow({ review }: { review: MyReview }) {
             <EyeOff aria-hidden className="size-4" /> Spoiler içeriyor — göstermek için dokun
           </button>
         )}
-        <Link to={`${routes.movie(review.mediaId)}#detail-audience`} className="mt-2 inline-block text-[12.5px] text-fg-muted underline-offset-4 hover:text-fg hover:underline">
+        <Link to={`${routes.media({ id: review.mediaId, type: review.type, title: review.title })}#detail-audience`} className="mt-2 inline-block text-[12.5px] text-fg-muted underline-offset-4 hover:text-fg hover:underline">
           Yorumu düzenle
         </Link>
       </div>

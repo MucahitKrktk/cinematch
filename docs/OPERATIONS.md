@@ -26,7 +26,7 @@ Set in `.env` next to `docker-compose.yml` (never commit it; `.env.example` list
 |---|---|---|
 | `POSTGRES_PASSWORD` | database password | compose refuses to start when empty |
 | `JWT_SIGNING_KEY` | token signing key, `openssl rand -base64 48` | **API refuses to start** (missing, <32 bytes, or a placeholder) |
-| `APP_PUBLIC_URL` | public https address of the site; reset links are built from it | **API refuses to start** (missing/invalid; https on localhost) |
+| `APP_PUBLIC_URL` | public https address of the site; reset links, canonical URLs, Open Graph URLs, `robots.txt` and the sitemaps are built from it | **API refuses to start** (missing/invalid; https on localhost) |
 | `AUTH_COOKIE_SECURE` | keep `true` | **refuses to start** if `false` while `APP_PUBLIC_URL` is https |
 | `TRUSTED_PROXY_CIDR` | your TLS proxy's address range | **API refuses to start** on a public https deployment without trusted proxy networks (compose sets the Docker ranges for the API; this variable is the nginx side) |
 | `TMDB_API_KEY` or `TMDB_READ_ACCESS_TOKEN` | catalog sync + "Nerede izlenir?" | no catalog sync (warning); with `CATALOG_ALLOW_DEVELOPMENT=true` on a public deployment the API **refuses to start** |
@@ -125,3 +125,11 @@ Enable only after launch, when real traffic exists, and in steps — the 13D mec
 - **"Nerede izlenir?" shows "alınamadı":** `providerFailures` rising → TMDB reachability/quota; the page keeps working. Results are cached 6 h, failures 30 s.
 - **Everybody gets 429 on login:** per-IP limits see one address → `TRUSTED_PROXY_CIDR` is wrong/missing (see §1).
 - **Locked-out account:** 10 failed sign-ins lock an account for 15 minutes; a password reset clears it.
+
+## 9. Search engines and link previews
+
+- The API builds the public title pages, `robots.txt` and the sitemaps (nginx forwards them); they use `APP_PUBLIC_URL`, never the request's host name — set it to the final public address *before* anyone submits a sitemap. The API fetches the web app's `index.html` from `http://web/index.html` (compose service name; `Seo__IndexHtmlUrl` to change it).
+- After the first deploy: open `/robots.txt` and `/sitemap.xml` on the public address, then add the site to Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml`. Check a film link in a chat app (preview card) and in Facebook's Sharing Debugger.
+- The sitemaps list only titles that are adult-free, have a poster, an overview of ≥40 characters, full details and a genre. Right after a catalog expansion few titles are enriched; the files grow as background enrichment runs (`/health` shows catalog counts). Knobs: `Seo__SitemapPageSize` (10000), `Seo__SitemapCache` (`00:30:00`; `00:00:00` disables), `Seo__MinOverviewLength` (40), `Seo__IndexHtmlCache` (`00:01:00`).
+- Quick checks: `curl -sI https://SITE/movie/<id>` → `301` to `/film/…`; `curl -sI https://SITE/film/x-<random uuid>` → `404`; `curl -sI https://SITE/search` → `X-Robots-Tag: noindex, follow`; `curl -sI https://SITE/api/v1/catalog` → `X-Robots-Tag: noindex, nofollow`. `ops/smoke.sh` runs the same checks.
+- If film pages show the default tags or fail with 503, the API cannot read `index.html` from the web container (check `docker compose logs api` for "Could not fetch the web entry document").

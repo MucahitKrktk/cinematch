@@ -11,6 +11,7 @@ using CineMatch.Application.Profile;
 using CineMatch.Application.Onboarding;
 using CineMatch.Application.Recommendations;
 using CineMatch.Application.Reviews;
+using CineMatch.Application.Seo;
 using CineMatch.Application.Social;
 using CineMatch.Application.Swipe;
 using CineMatch.Application.Tonight;
@@ -51,6 +52,12 @@ public static class DependencyInjection
         services.AddScoped<IInteractionService, InteractionService>();
         services.AddScoped<ISwipeService, SwipeService>();
         services.AddScoped<IMediaDetailService, MediaDetailService>();
+        services.AddOptions<SeoOptions>(); // bound to configuration by Infrastructure
+        services.AddSingleton<SeoUrls>();
+        services.AddSingleton<SeoDocumentCache>();
+        services.AddSingleton(sp => new SeoEligibility(sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<SeoOptions>>().Value.MinOverviewLength));
+        services.AddScoped<IMediaPageService, MediaPageService>();
+        services.AddScoped<ISitemapService, SitemapService>();
         services.AddScoped<ICatalogBrowseService, CatalogBrowseService>();
         services.AddScoped<ILibraryService, LibraryService>();
         services.AddScoped<IProfileService, ProfileService>();

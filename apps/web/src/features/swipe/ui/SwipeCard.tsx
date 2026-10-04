@@ -178,7 +178,7 @@ export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref 
           <span>{formatMediaMeta(media)}</span>
           {interactive && (
             <Link
-              to={routes.movie(media.id)}
+              to={routes.media(media)}
               data-no-drag
               draggable={false}
               className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-media-scrim/45 px-3 py-1 text-[12.5px] text-media-fg backdrop-blur-md transition-colors duration-(--motion-fast) hover:border-white/35"

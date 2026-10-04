@@ -23,7 +23,7 @@ export function RecentEvaluations({ items }: { items: readonly RecentEntry[] }) 
           const { Icon, className, label } = badge[kind]
           return (
             <li key={media.id} className="relative animate-fade-in">
-              <Link to={routes.movie(media.id)} title={`${media.title}: ${label}`} className="block rounded-lg transition-opacity duration-(--motion-fast) hover:opacity-85">
+              <Link to={routes.media(media)} title={`${media.title}: ${label}`} className="block rounded-lg transition-opacity duration-(--motion-fast) hover:opacity-85">
               <Artwork src={media.posterSmallUrl ?? media.backdropSmallUrl} alt={`${media.title} (${label})`} className="aspect-[0.85] w-[5.75rem] rounded-lg border border-line object-top" />
               <span className={cn('absolute right-1.5 bottom-1.5 grid size-7 place-items-center rounded-full border', className)}>
                 <Icon aria-hidden className="size-3.5" strokeWidth={2.5} />

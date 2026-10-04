@@ -13,5 +13,6 @@ FROM nginx:1.27-alpine
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 ENV TRUSTED_PROXY_CIDR=127.0.0.1/32 NGINX_ENVSUBST_FILTER=^TRUSTED_
 COPY nginx-security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY nginx-proxy-api.conf /etc/nginx/snippets/proxy-api.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80

@@ -45,7 +45,7 @@ function FeaturedCard({ item, lead, window, onWatchlistChange }: {
   return (
     <div className="group relative h-full">
       <Link
-        to={routes.movie(media.id)}
+        to={routes.media(media)}
         aria-label={`${rank}. sıra: ${media.title}`}
         className={cn(
           'relative flex h-full flex-col justify-end overflow-hidden rounded-card border border-line-strong bg-surface shadow-card',

@@ -22,7 +22,7 @@ test.describe('account lifecycle', () => {
     await page.getByRole('button', { name: 'Devam et' }).click()
     await page.getByRole('button', { name: 'Bitir' }).click()
     await expect(page).toHaveURL('/')
-    await expect(page.locator('a[href^="/movie/"]').first()).toBeVisible()
+    await expect(page.locator('a[href^="/film/"], a[href^="/dizi/"]').first()).toBeVisible()
 
     // Sign out from a protected page: straight to /login, nothing carried over.
     await page.goto('/profile')

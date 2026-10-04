@@ -49,7 +49,7 @@ export function SwipeGuide({ onRefresh, refreshing }: { onRefresh: () => void; r
         </button>
         {pick && (
           <Link
-            to={routes.movie(pick.id)}
+            to={routes.media(pick)}
             className="group flex w-full items-center gap-3.5 rounded-card border border-line bg-surface/60 p-4 backdrop-blur-md transition-colors duration-(--motion-fast) hover:border-line-strong"
           >
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-cream/12 text-cream">

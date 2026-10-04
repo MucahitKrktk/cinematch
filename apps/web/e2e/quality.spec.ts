@@ -48,7 +48,7 @@ test.describe('responsive layout and accessibility', () => {
     for (const [path, ready] of [
       ['/login', 'input[type=email]'],
       ['/register', 'input[type=email]'],
-      ['/discover', 'a[href^="/movie/"]'],
+      ['/discover', 'a[href^="/film/"], a[href^="/dizi/"]'],
       [`/movie/${dune}`, '#detail-audience'],
       ['/privacy', 'h1'],
     ] as const) {
@@ -62,7 +62,7 @@ test.describe('responsive layout and accessibility', () => {
     await signIn(page, member)
     await expect(page).toHaveURL('/')
     for (const [path, ready] of [
-      ['/', 'a[href^="/movie/"]'],
+      ['/', 'a[href^="/film/"], a[href^="/dizi/"]'],
       ['/library/watchlist', 'h1'],
       ['/lists', 'h1'],
       ['/profile', 'h1'],

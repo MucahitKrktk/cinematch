@@ -65,12 +65,12 @@ export function LibraryItemRow({ item, view, queryKey }: LibraryItemRowProps) {
 
   return (
     <li className="group flex animate-fade-in gap-4 rounded-card border border-line bg-surface/40 p-3 transition-colors duration-(--motion-base) hover:border-line-strong sm:pr-4">
-      <Link to={routes.movie(media.id)} className="shrink-0 rounded-md" tabIndex={-1} aria-hidden>
+      <Link to={routes.media(media)} className="shrink-0 rounded-md" tabIndex={-1} aria-hidden>
         <Artwork src={media.posterSmallUrl} alt="" className="aspect-[2/3] w-[4.75rem] rounded-md border border-line sm:w-[5.5rem]" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
-          <Link to={routes.movie(media.id)} className="min-w-0 rounded font-display text-[1.3rem] leading-tight font-semibold text-fg hover:text-emphasis sm:text-[1.4rem]">
+          <Link to={routes.media(media)} className="min-w-0 rounded font-display text-[1.3rem] leading-tight font-semibold text-fg hover:text-emphasis sm:text-[1.4rem]">
             <span className="line-clamp-2">{media.title}</span>
           </Link>
           {item.matchPercent != null && <span className="shrink-0 pt-1"><MatchBadge percent={item.matchPercent} surface /></span>}

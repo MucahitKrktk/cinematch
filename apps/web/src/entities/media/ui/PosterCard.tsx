@@ -8,7 +8,7 @@ import { RatingBadge } from './RatingBadge'
 /** Poster grid card (Discover, Search): artwork first, only the essentials underneath. */
 export function PosterCard({ media, matchPercent }: { media: MediaSummary; matchPercent?: number | null }) {
   return (
-    <Link to={routes.movie(media.id)} className="group block rounded-card">
+    <Link to={routes.media(media)} className="group block rounded-card">
       <div className="relative aspect-[2/3] overflow-hidden rounded-card border border-line bg-surface shadow-card transition-[border-color,box-shadow] duration-(--motion-base) ease-standard group-hover:border-white/25 group-hover:shadow-lift">
         <Artwork
           src={media.posterSmallUrl ?? media.backdropSmallUrl}

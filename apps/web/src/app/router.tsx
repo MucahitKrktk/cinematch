@@ -80,11 +80,13 @@ export const router = createBrowserRouter([
             element: <AppShell />,
             children: [
               { index: true, element: <HomePage />, handle: titled('Ana Sayfa') },
-              {
-                path: routes.moviePattern,
-                element: <MediaDetailPage />,
-                handle: { title: 'Film Detayı', managesDocumentMeta: true } satisfies RouteHandle,
-              },
+              ...[routes.filmPattern, routes.seriesPattern, routes.moviePattern].map(
+                (path): RouteObject => ({
+                  path,
+                  element: <MediaDetailPage />,
+                  handle: { title: 'Film Detayı', managesDocumentMeta: true } satisfies RouteHandle,
+                }),
+              ),
               { path: routes.discover, element: <DiscoverPage />, handle: { title: 'Keşfet' } satisfies RouteHandle },
               { path: routes.search, element: <SearchPage />, handle: { title: 'Arama' } satisfies RouteHandle },
               { path: routes.tonight, element: <TonightPage />, handle: { title: 'Bu Akşam Ne İzlesem?' } satisfies RouteHandle },

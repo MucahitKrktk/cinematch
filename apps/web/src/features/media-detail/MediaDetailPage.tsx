@@ -1,6 +1,8 @@
 import { useEffect, type CSSProperties } from 'react'
-import { useLocation, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { ApiError } from '@/shared/api/httpClient'
+import { routes } from '@/shared/config/routes'
+import { mediaIdFromSegment } from '@/shared/lib/mediaPath'
 import { useAmbientColor } from '@/shared/lib/useAmbientColor'
 import { useDocumentMeta } from '@/shared/lib/useDocumentMeta'
 import { usePrefersReducedMotion } from '@/shared/motion/usePrefersReducedMotion'
@@ -19,8 +21,9 @@ import { OverviewSection } from './ui/OverviewSection'
 import { SimilarSection } from './ui/SimilarSection'
 
 export function MediaDetailPage() {
-  const { mediaId = '' } = useParams()
-  const query = useMediaDetail(mediaId)
+  // /film/{slug}-{id} and /dizi/{slug}-{id} (the slug is cosmetic), or the old /movie/{id}.
+  const { slugAndId, mediaId } = useParams()
+  const query = useMediaDetail(mediaIdFromSegment(slugAndId ?? mediaId))
 
   if (query.isPending) return <DetailSkeleton />
   if (query.isError) {
@@ -36,8 +39,16 @@ export function MediaDetailPage() {
 function DetailView({ detail }: { detail: MediaDetail }) {
   const interactions = useDetailInteractions(detail)
   const ambient = useAmbientColor(detail.backdropSmallUrl)
-  const { hash } = useLocation()
+  const { pathname, search, hash } = useLocation()
+  const navigate = useNavigate()
   const reduceMotion = usePrefersReducedMotion()
+
+  // An old /movie/{id} link, or one whose slug or type is off, becomes the canonical address in place (the server redirects the
+  // same URLs on a fresh request), so what is in the address bar is what gets bookmarked and shared.
+  const canonicalPath = routes.media(detail)
+  useEffect(() => {
+    if (pathname !== canonicalPath) navigate(`${canonicalPath}${search}${hash}`, { replace: true })
+  }, [pathname, canonicalPath, search, hash, navigate])
 
   // Deep links such as "Bunu İzle" → "#detail-availability" land on their section once the page has rendered.
   useEffect(() => {

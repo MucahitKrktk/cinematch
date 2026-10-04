@@ -106,7 +106,7 @@ export function SearchPalette({ initialQuery, onClose }: { initialQuery: string;
     switch (item.kind) {
       case 'media':
         if (trimmed) remember(trimmed)
-        navigate(routes.movie(item.media.id))
+        navigate(routes.media(item.media))
         break
       case 'person':
         if (trimmed) remember(trimmed)

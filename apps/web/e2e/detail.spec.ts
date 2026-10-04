@@ -80,7 +80,7 @@ test.describe('title page: rating, reviews, where to watch', () => {
     await expect(audience.getByRole('link', { name: 'Yorum yazmak için giriş yap' })).toBeVisible()
     await expect(audience.getByRole('button', { name: /puan ver/ })).toHaveCount(0)
     await audience.getByTestId('review-item').filter({ hasText: `Veren ${run}` }).first().getByRole('button', { name: 'Bildir' }).click()
-    await expect(page).toHaveURL(/\/login\?returnTo=%2Fmovie%2F/)
+    await expect(page).toHaveURL(/\/login\?returnTo=%2F(film|dizi)%2F/)
   })
 
   test('"Nerede izlenir?" answers honestly, and cast cards open Discover for that person', async ({ page, request }) => {
@@ -97,6 +97,6 @@ test.describe('title page: rating, reviews, where to watch', () => {
     await expect(castLink).toBeVisible()
     await castLink.click()
     await expect(page).toHaveURL(/\/discover\?person=[0-9a-f-]{36}/)
-    await expect(page.locator('a[href^="/movie/"]').first()).toBeVisible()
+    await expect(page.locator('a[href^="/film/"], a[href^="/dizi/"]').first()).toBeVisible()
   })
 })

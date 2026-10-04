@@ -20,7 +20,7 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 | Auth (register/login/logout, session restore, httpOnly refresh cookie, protected routes) | ✅ Phase 2 |
 | Taste onboarding (watched → like/dislike/favorite → app) | ✅ Phase 2 |
 | Production catalog: TMDB provider, background discovery + enrichment, health diagnostics | ✅ Phase 4 |
-| Movie Detail (`/movie/:id`: hero, actions, match, cast, details, availability & reviews placeholders, similar) | ✅ Phase 5 |
+| Movie Detail (`/film/{slug}-{id}`, `/dizi/{slug}-{id}`; old `/movie/:id` redirects: hero, actions, match, cast, details, availability & reviews placeholders, similar) | ✅ Phase 5 |
 | Discover (`/discover`) + Search (`/search`, ⌘K palette) | ✅ Phase 6 |
 | Library (`/library/:view`), Profile + Film DNA (`/profile`), real Home watchlist | ✅ Phase 7 |
 | "Bu Akşam Ne İzlesem?" decision flow (`/tonight`, Home "Bana bir şey seç") | ✅ Phase 8 |
@@ -38,6 +38,7 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 | Account management & legal: change password (other sessions end), forgot/reset password (hashed one-time link by e-mail), display name, account deletion (cascade), data export, `/settings`, `/privacy`, `/terms`; e-mail abstraction with development console sender | ✅ Phase 14 |
 | Ratings & reviews: 1–10 rating (implies watched), review write/edit/delete (one per member and title, spoiler flag), paginated reviews, community rating summary, review reports, Detail audience section, "Yorumlarım" on the profile | ✅ Phase 15 |
 | "Nerede izlenir?": TMDB watch/providers for TR (subscription / free / ads / rent / buy, logos, TTL cache, JustWatch attribution); cast and crew cards open `/discover?person=` | ✅ Phase 16 |
+| SEO Phase 1: permanent public URLs (`/film/{slug}-{id}`, `/dizi/{slug}-{id}`, 301 from `/movie/:id` and wrong slugs, real 404), title/description/canonical/Open Graph/Twitter/JSON-LD in the first response, `robots.txt`, sitemap index with separate film and series files (only adult-free, poster, overview, enriched titles), noindex for private/helper/parameterised pages and for the API | ✅ SEO Phase 1 |
 | Person detail, social feed/notifications, public lists, Admin | Planned — routes exist as placeholders |
 
 ## Decisions to keep

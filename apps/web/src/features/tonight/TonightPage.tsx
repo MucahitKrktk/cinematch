@@ -145,7 +145,7 @@ function DecisionView({ choices, decision, onChange }: {
   const accept = (pick: TonightPick) => {
     // An intent signal only (never like/watched); the page opens where the title can be watched.
     if (session.status === 'authenticated') void applyInteraction(pick.media.id, 'AcceptRecommendation', 'Tonight').catch(() => undefined)
-    navigate(`${routes.movie(pick.media.id)}#detail-availability`)
+    navigate(`${routes.media(pick.media)}#detail-availability`)
   }
 
   if (isPending || isError) {

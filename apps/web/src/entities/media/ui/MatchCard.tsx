@@ -19,7 +19,7 @@ export function MatchCard({ media, matchPercent, action }: MatchCardProps) {
   return (
     <div role="listitem" className="group relative snap-start">
       <Link
-        to={routes.movie(media.id)}
+        to={routes.media(media)}
         className="relative block aspect-[1.18] overflow-hidden rounded-card border border-line-strong bg-surface shadow-card transition-[border-color,box-shadow] duration-(--motion-base) ease-standard hover:border-white/25 hover:shadow-lift"
       >
         <Artwork

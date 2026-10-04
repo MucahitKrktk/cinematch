@@ -17,6 +17,18 @@ map $forwarded_proto $hsts_header {
   https   "max-age=31536000";
 }
 
+# Search engines index only what is meant to be found: the home page, the plain discover/trends/tonight pages and the legal
+# pages. Every other document this server hands out for the app (sign-in, settings, search, library, filtered views such as
+# /discover?genre=… and anything unknown) is noindex. Tracking parameters are harmless on the home and legal pages; on
+# discover, trends and tonight any parameter means a filtered or stateful variant. An empty value sends no header at all.
+# Film and series pages, robots.txt and the sitemaps come from the API and decide for themselves.
+map $request_uri $robots_tag {
+  default                                         "noindex, follow";
+  ~^/(\?.*)?$                                     "";
+  ~^/(privacy|terms)/?(\?.*)?$                    "";
+  ~^/(discover|trends|tonight)/?$                 "";
+}
+
 server {
   listen 80;
   root /usr/share/nginx/html;
@@ -32,12 +44,36 @@ server {
   include /etc/nginx/snippets/security-headers.conf;
 
   location /api/ {
-    proxy_pass http://api:8080;
-    proxy_set_header Host $host;
-    # Exactly one entry — what this proxy believes the client address is — so nothing the client sent can reach the API's
-    # forwarded-header handling (it trusts only the last entry).
-    proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_set_header X-Forwarded-Proto $forwarded_proto;
+    include /etc/nginx/snippets/proxy-api.conf;
+  }
+
+  # Public title pages: the API answers with the app's index.html plus this title's own head (title, description, canonical,
+  # Open Graph, Twitter, JSON-LD), redirects old and non-canonical URLs with 301 and returns a real 404 for unknown titles.
+  # /movie/{id} is the old address and is only ever redirected. If the API cannot be reached the plain app is served, as it
+  # always was: it shows its own error state.
+  location ~ ^/(film|dizi|movie)/ {
+    include /etc/nginx/snippets/proxy-api.conf;
+    error_page 502 504 = @app_shell;
+  }
+
+  location @app_shell {
+    include /etc/nginx/snippets/security-headers.conf;
+    add_header Cache-Control "no-cache";
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    rewrite ^ /index.html break;
+  }
+
+  # Crawl files come from the API too, so they can never be answered by the SPA fallback below (a 200 HTML "robots.txt").
+  location = /robots.txt {
+    include /etc/nginx/snippets/proxy-api.conf;
+  }
+
+  location = /sitemap.xml {
+    include /etc/nginx/snippets/proxy-api.conf;
+  }
+
+  location ~ ^/sitemap-[a-z0-9-]+\.xml$ {
+    include /etc/nginx/snippets/proxy-api.conf;
   }
 
   # Hashed file names: cache forever.
@@ -51,6 +87,7 @@ server {
   location = /index.html {
     include /etc/nginx/snippets/security-headers.conf;
     add_header Cache-Control "no-cache";
+    add_header X-Robots-Tag $robots_tag always;
   }
 
   location / {

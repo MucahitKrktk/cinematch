@@ -99,7 +99,7 @@ export function DecisionHero({ pick, mood, header, next, busy, onAccept }: Decis
               Bunu İzle
             </Button>
             <div className="flex gap-2.5 sm:gap-3">
-              <Link to={routes.movie(media.id)} className={buttonVariants({ variant: 'secondary', className: 'max-sm:flex-1 max-sm:px-4' })}>
+              <Link to={routes.media(media)} className={buttonVariants({ variant: 'secondary', className: 'max-sm:flex-1 max-sm:px-4' })}>
                 Detayları Gör
               </Link>
               <TonightWatchlistButton key={media.id} pick={pick} className="max-sm:flex-1" />

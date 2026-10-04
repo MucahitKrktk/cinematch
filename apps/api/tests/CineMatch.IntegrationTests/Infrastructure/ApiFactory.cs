@@ -1,6 +1,7 @@
 using CineMatch.Application.Abstractions.Email;
 using CineMatch.Application.Abstractions.Providers;
 using CineMatch.Application.Catalog;
+using CineMatch.Application.Seo;
 using CineMatch.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -18,6 +19,8 @@ public abstract class ApiFactoryBase : WebApplicationFactory<Program>, IAsyncLif
     public TestClock Clock { get; } = new();
 
     public CapturingEmailSender Emails { get; } = new();
+
+    public FakeIndexHtml IndexHtml { get; } = new();
 
     public virtual async Task InitializeAsync()
     {
@@ -43,6 +46,8 @@ public abstract class ApiFactoryBase : WebApplicationFactory<Program>, IAsyncLif
         // The sync service is shared by a whole collection: one test's provider failure must not pause on-demand
         // enrichment for the next test (the pause itself is tested on a dedicated host).
         builder.UseSetting("Catalog:Sync:ImmediateEnrichmentCooldown", "00:00:00");
+        builder.UseSetting("Account:PublicWebUrl", "https://cinematch.example.com"); // public URLs (canonical, sitemap) are built from it
+        builder.UseSetting("Seo:SitemapCache", "00:00:00"); // tests change the catalog and read the sitemap right after
         builder.UseSetting("Recommendations:Impressions:FlushInterval", "00:00:00.050"); // tests wait for rows, not for the production batching delay
         builder.ConfigureServices(services =>
         {
@@ -50,6 +55,8 @@ public abstract class ApiFactoryBase : WebApplicationFactory<Program>, IAsyncLif
             services.AddSingleton<TimeProvider>(Clock);
             services.RemoveAll<IEmailSender>();
             services.AddSingleton<IEmailSender>(Emails);
+            services.RemoveAll<IIndexHtmlTemplate>();
+            services.AddSingleton<IIndexHtmlTemplate>(IndexHtml);
             ConfigureTestServices(services);
         });
     }

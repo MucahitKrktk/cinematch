@@ -23,7 +23,7 @@ export function HeroCaption({ items, activeIndex, onSelect }: HeroCaptionProps) 
           </p>
         )}
         <Link
-          to={routes.movie(active.id)}
+          to={routes.media(active)}
           className="mt-2 inline-block rounded text-[13px] text-media-muted transition-colors duration-(--motion-fast) hover:text-media-fg"
         >
           {active.title}

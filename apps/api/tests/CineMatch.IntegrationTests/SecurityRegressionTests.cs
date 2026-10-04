@@ -32,6 +32,10 @@ public sealed class SecurityRegressionTests(ApiFactory factory)
         "GET api/v1/media/{mediaId:guid}/community", "GET api/v1/media/{mediaId:guid}/reviews",
         "GET api/v1/trends",
         "POST api/v1/recommendations/tonight",
+        // Public pages and crawl files (served at the site root through the web proxy): crawlers are anonymous by nature.
+        "GET film/{slugAndId}", "HEAD film/{slugAndId}", "GET dizi/{slugAndId}", "HEAD dizi/{slugAndId}", "GET movie/{slugAndId}", "HEAD movie/{slugAndId}",
+        "GET robots.txt", "HEAD robots.txt", "GET sitemap.xml", "HEAD sitemap.xml", "GET sitemap-pages.xml", "HEAD sitemap-pages.xml",
+        "GET sitemap-films-{page:int}.xml", "HEAD sitemap-films-{page:int}.xml", "GET sitemap-series-{page:int}.xml", "HEAD sitemap-series-{page:int}.xml",
     ];
 
     private readonly HttpClient _client = factory.CreateApiClient();

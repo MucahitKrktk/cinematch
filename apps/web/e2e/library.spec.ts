@@ -14,9 +14,9 @@ test.describe('library and lists', () => {
     await expect(page.getByRole('button', { name: 'Favorilerden çıkar' })).toHaveAttribute('aria-pressed', 'true')
 
     await page.goto('/library/watchlist')
-    await expect(page.locator(`a[href="/movie/${id}"]`).first()).toBeVisible()
+    await expect(page.locator(`a[href$="${id}"]`).first()).toBeVisible()
     await page.goto('/library/favorites')
-    await expect(page.locator(`a[href="/movie/${id}"]`).first()).toBeVisible()
+    await expect(page.locator(`a[href$="${id}"]`).first()).toBeVisible()
 
     await page.goto(`/movie/${id}`)
     await Promise.all([saved(), page.getByRole('button', { name: 'İzleme Listemde' }).click()])
@@ -41,7 +41,7 @@ test.describe('library and lists', () => {
     await page.getByRole('link', { name: /Hafta sonu/ }).first().click()
     await expect(page).toHaveURL(/\/lists\/[0-9a-f-]{36}/)
     await expect(page.getByRole('heading', { level: 1, name: /Hafta sonu/ })).toBeVisible()
-    await expect(page.locator(`a[href="/movie/${id}"]`).first()).toBeVisible()
+    await expect(page.locator(`a[href$="${id}"]`).first()).toBeVisible()
   })
 
   test("another member's list is not reachable by its id (404 page, not its contents)", async ({ page, request }) => {

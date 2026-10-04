@@ -1,3 +1,5 @@
+import { mediaPath } from '@/shared/lib/mediaPath'
+
 /** Single source of truth for application paths. */
 export const routes = {
   home: '/',
@@ -21,14 +23,17 @@ export const routes = {
   privacy: '/privacy',
   terms: '/terms',
   onboarding: '/onboarding',
-  movie: (id: string) => `/movie/${encodeURIComponent(id)}`,
+  /** A film or series: /film/{slug}-{id} or /dizi/{slug}-{id}, the same address the server treats as canonical. */
+  media: mediaPath,
   list: (id: string) => `/lists/${encodeURIComponent(id)}`,
   user: (id: string) => `/users/${encodeURIComponent(id)}`,
   /** Route pattern (not encoded). */
   userPattern: '/users/:userId',
   /** Route pattern (not encoded). */
   listPattern: '/lists/:listId',
-  /** Route pattern (not encoded). */
+  /** Route patterns (not encoded). The old /movie/{id} still opens (the server redirects it; inside the app it is replaced). */
+  filmPattern: '/film/:slugAndId',
+  seriesPattern: '/dizi/:slugAndId',
   moviePattern: '/movie/:mediaId',
   /** Discover filtered to one person's titles (cast and crew cards link here; there is no person page). */
   personTitles: (personId: string) => `/discover?person=${encodeURIComponent(personId)}`,
