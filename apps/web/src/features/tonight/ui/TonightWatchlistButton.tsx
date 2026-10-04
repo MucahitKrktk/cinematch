@@ -41,8 +41,8 @@ export function TonightWatchlistButton({ pick, className }: { pick: TonightPick;
       className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:px-4', added && 'border-cream/50 bg-cream/12', interactions.failed && 'border-dislike', className)}
     >
       {added ? <Check aria-hidden /> : <Plus aria-hidden />}
-      <span className="sm:hidden">{added ? 'Listemde' : 'Listeme Ekle'}</span>
-      <span className="max-sm:hidden">{added ? 'Listemde' : 'İzleme Listeme Ekle'}</span>
+      <span className="sm:hidden">{added ? 'İzleme Listemde' : 'İzleme Listesi'}</span>
+      <span className="max-sm:hidden">{added ? 'İzleme Listemde' : 'İzleme Listesine Ekle'}</span>
     </button>
   )
 }

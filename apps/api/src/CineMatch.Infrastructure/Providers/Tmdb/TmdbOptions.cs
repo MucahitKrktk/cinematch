@@ -44,6 +44,9 @@ public sealed class TmdbOptions
     /// <summary>Pages (20 titles each) imported per trending list (day/week × all/movie/tv); 0 disables trends.</summary>
     public int TrendPages { get; set; } = 3;
 
+    /// <summary>Discover slices (years, languages) that widen the catalog beyond the classic lists.</summary>
+    public TmdbDiscoverOptions Discover { get; set; } = new();
+
     /// <summary>Discovery pools and page limits. Null = <see cref="DefaultPools"/>.</summary>
     public List<TmdbPoolOptions>? Pools { get; set; }
 

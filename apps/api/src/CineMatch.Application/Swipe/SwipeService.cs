@@ -47,9 +47,10 @@ public sealed class SwipeService(
         var excluded = await ExcludedMediaAsync(userId, cancellationToken);
         excluded.UnionWith(request.Exclude);
 
-        var pool = await db.Media
-            .AsNoTracking()
-            .Where(m => m.PosterPath != null && !m.IsAdult)
+        var candidates = db.Media.AsNoTracking().Where(m => m.PosterPath != null && !m.IsAdult);
+        // Narrowed before the pool is cut to its most popular titles, so "series only" is a full pool of series, not the series among the top movies.
+        if (request.Type is { } type) candidates = candidates.Where(m => m.Type == type);
+        var pool = await candidates
             .OrderByDescending(m => m.Popularity)
             .Take(CandidatePoolSize)
             .SelectSummaryRows()
@@ -80,10 +81,10 @@ public sealed class SwipeService(
                     : p.Score.Reason))
             .ToList();
 
-        // The client's own exclusions cannot be reproduced by a shadow engine: only requests without them are comparable.
+        // The client's own exclusions and a type filter cannot be reproduced by a shadow engine: only unfiltered requests are comparable.
         observer.Served(new ServedRecommendations(userId, RecommendationSurface.Swipe,
             items.Select((c, i) => new ServedItem(c.Media.Id, i + 1, c.MatchPercent)).ToList(),
-            Stopwatch.GetElapsedTime(started).TotalMilliseconds, timeProvider.GetUtcNow().UtcDateTime, ShadowEligible: request.Exclude.Count == 0));
+            Stopwatch.GetElapsedTime(started).TotalMilliseconds, timeProvider.GetUtcNow().UtcDateTime, ShadowEligible: request.Exclude.Count == 0 && request.Type is null));
 
         return new SwipeBatchDto(
             items,

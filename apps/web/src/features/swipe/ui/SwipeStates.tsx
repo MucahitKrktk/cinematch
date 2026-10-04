@@ -5,8 +5,6 @@ import { routes } from '@/shared/config/routes'
 import { Button } from '@/shared/ui/Button'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
 import { Skeleton } from '@/shared/ui/Skeleton'
-import { SESSION_SIZE } from '../model/deck'
-import { ProgressRing } from './SessionProgress'
 
 export function StackSkeleton() {
   return (
@@ -52,28 +50,6 @@ export function StackEmpty() {
       <Link to={routes.home} className={buttonVariants({ variant: 'primary', size: 'sm', className: 'mt-6' })}>
         Ana sayfaya dön
       </Link>
-    </StackPanel>
-  )
-}
-
-export function SessionComplete({ onContinue }: { onContinue: () => void }) {
-  return (
-    <StackPanel>
-      <ProgressRing value={SESSION_SIZE} size={72} />
-      <p role="status" className="mt-7 font-display text-[2rem] leading-[1.05] font-semibold text-balance text-fg">
-        Zevkini <em className="font-medium text-emphasis">biraz daha iyi tanıyoruz.</em>
-      </p>
-      <p className="mt-3 max-w-[17rem] text-[14px] text-fg-muted">
-        Bu turda {SESSION_SIZE} film değerlendirdin. Önerilerin buna göre güncellendi.
-      </p>
-      <div className="mt-7 flex flex-col items-center gap-2.5">
-        <Button variant="primary" onClick={onContinue}>
-          Keşfetmeye devam et
-        </Button>
-        <Link to={routes.home} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-          Ana sayfaya dön
-        </Link>
-      </div>
     </StackPanel>
   )
 }

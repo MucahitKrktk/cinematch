@@ -131,6 +131,11 @@ public static class DependencyInjection
                 o => o.EffectivePools.All(p => TmdbOptions.PoolEndpoints.ContainsKey(p.Name) && p.Pages > 0),
                 $"Tmdb:Pools contains an unknown pool name or a non-positive page count. Known: {string.Join(", ", TmdbOptions.PoolEndpoints.Keys)}.")
             .Validate(o => o.RequestsPerSecond > 0 && o.MaxRetries >= 0, "Tmdb rate/retry settings are invalid.")
+            .Validate(
+                o => o.Discover.MovieMinVotes >= 0 && o.Discover.TvMinVotes >= 0 && o.Discover.MovieMinRuntimeMinutes >= 0
+                    && o.Discover.MovieFirstYear is >= 1870 and <= 2200 && o.Discover.TvFirstYear is >= 1870 and <= 2200 && o.Discover.MaxPagesPerSlice > 0
+                    && o.Discover.Languages.All(l => l.Code.Length == 2 && l.Code.All(char.IsAsciiLetter) && l.MovieMinVotes >= 0 && l.TvMinVotes >= 0 && l.MaxPages > 0),
+                "Tmdb:Discover settings are invalid (years 1870-2200, non-negative vote/runtime bars, positive page caps, two-letter language codes).")
             .ValidateOnStart();
 
         services.AddSingleton<TmdbRateLimiter>();

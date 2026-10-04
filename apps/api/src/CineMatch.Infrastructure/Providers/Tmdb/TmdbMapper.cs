@@ -42,7 +42,11 @@ internal static class TmdbMapper
     }
 
     /// <summary>Discovery listing item → partial metadata, or null with a skip reason.</summary>
-    public static ProviderMedia? FromListItem(TmdbListItem item, MediaType? poolType, TmdbOptions options, out string? skipReason)
+    /// <param name="strict">
+    /// Discover slices only: the catalog is being widened, so the bar is higher than for the classic lists — a poster (cards and
+    /// Swipe are poster-first) and a release date are required, not just any artwork.
+    /// </param>
+    public static ProviderMedia? FromListItem(TmdbListItem item, MediaType? poolType, TmdbOptions options, out string? skipReason, bool strict = false)
     {
         var type = poolType ?? item.MediaType switch
         {
@@ -56,6 +60,8 @@ internal static class TmdbMapper
             null => "not-a-title",
             _ when item.Adult => "adult",
             _ when item.PosterPath is null && item.BackdropPath is null => "no-artwork",
+            _ when strict && string.IsNullOrWhiteSpace(item.PosterPath) => "no-poster",
+            _ when strict && ParseDate(item.ReleaseDate ?? item.FirstAirDate) is null => "no-release-date",
             MediaType.TvShow when item.GenreIds?.Intersect(options.ExcludedTvGenreIds).Any() == true => "excluded-genre",
             _ => null,
         };

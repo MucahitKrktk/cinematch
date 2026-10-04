@@ -3,14 +3,14 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { useViewerKey } from '@/features/auth/model/useSession'
 import { homeQueryKeys } from '@/features/home/api/homeFeed'
 import { applyInteraction } from '@/features/interactions/api/interactionsApi'
-import { fetchSwipeBatch, swipeQueryKeys, type SwipeCardData } from '../api/swipeApi'
+import { swipeFeedOptions } from '../api/swipeFeed'
+import { fetchSwipeBatch, type SwipeCardData } from '../api/swipeApi'
 import {
   BATCH_SIZE,
   buildDeck,
   deckReducer,
   excludeIds,
   initialDeckState,
-  isSessionComplete,
   loadStoredSession,
   mergeRecent,
   PREFETCH_AT,
@@ -19,6 +19,7 @@ import {
   type SwipeDecision,
 } from '../model/deck'
 import { createDecisionPipeline } from '../model/pipeline'
+import { cardsForType, DEFAULT_SWIPE_TYPE, type SwipeType } from '../model/type'
 
 /**
  * Owns a swipe session: candidate batches, optimistic decisions, persistence and prefetching.
@@ -29,29 +30,27 @@ export function useSwipeSession() {
   const queryClient = useQueryClient()
   const [state, dispatch] = useReducer(deckReducer, undefined, () => initialDeckState(loadStoredSession()))
   const [epoch, setEpoch] = useState(0)
+  const [type, setType] = useState<SwipeType>(DEFAULT_SWIPE_TYPE)
   const watchlistInFlight = useRef(new Set<string>())
-  /** Ids the next batch must skip: every card held or decided locally (kept current by an effect). */
+  /** Ids the next batch must skip: cards held but undecided and decisions still being saved (kept current by an effect). */
   const excludeRef = useRef<string[]>([])
 
   useEffect(() => saveStoredSession({ sessionId: state.sessionId, evaluated: state.evaluated }), [state.sessionId, state.evaluated])
 
   const query = useInfiniteQuery({
-    queryKey: swipeQueryKeys.candidates(viewer, state.sessionId, epoch),
-    initialPageParam: 0,
-    queryFn: ({ signal }) => fetchSwipeBatch(BATCH_SIZE, excludeRef.current, signal),
-    getNextPageParam: (last, pages) => (last.hasMore ? pages.length : undefined),
-    staleTime: Infinity,
-    gcTime: 0, // leaving the page drops the batch; returning fetches what is still unseen
-    retry: 1,
+    ...swipeFeedOptions(viewer, state.sessionId, epoch, type),
+    // `exclude` is read when the request is made, so every batch carries the latest list of what is held or decided.
+    queryFn: ({ signal }) => fetchSwipeBatch(BATCH_SIZE, excludeRef.current, type, signal),
   })
 
-  const cards = useMemo(() => query.data?.pages.flatMap((p) => p.items) ?? [], [query.data])
+  // Everything the server sent for this type's feed (used for exclusion and paging) vs. what may be shown: never the wrong type.
+  const fetched = useMemo(() => query.data?.pages.flatMap((p) => p.items) ?? [], [query.data])
+  const cards = useMemo(() => cardsForType(fetched, type), [fetched, type])
   const deck = useMemo(() => buildDeck(cards, state), [cards, state])
-  const complete = isSessionComplete(state)
 
   useEffect(() => {
-    excludeRef.current = excludeIds(cards, state)
-  }, [cards, state])
+    excludeRef.current = excludeIds(fetched, state)
+  }, [fetched, state])
   const lastPage = query.data?.pages.at(-1)
   const firstPage = query.data?.pages[0]
 
@@ -66,10 +65,10 @@ export function useSwipeSession() {
   // Prefetch before the stack runs dry so there is no visible loading between cards.
   const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = query
   useEffect(() => {
-    if (!complete && deck.length <= PREFETCH_AT && hasNextPage && !isFetchingNextPage && !isFetchNextPageError) {
+    if (deck.length <= PREFETCH_AT && hasNextPage && !isFetchingNextPage && !isFetchNextPageError) {
       void fetchNextPage()
     }
-  }, [complete, deck.length, hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage])
+  }, [deck.length, hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage])
 
   const invalidateHome = useCallback(
     () => void queryClient.invalidateQueries({ queryKey: homeQueryKeys.all }),
@@ -84,9 +83,8 @@ export function useSwipeSession() {
       onPersisted: () => void queryClient.invalidateQueries({ queryKey: homeQueryKeys.all }),
     }),
   )
-  useEffect(() => pipeline.setComplete(complete), [pipeline, complete])
 
-  /** Returns false when the decision is rejected (another card is still animating out, or the batch is done). */
+  /** Returns false when the decision is rejected (another card is still animating out). */
   const decide = useCallback((card: SwipeCardData, decision: SwipeDecision) => pipeline.decide(card, decision), [pipeline])
   const exited = useCallback((id: string) => pipeline.exited(id), [pipeline])
 
@@ -106,12 +104,21 @@ export function useSwipeSession() {
     [state.watchlist, invalidateHome],
   )
 
-  const startNewSession = useCallback(() => {
-    pipeline.reset()
-    dispatch({ type: 'newSession', sessionId: crypto.randomUUID() })
-  }, [pipeline])
-
   const refreshCandidates = useCallback(() => setEpoch((e) => e + 1), [])
+
+  /**
+   * Another type is another feed: the query key changes, so the deck is emptied and a fresh batch of that type is fetched (same
+   * batching, preload and exclusion). Nothing judged is touched. A card that is mid-exit when the deck disappears would never
+   * report "exited", so its lock is released here, or the next decision would be refused for good.
+   */
+  const changeType = useCallback(
+    (next: SwipeType) => {
+      if (next === type) return
+      if (state.exiting) pipeline.exited(state.exiting.card.media.id)
+      setType(next)
+    },
+    [type, state.exiting, pipeline],
+  )
   const dismissNotice = useCallback(() => dispatch({ type: 'dismissNotice' }), [])
 
   return {
@@ -122,16 +129,16 @@ export function useSwipeSession() {
     notice: state.notice,
     recent,
     confidence: lastPage?.profile.confidence ?? 'None',
-    complete,
-    status: query.isPending ? 'loading' : query.isError && cards.length === 0 ? 'error' : 'ready',
-    exhausted: !query.isPending && deck.length === 0 && !hasNextPage && !isFetchingNextPage && !complete,
+    status: query.isPending ? 'loading' : query.isError && fetched.length === 0 ? 'error' : 'ready',
+    exhausted: !query.isPending && deck.length === 0 && !hasNextPage && !isFetchingNextPage,
     fetchFailed: isFetchNextPageError && deck.length === 0,
-    retry: () => void (cards.length === 0 ? query.refetch() : fetchNextPage()),
+    retry: () => void (fetched.length === 0 ? query.refetch() : fetchNextPage()),
     decide,
     exited,
     toggleWatchlist,
-    startNewSession,
     refreshCandidates,
+    type,
+    changeType,
     dismissNotice,
   } as const
 }

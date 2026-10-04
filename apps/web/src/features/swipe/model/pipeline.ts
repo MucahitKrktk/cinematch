@@ -5,7 +5,6 @@ import type { DeckAction, SwipeDecision } from './deck'
 export const decisionAction: Record<SwipeDecision, InteractionAction> = {
   like: 'Like',
   dislike: 'Dislike',
-  skip: 'Skip',
   watchlist: 'WatchlistAdd',
 }
 
@@ -22,15 +21,10 @@ interface PipelineDeps {
  */
 export function createDecisionPipeline({ dispatch, persist, onPersisted }: PipelineDeps) {
   let lock: string | null = null
-  let complete = false
   return {
-    /** The session reached its size: further commits are rejected until a new session starts. */
-    setComplete(value: boolean) {
-      complete = value
-    },
-    /** Returns false when rejected (another card is still animating out, or the session is complete). */
+    /** Returns false when rejected (another card is still animating out). There is no session limit. */
     decide(card: SwipeCardData, decision: SwipeDecision): boolean {
-      if (lock || complete) return false
+      if (lock) return false
       const id = card.media.id
       lock = id
       dispatch({ type: 'decide', card, decision })

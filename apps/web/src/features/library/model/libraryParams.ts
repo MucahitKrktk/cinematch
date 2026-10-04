@@ -83,7 +83,7 @@ export function belongsToView(view: LibraryView, state: { inWatchlist: boolean; 
 const rtf = new Intl.RelativeTimeFormat('tr', { numeric: 'auto' })
 const dateFormat = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 
-/** "bugün", "3 gün önce", or a date after a month — used as "… listene eklendi". */
+/** "bugün", "3 gün önce", or a date after a month — used as "… izleme listene eklendi". */
 export function addedLabel(iso: string | null, now = new Date()): string | null {
   if (!iso) return null
   const date = new Date(iso)
@@ -93,7 +93,7 @@ export function addedLabel(iso: string | null, now = new Date()): string | null 
 }
 
 export const viewCopy: Record<LibraryView, { title: string; emphasis: string; added: string }> = {
-  watchlist: { title: 'İzleme ', emphasis: 'listem', added: 'listene eklendi' },
+  watchlist: { title: 'İzleme ', emphasis: 'listem', added: 'izleme listene eklendi' },
   watched: { title: 'İzle', emphasis: 'diklerim', added: 'izledin' },
   favorites: { title: 'Favori', emphasis: 'lerim', added: 'favorilerine eklendi' },
   liked: { title: 'Beğen', emphasis: 'diklerim', added: 'beğendin' },

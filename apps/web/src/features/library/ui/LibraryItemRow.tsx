@@ -57,7 +57,7 @@ export function LibraryItemRow({ item, view, queryKey }: LibraryItemRowProps) {
   const added = addedLabel(item.addedAtUtc)
   const controls: { control: DetailControl; on: boolean; label: [string, string]; Icon: LucideIcon; OnIcon?: LucideIcon; tone: string }[] = [
     { control: 'watched', on: state.isWatched, label: ['İzledim', 'İzlemedim olarak işaretle'], Icon: Eye, OnIcon: EyeOff, tone: 'border-like/50 bg-like/15 text-[#86e3b4]' },
-    { control: 'watchlist', on: state.inWatchlist, label: ['İzleme listeme ekle', 'İzleme listemden çıkar'], Icon: Bookmark, OnIcon: BookmarkCheck, tone: 'border-cream/55 bg-cream/12 text-cream' },
+    { control: 'watchlist', on: state.inWatchlist, label: ['İzleme listesine ekle', 'İzleme listesinden çıkar'], Icon: Bookmark, OnIcon: BookmarkCheck, tone: 'border-cream/55 bg-cream/12 text-cream' },
     { control: 'favorite', on: state.isFavorite, label: ['Favorilere ekle', 'Favorilerden çıkar'], Icon: Heart, tone: 'border-cream/55 bg-cream/12 text-cream [&_svg]:fill-current' },
     { control: 'like', on: state.reaction === 'Like', label: ['Beğendim', 'Beğeniyi kaldır'], Icon: ThumbsUp, tone: 'border-like/50 bg-like/15 text-[#86e3b4] [&_svg]:fill-current' },
     { control: 'dislike', on: state.reaction === 'Dislike', label: ['Beğenmedim', 'Beğenmemeyi kaldır'], Icon: ThumbsDown, tone: 'border-dislike/50 bg-dislike/15 text-[#f4a3a6]' },

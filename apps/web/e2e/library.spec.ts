@@ -8,8 +8,8 @@ test.describe('library and lists', () => {
     await page.goto(`/movie/${id}`)
 
     const saved = () => page.waitForResponse((r) => r.url().endsWith('/api/v1/interactions') && r.ok())
-    await Promise.all([saved(), page.getByRole('button', { name: 'İzleme Listeme Ekle' }).click()])
-    await expect(page.getByRole('button', { name: 'Listemde' })).toHaveAttribute('aria-pressed', 'true')
+    await Promise.all([saved(), page.getByRole('button', { name: 'İzleme Listesine Ekle' }).click()])
+    await expect(page.getByRole('button', { name: 'İzleme Listemde' })).toHaveAttribute('aria-pressed', 'true')
     await Promise.all([saved(), page.getByRole('button', { name: 'Favorilere ekle' }).click()])
     await expect(page.getByRole('button', { name: 'Favorilerden çıkar' })).toHaveAttribute('aria-pressed', 'true')
 
@@ -19,8 +19,8 @@ test.describe('library and lists', () => {
     await expect(page.locator(`a[href="/movie/${id}"]`).first()).toBeVisible()
 
     await page.goto(`/movie/${id}`)
-    await Promise.all([saved(), page.getByRole('button', { name: 'Listemde' }).click()])
-    await expect(page.getByRole('button', { name: 'İzleme Listeme Ekle' })).toBeVisible()
+    await Promise.all([saved(), page.getByRole('button', { name: 'İzleme Listemde' }).click()])
+    await expect(page.getByRole('button', { name: 'İzleme Listesine Ekle' })).toBeVisible()
   })
 
   test('a custom list: create from a title page, find it under Listelerim, open it, remove the title', async ({ page, request }) => {

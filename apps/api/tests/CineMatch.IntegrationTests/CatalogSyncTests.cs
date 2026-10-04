@@ -102,6 +102,44 @@ public sealed class CatalogSyncTests(CatalogApiFactory factory) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Widening_the_pools_later_grows_the_catalog_in_place_without_duplicates_or_lost_state()
+    {
+        ScriptStandardCatalog();
+        await factory.Sync.RunDiscoveryAsync(CancellationToken.None);
+        var before = await factory.WithDbAsync(db => db.Media.ToDictionaryAsync(m => m.Title, m => m.Id));
+        var client = factory.CreateApiClient();
+        var (session, _) = await client.RegisterSessionAsync();
+        var liked = before["Film 3"];
+        await client.SendAuthorizedAsync(HttpMethod.Post, "/api/v1/interactions", session.AccessToken, new { mediaId = liked, action = "Like", source = "Swipe" });
+        // An enriched title: its details must survive a discovery pass that only has list data.
+        _provider.SetDetails("movie:5", () => Item(5, complete: true, tagline: "Full details", runtime: 111));
+        await factory.Sync.RunEnrichmentAsync(CancellationToken.None);
+
+        // The next run has the same classic pools plus Discover slices: one overlaps existing titles (and repeats one inside itself),
+        // another is entirely new, and a third page contains an unusable item the provider already filtered out (nothing to write).
+        _provider.Reset();
+        ScriptStandardCatalog();
+        _provider.Pools.AddRange([new("discover-movie;year=2001", 3), new("discover-tv;lang=tr", 2)]);
+        _provider.SetPage("discover-movie;year=2001", 1, 2, [.. Enumerable.Range(10, 20).Select(n => Item(n))]); // 10..29: all already known
+        _provider.SetPage("discover-movie;year=2001", 2, 2, [.. Enumerable.Range(2000, 30).Select(n => Item(n)), Item(2000)]); // 30 new, one repeated
+        _provider.SetPage("discover-tv;lang=tr", 1, 1, [.. Enumerable.Range(3000, 15).Select(n => Item(n, MediaType.TvShow)), Item(5, MediaType.Movie)]);
+        var result = await factory.Sync.RunDiscoveryAsync(CancellationToken.None);
+
+        Assert.Equal(CatalogSyncStatus.Succeeded, result!.Status);
+        Assert.Equal(30 + 15, result.Inserted); // only what is new
+        Assert.Equal(80 + 45, await factory.WithDbAsync(db => db.Media.CountAsync()));
+        Assert.Equal(125, await factory.WithDbAsync(db => db.Media.SelectMany(m => m.ExternalIds).Select(e => e.ExternalId).Distinct().CountAsync())); // one external id per title
+        var after = await factory.WithDbAsync(db => db.Media.Where(m => before.Values.Contains(m.Id)).ToDictionaryAsync(m => m.Title, m => m.Id));
+        Assert.Equal(before.OrderBy(kv => kv.Key), after.OrderBy(kv => kv.Key)); // every existing title kept its identity
+        var interaction = await factory.WithDbAsync(db => db.UserMediaInteractions.SingleAsync(i => i.UserId == session.User.Id));
+        Assert.Equal((liked, Reaction.Like), (interaction.MediaId, interaction.Reaction));
+        var enriched = await factory.WithDbAsync(db => db.Media.SingleAsync(m => m.Title == "Film 5"));
+        Assert.Equal("Full details", enriched.Tagline); // list data never erases what enrichment stored
+        Assert.Equal(111, enriched.RuntimeMinutes);
+        Assert.Empty(_provider.DetailCalls); // discovery fetched no details: enrichment stays staged and on demand
+    }
+
+    [Fact]
     public async Task Partial_provider_failure_keeps_the_rest_of_the_run()
     {
         ScriptStandardCatalog();

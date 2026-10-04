@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { isEditableTarget, keyToCommand, type SwipeCommand } from '../model/keyboard'
 
-/** Global shortcuts while Swipe is mounted: ← → ↑ and +. */
+/** Global shortcuts while Swipe is mounted: ← → and ↑. */
 export function useSwipeKeyboard(onCommand: (command: SwipeCommand) => void, enabled: boolean) {
   useEffect(() => {
     if (!enabled) return

@@ -1,4 +1,5 @@
 using System.Net;
+using CineMatch.Domain.Catalog;
 using CineMatch.Domain.Interactions;
 using CineMatch.IntegrationTests.Infrastructure;
 using Microsoft.EntityFrameworkCore;
@@ -43,6 +44,108 @@ public sealed class SwipeTests(ApiFactory factory)
 
     private Task<HttpResponseMessage> InteractAsync(string token, Guid mediaId, string action, string source = "Swipe") =>
         _client.SendAuthorizedAsync(HttpMethod.Post, "/api/v1/interactions", token, new { mediaId, action, source });
+
+    private Task<Dictionary<Guid, CineMatch.Domain.Catalog.MediaType>> TypesAsync(IEnumerable<Guid> ids) =>
+        factory.WithDbAsync(db => db.Media.Where(m => ids.Contains(m.Id)).ToDictionaryAsync(m => m.Id, m => m.Type));
+
+    [Fact]
+    public async Task The_type_filter_gives_only_films_only_series_or_the_usual_mix()
+    {
+        var (token, _, _) = await OnboardedUserAsync();
+
+        var mixed = await BatchAsync(token, "?limit=30");
+        var films = await BatchAsync(token, "?limit=30&type=Movie");
+        var series = await BatchAsync(token, "?limit=30&type=TvShow");
+
+        var mixedTypes = (await TypesAsync(mixed.Items.Select(c => c.Media.Id))).Values.Distinct().ToList();
+        Assert.Contains(CineMatch.Domain.Catalog.MediaType.Movie, mixedTypes); // no filter: films and series together, as before
+        Assert.Contains(CineMatch.Domain.Catalog.MediaType.TvShow, mixedTypes);
+        Assert.NotEmpty(films.Items);
+        Assert.All(await TypesAsync(films.Items.Select(c => c.Media.Id)), kv => Assert.Equal(CineMatch.Domain.Catalog.MediaType.Movie, kv.Value));
+        Assert.NotEmpty(series.Items);
+        Assert.All(await TypesAsync(series.Items.Select(c => c.Media.Id)), kv => Assert.Equal(CineMatch.Domain.Catalog.MediaType.TvShow, kv.Value));
+        Assert.Equal(mixed.Items.Count, (await BatchAsync(token, "?limit=30&type=Movie")).Items.Count + series.Items.Count); // together they are the whole feed
+        Assert.False(series.HasMore); // fewer series than the batch size: nothing more to page
+        Assert.True(SwipeBatchComparer.Instance.Equals(await BatchAsync(token, "?limit=30"), mixed)); // omitted type = unchanged behaviour
+    }
+
+    [Fact]
+    public async Task The_type_filter_applies_before_the_popularity_cut_so_a_quiet_series_is_not_crowded_out_by_popular_films()
+    {
+        var (token, _, _) = await OnboardedUserAsync();
+        var now = DateTime.UtcNow;
+        MediaMetadata Meta(CineMatch.Domain.Catalog.MediaType type, string title, double popularity) =>
+            new(type, title, title, null, "x", null, new DateOnly(2020, 1, 1), null, 100, "en", ["US"], "/p.jpg", "/b.jpg", popularity, false, null);
+        var films = Enumerable.Range(0, 520).Select(i => CineMatch.Domain.Catalog.Media.Create(Meta(CineMatch.Domain.Catalog.MediaType.Movie, $"Crowd film {i}", 1_000_000 + i), true, now)).ToList();
+        var quiet = CineMatch.Domain.Catalog.Media.Create(Meta(CineMatch.Domain.Catalog.MediaType.TvShow, "Quiet series", 0.001), true, now);
+        await factory.WithDbAsync(async db => { db.Media.AddRange(films); db.Media.Add(quiet); await db.SaveChangesAsync(); return 0; });
+        try
+        {
+            // 520 films are more popular than the 500-title pool; a series filtered after that cut would never be offered.
+            var series = await BatchAsync(token, "?limit=30&type=TvShow");
+            Assert.Contains(series.Items, c => c.Media.Id == quiet.Id);
+            Assert.All(await TypesAsync(series.Items.Select(c => c.Media.Id)), kv => Assert.Equal(CineMatch.Domain.Catalog.MediaType.TvShow, kv.Value));
+
+            var movies = await BatchAsync(token, "?limit=30&type=Movie");
+            Assert.DoesNotContain(movies.Items, c => c.Media.Id == quiet.Id);
+            Assert.All(await TypesAsync(movies.Items.Select(c => c.Media.Id)), kv => Assert.Equal(CineMatch.Domain.Catalog.MediaType.Movie, kv.Value));
+        }
+        finally
+        {
+            var ids = films.Select(f => f.Id).Append(quiet.Id).ToList();
+            await factory.WithDbAsync(async db => await db.Media.Where(m => ids.Contains(m.Id)).ExecuteDeleteAsync());
+        }
+    }
+
+    [Fact]
+    public async Task A_filtered_feed_keeps_exclusion_paging_and_every_earlier_interaction()
+    {
+        var (token, userId, onboarded) = await OnboardedUserAsync();
+        var firstFilms = await BatchAsync(token, "?limit=10&type=Movie");
+        var liked = firstFilms.Items[0].Media.Id;
+        var skipped = firstFilms.Items[1].Media.Id;
+        await InteractAsync(token, liked, "Like");
+        await InteractAsync(token, skipped, "WatchlistAdd");
+        var seriesFirst = (await BatchAsync(token, "?limit=2&type=TvShow")).Items[0].Media.Id;
+        await InteractAsync(token, seriesFirst, "Dislike");
+
+        // Switching to another type and back never resets what was judged: judged titles stay out of both feeds.
+        var films = await BatchAsync(token, "?limit=30&type=Movie");
+        var series = await BatchAsync(token, "?limit=30&type=TvShow");
+        Assert.DoesNotContain(films.Items, c => c.Media.Id == liked || c.Media.Id == skipped || onboarded.Contains(c.Media.Id));
+        Assert.DoesNotContain(series.Items, c => c.Media.Id == seriesFirst);
+
+        // Client-side exclusion (the cards already on screen) works inside a filtered feed too, with no overlap between pages.
+        var page1 = await BatchAsync(token, "?limit=5&type=Movie");
+        var exclude = string.Concat(page1.Items.Select(c => $"&exclude={c.Media.Id}"));
+        var page2 = await BatchAsync(token, $"?limit=5&type=Movie{exclude}");
+        Assert.Equal(5, page2.Items.Count);
+        Assert.Empty(page1.Items.Select(c => c.Media.Id).Intersect(page2.Items.Select(c => c.Media.Id)));
+
+        // The earlier states are exactly as they were.
+        var states = await factory.WithDbAsync(db => db.UserMediaInteractions.Where(i => i.UserId == userId).ToDictionaryAsync(i => i.MediaId));
+        Assert.Equal(CineMatch.Domain.Interactions.Reaction.Like, states[liked].Reaction);
+        Assert.True(states[skipped].InWatchlist);
+        Assert.Equal(CineMatch.Domain.Interactions.Reaction.Dislike, states[seriesFirst].Reaction);
+    }
+
+    [Theory]
+    [InlineData("?type=Anime")]
+    [InlineData("?type=7")]
+    [InlineData("?type=Person")]
+    public async Task An_unknown_type_is_a_400(string query)
+    {
+        var (session, _) = await _client.RegisterSessionAsync();
+        Assert.Equal(HttpStatusCode.BadRequest, (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/swipe" + query, session.AccessToken)).StatusCode);
+    }
+
+    private sealed class SwipeBatchComparer : IEqualityComparer<SwipeBatchBody>
+    {
+        public static readonly SwipeBatchComparer Instance = new();
+        public bool Equals(SwipeBatchBody? x, SwipeBatchBody? y) =>
+            x is not null && y is not null && x.Items.Select(c => (c.Media.Id, c.MatchPercent)).SequenceEqual(y.Items.Select(c => (c.Media.Id, c.MatchPercent)));
+        public int GetHashCode(SwipeBatchBody obj) => obj.Items.Count;
+    }
 
     [Fact]
     public async Task Swipe_endpoints_require_authentication()

@@ -10,13 +10,14 @@ namespace CineMatch.Api.Controllers;
 [Authorize]
 public sealed class SwipeController(ISwipeService swipeService) : ControllerBase
 {
-    /// <summary>Next batch of swipe candidates. <paramref name="exclude"/> lists ids the client already holds.</summary>
+    /// <summary>Next batch of swipe candidates. <paramref name="exclude"/> lists ids the client already holds; <paramref name="type"/> limits it to films or series.</summary>
     [HttpGet]
     [ProducesResponseType<SwipeBatchDto>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     public Task<SwipeBatchDto> Get(
         [FromQuery] int limit = SwipeBatchRequest.DefaultLimit,
         [FromQuery] Guid[]? exclude = null,
+        [FromQuery] CineMatch.Domain.Catalog.MediaType? type = null,
         CancellationToken cancellationToken = default) =>
-        swipeService.GetBatchAsync(User.GetRequiredUserId(), new SwipeBatchRequest(limit, exclude ?? []), cancellationToken);
+        swipeService.GetBatchAsync(User.GetRequiredUserId(), new SwipeBatchRequest(limit, exclude ?? [], type), cancellationToken);
 }

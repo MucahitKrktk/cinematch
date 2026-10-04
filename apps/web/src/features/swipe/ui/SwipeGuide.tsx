@@ -1,14 +1,13 @@
-import { ChevronRight, Heart, Minus, Plus, RefreshCw, WandSparkles, X, type LucideIcon } from 'lucide-react'
+import { ChevronRight, Heart, Plus, RefreshCw, WandSparkles, X, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { useHomeFeed } from '@/features/home/api/useHomeFeed'
 import { routes } from '@/shared/config/routes'
 import { cn } from '@/shared/lib/cn'
 
 const legend: { Icon: LucideIcon; hint: string; label: string; tone: string }[] = [
-  { Icon: Heart, hint: '→ Sağa kaydır', label: 'Beğen', tone: 'border-like/60 text-like [&_svg]:fill-current' },
-  { Icon: X, hint: '← Sola kaydır', label: 'Beğenme', tone: 'border-dislike/60 text-dislike' },
-  { Icon: Minus, hint: '↑ Yukarı kaydır', label: 'İzlemedim / Geç', tone: 'border-emphasis/60 text-emphasis' },
-  { Icon: Plus, hint: '+ Tuşu', label: 'Listeme ekle', tone: 'border-line-strong text-fg' },
+  { Icon: Heart, hint: '→ Sağa kaydır', label: 'İlgimi çekti', tone: 'border-like/60 text-like [&_svg]:fill-current' },
+  { Icon: X, hint: '← Sola kaydır', label: 'İlgimi çekmedi', tone: 'border-dislike/60 text-dislike' },
+  { Icon: Plus, hint: '↑ Tuşu', label: 'İzleme listesine ekle', tone: 'border-line-strong text-fg' },
 ]
 
 /** Right rail of the reference: editorial quote, gesture legend, refresh and today's pick. */

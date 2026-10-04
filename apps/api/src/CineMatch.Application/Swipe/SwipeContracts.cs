@@ -1,10 +1,12 @@
 using CineMatch.Application.Catalog;
 using CineMatch.Application.Recommendations;
+using CineMatch.Domain.Catalog;
 using CineMatch.Domain.Interactions;
 
 namespace CineMatch.Application.Swipe;
 
-public sealed record SwipeBatchRequest(int Limit, IReadOnlyList<Guid> Exclude)
+/// <param name="Type">Only films or only series; null (the default) is the usual mix. It narrows the candidate set before ranking: scoring is untouched.</param>
+public sealed record SwipeBatchRequest(int Limit, IReadOnlyList<Guid> Exclude, MediaType? Type = null)
 {
     public const int DefaultLimit = 10;
 }

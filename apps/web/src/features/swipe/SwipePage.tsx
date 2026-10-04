@@ -1,22 +1,23 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { useAmbientColor } from '@/shared/lib/useAmbientColor'
+import { SegmentedControl } from '@/shared/ui/SegmentedControl'
 import { useSwipeKeyboard } from './hooks/useSwipeKeyboard'
 import { useSwipeSession } from './hooks/useSwipeSession'
-import type { Decision } from './model/gesture'
 import type { SwipeDecision } from './model/deck'
+import { swipeTypeOptions } from './model/type'
 import type { SwipeCommand } from './model/keyboard'
 import { CardStack } from './ui/CardStack'
 import { DecisionNotice } from './ui/DecisionNotice'
 import { KeyboardHints } from './ui/KeyboardHints'
 import { RecentEvaluations } from './ui/RecentEvaluations'
-import { ProgressRing, SessionProgress } from './ui/SessionProgress'
+import { EvaluationCount, SessionProgress } from './ui/SessionProgress'
 import { SwipeActions } from './ui/SwipeActions'
 import type { SwipeCardHandle } from './ui/SwipeCard'
 import { SwipeBackdrop } from './ui/SwipeBackdrop'
 import { SwipeGuide } from './ui/SwipeGuide'
-import { SessionComplete, StackEmpty, StackError, StackSkeleton } from './ui/SwipeStates'
+import { StackEmpty, StackError, StackSkeleton } from './ui/SwipeStates'
 
-const decisions: Decision[] = ['like', 'dislike', 'skip']
+const decisions: SwipeDecision[] = ['like', 'dislike', 'watchlist']
 
 /* Layout variables: card width fits the viewport height; fan offsets tighten on touch screens. */
 const layoutVars =
@@ -32,10 +33,10 @@ export function SwipePage() {
   const ambient = useAmbientColor(current?.media.backdropSmallUrl)
 
   /** Drag feedback is written to CSS variables so pointer moves never re-render React. */
-  const setDragVars = useCallback((decision: Decision | null, strength: number) => {
+  const setDragVars = useCallback((decision: SwipeDecision | null, strength: number) => {
     const node = rootRef.current
     if (!node) return
-    node.style.setProperty('--promote', String(decision === 'skip' ? strength * 0.6 : strength))
+    node.style.setProperty('--promote', String(decision === 'watchlist' ? strength * 0.6 : strength))
     for (const d of decisions) node.style.setProperty(`--armed-${d}`, d === decision ? String(strength) : '0')
     node.dataset.dragging = strength > 0 ? 'true' : 'false'
   }, [])
@@ -47,8 +48,8 @@ export function SwipePage() {
   const commit = useCallback(
     (decision: SwipeDecision) => {
       if (!top) return
-      // "+" leaves the deck like a skip (upwards): the card is kept for later, not judged.
-      if (decide(top, decision)) topRef.current?.exit(decision === 'watchlist' ? 'skip' : decision)
+      // "+" leaves the deck upwards (it is a button/key, never a gesture); like/dislike leave sideways.
+      if (decide(top, decision)) topRef.current?.exit(decision)
       else topRef.current?.springBack()
     },
     [top, decide],
@@ -60,7 +61,7 @@ export function SwipePage() {
     [top, watchlist, toggleWatchlist, commit],
   )
 
-  const interactive = Boolean(top) && !session.complete
+  const interactive = Boolean(top)
   useSwipeKeyboard(onCommand, interactive)
 
   const backdropItems = useMemo(
@@ -68,9 +69,7 @@ export function SwipePage() {
     [session.exiting, session.deck],
   )
 
-  const stack = session.complete ? (
-    <SessionComplete onContinue={session.startNewSession} />
-  ) : session.status === 'loading' ? (
+  const stack = session.status === 'loading' ? (
     <StackSkeleton />
   ) : session.status === 'error' || session.fetchFailed ? (
     <StackError onRetry={session.retry} />
@@ -109,9 +108,10 @@ export function SwipePage() {
               <em className="font-medium whitespace-nowrap text-emphasis">doğru insanları bulur.</em>
             </h1>
             <p className="mt-5 max-w-[20rem] text-[16px] leading-snug text-fg-muted">
-              Beğen, geç, keşfet. Zevkini öğrendikçe sana daha iyi öneriler sunuyoruz.
+              İlgini çekenleri seç, çekmeyenleri ele, keşfet. Zevkini öğrendikçe sana daha iyi öneriler sunuyoruz.
             </p>
-            <div className="mt-8">
+            <SegmentedControl className="mt-6 w-fit" label="İçerik türü" value={session.type} options={swipeTypeOptions} onChange={session.changeType} />
+            <div className="mt-6">
               <SessionProgress evaluated={session.evaluated} confidence={session.confidence} />
             </div>
           </div>
@@ -123,24 +123,22 @@ export function SwipePage() {
           <div className="flex w-(--card-w) items-center justify-between lg:hidden">
             <div>
               <p className="text-eyebrow font-medium text-fg-muted uppercase">Film Swipe</p>
-              <p className="mt-1 text-[14px] text-fg">Beğen, geç, keşfet.</p>
+              <SegmentedControl className="mt-2 w-fit" label="İçerik türü" value={session.type} options={swipeTypeOptions} onChange={session.changeType} />
             </div>
-            <ProgressRing value={session.evaluated} size={44} />
+            <EvaluationCount value={session.evaluated} compact />
           </div>
 
           {stack}
 
           {session.notice && <div className="relative z-40 flex w-full justify-center"><DecisionNotice notice={session.notice} onDismiss={session.dismissNotice} /></div>}
-          {!session.complete && (
-            <div className="relative z-40">
-              <SwipeActions
+          <div className="relative z-40">
+            <SwipeActions
               disabled={!interactive}
               inWatchlist={Boolean(top && session.watchlist[top.media.id])}
               onCommand={onCommand}
-              />
-            </div>
-          )}
-          {!session.complete && <KeyboardHints />}
+            />
+          </div>
+          <KeyboardHints />
         </section>
 
         <SwipeGuide onRefresh={session.refreshCandidates} refreshing={session.status === 'loading'} />

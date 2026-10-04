@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { SwipeCardData } from '../api/swipeApi'
-import { buildDeck, deckReducer, excludeIds, initialDeckState, isSessionComplete, mergeRecent, SESSION_SIZE, type DeckState } from './deck'
+import { BATCH_SIZE, buildDeck, deckReducer, excludeIds, initialDeckState, loadStoredSession, mergeRecent, PREFETCH_AT } from './deck'
 import { dragIntent, dragRotation, resolveGesture } from './gesture'
 import { isEditableTarget, keyToCommand } from './keyboard'
 import { createDecisionPipeline } from './pipeline'
@@ -20,23 +20,28 @@ describe('resolveGesture', () => {
   it('commits beyond the distance threshold', () => {
     expect(resolveGesture({ dx: 130, dy: 10, vx: 0, vy: 0 })).toBe('like')
     expect(resolveGesture({ dx: -125, dy: -20, vx: 0, vy: 0 })).toBe('dislike')
-    expect(resolveGesture({ dx: 15, dy: -115, vx: 0, vy: 0 })).toBe('skip')
   })
 
-  it('springs back below the threshold (cancelled drag) and on downward drags', () => {
+  it('springs back below the threshold (cancelled drag)', () => {
     expect(resolveGesture({ dx: 90, dy: 0, vx: 0.2, vy: 0 })).toBeNull()
+  })
+
+  it('has no vertical gesture: dragging or flicking up or down never commits', () => {
+    expect(resolveGesture({ dx: 15, dy: -115, vx: 0, vy: 0 })).toBeNull()
+    expect(resolveGesture({ dx: 0, dy: -300, vx: 0, vy: -2 })).toBeNull()
+    expect(resolveGesture({ dx: 0, dy: -40, vx: 0, vy: -0.8 })).toBeNull()
     expect(resolveGesture({ dx: 0, dy: 200, vx: 0, vy: 1 })).toBeNull()
+    expect(resolveGesture({ dx: 50, dy: -300, vx: 1, vy: -2 })).toBeNull() // mostly vertical, even with a sideways flick
   })
 
   it('accepts fast flicks but not taps', () => {
     expect(resolveGesture({ dx: 40, dy: 0, vx: 0.9, vy: 0 })).toBe('like')
     expect(resolveGesture({ dx: 10, dy: 0, vx: 2, vy: 0 })).toBeNull()
-    expect(resolveGesture({ dx: 0, dy: -40, vx: 0, vy: -0.8 })).toBe('skip')
   })
 
   it('reports intent strength and caps rotation', () => {
     expect(dragIntent({ dx: 60, dy: 0 })).toEqual({ decision: 'like', strength: 0.5 })
-    expect(dragIntent({ dx: 0, dy: -220 })).toEqual({ decision: 'skip', strength: 1 })
+    expect(dragIntent({ dx: 0, dy: -220 })).toEqual({ decision: null, strength: 0 }) // no upward intent any more
     expect(dragRotation(10_000)).toBe(8)
     expect(dragRotation(-60)).toBe(-2)
   })
@@ -49,7 +54,7 @@ describe('deckReducer', () => {
     expect(locked).toBe(state)
     state = deckReducer(state, { type: 'exited', id: 'a' })
     expect(deckReducer(state, { type: 'decide', card: card('a'), decision: 'dislike' })).toBe(state) // same card twice
-    expect(deckReducer(state, { type: 'decide', card: card('b'), decision: 'skip' }).evaluated).toBe(2)
+    expect(deckReducer(state, { type: 'decide', card: card('b'), decision: 'watchlist' }).evaluated).toBe(2)
   })
 
   it('restores a card to the front and rolls back progress when persistence fails', () => {
@@ -85,17 +90,44 @@ describe('deckReducer', () => {
     expect(state.recent).toEqual([])
   })
 
-  it('completes the batch at the session size and starts a new session', () => {
-    let state: DeckState = { ...fresh(), evaluated: SESSION_SIZE - 1 }
-    state = deckReducer(state, { type: 'decide', card: card('z'), decision: 'skip' })
-    expect(isSessionComplete(state)).toBe(false) // still animating
-    state = deckReducer(state, { type: 'exited', id: 'z' })
-    expect(isSessionComplete(state)).toBe(true)
-    expect(deckReducer(state, { type: 'decide', card: card('y'), decision: 'like' })).toBe(state)
+  it('has no session limit: decisions keep counting far past 20', () => {
+    let state = fresh()
+    for (let n = 0; n < 120; n++) {
+      state = deckReducer(state, { type: 'decide', card: card(`c${n}`), decision: n % 3 === 0 ? 'like' : n % 3 === 1 ? 'dislike' : 'watchlist' })
+      expect(state.exiting).not.toBeNull() // every one of them is accepted
+      state = deckReducer(state, { type: 'exited', id: `c${n}` })
+    }
+    expect(state.evaluated).toBe(120)
+    expect(Object.keys(state.decided)).toHaveLength(120)
+  })
 
-    state = deckReducer(state, { type: 'newSession', sessionId: 's2' })
-    expect(state.evaluated).toBe(0)
-    expect(excludeIds([card('y')], state)).toEqual(['z', 'y'])
+  it('a stored counter above the old limit is kept (it is only a counter)', () => {
+    const store = new Map<string, string>([['cinematch.swipe.session', JSON.stringify({ sessionId: 's9', evaluated: 57 })]])
+    vi.stubGlobal('sessionStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) })
+    try {
+      expect(loadStoredSession()).toEqual({ sessionId: 's9', evaluated: 57 })
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('excludes what only the client knows — undecided cards and decisions being saved — first, within the API limit, however long the session', () => {
+    let state = fresh()
+    for (let n = 0; n < 150; n++) {
+      state = deckReducer(state, { type: 'decide', card: card(`d${n}`), decision: 'like' })
+      state = deckReducer(state, { type: 'exited', id: `d${n}` })
+      if (n < 148) state = deckReducer(state, { type: 'persisted', id: `d${n}` }) // the last two are still being saved
+    }
+    const held = [card('h1'), card('h2'), card('h3')]
+
+    const ids = excludeIds(held, state)
+
+    expect(ids).toHaveLength(100)
+    expect(ids.slice(0, 3)).toEqual(['h1', 'h2', 'h3']) // the deck's own cards can never be cut off by a long history
+    expect(ids).toContain('d148')
+    expect(ids).toContain('d149')
+    expect(ids).toContain('d147') // then the newest saved decisions
+    expect(new Set(ids).size).toBe(100)
   })
 
   it('merges local and server recents without duplicates', () => {
@@ -110,7 +142,16 @@ describe('deckReducer', () => {
 
 describe('keyboard', () => {
   it('maps arrows and plus', () => {
-    expect(['ArrowLeft', 'ArrowRight', 'ArrowUp', '+', 'ArrowDown'].map(keyToCommand)).toEqual(['dislike', 'like', 'skip', 'watchlist', null])
+    expect(['ArrowLeft', 'ArrowUp', 'ArrowRight'].map(keyToCommand)).toEqual(['dislike', 'watchlist', 'like'])
+  })
+
+  it('↑ is the watchlist (the command of the on-screen "+" button), not a like and not a skip', () => {
+    expect(keyToCommand('ArrowUp')).toBe('watchlist')
+    expect(keyToCommand('ArrowUp')).not.toBe('like')
+  })
+
+  it('has no "+" shortcut and no other keys: +, =, Add, ArrowDown and unrelated keys do nothing', () => {
+    expect(['+', '=', 'Add', 'ArrowDown', 'Escape', ' ', 's', 'Enter'].map(keyToCommand)).toEqual([null, null, null, null, null, null, null, null])
     expect(isEditableTarget(null)).toBe(false)
   })
 })
@@ -154,6 +195,18 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
     })
     return { pipeline, calls, onPersisted, state: () => state }
   }
+
+  it('maps the three actions to their own signals: interest → Like, no interest → Dislike, "+" → WatchlistAdd only (never a Like, never a Skip)', () => {
+    const t = setup(() => Promise.resolve())
+    for (const [id, decision] of [['a', 'like'], ['b', 'dislike'], ['c', 'watchlist']] as const) {
+      expect(t.pipeline.decide(card(id), decision)).toBe(true)
+      t.pipeline.exited(id)
+    }
+
+    expect(t.calls).toEqual([['a', 'Like'], ['b', 'Dislike'], ['c', 'WatchlistAdd']])
+    expect(t.calls.map(([, action]) => action)).not.toContain('Skip')
+    expect(t.state().recent.map((r) => r.kind)).toEqual(['watchlist', 'dislike', 'like']) // "Son değerlendirdiklerin" keeps all three kinds
+  })
 
   it('saves WatchlistAdd, exits the card, shows the next one and counts progress', async () => {
     const t = setup(() => Promise.resolve())
@@ -202,15 +255,70 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
     expect(t.calls.map(([id, action]) => `${id}:${action}`)).toEqual(['a:WatchlistAdd', 'b:Like'])
   })
 
-  it('stops at the end of the session', () => {
+  it('keeps accepting decisions long past the old 20-card limit', () => {
     const t = setup(() => Promise.resolve())
-    t.pipeline.setComplete(true)
-    expect(t.pipeline.decide(a, 'watchlist')).toBe(false)
-    expect(t.calls).toEqual([])
+    for (let n = 0; n < 45; n++) {
+      expect(t.pipeline.decide(card(`p${n}`), 'like')).toBe(true)
+      t.pipeline.exited(`p${n}`)
+    }
+    expect(t.calls).toHaveLength(45)
+    expect(t.state().evaluated).toBe(45)
   })
 
-  it('"+" on the keyboard maps to the same command as the button', () => {
-    expect(['+', '=', 'Add'].map(keyToCommand)).toEqual(['watchlist', 'watchlist', 'watchlist'])
+  it('↑ on the keyboard maps to the same command as the "+" button (the "+" key itself is no shortcut)', () => {
+    expect(keyToCommand('ArrowUp')).toBe('watchlist')
+    expect(keyToCommand('+')).toBeNull()
   })
 })
 
+
+describe('endless feed (model level): batches on demand, no duplicates, honest end', () => {
+  /** Stands in for GET /swipe: unjudged titles in popularity order, minus what the client excludes, `limit` at a time. */
+  const catalog = Array.from({ length: 53 }, (_, i) => card(`m${i}`))
+  function serve(judged: Set<string>, exclude: string[], limit: number) {
+    const rest = catalog.filter((c) => !judged.has(c.media.id) && !exclude.includes(c.media.id))
+    return { items: rest.slice(0, limit), hasMore: rest.length > limit }
+  }
+
+  it('lets a member go through the whole catalog in batches without ever seeing a card twice, then reports nothing left', () => {
+    const judged = new Set<string>() // what the server has saved
+    let state = fresh()
+    let cards: SwipeCardData[] = []
+    let hasMore = true
+    let fetches = 0
+    const shown: string[] = []
+    const fetchNext = () => {
+      const page = serve(judged, excludeIds(cards, state), BATCH_SIZE)
+      cards = [...cards, ...page.items]
+      hasMore = page.hasMore
+      fetches++
+    }
+
+    fetchNext()
+    for (let guard = 0; guard < 500; guard++) {
+      let deck = buildDeck(cards, state)
+      // prefetch before the stack runs dry (same rule as the hook)
+      while (deck.length <= PREFETCH_AT && hasMore) {
+        fetchNext()
+        deck = buildDeck(cards, state)
+      }
+      const top = deck[0]
+      if (!top) break
+      shown.push(top.media.id)
+      state = deckReducer(state, { type: 'decide', card: top, decision: guard % 2 === 0 ? 'like' : 'watchlist' })
+      state = deckReducer(state, { type: 'exited', id: top.media.id })
+      if (guard % 4 !== 3) {
+        judged.add(top.media.id) // saved...
+        state = deckReducer(state, { type: 'persisted', id: top.media.id })
+      } // ...or, every fourth time, still in flight: only the client's exclusion keeps it from coming back
+    }
+
+    expect(shown.length).toBe(catalog.length) // every title was offered, far beyond 20
+    expect(new Set(shown).size).toBe(shown.length) // none twice
+    expect(state.evaluated).toBe(catalog.length)
+    expect(buildDeck(cards, state)).toEqual([]) // nothing left
+    expect(hasMore).toBe(false) // → the "no new films left" state, not an endless spinner
+    expect(fetches).toBeGreaterThan(5) // it really paged
+    expect(fetches).toBeLessThan(15) // and never loaded the catalog in one go
+  })
+})

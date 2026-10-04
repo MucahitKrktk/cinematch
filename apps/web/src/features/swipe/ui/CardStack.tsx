@@ -1,6 +1,7 @@
 import type { CSSProperties, Ref } from 'react'
 import { cn } from '@/shared/lib/cn'
 import type { SwipeCardData } from '../api/swipeApi'
+import type { SwipeDecision } from '../model/deck'
 import type { Decision } from '../model/gesture'
 import { SwipeCard, type SwipeCardHandle } from './SwipeCard'
 
@@ -9,7 +10,7 @@ interface CardStackProps {
   exiting: SwipeCardData | null
   topRef: Ref<SwipeCardHandle>
   onGesture: (decision: Decision) => void
-  onDrag: (decision: Decision | null, strength: number) => void
+  onDrag: (decision: SwipeDecision | null, strength: number) => void
   onExited: (id: string) => void
 }
 

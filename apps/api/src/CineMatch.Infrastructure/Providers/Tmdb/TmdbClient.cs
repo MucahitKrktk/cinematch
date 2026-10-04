@@ -12,9 +12,11 @@ internal sealed class TmdbClient(HttpClient http, IOptions<TmdbOptions> options)
 {
     private readonly TmdbOptions _options = options.Value;
 
-    public async Task<TmdbListResponse> GetListAsync(string path, int page, CancellationToken cancellationToken)
+    /// <param name="extraQuery">Already-escaped extra parameters (Discover filters), each starting with "&amp;". Discover omits <c>region</c>: it would re-interpret the release-date filters per country.</param>
+    public async Task<TmdbListResponse> GetListAsync(string path, int page, CancellationToken cancellationToken, string? extraQuery = null)
     {
-        var url = $"{path}?language={_options.Language}&region={_options.Region}&include_adult=false&page={page.ToString(CultureInfo.InvariantCulture)}";
+        var region = extraQuery is null ? $"&region={_options.Region}" : "";
+        var url = $"{path}?language={_options.Language}{region}&include_adult=false&page={page.ToString(CultureInfo.InvariantCulture)}{extraQuery}";
         return await GetAsync<TmdbListResponse>(url, cancellationToken)
             ?? throw new HttpRequestException($"TMDB list {path} returned no content.");
     }

@@ -50,7 +50,7 @@ export function DetailActions({ interactions, media }: { interactions: DetailInt
           className={cn(buttonVariants({ variant: inWatchlist ? 'secondary' : 'primary' }), 'max-sm:flex-1')}
         >
           {inWatchlist ? <Check aria-hidden /> : <Plus aria-hidden />}
-          {inWatchlist ? 'Listemde' : 'İzleme Listeme Ekle'}
+          {inWatchlist ? 'İzleme Listemde' : 'İzleme Listesine Ekle'}
         </button>
         <button
           type="button"
@@ -81,7 +81,7 @@ export function DetailActions({ interactions, media }: { interactions: DetailInt
         </div>
       </div>
 
-      {!s && <p className="text-[13px] text-media-muted">Listene eklemek ve zevkini kaydetmek için giriş yap.</p>}
+      {!s && <p className="text-[13px] text-media-muted">İzleme listene eklemek ve zevkini kaydetmek için giriş yap.</p>}
       {interactions.failed && (
         <p role="alert" className="inline-flex w-fit animate-fade-in items-center gap-2 rounded-full border border-dislike/30 bg-[#1d1011]/85 px-3.5 py-1.5 text-[12.5px] text-[#f4b1b3]">
           İşlemin kaydedilemedi; önceki durum geri getirildi.

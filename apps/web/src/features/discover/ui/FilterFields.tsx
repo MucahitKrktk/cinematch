@@ -2,6 +2,7 @@ import { moods } from '@/entities/mood/moods'
 import type { CatalogFacets } from '@/features/catalog/api/catalogApi'
 import type { CatalogFilters, FilterPatch } from '@/features/catalog/model/filters'
 import { cn } from '@/shared/lib/cn'
+import { Select } from '@/shared/ui/Select'
 import { MOOD_GENRES, countryLabel, languageLabel } from '../model/labels'
 
 /* Filter fields shared by the desktop popovers and the mobile sheet (one implementation). */
@@ -146,21 +147,21 @@ export function MoreFields({ filters, facets, update }: { filters: CatalogFilter
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="block">
         <span className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Orijinal dil</span>
-        <select className={cn(select, 'mt-2')} value={filters.lang ?? ''} onChange={(e) => update({ lang: e.target.value || undefined })}>
+        <Select wrapperClassName="mt-2 flex w-full" className={select} value={filters.lang ?? ''} onChange={(e) => update({ lang: e.target.value || undefined })}>
           <option value="">Tümü</option>
           {(facets?.languages ?? []).map((l) => (
             <option key={l.value} value={l.value}>{languageLabel(l.value)} ({l.count})</option>
           ))}
-        </select>
+        </Select>
       </label>
       <label className="block">
         <span className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Ülke</span>
-        <select className={cn(select, 'mt-2')} value={filters.country ?? ''} onChange={(e) => update({ country: e.target.value || undefined })}>
+        <Select wrapperClassName="mt-2 flex w-full" className={select} value={filters.country ?? ''} onChange={(e) => update({ country: e.target.value || undefined })}>
           <option value="">Tümü</option>
           {(facets?.countries ?? []).map((c) => (
             <option key={c.value} value={c.value}>{countryLabel(c.value)} ({c.count})</option>
           ))}
-        </select>
+        </Select>
       </label>
       {(facets?.languages.length ?? 0) === 0 && (facets?.countries.length ?? 0) === 0 && (
         <p className="text-[12.5px] text-fg-subtle sm:col-span-2">Dil ve ülke bilgisi katalog zenginleştikçe burada görünecek.</p>

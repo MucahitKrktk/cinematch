@@ -6,9 +6,9 @@ import { Artwork } from '@/shared/ui/Artwork'
 import type { RecentEntry } from '../model/deck'
 
 const badge = {
-  like: { Icon: Heart, className: 'border-like/60 bg-[#10251b] text-like [&_svg]:fill-current', label: 'beğendin' },
-  dislike: { Icon: X, className: 'border-dislike/60 bg-[#2a1112] text-dislike', label: 'beğenmedin' },
-  watchlist: { Icon: Plus, className: 'border-watchlist/60 bg-[#0f1b33] text-watchlist', label: 'izleyeceklerine ekledin' },
+  like: { Icon: Heart, className: 'border-like/60 bg-[#10251b] text-like [&_svg]:fill-current', label: 'ilgini çekti' },
+  dislike: { Icon: X, className: 'border-dislike/60 bg-[#2a1112] text-dislike', label: 'ilgini çekmedi' },
+  watchlist: { Icon: Plus, className: 'border-watchlist/60 bg-[#0f1b33] text-watchlist', label: 'izleme listene ekledin' },
 }
 
 export function RecentEvaluations({ items }: { items: readonly RecentEntry[] }) {

@@ -7,7 +7,8 @@ namespace CineMatch.Infrastructure.Providers.Tmdb;
 
 /// <summary>TMDB implementation of <see cref="IMovieMetadataProvider"/>: movies and TV share one model.</summary>
 /// <remarks>A pooled HttpClient is taken from the factory per operation, so handler rotation keeps working in this singleton.</remarks>
-internal sealed class TmdbMetadataProvider(IHttpClientFactory httpClientFactory, IOptions<TmdbOptions> options, ILogger<TmdbMetadataProvider> logger)
+internal sealed class TmdbMetadataProvider(
+    IHttpClientFactory httpClientFactory, IOptions<TmdbOptions> options, ILogger<TmdbMetadataProvider> logger, TimeProvider? clock = null)
     : IMovieMetadataProvider
 {
     public const string ProviderName = "tmdb";
@@ -18,9 +19,15 @@ internal sealed class TmdbMetadataProvider(IHttpClientFactory httpClientFactory,
 
     public string Name => ProviderName;
 
-    public IReadOnlyList<CatalogPool> DiscoveryPools => _options.EffectivePools
-        .Select(p => new CatalogPool(p.Name, Math.Clamp(p.Pages, 1, TmdbMaxPages)))
-        .ToList();
+    /// <summary>
+    /// The classic lists first (popular, top rated, now playing… — kept exactly as configured), then the Discover slices that widen
+    /// the catalog by release year and original language. One run walks them all; titles repeated across slices are written once.
+    /// </summary>
+    public IReadOnlyList<CatalogPool> DiscoveryPools =>
+    [
+        .. _options.EffectivePools.Select(p => new CatalogPool(p.Name, Math.Clamp(p.Pages, 1, TmdbMaxPages))),
+        .. _options.Discover.Enabled ? TmdbDiscover.Slices(_options.Discover, (clock ?? TimeProvider.System).GetUtcNow().Year) : [],
+    ];
 
     public IReadOnlyList<TrendPool> TrendPools => _options.TrendPages <= 0
         ? []
@@ -36,15 +43,24 @@ internal sealed class TmdbMetadataProvider(IHttpClientFactory httpClientFactory,
 
     public async Task<ProviderPage> GetPageAsync(CatalogPool pool, int page, CancellationToken cancellationToken)
     {
-        if (!TmdbOptions.PoolEndpoints.TryGetValue(pool.Name, out var endpoint))
-            throw new CatalogProviderException($"Unknown TMDB pool '{pool.Name}'.", isFatal: true);
+        (string Path, MediaType? Type) endpoint;
+        string? extraQuery = null;
+        var strict = false;
+        if (TmdbOptions.PoolEndpoints.TryGetValue(pool.Name, out var known)) endpoint = known;
+        else if (TmdbDiscover.TryParse(pool.Name, out var discover))
+        {
+            endpoint = (discover.Type == MediaType.Movie ? "discover/movie" : "discover/tv", discover.Type);
+            extraQuery = TmdbDiscover.QueryString(discover);
+            strict = true;
+        }
+        else throw new CatalogProviderException($"Unknown TMDB pool '{pool.Name}'.", isFatal: true);
 
-        var response = await Client().GetListAsync(endpoint.Path, page, cancellationToken);
+        var response = await Client().GetListAsync(endpoint.Path, page, cancellationToken, extraQuery);
         var items = new List<ProviderMedia>(response.Results.Count);
         var skipped = 0;
         foreach (var result in response.Results)
         {
-            if (TmdbMapper.FromListItem(result, endpoint.Type, _options, out var reason) is { } media) items.Add(media);
+            if (TmdbMapper.FromListItem(result, endpoint.Type, _options, out var reason, strict) is { } media) items.Add(media);
             else
             {
                 skipped++;

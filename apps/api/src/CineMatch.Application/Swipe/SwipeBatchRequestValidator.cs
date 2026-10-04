@@ -10,6 +10,7 @@ public sealed class SwipeBatchRequestValidator : AbstractValidator<SwipeBatchReq
     public SwipeBatchRequestValidator()
     {
         RuleFor(x => x.Limit).InclusiveBetween(1, MaxLimit);
+        RuleFor(x => x.Type).IsInEnum();
         RuleFor(x => x.Exclude).NotNull().Must(e => e.Count <= MaxExclude).WithMessage($"At most {MaxExclude} ids can be excluded.");
     }
 }

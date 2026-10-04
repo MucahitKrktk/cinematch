@@ -21,8 +21,6 @@ export const easing = {
 /** Movie Swipe: distances/velocities that commit a card decision. */
 export const swipe = {
   commitDistancePx: 120,
-  /** Upward travel needed to skip (cards are taller than wide, so slightly less). */
-  commitUpPx: 110,
   commitVelocityPxPerMs: 0.6,
   /** A fast flick still has to travel this far, so taps and jitters never commit. */
   minFlickPx: 28,

@@ -1,10 +1,9 @@
-import { ArrowLeft, ArrowRight, ArrowUp, Plus } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react'
 
 const keys = [
-  { Icon: ArrowLeft, label: 'Sol ok: beğenmedim' },
-  { Icon: ArrowRight, label: 'Sağ ok: beğendim' },
-  { Icon: ArrowUp, label: 'Yukarı ok: geç' },
-  { Icon: Plus, label: 'Artı: izleyeceklerime ekle' },
+  { Icon: ArrowLeft, label: 'Sol ok: ilgimi çekmedi' },
+  { Icon: ArrowRight, label: 'Sağ ok: ilgimi çekti' },
+  { Icon: ArrowUp, label: 'Yukarı ok: izleme listesine ekle' },
 ]
 
 export function KeyboardHints() {

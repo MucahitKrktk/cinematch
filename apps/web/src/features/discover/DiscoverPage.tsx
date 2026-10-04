@@ -10,6 +10,7 @@ import { ResultsGrid } from '@/features/catalog/ui/ResultsGrid'
 import { liveSearchParams } from '@/shared/lib/liveSearchParams'
 import { Popover } from '@/shared/ui/Popover'
 import { SegmentedControl } from '@/shared/ui/SegmentedControl'
+import { Select } from '@/shared/ui/Select'
 import { countryLabel, languageLabel, runtimeLabel, sortLabels, yearLabel } from './model/labels'
 import { DiscoverShortcuts } from './ui/DiscoverShortcuts'
 import { GenreField, MoodField, MoreFields, RatingField, RuntimeField, YearField } from './ui/FilterFields'
@@ -106,7 +107,7 @@ export function DiscoverPage() {
 
         <label className="ml-auto inline-flex items-center gap-2 text-[13px] text-fg-muted">
           <span className="max-sm:sr-only">Sırala</span>
-          <select
+          <Select
             value={effectiveSort}
             onChange={(e) => update({ sort: e.target.value as SortKey })}
             className="h-10 rounded-full border border-line bg-surface/60 px-3.5 text-[13.5px] text-fg focus:border-fg-muted focus:outline-none"
@@ -114,7 +115,7 @@ export function DiscoverPage() {
             {sortOptions.map((s) => (
               <option key={s} value={s}>{sortLabels[s]}</option>
             ))}
-          </select>
+          </Select>
         </label>
       </div>
 

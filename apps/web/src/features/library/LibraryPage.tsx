@@ -10,6 +10,7 @@ import { BottomSheet, SheetSection } from '@/shared/ui/BottomSheet'
 import { Button } from '@/shared/ui/Button'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
 import { ErrorState } from '@/shared/ui/ErrorState'
+import { Select } from '@/shared/ui/Select'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import type { LibraryCounts } from './api/libraryApi'
 import { useLibrary } from './hooks/useLibrary'
@@ -54,16 +55,16 @@ function LibraryView({ view }: { view: LibraryView }) {
   const select = 'h-10 rounded-full border border-line bg-surface/60 px-3.5 text-[13.5px] text-fg focus:border-fg-muted focus:outline-none'
 
   const genreSelect = (
-    <select aria-label="Tür" value={filters.genre ?? ''} onChange={(e) => update({ genre: e.target.value || undefined })} className={select}>
+    <Select aria-label="Tür" value={filters.genre ?? ''} onChange={(e) => update({ genre: e.target.value || undefined })} className={select}>
       <option value="">Tüm türler</option>
       {(facets.data?.genres ?? []).map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
-    </select>
+    </Select>
   )
   const decadeSelect = (
-    <select aria-label="Dönem" value={filters.decade ?? ''} onChange={(e) => update({ decade: (e.target.value || undefined) as DecadeKey | undefined })} className={select}>
+    <Select aria-label="Dönem" value={filters.decade ?? ''} onChange={(e) => update({ decade: (e.target.value || undefined) as DecadeKey | undefined })} className={select}>
       <option value="">Tüm yıllar</option>
       {Object.entries(decades).map(([key, d]) => <option key={key} value={key}>{d.label}</option>)}
-    </select>
+    </Select>
   )
 
   return (
@@ -111,9 +112,9 @@ function LibraryView({ view }: { view: LibraryView }) {
         </button>
         <label className="ml-auto">
           <span className="sr-only">Sırala</span>
-          <select value={filters.sort ?? 'recent'} onChange={(e) => update({ sort: e.target.value === 'recent' ? undefined : e.target.value })} className={select}>
+          <Select value={filters.sort ?? 'recent'} onChange={(e) => update({ sort: e.target.value === 'recent' ? undefined : e.target.value })} className={select}>
             {sorts.map((s) => <option key={s} value={s}>{sortLabels[s]}</option>)}
-          </select>
+          </Select>
         </label>
       </div>
 

@@ -24,7 +24,7 @@ Always use tokens; never hard-code colours, durations or easings in components.
 Theme-independent (text and controls placed on artwork):
 `media-fg #f5efe6`, `media-muted #c9c1b6`, `media-scrim #08090b`, `cream #f3e9da` (primary CTA) / `cream-fg`,
 `media-emphasis #d9c7ad` (italic accent on artwork); on the page background use `emphasis` (themed: `#d9c7ad` dark, `#7d5f36` light), `match #6fdc9c` on `match-bg`, `star #f4b740`, `alert #e5484d`.
-Swipe actions (reserved): `like #3fbf7f`, `dislike #e5484d`, `skip #9a948c`, `watchlist #4c8dff`.
+Swipe actions (reserved): `like #3fbf7f`, `dislike #e5484d`, `watchlist #4c8dff` (`skip #9a948c` is no longer used in Swipe).
 
 Ambient colour: `useAmbientColor(url)` samples the active artwork, clamps saturation/lightness and exposes it as
 `--ambient` for a faint radial tint (≤ 60% mix, 25% in light theme). Never use it for text.
@@ -85,12 +85,12 @@ Use the API's `*SmallUrl` artwork for cards, grids and thumbnails (and ambient s
 ### Movie Swipe
 - Three-column desktop layout from the reference: left rail (eyebrow, serif title, progress ring card, “Son Değerlendirdiklerin” thumbnails with like/dislike/watchlist badges), centre deck, right rail (quote, gesture legend, “Önerilerimi Yenile”, “Bugünün Önerisi”). Right rail from `xl`, left rail from `lg`; mobile is a single touch-first column (compact header + ring, full-width card sized to the viewport height, thumb-reachable buttons).
 - Card: 2:3 poster, radius 18px, genre glass chips + rating (source shown, e.g. TMDB), serif title, meta, 2-line overview, match panel (“%92 sana uygun” + reason). Waiting cards fan out (`--fan-x` −36% / `--fan-r` −7° desktop, tight on mobile) at 0.78–0.82 scale and dimmed; the next card rises with drag progress (`--promote`).
-- Actions: rounded-[22px] tiles — dislike (red), skip (neutral), watchlist (blue, toggles to ✓), like (green); they brighten as a drag approaches their threshold. Drag feedback is an edge tint + small icon, never stamps.
-- Commit: 120px sideways / 110px up or a 0.6px/ms flick (≥28px); rotation ≤ 8° while dragging, 16° on exit.
+- Actions: three rounded-[22px] tiles — "İlgimi çekmedi" (red, wide), "İzleme listesine ekle" (blue, narrow, toggles to ✓), "İlgimi çekti" (green, wide); they brighten as a drag approaches their threshold. Drag feedback is an edge tint + small icon, never stamps.
+- Commit: 120px sideways or a 0.6px/ms flick (≥28px); vertical drags always spring back; rotation ≤ 8° while dragging, 16° on exit.
 
 ### Movie Detail
 - Hero: full-bleed large backdrop (pulled under the top bar), left + bottom scrims, ambient tint inside the hero only (no seam). Copy column max 3xl: eyebrow (Film/Dizi · year), serif title clamp(2.6rem, 5.2vw, 4.9rem), italic original title in `emphasis`, meta line, glass genre chips, rating (source + votes) and `MatchBadge`.
-- Actions: primary cream "İzleme Listeme Ekle" (→ secondary "Listemde"), secondary "İzledim" (green when on), round glass toggles for favorite / like / dislike (cream / like / dislike tints, `aria-pressed`). Mobile: primary buttons full width, toggles centred below.
+- Actions: primary cream "İzleme Listesine Ekle" (→ secondary "İzleme Listemde"; it is the watchlist — the custom-list picker is the separate "Listeye ekle" button), secondary "İzledim" (green when on), round glass toggles for favorite / like / dislike (cream / like / dislike tints, `aria-pressed`). Mobile: primary buttons full width, toggles centred below.
 - Sections share Home's 22px headings with 64px rhythm: Özet (poster 13.5rem on lg + tagline + overview), Neden sana uygun? (big serif % + reason + 3-step confidence), Oyuncular ve Ekip (2:3 portraits, initials when no photo), Detaylar (uppercase-label definition list), Nerede izlenir?, İzleyenler ne düşünüyor? (dashed empty state), Sana Benzer Öneriler (`MatchCard` row).
 
 ### Discover & Search

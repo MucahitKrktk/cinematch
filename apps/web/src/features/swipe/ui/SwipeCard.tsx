@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Heart, Star, Target, X } from 'lucide-react'
+import { ArrowUpRight, Heart, Plus, Star, Target, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { useImperativeHandle, useLayoutEffect, useRef, type PointerEvent, type Ref } from 'react'
 import { formatMediaMeta, formatRating } from '@/entities/media/format'
@@ -6,12 +6,13 @@ import { routes } from '@/shared/config/routes'
 import { cn } from '@/shared/lib/cn'
 import { Artwork } from '@/shared/ui/Artwork'
 import type { SwipeCardData } from '../api/swipeApi'
+import type { SwipeDecision } from '../model/deck'
 import { dragIntent, dragRotation, resolveGesture, type Decision } from '../model/gesture'
 import { reasonText } from '@/entities/recommendation/reasonText'
 
 export interface SwipeCardHandle {
-  /** Animates the card out in the direction of `decision`. */
-  exit: (decision: Decision) => void
+  /** Animates the card out: sideways for like/dislike, upwards for "+" (the watchlist add; a button/key, not a gesture). */
+  exit: (decision: SwipeDecision) => void
   springBack: () => void
 }
 
@@ -21,7 +22,7 @@ interface SwipeCardProps {
   /** Released past a threshold. The parent decides whether to commit (exit) or spring back. */
   onGesture: (decision: Decision) => void
   /** Live drag intent for button highlighting and next-card promotion. */
-  onDrag: (decision: Decision | null, strength: number) => void
+  onDrag: (decision: SwipeDecision | null, strength: number) => void
   onExited: () => void
   ref?: Ref<SwipeCardHandle>
 }
@@ -46,10 +47,10 @@ export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref 
     node.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rotation}deg)`
   }
 
-  const setIntent = (decision: Decision | null, strength: number) => {
+  const setIntent = (decision: SwipeDecision | null, strength: number) => {
     const node = element.current
     if (!node) return
-    for (const d of ['like', 'dislike', 'skip'] as const) node.style.setProperty(`--intent-${d}`, d === decision ? String(strength) : '0')
+    for (const d of ['like', 'dislike', 'watchlist'] as const) node.style.setProperty(`--intent-${d}`, d === decision ? String(strength) : '0')
     onDrag(decision, strength)
   }
 
@@ -59,7 +60,7 @@ export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref 
     paint(0, 0, 0, 'transform var(--motion-slow) var(--ease-emphasized)')
   }
 
-  const exit = (decision: Decision) => {
+  const exit = (decision: SwipeDecision) => {
     const node = element.current
     if (!node || drag.current.phase === 'exiting') return
     drag.current.phase = 'exiting'
@@ -68,7 +69,7 @@ export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref 
     const width = window.innerWidth
     const height = window.innerHeight
     const [x, y, r] =
-      decision === 'skip'
+      decision === 'watchlist'
         ? [dx * 0.4, -(height + node.offsetHeight), dragRotation(dx)]
         : [(decision === 'like' ? 1 : -1) * (width * 0.6 + node.offsetWidth), dy + 40, (decision === 'like' ? 1 : -1) * EXIT_ROTATION]
 
@@ -92,7 +93,7 @@ export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref 
     if (!interactive || !node || drag.current.phase === 'idle') return
     drag.current.phase = 'idle'
     node.style.opacity = ''
-    for (const d of ['like', 'dislike', 'skip']) node.style.setProperty(`--intent-${d}`, '0')
+    for (const d of ['like', 'dislike', 'watchlist']) node.style.setProperty(`--intent-${d}`, '0')
     node.style.transition = 'transform var(--motion-slow) var(--ease-emphasized), opacity var(--motion-slow) var(--ease-emphasized)'
     node.style.transform = 'translate3d(0, 0, 0) rotate(0deg)'
   }, [interactive])
@@ -149,7 +150,7 @@ export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref 
       {/* Drag feedback: a quiet edge glow, no stamps. */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(270deg,rgb(63_191_127/0.38),transparent_55%)] opacity-(--intent-like,0)" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(229_72_77/0.38),transparent_55%)] opacity-(--intent-dislike,0)" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgb(243_233_218/0.22),transparent_60%)] opacity-(--intent-skip,0)" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgb(243_233_218/0.22),transparent_60%)] opacity-(--intent-watchlist,0)" />
       <IntentBadge />
 
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
@@ -212,8 +213,8 @@ function IntentBadge() {
       <span className={cn(badge, 'left-5 scale-[calc(0.8+0.2*var(--intent-dislike,0))] border-dislike/50 bg-dislike/20 text-dislike opacity-(--intent-dislike,0)')}>
         <X className="size-6" strokeWidth={2.5} />
       </span>
-      <span className="absolute top-8 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full border border-white/25 bg-media-scrim/40 text-media-fg opacity-(--intent-skip,0) backdrop-blur-md">
-        <ArrowUp className="size-5" />
+      <span className="absolute top-8 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full border border-white/25 bg-media-scrim/40 text-media-fg opacity-(--intent-watchlist,0) backdrop-blur-md">
+        <Plus className="size-5" />
       </span>
     </div>
   )

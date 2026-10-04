@@ -33,6 +33,6 @@ export const primaryNav: readonly NavItem[] = [
 
 export const libraryNav: readonly NavItem[] = [
   { label: 'İzlediklerim', to: routes.watched, icon: CircleCheck, requiresAuth: true },
-  { label: 'İzleyeceklerim', to: routes.watchlist, icon: SquarePlay, requiresAuth: true },
+  { label: 'İzleme Listem', to: routes.watchlist, icon: SquarePlay, requiresAuth: true },
   { label: 'Favorilerim', to: routes.favorites, icon: Heart, fillWhenActive: true, requiresAuth: true },
 ]

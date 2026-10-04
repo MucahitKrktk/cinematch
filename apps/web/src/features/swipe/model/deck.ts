@@ -2,10 +2,9 @@ import type { MediaSummary } from '@/entities/media/model'
 import type { SwipeCardData } from '../api/swipeApi'
 import type { Decision } from './gesture'
 
-/** A committed card: the three gestures, or "+" (add to watchlist and move on). */
+/** A committed card: "ilgimi çekti" / "ilgimi çekmedi", or "+" (add to watchlist and move on; never counts as a like). */
 export type SwipeDecision = Decision | 'watchlist'
 
-export const SESSION_SIZE = 20
 export const BATCH_SIZE = 10
 export const PREFETCH_AT = 3
 const MAX_EXCLUDE = 100
@@ -21,7 +20,7 @@ export type Notice = { kind: 'decision-failed' | 'watchlist-failed'; title: stri
 
 export interface DeckState {
   sessionId: string
-  /** Optimistic count of decisions in this session (pending + saved). */
+  /** Optimistic count of decisions made in this tab (pending + saved). Only a counter: nothing stops at any number. */
   evaluated: number
   /** Cards already decided; removed from the deck. */
   decided: Record<string, 'pending' | 'saved'>
@@ -42,13 +41,10 @@ export type DeckAction =
   | { type: 'watchlist'; media: MediaSummary; value: boolean }
   | { type: 'watchlistFailed'; media: MediaSummary; value: boolean }
   | { type: 'dismissNotice' }
-  | { type: 'newSession'; sessionId: string }
 
 export function initialDeckState(session: { sessionId: string; evaluated: number }): DeckState {
   return { ...session, decided: {}, restored: [], exiting: null, recent: [], watchlist: {}, notice: null }
 }
-
-export const isSessionComplete = (state: DeckState) => state.evaluated >= SESSION_SIZE && state.exiting === null
 
 const withoutRecent = (recent: RecentEntry[], id: string, kind?: RecentKind) =>
   recent.filter((r) => r.media.id !== id || (kind !== undefined && r.kind !== kind))
@@ -57,11 +53,8 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
   switch (action.type) {
     case 'decide': {
       const id = action.card.media.id
-      if (state.exiting || state.decided[id] || state.evaluated >= SESSION_SIZE) return state // locked / duplicate
-      const recent: RecentEntry[] =
-        action.decision === 'skip'
-          ? state.recent
-          : [{ media: action.card.media, kind: action.decision }, ...withoutRecent(state.recent, id, 'watchlist')].slice(0, MAX_RECENT * 2)
+      if (state.exiting || state.decided[id]) return state // locked / duplicate
+      const recent: RecentEntry[] = [{ media: action.card.media, kind: action.decision }, ...withoutRecent(state.recent, id, 'watchlist')].slice(0, MAX_RECENT * 2)
       return {
         ...state,
         evaluated: state.evaluated + 1,
@@ -87,7 +80,7 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
         // Failed before its exit finished: bring the same card straight back instead of finishing the exit.
         exiting: state.exiting?.card.media.id === id ? null : state.exiting,
         restored: [id, ...state.restored],
-        recent: action.decision === 'skip' ? state.recent : withoutRecent(state.recent, id, action.decision),
+        recent: withoutRecent(state.recent, id, action.decision),
         notice: { kind: 'decision-failed', title: action.card.media.title },
       }
     }
@@ -106,9 +99,6 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
     }
     case 'dismissNotice':
       return { ...state, notice: null }
-    case 'newSession':
-      // Decided ids are kept so in-flight cards are not offered again by the next batch.
-      return { ...state, sessionId: action.sessionId, evaluated: 0, restored: [], notice: null }
   }
 }
 
@@ -124,9 +114,17 @@ export function buildDeck(cards: readonly SwipeCardData[], state: DeckState): Sw
   return [...restored, ...rest].filter((c) => !seen.has(c.media.id) && Boolean(seen.add(c.media.id)))
 }
 
-/** Ids the server should not return again: everything already held or decided locally. */
+/**
+ * Ids the server should not return again. The server already leaves out everything the member has judged (saved), so what
+ * must be sent is what only this client knows about: cards fetched but not decided yet, and decisions still being saved.
+ * Those come first, then the newest saved decisions as a safety margin, all capped at the API's limit — so however long
+ * the session runs, the cards in the deck are never offered a second time.
+ */
 export function excludeIds(cards: readonly SwipeCardData[], state: DeckState): string[] {
-  return [...new Set([...Object.keys(state.decided).reverse(), ...cards.map((c) => c.media.id)])].slice(0, MAX_EXCLUDE)
+  const held = cards.map((c) => c.media.id).filter((id) => state.decided[id] !== 'saved')
+  const pending = Object.keys(state.decided).filter((id) => state.decided[id] === 'pending')
+  const saved = Object.keys(state.decided).filter((id) => state.decided[id] === 'saved').reverse()
+  return [...new Set([...held, ...pending, ...saved])].slice(0, MAX_EXCLUDE)
 }
 
 /** Local session decisions first, then server history; one entry per title. */
@@ -145,7 +143,7 @@ export function loadStoredSession(): { sessionId: string; evaluated: number } {
     if (raw) {
       const parsed = JSON.parse(raw) as { sessionId?: unknown; evaluated?: unknown }
       if (typeof parsed.sessionId === 'string' && typeof parsed.evaluated === 'number') {
-        return { sessionId: parsed.sessionId, evaluated: Math.min(Math.max(0, parsed.evaluated), SESSION_SIZE) }
+        return { sessionId: parsed.sessionId, evaluated: Math.max(0, Math.floor(parsed.evaluated)) }
       }
     }
   } catch {

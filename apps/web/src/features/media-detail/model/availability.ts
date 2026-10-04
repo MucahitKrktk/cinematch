@@ -51,5 +51,5 @@ export function availabilityView(data: Availability | undefined, failed: boolean
 export const availabilityMessages: Record<Exclude<AvailabilityView, 'offers'>, string> = {
   none: 'Türkiye’de şu an bu yapımı sunan bir platform bulunamadı.',
   unavailable: 'Platform bilgisi şu an alınamadı. Daha sonra tekrar bak.',
-  'not-configured': 'İzleme platformu bilgisi şu an sunulmuyor. Şimdilik listene ekleyip kolayca geri dönebilirsin.',
+  'not-configured': 'İzleme platformu bilgisi şu an sunulmuyor. Şimdilik izleme listene ekleyip kolayca geri dönebilirsin.',
 }
