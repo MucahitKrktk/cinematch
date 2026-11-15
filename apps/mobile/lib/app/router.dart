@@ -56,7 +56,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
     GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
     GoRoute(
       path: '/reset-password',
-      builder: (_, s) => ResetPasswordScreen(token: s.uri.queryParameters['token']),
+      builder: (_, s) => ResetPasswordScreen(token: resetTokenFrom(s.uri)),
     ),
     GoRoute(
       path: '/privacy',
@@ -146,3 +146,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
 
 /// Library tab keys used in `/library?view=`.
 LibraryView? libraryViewFrom(String? key) => LibraryView.values.where((v) => v.name == key).firstOrNull;
+
+/// The one-time token of a password-reset link. The e-mail link carries it in the fragment
+/// (`/reset-password#token=…`, so it never reaches server logs); `?token=` is accepted too.
+String? resetTokenFrom(Uri uri) {
+  final fromQuery = uri.queryParameters['token'];
+  if (fromQuery != null && fromQuery.isNotEmpty) return fromQuery;
+  if (uri.fragment.isEmpty) return null;
+  final fromFragment = Uri.splitQueryString(uri.fragment)['token'];
+  return fromFragment == null || fromFragment.isEmpty ? null : fromFragment;
+}

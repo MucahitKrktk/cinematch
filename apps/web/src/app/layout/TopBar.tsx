@@ -1,7 +1,5 @@
-import { Bell, Menu } from 'lucide-react'
-import { Link } from 'react-router'
+import { Menu } from 'lucide-react'
 import { SearchTrigger } from '@/features/search/ui/SearchTrigger'
-import { routes } from '@/shared/config/routes'
 import { cn } from '@/shared/lib/cn'
 import { UserMenu } from './UserMenu'
 import { useScrolled } from './useScrolled'
@@ -32,13 +30,6 @@ export function TopBar({ onOpenNav }: { onOpenNav: () => void }) {
       <SearchTrigger className="min-w-0 flex-1" />
 
       <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
-        <Link
-          to={routes.notifications}
-          aria-label="Bildirimler"
-          className="grid size-10 place-items-center rounded-full text-fg transition-colors duration-(--motion-fast) hover:bg-overlay-hover"
-        >
-          <Bell aria-hidden className="size-5" strokeWidth={1.75} />
-        </Link>
         <UserMenu />
       </div>
     </header>

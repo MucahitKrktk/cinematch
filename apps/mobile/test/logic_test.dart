@@ -1,3 +1,5 @@
+import 'package:cinematch_mobile/app/router.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -209,6 +211,13 @@ void main() {
       expect(deck.top!.media.id, top.media.id);
       expect(deck.history, isEmpty);
     });
+  });
+
+  test('reset link token is read from the fragment or the query', () {
+    expect(resetTokenFrom(Uri.parse('https://cinematch.example/reset-password#token=abc123')), 'abc123');
+    expect(resetTokenFrom(Uri.parse('/reset-password?token=q1')), 'q1');
+    expect(resetTokenFrom(Uri.parse('/reset-password')), isNull);
+    expect(resetTokenFrom(Uri.parse('/reset-password#token=')), isNull);
   });
 }
 

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { useSession } from '@/features/auth/model/useSession'
 import { useAmbientColor } from '@/shared/lib/useAmbientColor'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { useHomeFeed } from './api/useHomeFeed'
@@ -15,6 +16,7 @@ const HERO_ROTATION_MS = 9000
 
 export function HomePage() {
   const { data, isPending, isError, refetch } = useHomeFeed()
+  const personal = useSession().status === 'authenticated'
   const featured = data?.featured ?? []
   const rotation = useRotatingIndex(featured.length, HERO_ROTATION_MS)
   const ambient = useAmbientColor(featured[rotation.index]?.media.backdropSmallUrl)
@@ -30,7 +32,7 @@ export function HomePage() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[64rem] bg-[radial-gradient(60%_42%_at_62%_40%,color-mix(in_oklab,var(--ambient)_60%,transparent),transparent_72%)] opacity-70 light:opacity-25"
       />
 
-      <HomeHero featured={featured} rotation={rotation} />
+      <HomeHero featured={featured} rotation={rotation} personal={personal} />
 
       <div className="space-y-10 px-(--gutter) pt-2 pb-16">
         {isPending ? (
@@ -43,7 +45,7 @@ export function HomePage() {
           />
         ) : (
           <>
-            <RecommendationsSection items={data.recommendations} inWatchlist={data.inWatchlist} />
+            <RecommendationsSection items={data.recommendations} inWatchlist={data.inWatchlist} personal={personal} />
             <TrendingSection items={data.trending} />
             <DiscoverSection collections={data.collections} />
           </>

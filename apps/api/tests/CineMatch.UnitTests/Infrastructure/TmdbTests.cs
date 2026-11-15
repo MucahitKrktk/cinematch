@@ -108,6 +108,30 @@ public sealed class TmdbTests
     }
 
     [Fact]
+    public async Task Untranslated_non_latin_titles_fall_back_to_the_english_name()
+    {
+        const string japanese = """{"id":1,"name":"モブサイコ100","original_name":"モブサイコ100","original_language":"ja","overview":"Özet.","first_air_date":"2016-07-12"}""";
+        const string english = """{"id":1,"name":"Mob Psycho 100","original_name":"モブサイコ100","original_language":"ja","overview":"Overview."}""";
+        var handler = new StubHandler(r => Json(r.RequestUri!.Query.Contains("language=en-US") ? english : japanese));
+
+        var details = await Provider(handler).GetDetailsAsync("tv:1", CancellationToken.None);
+
+        Assert.Equal("Mob Psycho 100", details!.Metadata.Title);
+        Assert.Equal("モブサイコ100", details.Metadata.OriginalTitle);
+        Assert.Equal("Özet.", details.Metadata.Overview); // the Turkish overview is kept; only the unreadable name is replaced
+        Assert.Equal(2, handler.Requests.Count);
+    }
+
+    [Theory]
+    [InlineData("Kuruluş: Osman", true)]
+    [InlineData("Shōgun", true)]
+    [InlineData("乱戏", false)]
+    [InlineData("기생충", false)]
+    [InlineData("Брат 2", false)]
+    public void Latin_script_detection_accepts_extended_latin_only(string title, bool expected) =>
+        Assert.Equal(expected, TmdbMapper.IsLatinScript(title));
+
+    [Fact]
     public async Task Tv_details_use_episode_runtime_and_creators()
     {
         var details = await Provider(new StubHandler(_ => Json(TmdbFixtures.TvDetails))).GetDetailsAsync("tv:106379", CancellationToken.None);

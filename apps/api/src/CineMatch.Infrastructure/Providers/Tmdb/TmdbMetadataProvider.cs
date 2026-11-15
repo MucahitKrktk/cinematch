@@ -79,11 +79,19 @@ internal sealed class TmdbMetadataProvider(
         var details = await client.GetDetailsAsync(type, id, _options.Language, withAppendices: true, cancellationToken);
         if (details is null) return null;
 
-        string? fallbackOverview = null;
-        if (string.IsNullOrWhiteSpace(details.Overview) && !string.IsNullOrWhiteSpace(_options.FallbackLanguage))
-            fallbackOverview = (await client.GetDetailsAsync(type, id, _options.FallbackLanguage, withAppendices: false, cancellationToken))?.Overview;
+        // One extra request covers both gaps of a title TMDB has not translated: a missing overview, and a name it
+        // returns in the original script (Japanese, Korean, …), which most members cannot read.
+        string? fallbackOverview = null, fallbackTitle = null;
+        var title = TmdbMapper.DisplayTitle(details.OriginalTitle ?? details.OriginalName, details.Title ?? details.Name, details.OriginalLanguage);
+        var needsTitle = !TmdbMapper.IsLatinScript(title);
+        if ((needsTitle || string.IsNullOrWhiteSpace(details.Overview)) && !string.IsNullOrWhiteSpace(_options.FallbackLanguage))
+        {
+            var fallback = await client.GetDetailsAsync(type, id, _options.FallbackLanguage, withAppendices: false, cancellationToken);
+            if (string.IsNullOrWhiteSpace(details.Overview)) fallbackOverview = fallback?.Overview;
+            if (needsTitle) fallbackTitle = fallback?.Title ?? fallback?.Name;
+        }
 
-        return TmdbMapper.FromDetails(details, type, _options, fallbackOverview);
+        return TmdbMapper.FromDetails(details, type, _options, fallbackOverview, fallbackTitle);
     }
 
     private TmdbClient Client() => new(httpClientFactory.CreateClient(HttpClientName), options);

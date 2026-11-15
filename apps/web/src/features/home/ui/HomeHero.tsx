@@ -9,11 +9,13 @@ import { HeroCaption } from './HeroCaption'
 import { MoodChips } from './MoodChips'
 
 interface HomeHeroProps {
+  /** Signed-in member: the copy may promise personal picks. */
+  personal: boolean
   featured: readonly RecommendedMedia[]
   rotation: Rotation
 }
 
-export function HomeHero({ featured, rotation }: HomeHeroProps) {
+export function HomeHero({ featured, rotation, personal }: HomeHeroProps) {
   const items = featured.map((f) => f.media)
 
   return (
@@ -29,14 +31,14 @@ export function HomeHero({ featured, rotation }: HomeHeroProps) {
 
       <div className="relative flex min-h-[27rem] flex-col justify-end gap-8 px-(--gutter) pt-[calc(var(--topbar-h)+1.5rem)] pb-7 md:flex-row md:items-end md:justify-between min-[1800px]:min-h-[32rem]">
         <div className="animate-rise-in">
-          <p className="text-eyebrow font-medium text-media-muted uppercase">Bu gece sana özel</p>
+          <p className="text-eyebrow font-medium text-media-muted uppercase">{personal ? 'Bu gece sana özel' : 'Bu gece ne izlesem'}</p>
           <h1 id="home-hero-title" className="mt-4 font-display text-display font-semibold text-media-fg">
             Farklı dünyalara
             <br />
             <em className="font-medium text-media-emphasis">hazır mısın?</em>
           </h1>
           <p className="mt-5 max-w-[23rem] text-[17px] leading-snug text-media-muted">
-            Zevkine göre seçilmiş filmlerle, yeni hikayeler seni bekliyor.
+            {personal ? 'Zevkine göre seçilmiş yapımlarla yeni hikâyeler seni bekliyor.' : 'Giriş yap, önerileri kendi zevkine göre kişiselleştirelim.'}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">

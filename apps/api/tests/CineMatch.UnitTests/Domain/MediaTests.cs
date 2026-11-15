@@ -41,6 +41,19 @@ public sealed class MediaTests
     }
 
     [Fact]
+    public void A_listing_does_not_put_a_non_latin_name_back_over_the_readable_enriched_title()
+    {
+        var media = CreateMedia();
+        media.ApplyMetadata(Metadata("Mob Psycho 100"), complete: true, Now);
+
+        media.ApplyMetadata(Metadata("モブサイコ100"), complete: false, Now.AddDays(1));
+        Assert.Equal("Mob Psycho 100", media.Title);
+
+        media.ApplyMetadata(Metadata("Mob Psycho 100 II"), complete: false, Now.AddDays(2)); // readable names still update
+        Assert.Equal("Mob Psycho 100 II", media.Title);
+    }
+
+    [Fact]
     public void Partial_discovery_data_never_erases_enriched_details()
     {
         var media = CreateMedia();

@@ -57,4 +57,5 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 
 ## Catalog data
 - Production: TMDB (tr-TR metadata, TMDB image CDN) via `Tmdb__ReadAccessToken`; ≈700 curated titles, refreshed daily in the background. TMDB terms require attribution ("This product uses the TMDB API but is not endorsed or certified by TMDB") — shown in the global footer (logo + "not endorsed or certified by TMDB").
+- Titles TMDB has no Turkish name for and returns in a non-Latin script take the fallback-language (en-US) name at detail enrichment; listings never put the raw name back. Existing rows pick this up as their details go stale.
 - Local fallback (no credentials): `apps/api/src/CineMatch.Infrastructure/Providers/Development/dev-catalog.json`, 30 titles with TMDB cross-references (merged into TMDB rows once credentials are added). Tests use fakes/fixtures only.

@@ -73,7 +73,10 @@ public sealed class Media : Entity, IAuditable
             throw new DomainException("Runtime cannot be negative.");
 
         Type = metadata.Type;
-        Title = metadata.Title.Trim();
+        // Enrichment may have replaced a name the provider only has in a non-Latin script with a readable
+        // fallback-language one; a later listing (which still carries the raw name) must not put it back.
+        var keepsReadableTitle = !complete && Common.LatinScript.IsLatin(Title) && !string.IsNullOrEmpty(Title) && !Common.LatinScript.IsLatin(metadata.Title);
+        if (!keepsReadableTitle) Title = metadata.Title.Trim();
         Popularity = Math.Max(0, metadata.Popularity);
         IsAdult = metadata.IsAdult;
 

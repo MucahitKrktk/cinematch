@@ -74,7 +74,8 @@ etiketlenir. Ayarlar > Prototip > "Çevrimdışı gibi davran" hata/çevrimdış
 
 ## Simge ve açılış
 Uygulama simgesi web logosunun işaretidir (krem `#f3e9da`, tuval `#0a0b0d` üstünde); iOS `AppIcon.appiconset` ve Android
-`mipmap-*` aynı kaynaktan üretildi. Açılış ekranı ve Android pencere arka planı tuval rengindedir (`@color/canvas`), ilk
+`mipmap-*` aynı kaynaktan üretildi; Android 8+ uyarlanabilir simge kullanır (`mipmap-anydpi-v26`, vektör işaret + tuval zemini,
+Android 13 temalı simge dahil). Açılış ekranı ve Android pencere arka planı tuval rengindedir (`@color/canvas`), ilk
 kareden önce beyaz parlama olmaz.
 
 ## Fontlar
@@ -98,7 +99,8 @@ Cormorant Garamond ve Inter (SIL Open Font License 1.1), Google Fonts'tan statik
   4. Release derlemesi için aynı `--dart-define` ile `--release`. Yayında API adresi `https://` olmalı.
 - Android'de otomatik yedekleme kapalı (`allowBackup="false"`): şifreli anahtarlar yedekten dönünce çözülemez hale
   gelebiliyordu. iOS Keychain uygulama silinince kalır; yeniden kurulumdan sonraki ilk açılışta saklı oturum silinir.
-- Şifre sıfırlama: e-postadaki bağlantı web sitesinde açılır ve sıfırlama orada tamamlanır. Uygulama içinde tamamlamak
+- Şifre sıfırlama: `/reset-password` rotası token'ı hem `#token=` (e-posta bağlantısının biçimi) hem `?token=` olarak okur.
+  E-postadaki bağlantı şimdilik web sitesinde açılır ve sıfırlama orada tamamlanır. Uygulama içinde tamamlamak
   için: web alan adında Universal Links (`apple-app-site-association`) ve App Links (`assetlinks.json`), uygulamada
   Associated Domains/intent-filter ve `/reset-password#token=…` bağlantısını okuyan rota gerekir (backend'in bağlantıyı
   bu alan adına yönlendirmesi dahil).

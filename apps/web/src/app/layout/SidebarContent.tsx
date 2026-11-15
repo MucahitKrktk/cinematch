@@ -4,7 +4,6 @@ import { routes } from '@/shared/config/routes'
 import { cn } from '@/shared/lib/cn'
 import { Logo } from '@/shared/ui/Logo'
 import { routeQuote } from '../routes/routeHandle'
-import { LanguageSelect } from './LanguageSelect'
 import { libraryNav, primaryNav, type NavItem } from './navigation'
 
 function NavList({ items, onNavigate }: { items: readonly NavItem[]; onNavigate: (() => void) | undefined }) {
@@ -63,7 +62,6 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="flex items-center justify-between gap-2 px-1.5">
         <ThemeToggle />
-        <LanguageSelect />
       </div>
     </div>
   )
