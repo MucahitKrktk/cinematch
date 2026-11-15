@@ -59,6 +59,8 @@ String relativeTime(DateTime t, {DateTime? now}) {
 
 String _lower(String s) => trLower(s);
 
+String _capitalise(String s) => s.isEmpty ? s : trUpper(s.substring(0, 1)) + s.substring(1);
+
 String _joinGenres(List<String> genres) {
   final names = genres.map(_lower).toList();
   if (names.isEmpty) return '';
@@ -70,8 +72,8 @@ String reasonText(RecommendationReason r, MatchConfidence c) {
   final sentence = switch (r.kind) {
     ReasonKind.tasteMatch when r.genres.isNotEmpty =>
       r.similarTitle != null
-          ? '${_joinGenres(r.genres)} yapımlarını seviyorsun ve ${r.similarTitle} gibi yapımları beğendin.'
-          : '${_joinGenres(r.genres)} yapımlarını seviyorsun.',
+          ? '${_capitalise(_joinGenres(r.genres))} yapımlarını seviyorsun ve ${r.similarTitle} gibi yapımları beğendin.'
+          : '${_capitalise(_joinGenres(r.genres))} yapımlarını seviyorsun.',
     ReasonKind.tasteMatch => 'Beğendiğin yapımlara benziyor.',
     ReasonKind.exploration =>
       r.genres.isNotEmpty

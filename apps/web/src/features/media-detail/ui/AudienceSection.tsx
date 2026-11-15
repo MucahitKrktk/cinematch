@@ -48,7 +48,7 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
         )
       }
     >
-      <div className="grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <div className="space-y-6">
           <CommunityRating community={community} />
           {signedIn && <YourRating detail={detail} />}

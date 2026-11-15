@@ -40,7 +40,7 @@ class _TrendsScreenState extends State<TrendsScreen> {
               children: [
                 Gutter(
                   child: EditorialHeader(
-                    eyebrow: page.capturedAt == null ? 'TMDB verisi' : 'TMDB verisi · ${relativeTime(page.capturedAt!)} güncellendi',
+                    eyebrow: page.capturedAt == null ? 'TMDB verisi' : 'TMDB · ${relativeTime(page.capturedAt!)} güncellendi',
                     title: 'Trendler',
                     accent: _window == TrendWindow.week ? 'bu hafta yükselenler' : 'bugün konuşulanlar',
                     accentOnNewLine: true,

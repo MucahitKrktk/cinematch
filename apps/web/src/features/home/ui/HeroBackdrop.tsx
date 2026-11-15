@@ -16,7 +16,7 @@ export function HeroBackdrop({ items, activeIndex }: HeroBackdropProps) {
   if (activeIndex > shownUpTo) setShownUpTo(activeIndex)
 
   return (
-    <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-media-scrim">
+    <div aria-hidden className="film-grain absolute inset-0 -z-10 overflow-hidden bg-media-scrim">
       {items.map((media, i) => (
         <div
           key={media.id}

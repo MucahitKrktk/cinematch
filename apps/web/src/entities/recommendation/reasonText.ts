@@ -2,6 +2,8 @@ import type { MatchConfidence, RecommendationReason } from './model'
 
 const lower = (value: string) => value.toLocaleLowerCase('tr')
 
+const capitalise = (value: string) => value.charAt(0).toLocaleUpperCase('tr') + value.slice(1)
+
 function joinGenres(genres: readonly string[]) {
   const names = genres.map(lower)
   return names.length > 1 ? `${names.slice(0, -1).join(', ')} ve ${names.at(-1)}` : (names[0] ?? '')
@@ -12,8 +14,10 @@ export function reasonText(reason: RecommendationReason, confidence: MatchConfid
   const sentence = (() => {
     switch (reason.kind) {
       case 'TasteMatch': {
-        const liked = `${joinGenres(reason.genres)} filmlerini seviyorsun`
-        return reason.similarTitle ? `${liked} ve ${reason.similarTitle} gibi filmleri beğendin.` : `${liked}.`
+        if (reason.genres.length === 0) return 'Beğendiğin yapımlara benziyor.'
+        // "yapım" covers films and series alike; the sentence opens with a genre name, so it is capitalised here.
+        const liked = capitalise(`${joinGenres(reason.genres)} yapımlarını seviyorsun`)
+        return reason.similarTitle ? `${liked} ve ${reason.similarTitle} gibi yapımları beğendin.` : `${liked}.`
       }
       case 'Exploration':
         return reason.genres[0]

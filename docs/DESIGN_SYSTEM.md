@@ -26,6 +26,8 @@ Theme-independent (text and controls placed on artwork):
 `media-emphasis #d9c7ad` (italic accent on artwork); on the page background use `emphasis` (themed: `#d9c7ad` dark, `#7d5f36` light), `match #6fdc9c` on `match-bg`, `star #f4b740`, `alert #e5484d`.
 Swipe actions (reserved): `like #3fbf7f`, `dislike #e5484d`, `watchlist #4c8dff` (`skip #9a948c` is no longer used in Swipe).
 
+Film grain: the `film-grain` utility lays a static, fine noise (overlay, 16%) over full-bleed artwork only — Home hero, Detail hero, auth backdrop, "Bu akşam" stage. It hides gradient banding in the scrims; never use it on cards or the canvas.
+
 Ambient colour: `useAmbientColor(url)` samples the active artwork, clamps saturation/lightness and exposes it as
 `--ambient` for a faint radial tint (≤ 60% mix, 25% in light theme). Never use it for text.
 
@@ -71,9 +73,9 @@ Use the API's `*SmallUrl` artwork for cards, grids and thumbnails (and ambient s
 
 ## Components
 - **Button** (`shared/ui/Button`, `buttonVariants` for links): `primary` (cream, one per view), `secondary` (dark glass), `ghost`, `chip` (mood filters); sizes `sm` 32px, `md` 44px, `icon` 40px.
-- **Badges**: `MatchBadge` (“%96 eşleşme”, green tint; `surface` when it sits on the page background so the light theme gets dark-green ink), `RatingBadge` (gold star + value).
+- **Badges**: `MatchBadge` (“%96 eşleşme”; on artwork it carries its own dark green ground so it stays legible over bright stills; `surface` when it sits on the page background so the light theme gets dark-green ink), `RatingBadge` (gold star + value).
 - **Cards**: `RecommendationCard`, `TrendingCard`, `DiscoverTile` — artwork + scrim + text, whole card is a link; secondary actions (watchlist `+`) sit outside the link.
-- **Navigation**: active item = `overlay-active` background + medium weight; selected glyphs may fill (`fillWhenActive`).
+- **Navigation**: active item = `overlay-active` background + medium weight + a 2px cream rule at the left edge; selected glyphs may fill (`fillWhenActive`).
 - **SectionHeader**: title + chevron link; optional right action (“Tümünü Gör ›”).
 - **Skeleton**: same dimensions as final content (no layout shift), shimmer disabled under reduced motion.
 

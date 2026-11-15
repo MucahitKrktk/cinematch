@@ -72,6 +72,11 @@ yapay gecikme, yerel durum. Kaydetme, beğenme, liste, takip, yorum yalnızca bu
 uygulama bunu açıkça söyler (karşılama ekranı ve Ayarlar > Prototip). "Nerede izlenir?" sağlayıcıları örnek veridir ve öyle
 etiketlenir. Ayarlar > Prototip > "Çevrimdışı gibi davran" hata/çevrimdışı durumlarını gösterir.
 
+## Simge ve açılış
+Uygulama simgesi web logosunun işaretidir (krem `#f3e9da`, tuval `#0a0b0d` üstünde); iOS `AppIcon.appiconset` ve Android
+`mipmap-*` aynı kaynaktan üretildi. Açılış ekranı ve Android pencere arka planı tuval rengindedir (`@color/canvas`), ilk
+kareden önce beyaz parlama olmaz.
+
 ## Fontlar
 Cormorant Garamond ve Inter (SIL Open Font License 1.1), Google Fonts'tan statik TTF olarak `assets/fonts/` altında.
 

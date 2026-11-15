@@ -38,7 +38,7 @@ void main() {
 
     test('reason sentences', () {
       const r = RecommendationReason(ReasonKind.tasteMatch, genres: ['Dram', 'Bilim Kurgu'], similarTitle: 'Arrival');
-      expect(reasonText(r, MatchConfidence.high), 'dram ve bilim kurgu yapımlarını seviyorsun ve Arrival gibi yapımları beğendin.');
+      expect(reasonText(r, MatchConfidence.high), 'Dram ve bilim kurgu yapımlarını seviyorsun ve Arrival gibi yapımları beğendin.');
       expect(
         reasonText(const RecommendationReason(ReasonKind.popular), MatchConfidence.low),
         endsWith('Seni tanıdıkça bu oran netleşecek.'),

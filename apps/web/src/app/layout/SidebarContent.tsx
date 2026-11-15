@@ -18,7 +18,10 @@ function NavList({ items, onNavigate }: { items: readonly NavItem[]; onNavigate:
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'flex h-11 items-center gap-3 rounded-[10px] px-3 text-[14.5px] transition-colors duration-(--motion-fast) ease-standard',
+                'relative flex h-11 items-center gap-3 rounded-[10px] px-3 text-[14.5px] transition-colors duration-(--motion-fast) ease-standard',
+                // A short cream rule marks the current page (not colour alone: weight and background change too).
+                "before:absolute before:top-1/2 before:left-0 before:h-4 before:w-[2px] before:-translate-y-1/2 before:rounded-full before:bg-cream before:transition-opacity before:duration-(--motion-base) light:before:bg-emphasis",
+                isActive ? 'before:opacity-100' : 'before:opacity-0',
                 isActive ? 'bg-overlay-active font-medium text-fg' : 'text-fg/80 hover:bg-overlay-hover hover:text-fg',
               )
             }

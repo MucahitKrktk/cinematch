@@ -95,20 +95,25 @@ class ListDetailScreen extends StatelessWidget {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            CmButton(
-                              label: 'Düzenle',
-                              icon: AppIcons.edit,
-                              variant: ButtonVariant.secondary,
-                              size: ButtonSize.sm,
-                              onPressed: () => showListEditor(context, existing: l),
+                            // A button fills the width it is offered; IntrinsicWidth keeps these two compact, side by side.
+                            IntrinsicWidth(
+                              child: CmButton(
+                                label: 'Düzenle',
+                                icon: AppIcons.edit,
+                                variant: ButtonVariant.secondary,
+                                size: ButtonSize.sm,
+                                onPressed: () => showListEditor(context, existing: l),
+                              ),
                             ),
-                            CmButton(
-                              label: 'Sil',
-                              icon: AppIcons.delete,
-                              variant: ButtonVariant.ghost,
-                              size: ButtonSize.sm,
-                              tint: Cm.alert,
-                              onPressed: () => _delete(context, l),
+                            IntrinsicWidth(
+                              child: CmButton(
+                                label: 'Sil',
+                                icon: AppIcons.delete,
+                                variant: ButtonVariant.ghost,
+                                size: ButtonSize.sm,
+                                tint: Cm.alert,
+                                onPressed: () => _delete(context, l),
+                              ),
                             ),
                           ],
                         ),

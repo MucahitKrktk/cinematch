@@ -11,7 +11,7 @@ export function TonightBackdrop({ src, quiet = false }: { src: string | null | u
   if (src && layers.at(-1) !== src) setLayers([...layers.filter((l) => l !== src).slice(-1), src])
 
   return (
-    <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-media-scrim">
+    <div aria-hidden className="film-grain absolute inset-0 -z-10 overflow-hidden bg-media-scrim">
       {layers.map((layer) => (
         <div key={layer} className="absolute inset-0 animate-[fade-in_var(--motion-crossfade)_var(--ease-standard)_both]">
           <Artwork

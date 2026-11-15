@@ -17,7 +17,7 @@ export function DetailHero({ detail, interactions }: { detail: MediaDetail; inte
 
   return (
     <section aria-labelledby="detail-title" className="relative isolate -mt-(--topbar-h) flex min-h-[clamp(34rem,78vh,48rem)] items-end overflow-hidden">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-media-scrim">
+      <div aria-hidden className="film-grain absolute inset-0 -z-10 bg-media-scrim">
         <Artwork src={detail.backdropUrl ?? detail.posterUrl} alt="" loading="eager" fetchPriority="high" className="size-full object-[center_25%]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(8_9_11/0.9)_0%,rgb(8_9_11/0.62)_32%,rgb(8_9_11/0.12)_65%,transparent_85%)] max-md:bg-media-scrim/45" />
         <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgb(8_9_11/0.6),transparent)]" />

@@ -209,21 +209,24 @@ class _HeroState extends State<_Hero> {
           const Positioned.fill(
             child: Scrim(from: Alignment.centerLeft, to: Alignment.centerRight, stops: [0, 0.5, 1], strength: 0.55),
           ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 48,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [context.cm.canvas, context.cm.canvas.withValues(alpha: 0)],
+          // Dark theme dissolves into the canvas; light theme keeps the hero a crisp dark band (a fade to the pale
+          // canvas would wash out the caption and pager, as on the web).
+          if (context.cm.isDark)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 48,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [context.cm.canvas, context.cm.canvas.withValues(alpha: 0)],
+                  ),
                 ),
               ),
             ),
-          ),
           // Top bar: wordmark, search, profile.
           Positioned(
             top: top + 6,

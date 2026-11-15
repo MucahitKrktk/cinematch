@@ -167,6 +167,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           app.revision,
         ),
         load: () => app.api.catalog(_query),
+        loading: const _DiscoverSkeleton(),
         builder: (context, page, reload) {
           if (!identical(page, _base)) {
             // A new first page (other filters, or a reload) starts the list over; a "more" request still on its way
@@ -410,6 +411,42 @@ class _ActiveFilters extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// First load: the page's own geometry (header, search, controls, poster grid) instead of a lone spinner.
+class _DiscoverSkeleton extends StatelessWidget {
+  const _DiscoverSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return ListView(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(Space.gutter, top + 28, Space.gutter, 0),
+      children: [
+        const Align(alignment: Alignment.centerLeft, child: Skeleton(height: 12, width: 72, radius: 6)),
+        const SizedBox(height: 16),
+        const Align(alignment: Alignment.centerLeft, child: Skeleton(height: 34, width: 260, radius: 8)),
+        const SizedBox(height: 14),
+        const Skeleton(height: 16, radius: 6),
+        const SizedBox(height: 22),
+        const Skeleton(height: 48, radius: Radii.pill),
+        const SizedBox(height: 18),
+        const Skeleton(height: 46, radius: Radii.pill),
+        const SizedBox(height: 24),
+        for (var row = 0; row < 2; row++) ...[
+          const Row(
+            children: [
+              Expanded(child: Skeleton(aspectRatio: 2 / 3)),
+              SizedBox(width: Space.cardGap),
+              Expanded(child: Skeleton(aspectRatio: 2 / 3)),
+            ],
+          ),
+          const SizedBox(height: Space.cardGap),
+        ],
+      ],
     );
   }
 }
