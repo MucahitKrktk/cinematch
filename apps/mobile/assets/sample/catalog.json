@@ -1,0 +1,1999 @@
+{
+ "note": "API geliştirme kataloğundan üretilmiş örnek veri (apps/api/.../dev-catalog.json). Görseller TMDB CDN.",
+ "media": [
+  {
+   "id": "f8f54d6a-e710-5171-90b3-4608c7908f6d",
+   "type": "Movie",
+   "title": "Interstellar",
+   "originalTitle": "Yıldızlararası",
+   "overview": "Dünya'nın kuraklık ve kıtlıkla yok oluşun eşiğine geldiği bir gelecekte, insanlığın hayatta kalabilmesi için yeni bir yuva bulması şarttır. Keşfedilen gizemli bir solucan deliği, bir grup astronot ve bilim insanına insanlık tarihinin en önemli görevini üstlenme fırsatı verir. Eski bir NASA pilotu olan Cooper, ailesini geride bırakarak yıldızlararası bir yolculuğa çıkar ve bilinmeyen galaksilerde insanlığın kurtuluşunu arar.",
+   "tagline": "Zamanın ötesinde bir yolculuk.",
+   "year": 2014,
+   "releaseDate": null,
+   "runtimeMinutes": 169,
+   "genres": [
+    "Macera",
+    "Dram",
+    "Bilim Kurgu"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.5
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "f9a74dbe-2dce-518b-8a75-86cd133b4089",
+     "name": "Christopher Nolan",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "a38c9707-659a-573d-bc45-f819ce5be38a",
+     "name": "Matthew McConaughey",
+     "role": "Cast",
+     "character": "Cooper",
+     "profileUrl": null
+    },
+    {
+     "personId": "0f24b7bf-baea-5ea5-add3-090090800b30",
+     "name": "Anne Hathaway",
+     "role": "Cast",
+     "character": "Brand",
+     "profileUrl": null
+    },
+    {
+     "personId": "95c58413-5584-54e0-a484-02d8a9d96399",
+     "name": "Michael Caine",
+     "role": "Cast",
+     "character": "Professor Brand",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:157336"
+    }
+   ],
+   "popularity": 42,
+   "detailsComplete": true
+  },
+  {
+   "id": "ac49ba92-8c51-5792-bbb9-67b31d8e2c3e",
+   "type": "Movie",
+   "title": "Prisoners",
+   "originalTitle": "Tutsak",
+   "overview": "Altı yaşındaki kızı kaçırıldıktan sonra, soruşturmayı yürüten dedektife olan inancını kaybeden çaresiz bir baba adaleti kendi elleriyle aramaya karar verir; arayış saplantıya ve ahlaki tavizlere dönüştükçe bu durum her iki adamı da kaçınılmaz bir çatışmaya doğru sürükler.",
+   "tagline": "Gizli bir gerçek. Umutsuz bir arayış.",
+   "year": 2013,
+   "releaseDate": null,
+   "runtimeMinutes": 153,
+   "genres": [
+    "Dram",
+    "Gerilim",
+    "Suç"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/3RFmTz5h2UuFWEV4oH00XICBR9y.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/3RFmTz5h2UuFWEV4oH00XICBR9y.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.1
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "366fefc4-0a12-52e6-8fff-5127fcef540d",
+     "name": "Hugh Jackman",
+     "role": "Cast",
+     "character": "Keller Dover",
+     "profileUrl": null
+    },
+    {
+     "personId": "61b9a928-d32d-530f-a3f0-7b6bacfa676e",
+     "name": "Jake Gyllenhaal",
+     "role": "Cast",
+     "character": "Detective Loki",
+     "profileUrl": null
+    },
+    {
+     "personId": "1996a217-b44e-5460-b5f8-9f8f4184a003",
+     "name": "Viola Davis",
+     "role": "Cast",
+     "character": "Nancy Birch",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:146233"
+    }
+   ],
+   "popularity": 24.8,
+   "detailsComplete": true
+  },
+  {
+   "id": "54baef9d-c626-5d15-9405-67848b5ef003",
+   "type": "Movie",
+   "title": "Arrival",
+   "originalTitle": "Geliş",
+   "overview": "Ted Chiang'ın kısa öyküsünden sinemaya uyarlanan film, dünya dışı yapıların uzaydan yeryüzünde farklı noktalara iniş yapmasıyla dilbilimci Dr. Louise Banks ve ekibinin, uzaylıların geliş amacını çözmeye çalışmasına odaklanıyor. Uzaylılar bir tehlike midir yoksa barışçıl amaçlarla mı gelmişlerdir?",
+   "tagline": "Neden buradalar?",
+   "year": 2016,
+   "releaseDate": null,
+   "runtimeMinutes": 116,
+   "genres": [
+    "Dram",
+    "Bilim Kurgu",
+    "Gizem"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.6
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "763d995e-08d6-5747-bd84-b7f15c38337d",
+     "name": "Amy Adams",
+     "role": "Cast",
+     "character": "Louise Banks",
+     "profileUrl": null
+    },
+    {
+     "personId": "50d0b181-4db1-54f8-b102-a8e3f250302c",
+     "name": "Jeremy Renner",
+     "role": "Cast",
+     "character": "Ian Donnelly",
+     "profileUrl": null
+    },
+    {
+     "personId": "1cff7f19-e1fc-5c2f-b21d-2fb78713290e",
+     "name": "Forest Whitaker",
+     "role": "Cast",
+     "character": "Colonel Weber",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:329865"
+    }
+   ],
+   "popularity": 20.8,
+   "detailsComplete": true
+  },
+  {
+   "id": "6053817f-c5e6-5bc1-9be4-4499a159d650",
+   "type": "Movie",
+   "title": "Blade Runner 2049",
+   "originalTitle": "Blade Runner 2049: Bıçak Sırtı",
+   "overview": "İlk filmdeki olayların üzerinden 30 yıldan daha uzun bir zaman geçmişken, Los Angeles Polis Departmanı'nda görev yapan Memur K, insanlığı büyük kargaşaya sürükleyecek ve hatta sonunu bile getirebilecek bir sırrı ortaya çıkarmıştır. Büyük bir felaketi önleyebilmek için Rick Deckard'ı bulup ondan bazı soruların yanıtlarını alması şarttır.",
+   "tagline": "Geleceğin anahtarı sonunda ortaya çıkarıldı.",
+   "year": 2017,
+   "releaseDate": null,
+   "runtimeMinutes": 164,
+   "genres": [
+    "Bilim Kurgu",
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.6
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "60fe7de1-7615-54b6-afb6-20ad158b7bf7",
+     "name": "Ryan Gosling",
+     "role": "Cast",
+     "character": "'K'",
+     "profileUrl": null
+    },
+    {
+     "personId": "640d910f-106b-57c7-8aab-d0cd97949818",
+     "name": "Harrison Ford",
+     "role": "Cast",
+     "character": "Rick Deckard",
+     "profileUrl": null
+    },
+    {
+     "personId": "5f0db8ec-3d32-5e99-bdf0-8ee4da9a23d9",
+     "name": "Ana de Armas",
+     "role": "Cast",
+     "character": "Joi",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:335984"
+    }
+   ],
+   "popularity": 20.8,
+   "detailsComplete": true
+  },
+  {
+   "id": "fa1fe092-9a01-51eb-b9df-f95e2ea898ac",
+   "type": "Movie",
+   "title": "The Batman",
+   "originalTitle": null,
+   "overview": "Suçla mücadelesinin ikinci yılında Batman, Gotham Şehri'nde kendi ailesiyle de bağlantılı olan yozlaşmış bir ağı araştırırken, şehri hedef alan sadist katil Riddler ile karşı karşıya gelir.",
+   "tagline": "Gerçeği ortaya çıkar.",
+   "year": 2022,
+   "releaseDate": null,
+   "runtimeMinutes": 177,
+   "genres": [
+    "Suç",
+    "Gizem",
+    "Gerilim"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.7
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "81c92770-44c5-5adf-9b4e-9e626ebcde0b",
+     "name": "Matt Reeves",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "dc29050e-a147-5336-858a-4730236085b0",
+     "name": "Robert Pattinson",
+     "role": "Cast",
+     "character": "Bruce Wayne / The Batman",
+     "profileUrl": null
+    },
+    {
+     "personId": "1967d9c6-8b98-5755-9592-086f5725bc39",
+     "name": "Zoë Kravitz",
+     "role": "Cast",
+     "character": "Selina Kyle",
+     "profileUrl": null
+    },
+    {
+     "personId": "86309df8-3414-59ae-a2d9-accbfad9866c",
+     "name": "Jeffrey Wright",
+     "role": "Cast",
+     "character": "Lt. James Gordon",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:414906"
+    }
+   ],
+   "popularity": 21.6,
+   "detailsComplete": true
+  },
+  {
+   "id": "464826c1-5538-54bb-bfd5-369704e05847",
+   "type": "Movie",
+   "title": "Joker",
+   "originalTitle": null,
+   "overview": "Joker, başarısız bir komedyen olan Arthur Fleck'in hayatına odaklanıyor. Toplum tarafından dışlanan bir adam olan Arthur, hayatta yapayalnızdır. Sürekli bir bağ kurma arayışında olan Arthur, yaşamını taktığı iki maske ile geçirir. Gündüzleri, geçimini sağlamak için palyaço maskesini yüzüne takan Arthur, geceleri ise asla üzerinden silip atamayacağı bir maske takar. Babasız büyüyen Arthur’u en yakın arkadaşı olan annesi Happy adıyla çağırır. Bu lakap, Arthur’un içindeki acıyı gizlemesine yardımcı olur. Ancak maruz kaldığı zorbalıklar, onun gitgide toluma aykırı bir adam haline gelmesine neden olur. Yavaş yavaş psikolojik olarak tekinsiz sulara yelken açılan Arthur, bir süre sonra kendisini Gotham Şehri’nde suç ve kaosun içinde bulur. Arthur, zamanla kendi kimliğinden uzaklaşıp Joker karakterine bürünür.",
+   "tagline": "Mutluluk maskeni tak.",
+   "year": 2019,
+   "releaseDate": null,
+   "runtimeMinutes": 122,
+   "genres": [
+    "Suç",
+    "Gerilim",
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/rlay2M5QYvi6igbGcFjq8jxeusY.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/rlay2M5QYvi6igbGcFjq8jxeusY.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.1
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "5636003d-2558-562c-94ab-9d8b678de8a3",
+     "name": "Todd Phillips",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "90389226-cba8-5e3e-b79c-9985eb7b8245",
+     "name": "Joaquin Phoenix",
+     "role": "Cast",
+     "character": "Arthur Fleck",
+     "profileUrl": null
+    },
+    {
+     "personId": "a16c704f-840c-5368-9284-0a2ca22d7a09",
+     "name": "Robert De Niro",
+     "role": "Cast",
+     "character": "Murray Franklin",
+     "profileUrl": null
+    },
+    {
+     "personId": "181fb14a-a321-5f61-90c2-fbca82d79cf6",
+     "name": "Zazie Beetz",
+     "role": "Cast",
+     "character": "Sophie Dumond",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:475557"
+    }
+   ],
+   "popularity": 24.8,
+   "detailsComplete": true
+  },
+  {
+   "id": "0d8f8d5d-f13a-553f-8b4b-1affef30086a",
+   "type": "Movie",
+   "title": "Dune",
+   "originalTitle": "Dune: Çöl Gezegeni",
+   "overview": "Dune, kendi ailesi ve halkının geleceğini garanti altına almak için evrendeki en tehlikeli gezegene seyahat etmek zorunda olan, kavrayışının ötesinde büyük bir kaderin içine doğmuş, parlak ve yetenekli genç Paul Atreides'in hikayesini anlatıyor. Kötücül güçler, gezegenin var olan en değerli kaynağı için -insanlığın en büyük potansiyelini ortaya çıkarabilecek bir maden- çatışmaya tutuşmuşken, yalnızca korkularını yenebilenler hayatta kalacaktır.",
+   "tagline": "Korku aklın katilidir…",
+   "year": 2021,
+   "releaseDate": null,
+   "runtimeMinutes": 155,
+   "genres": [
+    "Bilim Kurgu",
+    "Macera"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/zRKQW58MBEY078AxkHxEJzUskCl.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.8
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "1376bbc8-205c-5b19-bc77-676a3eec4d2d",
+     "name": "Timothee Chalamet",
+     "role": "Cast",
+     "character": "Paul Atreides",
+     "profileUrl": null
+    },
+    {
+     "personId": "4448a701-ac5a-59da-9a8e-54b878f42c66",
+     "name": "Rebecca Ferguson",
+     "role": "Cast",
+     "character": "Lady Jessica Atreides",
+     "profileUrl": null
+    },
+    {
+     "personId": "12232623-30dc-5563-9cf4-74a2d11ab0ca",
+     "name": "Oscar Isaac",
+     "role": "Cast",
+     "character": "Duke Leto Atreides",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:438631"
+    }
+   ],
+   "popularity": 22.4,
+   "detailsComplete": true
+  },
+  {
+   "id": "fce6f4a1-3b61-5344-a7de-342a9a73a3c7",
+   "type": "Movie",
+   "title": "Parasite",
+   "originalTitle": "Parazit",
+   "overview": "Yoksul Kim ailesi, hileyle zengin Park ailesinin yanında çalışmaya başlar; ancak konutun altında gizli bir sığınak keşfetmeleriyle parazitçe yürüttükleri bu plan kontrolden çıkar ve şiddetli bir sınıf çatışmasına dönüşür.",
+   "tagline": "Mekanın sahibi gibi davranın.",
+   "year": 2019,
+   "releaseDate": null,
+   "runtimeMinutes": 133,
+   "genres": [
+    "Komedi",
+    "Gerilim",
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.5
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "fda2062d-02cd-5ca8-8172-a34f909834ca",
+     "name": "Bong Joon-ho",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "075b4a91-ae7d-53ae-989c-07caf60608f6",
+     "name": "Song Kang-ho",
+     "role": "Cast",
+     "character": "Kim Ki-taek",
+     "profileUrl": null
+    },
+    {
+     "personId": "58cf8136-d345-5b5a-a44a-74c72ca8aaad",
+     "name": "Lee Sun-kyun",
+     "role": "Cast",
+     "character": "Park Dong-ik",
+     "profileUrl": null
+    },
+    {
+     "personId": "7bd0cad6-b9e0-5ea0-9337-f1cd5d7ac2a2",
+     "name": "Cho Yeo-jeong",
+     "role": "Cast",
+     "character": "Yeon-kyo",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:496243"
+    }
+   ],
+   "popularity": 28.0,
+   "detailsComplete": true
+  },
+  {
+   "id": "b449901d-0db4-5b50-9594-46f3f670768a",
+   "type": "Movie",
+   "title": "Se7en",
+   "originalTitle": "Yedi",
+   "overview": "Se7en, seri cinayetler işleyen bir katilin peşine düşen iki dedektifin hikayesini anlatıyor. Bir seri katil 7 ölümcül günahı işleyenleri kendi yöntemleriyle öldürmektedir. Yedi ölümcül günah, hıristiyanlık inançlarına göre kibir, açgözlülük, şehvet düşkünlüğü, kıskançlık, oburluk, yıkıcılık ve tembelliktir.",
+   "tagline": "Ölümcül yedi günah. Ölmenin yedi yolu.",
+   "year": 1995,
+   "releaseDate": null,
+   "runtimeMinutes": 127,
+   "genres": [
+    "Suç",
+    "Gizem",
+    "Gerilim"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/i5H7zusQGsysGQ8i6P361Vnr0n2.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/i5H7zusQGsysGQ8i6P361Vnr0n2.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.4
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "4a4fbd28-a3ff-591e-abe0-7ae1b721db82",
+     "name": "David Fincher",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "70291f98-3594-5852-bfa1-d97f40ca578f",
+     "name": "Morgan Freeman",
+     "role": "Cast",
+     "character": "Somerset",
+     "profileUrl": null
+    },
+    {
+     "personId": "361fe52b-7774-5354-a897-ce0ec5634f24",
+     "name": "Brad Pitt",
+     "role": "Cast",
+     "character": "Mills",
+     "profileUrl": null
+    },
+    {
+     "personId": "fd8c3f6a-c6d9-5143-875c-1ca17f52f13e",
+     "name": "Gwyneth Paltrow",
+     "role": "Cast",
+     "character": "Tracy",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:807"
+    }
+   ],
+   "popularity": 27.2,
+   "detailsComplete": true
+  },
+  {
+   "id": "88217c6f-5d82-5f0f-ba97-116847d17f36",
+   "type": "Movie",
+   "title": "Whiplash",
+   "originalTitle": null,
+   "overview": "Bir tarafta öğrencilerinin korkulu rüyası, jazz öğretmeni Terrence Fletcher, diğer tarafta \"en iyi\" olmayı kafaya koymuş, aşırı hırslı genç öğrencisi Andrew Neyman. İki taraf da baskın karakterinden taviz vermeyince çok geçmeden mantık dışı olaylar gelişmeye başlar. Bu süreçte elleri çalışmaktan kanlar içinde kalan Neyman, küfürbaz Fletcher'ın hakaretle bezeli eğitim tekniklerine boyun eğmek zorunda kalır. Ama Neyman'ın da kendine göre numaraları vardır ve en sonunda, karşı karşıya kalacakları müzikal düellodan önce işler iyice çıkmaza girer.",
+   "tagline": "Büyüklüğe giden yol sizi uç noktalara götürebilir.",
+   "year": 2014,
+   "releaseDate": null,
+   "runtimeMinutes": 107,
+   "genres": [
+    "Dram",
+    "Müzik",
+    "Gerilim"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.4
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "e22dc6ab-2922-5df7-a2bc-b48b937643bb",
+     "name": "Damien Chazelle",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "08f888bc-91d9-534e-b3ca-398c75ed4789",
+     "name": "Miles Teller",
+     "role": "Cast",
+     "character": "Andrew",
+     "profileUrl": null
+    },
+    {
+     "personId": "dc28e5e2-fb8e-5f35-beb0-a614c9a33c8b",
+     "name": "J.K. Simmons",
+     "role": "Cast",
+     "character": "Fletcher",
+     "profileUrl": null
+    },
+    {
+     "personId": "5575e82a-0a65-5ebe-a160-4f74168f3392",
+     "name": "Paul Reiser",
+     "role": "Cast",
+     "character": "Jim",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:244786"
+    }
+   ],
+   "popularity": 27.2,
+   "detailsComplete": true
+  },
+  {
+   "id": "abc282ec-edfe-5a51-a8af-e675c8a208b6",
+   "type": "Movie",
+   "title": "Enemy",
+   "originalTitle": "Düşman",
+   "overview": "Üniversitede tarih dersleri veren Adam, okul ve ev arasında gidip gelen monoton hayatına en azından bir kız arkadaş sığdırmayı başarmıştır. Bir gün bir arkadaşının tavsiyesi üzerine bir film izler ve o filmde kendisine çok benzeyen birisini görerek, bu oyuncunun peşine düşer. Adam artık, kendisine ikizi kadar benzeyen Anthony'nin de hayatının bir parçasıdır, tabii Anthony de onunkinin.",
+   "tagline": "Dünyada kaçmayacağın sadece tek bir kişi var.",
+   "year": 2014,
+   "releaseDate": null,
+   "runtimeMinutes": 91,
+   "genres": [
+    "Gerilim",
+    "Gizem"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/deYWtXTc56YdXyIuuMuA8dvBY16.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/deYWtXTc56YdXyIuuMuA8dvBY16.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 6.8
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "61b9a928-d32d-530f-a3f0-7b6bacfa676e",
+     "name": "Jake Gyllenhaal",
+     "role": "Cast",
+     "character": "Adam / Anthony",
+     "profileUrl": null
+    },
+    {
+     "personId": "d2f72a17-954c-57cb-89d6-ed05ac53bd90",
+     "name": "Mélanie Laurent",
+     "role": "Cast",
+     "character": "Mary",
+     "profileUrl": null
+    },
+    {
+     "personId": "32a18a58-156b-5532-95ea-a7964a414c8d",
+     "name": "Sarah Gadon",
+     "role": "Cast",
+     "character": "Helen",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:181886"
+    }
+   ],
+   "popularity": 14.4,
+   "detailsComplete": true
+  },
+  {
+   "id": "3b37875e-de47-5489-94c5-9448c33d71e6",
+   "type": "Movie",
+   "title": "Moon",
+   "originalTitle": "Ay",
+   "overview": "Astronot Sam Bell, Lunar Industries şirketi ile üç senelik bir kontrata imza atmıştır. Sözleşme gereği gezegenimizi besleyen önemli enerji kaynaklarından olan Helium-3 madenini Ay'ın yüzeyinden çıkaracak tesisin tek sorumlusu olacaktır. Bu meşakkatli görevde tek yardımcısı Gerty adındaki bir robottur. Sam Ay’da kendine ait bir rutin yaratmıştır. Günlerini sessizlik içinde geçiren Sam eve dönmesine üç hafta kala bir kaza geçirir. Uyandığında yalnız olmadığını fark edecektir.",
+   "tagline": "Evden 400.000 km uzakta, yüzleşmeniz gereken en zor şey... kendinizsiniz.",
+   "year": 2009,
+   "releaseDate": null,
+   "runtimeMinutes": 97,
+   "genres": [
+    "Bilim Kurgu",
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/mvUAo9ACgmLpS4Ofc2IwD4n7WCt.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/mvUAo9ACgmLpS4Ofc2IwD4n7WCt.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.6
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "594266cf-08bb-5e34-8e7e-fe13e6fbd810",
+     "name": "Duncan Jones",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "906c59e0-6ca5-5cb4-98f8-c852cf47bfe6",
+     "name": "Sam Rockwell",
+     "role": "Cast",
+     "character": "Sam Bell",
+     "profileUrl": null
+    },
+    {
+     "personId": "078b1eaa-fe52-5dc8-87b6-a2b463d0ff08",
+     "name": "Kevin Spacey",
+     "role": "Cast",
+     "character": "GERTY (voice)",
+     "profileUrl": null
+    },
+    {
+     "personId": "d940c51e-a6dd-5eb0-b976-6e251b15deb7",
+     "name": "Dominique McElligott",
+     "role": "Cast",
+     "character": "Tess Bell",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:17431"
+    }
+   ],
+   "popularity": 20.8,
+   "detailsComplete": true
+  },
+  {
+   "id": "a4e25b70-40b8-5454-a74a-a99627a2074a",
+   "type": "Movie",
+   "title": "Coherence",
+   "originalTitle": "Paralel Evren",
+   "overview": "Alışılagelmedik bir astronomik olayın meydana geleceği gece, sekiz arkadaş, doğa kanunlarına meydan okuyan, bir dizi sıkıntı verici olaya tanık olacaklardır.",
+   "tagline": "Hiçbir şey tesadüf değildir.",
+   "year": 2014,
+   "releaseDate": null,
+   "runtimeMinutes": 89,
+   "genres": [
+    "Gerilim",
+    "Bilim Kurgu"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/ezUtb9m5DeLwL2gxi4gktzNCvQv.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/ezUtb9m5DeLwL2gxi4gktzNCvQv.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/cvGE73s935bXEAVt2W0zADPPegG.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/cvGE73s935bXEAVt2W0zADPPegG.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.2
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "b730d0a8-8a29-5792-bab2-ebae35fea365",
+     "name": "James Ward Byrkit",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "4fb6d3b3-2a9f-50f2-ae65-efb1e98ca070",
+     "name": "Emily Baldoni",
+     "role": "Cast",
+     "character": "Em",
+     "profileUrl": null
+    },
+    {
+     "personId": "db2db9b0-914c-56c1-9c90-f38817913285",
+     "name": "Maury Sterling",
+     "role": "Cast",
+     "character": "Kevin",
+     "profileUrl": null
+    },
+    {
+     "personId": "114c5e2d-5b0e-579a-a190-0109b1e20ef1",
+     "name": "Nicholas Brendon",
+     "role": "Cast",
+     "character": "Mike",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:220289"
+    }
+   ],
+   "popularity": 17.6,
+   "detailsComplete": true
+  },
+  {
+   "id": "28e1a567-f62c-5bc7-9765-748f8cc6d65c",
+   "type": "Movie",
+   "title": "Incendies",
+   "originalTitle": "İçimdeki Yangın",
+   "overview": "Aile dostları olan bir avukatın çağrısı üzerine annelerinin ölümünün ardından kendilerine yazılmış bir mektupla karşılaşan ikiz kardeşler Jeanne ve Simon, ölen annelerinin son arzusunu yerine getirmek amacıyla Lübnan'a doğru yola çıkarlar. Simon, ilk başta isteksiz davransa da bir süre sonra o da kardeşi Jeanne'e katılır. Aradan geçen yıllar, ailenin tarihini karmaşık bir hale getirmişse de çocuklar bu serüvenin izlerini sürmeye kararlıdırlar. Fakat gün geçtikçe daha fazla deştikleri geçmiş, kardeşleri yürek burkan gerçeklerle yüz yüze getirecektir.",
+   "tagline": "Annelerinin vasiyetnamesinin açılmasıyla arayış başladı.",
+   "year": 2010,
+   "releaseDate": null,
+   "runtimeMinutes": 131,
+   "genres": [
+    "Dram",
+    "Savaş",
+    "Gizem"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/f3ATwil5vmUeTsogBaMEKbBYBth.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/f3ATwil5vmUeTsogBaMEKbBYBth.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.1
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "4cc99e3d-1204-5a2f-a5f4-4f728a9c182c",
+     "name": "Lubna Azabal",
+     "role": "Cast",
+     "character": "Nawal",
+     "profileUrl": null
+    },
+    {
+     "personId": "4685509d-f0d8-551d-bb85-56b38bea17c4",
+     "name": "Mélissa Désormeaux-Poulin",
+     "role": "Cast",
+     "character": "Jeanne Marwan",
+     "profileUrl": null
+    },
+    {
+     "personId": "1c73bca0-94b0-5764-b5fe-e22ce5a15e01",
+     "name": "Maxim Gaudette",
+     "role": "Cast",
+     "character": "Simon Marwan",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:46738"
+    }
+   ],
+   "popularity": 24.8,
+   "detailsComplete": true
+  },
+  {
+   "id": "7743c87f-b423-5a4f-9e6d-04b37651ae32",
+   "type": "Movie",
+   "title": "The Handmaiden",
+   "originalTitle": "Hizmetçi",
+   "overview": "1930'larda geçen hikayede kendisini Kont olarak tanıtan bir dolandırıcı, gizemli ve saf görünen Japon varis Leydi Hideko'nun zenginliğini ele geçirmek için onu kendisine aşık etmeyi planlar. Sook-hee'yi ise ona yardım etmesi için Leydi'ye hizmetçi olarak kiralar. Ancak bu hizmetçinin her şeyden habersiz hanımefendisine delicesine aşık olması işleri karıştıracaktır.",
+   "tagline": "Tartışmalı bir ilişkiye girmeyi hiç beklemiyorlardı...",
+   "year": 2016,
+   "releaseDate": null,
+   "runtimeMinutes": 145,
+   "genres": [
+    "Gerilim",
+    "Dram",
+    "Romantik"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/dLlH4aNHdnmf62umnInL8xPlPzw.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/dLlH4aNHdnmf62umnInL8xPlPzw.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/9o9ci7ZH9chSy8B7YXCBYih8Kkd.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/9o9ci7ZH9chSy8B7YXCBYih8Kkd.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.2
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "3e335b76-68be-502b-9001-3aba94f13391",
+     "name": "Park Chan-wook",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "49f5845b-1aa6-5b6f-84c4-9ca4befcdec2",
+     "name": "Kim Min-he",
+     "role": "Cast",
+     "character": "Lady Hideko",
+     "profileUrl": null
+    },
+    {
+     "personId": "5b8555e4-df23-55c5-b526-2709ea1c59c3",
+     "name": "Kim Tae-ri",
+     "role": "Cast",
+     "character": "Sook-hee",
+     "profileUrl": null
+    },
+    {
+     "personId": "e3d58a19-14de-5271-bd03-9885ef54e558",
+     "name": "Ha Jung-woo",
+     "role": "Cast",
+     "character": "Count Fujiwara",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:290098"
+    }
+   ],
+   "popularity": 25.6,
+   "detailsComplete": true
+  },
+  {
+   "id": "ac83468c-53eb-5223-ae9b-8c767c784f6d",
+   "type": "Movie",
+   "title": "Aftersun",
+   "originalTitle": "Güneş Sonrası",
+   "overview": "Daha kendi hayatını bir düzene oturtamamışken genç yaşta baba olması Calum'u altüst eder. Karısından ayrılır, işlerini tam olarak yoluna koyamaz, filmin ortalarında kızıyla yaptığı bir konuşmada da anlarız ki çok fazla para da kazanamamaktadır. Zaten kızı Sophie ile birlikte okullar açılmadan gittikleri yaz tatilini de oldukça ucuza getirmiştir. Bir baba-kız ve büyüme hikâyesi, anıların hüznü ve sevinciyle dolu, zamanın hızla geçişine dair sade, incelikli bir dram... Sophie, tam 20 yıl önce Fethiye'de bir tatil köyünde babasıyla geçirdiği tatilin unutulmaz anlarını geçmişe duyduğu melankoliyle anar. Babasını tanıdığını düşünse de yıllar sonra hatırladıklarıyla gerçekliğin arasında boşluklar kalır.",
+   "tagline": "Memory burns.",
+   "year": 2022,
+   "releaseDate": null,
+   "runtimeMinutes": 101,
+   "genres": [
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/4jdduww9j5RyzO4ITRcuBFhqNN1.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/4jdduww9j5RyzO4ITRcuBFhqNN1.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.7
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "69909247-bf10-57c5-a6ed-b0fa77dd8856",
+     "name": "Charlotte Wells",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "2007948d-a862-5326-b90d-62416c468239",
+     "name": "Paul Mescal",
+     "role": "Cast",
+     "character": "Calum",
+     "profileUrl": null
+    },
+    {
+     "personId": "ad07fce2-d1f4-5c7f-b1e2-c9cf490630dd",
+     "name": "Frankie Corio",
+     "role": "Cast",
+     "character": "Sophie",
+     "profileUrl": null
+    },
+    {
+     "personId": "1db8c6d3-6fa1-57ec-85f6-fe9cf0a945c3",
+     "name": "Brooklyn Toulson",
+     "role": "Cast",
+     "character": "Michael",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:965150"
+    }
+   ],
+   "popularity": 21.6,
+   "detailsComplete": true
+  },
+  {
+   "id": "0fbdcbbf-e267-5bbb-8ddb-129a9b1b2d48",
+   "type": "Movie",
+   "title": "Past Lives",
+   "originalTitle": "Başka Bir Hayatta",
+   "overview": "Birbirine derinden bağlı iki çocukluk arkadaşı olan Nora ve Hae Sung, Nora'nın ailesi Güney Kore'den göç edince ayrılmak zorunda kalır. Yirmi yıl sonra, kader ve aşk kavramlarıyla ve hayatı oluşturan seçimlerle yüzleşirken, önemli bir hafta boyunca New York'ta yeniden bir araya gelirler.",
+   "tagline": null,
+   "year": 2023,
+   "releaseDate": null,
+   "runtimeMinutes": 106,
+   "genres": [
+    "Dram",
+    "Romantik"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/7HR38hMBl23lf38MAN63y4pKsHz.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/7HR38hMBl23lf38MAN63y4pKsHz.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.7
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "dd691ebd-0323-569d-a2c5-54f75b46bb09",
+     "name": "Celine Song",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "687df691-fcb8-5e7f-8c22-c6bcb8dbf9b1",
+     "name": "Greta Lee",
+     "role": "Cast",
+     "character": "Nora",
+     "profileUrl": null
+    },
+    {
+     "personId": "580dddac-4afa-56c2-b4d8-db5f9e20210c",
+     "name": "Teo Yoo",
+     "role": "Cast",
+     "character": "Hae Sung",
+     "profileUrl": null
+    },
+    {
+     "personId": "bc580027-c5dc-522e-a186-02b2c4fcc2fc",
+     "name": "John Magaro",
+     "role": "Cast",
+     "character": "Arthur",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:666277"
+    }
+   ],
+   "popularity": 21.6,
+   "detailsComplete": true
+  },
+  {
+   "id": "bfa07471-27ef-5aad-89b1-8b8fc283edee",
+   "type": "Movie",
+   "title": "Perfect Days",
+   "originalTitle": "Mükemmel Günler",
+   "overview": "Tokyo’nun umumi tuvaletlerini temizleyen Hirayama, bir yandan müzik, edebiyat ve fotoğraf tutkusunun peşinden gittiği hayatından memnundur. Geçmişiyle yeniden bağ kurmasına yol açan beklenmedik karşılaşmalar, hayatının düzenini yavaş yavaş bozmaya başlar.",
+   "tagline": "In a world of fleeting moments, find the beauty that lasts.",
+   "year": 2023,
+   "releaseDate": null,
+   "runtimeMinutes": 125,
+   "genres": [
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/hjWxngV6tidwDkfJDEgMjHD2KEz.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/hjWxngV6tidwDkfJDEgMjHD2KEz.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.8
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "167bd8a4-e9e0-556a-8854-3d7f57bd5a42",
+     "name": "Wim Wenders",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "336aedfd-9ca9-5f42-9dac-7621f41b03aa",
+     "name": "Koji Yakuşo",
+     "role": "Cast",
+     "character": "Hirayama",
+     "profileUrl": null
+    },
+    {
+     "personId": "0f217fc0-e262-5697-aefd-6621b0a9601f",
+     "name": "Tokio Emoto",
+     "role": "Cast",
+     "character": "Takashi",
+     "profileUrl": null
+    },
+    {
+     "personId": "4ab5bf10-15db-5cdb-a25a-50467d381bb3",
+     "name": "Arisa Nakano",
+     "role": "Cast",
+     "character": "Niko",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:976893"
+    }
+   ],
+   "popularity": 22.4,
+   "detailsComplete": true
+  },
+  {
+   "id": "fdfe89b5-5e17-52a1-8921-c38a398eed47",
+   "type": "Movie",
+   "title": "Dune: Part Two",
+   "originalTitle": "Dune: Çöl Gezegeni - Bölüm İki",
+   "overview": "Paul Atreides, Arrakis gezegeni için mücadeleye devam ediyor ve Fremen halkının liderliğini üstleniyor. Paul, Harkonnen ailesinin saldırısından kurtulduktan sonra, Fremenlerle birlikte yaşamaya başlar. Fremenlerin yardımıyla, Arrakis'in kontrolüne yeniden sahip olmak ve evrenin kaderini değiştirmek için mücadele eder. Paul, Arrakis gezegeninin Fremen halkı tarafından Mesih olarak kabul edilir. Fremen'ler, Paul'ün liderliğinde Arrakis gezegenini özgürleştireceklerine ve galakside eşitlik ve adaleti sağlayacaklarına inanırlar.",
+   "tagline": "Savaşçılar çok yaşasın.",
+   "year": 2024,
+   "releaseDate": null,
+   "runtimeMinutes": 165,
+   "genres": [
+    "Bilim Kurgu",
+    "Macera"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.1
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "9d846399-f6d0-5ce0-86ae-4bf5bd764898",
+     "name": "Denis Villeneuve",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "1376bbc8-205c-5b19-bc77-676a3eec4d2d",
+     "name": "Timothee Chalamet",
+     "role": "Cast",
+     "character": "Paul Atreides",
+     "profileUrl": null
+    },
+    {
+     "personId": "82b0b8aa-63ca-5b50-afc7-f2f149b1c013",
+     "name": "Zendaya",
+     "role": "Cast",
+     "character": "Chani",
+     "profileUrl": null
+    },
+    {
+     "personId": "4448a701-ac5a-59da-9a8e-54b878f42c66",
+     "name": "Rebecca Ferguson",
+     "role": "Cast",
+     "character": "Jessica",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:693134"
+    }
+   ],
+   "popularity": 100,
+   "detailsComplete": true
+  },
+  {
+   "id": "4ab5144f-1c97-5450-851b-b3720ebf8674",
+   "type": "TvShow",
+   "title": "Fallout",
+   "originalTitle": null,
+   "overview": "Kıyametten 200 yıl sonra, lüks nükleer sığınakların edepli sakinleri, kendilerini yüzeyde bekleyen inanılmaz karmaşık, oldukça tuhaf ve çok vahşi dünyaya adım atmak zorunda kalıyor.",
+   "tagline": "Dünya daha iyi bir sonu hak ediyor.",
+   "year": 2024,
+   "releaseDate": null,
+   "runtimeMinutes": null,
+   "genres": [
+    "Aksiyon",
+    "Bilim Kurgu",
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/coaPCIqQBPUZsOnJcWZxhaORcDT.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/coaPCIqQBPUZsOnJcWZxhaORcDT.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.1
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "28949b60-0202-5550-a51e-aec0c71f2fd6",
+     "name": "Graham Wagner",
+     "role": "Creator",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "76c88369-5c1e-5cfe-bd62-1d7ae7095c97",
+     "name": "Geneva Robertson-Dworet",
+     "role": "Creator",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "55f8885a-68f3-5c2d-adbb-dedc51e7d356",
+     "name": "Ella Purnell",
+     "role": "Cast",
+     "character": "Lucy MacLean",
+     "profileUrl": null
+    },
+    {
+     "personId": "a04626f3-df90-5b68-b86d-178deb28cc40",
+     "name": "Aaron Moten",
+     "role": "Cast",
+     "character": "Maximus",
+     "profileUrl": null
+    },
+    {
+     "personId": "3d15029b-a6aa-5ec8-b9ca-a86af7d728d9",
+     "name": "Moisés Arias",
+     "role": "Cast",
+     "character": "Norm MacLean",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "tv:106379"
+    }
+   ],
+   "popularity": 94,
+   "detailsComplete": true
+  },
+  {
+   "id": "e07d3ccf-494d-512e-8b57-5fdbacb2161d",
+   "type": "Movie",
+   "title": "Civil War",
+   "originalTitle": "İç Savaş",
+   "overview": "İç Savaş, Amerika Birleşik Devletleri'nin çöküşün eşiğinde olduğu ve yerleşik gazetecilerin hayatlarının en büyük hikayesini anlatmak için yarıştığı yakın bir gelecekte geçiyor. Federal hükûmete karşı ayaklanan eyaletler tarafından oluşturulan silahlı ittifak Batı Güçleri, başkente saldırmak üzeredir. Bu süreçte dünyanın dört bir yanında vahşeti görüntüleyen savaş fotoğrafçısı Lee, içlerinde akıl hocalığını üstlendiği Jessie adında hevesli genç bir fotoğrafçının da bulunduğu küçük bir gazeteci grubu ile birlikte başkanla son bir röportaj yapma umuduyla Beyaz Saray’a gider.",
+   "tagline": "Bütün imparatorluklar düşer.",
+   "year": 2024,
+   "releaseDate": null,
+   "runtimeMinutes": 109,
+   "genres": [
+    "Savaş",
+    "Aksiyon",
+    "Dram"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/sh7Rg8Er3tFcN9BpKIPOMvALgZd.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/sh7Rg8Er3tFcN9BpKIPOMvALgZd.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/t2SXZ7KLriaLyf5QT8Iar6fSOGp.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/t2SXZ7KLriaLyf5QT8Iar6fSOGp.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 6.8
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "d1a6d7c5-2e49-5cfe-af9b-f3a38e912be0",
+     "name": "Alex Garland",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "33733a14-99a8-59a5-b33c-1f34f5b759dd",
+     "name": "Kirsten Dunst",
+     "role": "Cast",
+     "character": "Lee",
+     "profileUrl": null
+    },
+    {
+     "personId": "cfb1ae8f-31e6-5a10-b8de-c2f4dab33b5d",
+     "name": "Wagner Moura",
+     "role": "Cast",
+     "character": "Joel",
+     "profileUrl": null
+    },
+    {
+     "personId": "caff9248-c026-5f9e-8a58-44e8e77f59f3",
+     "name": "Cailee Spaeny",
+     "role": "Cast",
+     "character": "Jessie",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:929590"
+    }
+   ],
+   "popularity": 88,
+   "detailsComplete": true
+  },
+  {
+   "id": "16e7e707-252e-55cd-aa9d-bf84e212fa11",
+   "type": "Movie",
+   "title": "Challengers",
+   "originalTitle": "Rekabet",
+   "overview": "Yaşadığı sakatlığın sonrasında tenisi bırakmak zorunda kalan Tashi, kendisini bir aşk üçgeninin içerisinde bulur.",
+   "tagline": "Her game. Her rules.",
+   "year": 2024,
+   "releaseDate": null,
+   "runtimeMinutes": 132,
+   "genres": [
+    "Dram",
+    "Romantik"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/H6vke7zGiuLsz4v4RPeReb9rsv.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/H6vke7zGiuLsz4v4RPeReb9rsv.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/tq8COKsI99Bivjd4CZIYVGoKcIx.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/tq8COKsI99Bivjd4CZIYVGoKcIx.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 6.9
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "e8355297-c7bc-5de4-aef0-92ab65556fc2",
+     "name": "Luca Guadagnino",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "82b0b8aa-63ca-5b50-afc7-f2f149b1c013",
+     "name": "Zendaya",
+     "role": "Cast",
+     "character": "Tashi Donaldson",
+     "profileUrl": null
+    },
+    {
+     "personId": "d6b8a5e9-5c52-57b6-959d-f7ca0be19605",
+     "name": "Mike Faist",
+     "role": "Cast",
+     "character": "Art Donaldson",
+     "profileUrl": null
+    },
+    {
+     "personId": "8228b4f6-b9b3-5439-aac2-e4ae4e6a09c1",
+     "name": "Josh O'Connor",
+     "role": "Cast",
+     "character": "Patrick Zweig",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:937287"
+    }
+   ],
+   "popularity": 82,
+   "detailsComplete": true
+  },
+  {
+   "id": "2c38ca21-9d95-5e5c-a5eb-9645f44bc091",
+   "type": "Movie",
+   "title": "Poor Things",
+   "originalTitle": "Zavallılar",
+   "overview": "Genç bir kadın olan Bella trajik bir şekilde ölür. Ancak sıra dışı bir bilim insanı olan Dr. Godwin Baxter beynini, bir bebeğin beyni ile değiştirerek onu hayata döndürür. Bexter’ın koruması altında olan Bella, etrafındaki dünyayı keşfetmek için kendini keşfetme yolculuğuna çıkar. Bu sırada onun yolu, becerikli ve ahlaksız bir avukat olan Duncan Wedderburn ile kesişir ve ikisi kıtalar arası çılgın bir maceraya atılır.",
+   "tagline": "Başka hiçbir şeye benzemeyen bir deneyim.",
+   "year": 2023,
+   "releaseDate": null,
+   "runtimeMinutes": 141,
+   "genres": [
+    "Bilim Kurgu",
+    "Romantik",
+    "Komedi"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/zh6IdheEYinU4TPtorWsjx6qPQE.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/zh6IdheEYinU4TPtorWsjx6qPQE.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.6
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "cacc8a7b-8a4f-56e7-a516-b72720839660",
+     "name": "Yorgos Lanthimos",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "ed411127-eb39-526c-894a-3fe4281a7cc7",
+     "name": "Emma Stone",
+     "role": "Cast",
+     "character": "Bella Baxter",
+     "profileUrl": null
+    },
+    {
+     "personId": "3eb53c29-ec72-518d-818b-cb32184752c2",
+     "name": "Mark Ruffalo",
+     "role": "Cast",
+     "character": "Duncan Wedderburn",
+     "profileUrl": null
+    },
+    {
+     "personId": "936370cc-0dd5-54b1-8fc4-0de174595bcd",
+     "name": "Willem Dafoe",
+     "role": "Cast",
+     "character": "Godwin Baxter",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:792307"
+    }
+   ],
+   "popularity": 76,
+   "detailsComplete": true
+  },
+  {
+   "id": "7b43c2ce-95bc-54d2-ba37-4bb875e2877b",
+   "type": "Movie",
+   "title": "Oppenheimer",
+   "originalTitle": null,
+   "overview": "İkinci Dünya Savaşı sırasında atom bombasının geliştirilmesine liderlik eden Amerikalı fizikçi J. Robert Oppenheimer'ın hikayesi. Manhattan Projesi'nin başına geçen Oppenheimer, insanlık tarihini değiştirecek bu ölümcül icadı hayata geçirirken, yarattığı gücün doğuracağı vicdani ve siyasi sonuçlarla da yüzleşmek zorunda kalır.",
+   "tagline": "Dünya sonsuza kadar değişiyor.",
+   "year": 2023,
+   "releaseDate": null,
+   "runtimeMinutes": 181,
+   "genres": [
+    "Dram",
+    "Tarih"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.0
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "f9a74dbe-2dce-518b-8a75-86cd133b4089",
+     "name": "Christopher Nolan",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "3d3778e2-0ec6-5636-8a9b-4d38947087e5",
+     "name": "Cillian Murphy",
+     "role": "Cast",
+     "character": "J. Robert Oppenheimer",
+     "profileUrl": null
+    },
+    {
+     "personId": "c05524de-a9bf-56d0-a6b3-bf86ebdbdad9",
+     "name": "Emily Blunt",
+     "role": "Cast",
+     "character": "Kitty Oppenheimer",
+     "profileUrl": null
+    },
+    {
+     "personId": "a38c7174-65e4-59fa-bad2-4efcb24abd4d",
+     "name": "Matt Damon",
+     "role": "Cast",
+     "character": "Leslie Groves",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:872585"
+    }
+   ],
+   "popularity": 70,
+   "detailsComplete": true
+  },
+  {
+   "id": "b4c52313-98d3-5f05-a55d-57d52203fd4e",
+   "type": "Movie",
+   "title": "The Holdovers",
+   "originalTitle": "Geride Kalanlar",
+   "overview": "New England'daki bir hazırlık okulunda çalışan, kimsenin sevmediği huysuz bir öğretmen, gidecek yeri olmayan birkaç öğrenciye nezaret etmek için Noel tatili boyunca okulda kalmak zorunda kalır. Birkaç gün sonra okulda kalan tek öğrenci, 15 yaşındaki zeki ve baş belası Angus ve oğlunu Vietnam’da yeni kaybetmiş olan okulun şef aşçısı Mary ile beklenmedik bir bağ kurar.",
+   "tagline": "Rahatsızlık ve neşe.",
+   "year": 2023,
+   "releaseDate": null,
+   "runtimeMinutes": 133,
+   "genres": [
+    "Dram",
+    "Komedi"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/A99WMiz0ASpH9coOFrxSEuwTWx0.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/A99WMiz0ASpH9coOFrxSEuwTWx0.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.6
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "12cf0830-fc89-56d5-a18c-232e4944bd43",
+     "name": "Alexander Payne",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "8b0c6d77-cf47-588d-8d38-1233b129c877",
+     "name": "Paul Giamatti",
+     "role": "Cast",
+     "character": "Paul Hunham",
+     "profileUrl": null
+    },
+    {
+     "personId": "c90e5ca3-7c4b-5c89-8995-2b8942fd273c",
+     "name": "Dominic Sessa",
+     "role": "Cast",
+     "character": "Angus Tully",
+     "profileUrl": null
+    },
+    {
+     "personId": "09fa3638-94ed-5d20-b978-2e7984509c07",
+     "name": "Da'Vine Joy Randolph",
+     "role": "Cast",
+     "character": "Mary Lamb",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:840430"
+    }
+   ],
+   "popularity": 64,
+   "detailsComplete": true
+  },
+  {
+   "id": "05f0af34-5c98-55fb-aed4-a3e32050d5de",
+   "type": "Movie",
+   "title": "Anatomy of a Fall",
+   "originalTitle": "Bir Düşüşün Anatomisi",
+   "overview": "Dünya prömiyerini yaptığı Cannes Film Festivali’nde Altın Palmiye'nin sahibi olan bu \"Hitchcockvari mahkeme filmi\" bir evliliğin dinamiklerini mercek altına yatıran bir psikolojik gerilim. \"Birinin özel hayatı başkasının cehennemidir\" fikrinden yola çıkan Bir Düşüşün Anatomisi, Fransız Alpleri'nde bir kulübede kocası Samuel ve görme engelli oğluyla izole bir yaşam süren Alman yazar Sandra'yı izliyor. Samuel yüksekten düşerek ölür fakat soruşturma sonucunda ölüm nedeninin intihar mı kaza mı olduğu kesinleşmeyince Sandra cinayet suçlamasıyla tutuklanır. Samuel'in ölümünün sorgulandığı mahkeme süreci, çiftin çalkantılı ilişkilerinin de derinine inen rahatsız edici ve tatsız bir psikolojik yolculuğa dönüşür.",
+   "tagline": "Did she do it?",
+   "year": 2023,
+   "releaseDate": null,
+   "runtimeMinutes": 151,
+   "genres": [
+    "Gerilim",
+    "Gizem",
+    "Suç"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/kQs6keheMwCxJxrzV83VUwFtHkB.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/kQs6keheMwCxJxrzV83VUwFtHkB.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.5
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "67d05ba4-2b6f-531a-a6e9-80001fc54a41",
+     "name": "Justine Triet",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "39833b81-1511-53d8-b9ae-4ad2afbbfb74",
+     "name": "Sandra Hüller",
+     "role": "Cast",
+     "character": "Sandra Voyter",
+     "profileUrl": null
+    },
+    {
+     "personId": "86ef419d-a856-52b8-9165-d56a50a3045d",
+     "name": "Swann Arlaud",
+     "role": "Cast",
+     "character": "Maître Vincent Renzi",
+     "profileUrl": null
+    },
+    {
+     "personId": "449ccf0c-706a-5226-86b5-a4b525ee07a7",
+     "name": "Milo Machado-Graner",
+     "role": "Cast",
+     "character": "Daniel",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:915935"
+    }
+   ],
+   "popularity": 52,
+   "detailsComplete": true
+  },
+  {
+   "id": "fe7f9a35-f773-5c73-b591-4431cf76b149",
+   "type": "TvShow",
+   "title": "Shōgun",
+   "originalTitle": null,
+   "overview": "Japonya'da 1600 yılında geçen hikayede Lord Yoshii Toranaga, yakınlardaki bir balıkçı köyünde gizemli bir Avrupa gemisi karaya oturduğunda, Naipler Konseyi'ndeki düşmanları ona karşı birleştiği için hayatı uğruna savaşmaktadır.",
+   "tagline": "Feodal Japonya'da geçen destansı bir savaş, tutku ve güç destanı.",
+   "year": 2024,
+   "releaseDate": null,
+   "runtimeMinutes": null,
+   "genres": [
+    "Dram",
+    "Savaş"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/bwSmgmd90hCWwqOKQYTEraeOZhJ.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/bwSmgmd90hCWwqOKQYTEraeOZhJ.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.4
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "eac533c1-c0e8-5f98-aa66-60ddc9c0cee2",
+     "name": "Rachel Kondo",
+     "role": "Creator",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "b6be39d7-fb51-57dd-a0e6-26185c8083a3",
+     "name": "Justin Marks",
+     "role": "Creator",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "a35b6024-8f24-5d6b-a4a9-34069e552a9f",
+     "name": "Hiroyuki Sanada",
+     "role": "Cast",
+     "character": "Yoshii Toranaga",
+     "profileUrl": null
+    },
+    {
+     "personId": "96a977a6-b2d0-529e-b22b-875eef9264fd",
+     "name": "Cosmo Jarvis",
+     "role": "Cast",
+     "character": "John Blackthorne",
+     "profileUrl": null
+    },
+    {
+     "personId": "29f09d07-35cb-5306-b198-5a0e35c24061",
+     "name": "Anna Savai",
+     "role": "Cast",
+     "character": "Toda Mariko",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "tv:126308"
+    }
+   ],
+   "popularity": 58,
+   "detailsComplete": true
+  },
+  {
+   "id": "7689744f-983f-53bc-b90e-d9bd1187340d",
+   "type": "TvShow",
+   "title": "Severance",
+   "originalTitle": null,
+   "overview": "Mark, anıları cerrahi müdahaleyle iş ve özel hayat olarak ayrılmış bir ofis çalışanı ekibinin başındadır. Gizemli bir iş arkadaşı ona iş yeri dışında göründüğünde, yaptıkları iş hakkındaki gerçeği keşfetmek için bir yolculuk başlar.",
+   "tagline": "There's more to work than life.",
+   "year": 2022,
+   "releaseDate": null,
+   "runtimeMinutes": null,
+   "genres": [
+    "Dram",
+    "Gizem",
+    "Bilim Kurgu"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.4
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "832f4134-7caa-579d-b0ff-c602af9dc5c1",
+     "name": "Dan Erickson",
+     "role": "Creator",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "816c09d1-e086-574f-9301-90f5a7c3ab51",
+     "name": "Adam Scott",
+     "role": "Cast",
+     "character": "Mark Scout",
+     "profileUrl": null
+    },
+    {
+     "personId": "2ea693d0-ceed-56d5-ac7b-8e5b540d3547",
+     "name": "Britt Lower",
+     "role": "Cast",
+     "character": "Helly Riggs",
+     "profileUrl": null
+    },
+    {
+     "personId": "d1325c2b-c487-5bc9-8993-d943ad5970e8",
+     "name": "Tramell Tillman",
+     "role": "Cast",
+     "character": "Seth Milchick",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "tv:95396"
+    }
+   ],
+   "popularity": 46,
+   "detailsComplete": true
+  },
+  {
+   "id": "dd019dc8-af72-5a88-8275-7720086e845d",
+   "type": "TvShow",
+   "title": "Dark",
+   "originalTitle": null,
+   "overview": "Bir çocuğun kaybolması, dört aileyi hummalı bir cevap arayışına iter. Bu arayışları, üç nesli kapsayan akıl almaz bir gizemi ortaya çıkarmalarına neden olur.",
+   "tagline": "Everything is connected.",
+   "year": 2017,
+   "releaseDate": null,
+   "runtimeMinutes": null,
+   "genres": [
+    "Suç",
+    "Dram",
+    "Bilim Kurgu",
+    "Gizem"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/3jDXL4Xvj3AzDOF6UH1xeyHW8MH.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/3jDXL4Xvj3AzDOF6UH1xeyHW8MH.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 8.4
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "70f7bfa8-e33c-59f8-b27a-d3c2789acb3e",
+     "name": "Baran bo Odar",
+     "role": "Creator",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "91985d47-2dfc-5514-95d1-185f255e7b2e",
+     "name": "Jantje Friese",
+     "role": "Creator",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "b7bac166-6c58-5b1f-8fe6-11b26b3387cd",
+     "name": "Louis Hofmann",
+     "role": "Cast",
+     "character": "Jonas Kahnwald",
+     "profileUrl": null
+    },
+    {
+     "personId": "d357735d-df00-52f7-a42f-9dbe6e24f0f1",
+     "name": "Lisa Vicari",
+     "role": "Cast",
+     "character": "Martha Nielsen",
+     "profileUrl": null
+    },
+    {
+     "personId": "17db9055-fe89-5228-b036-6834127527a4",
+     "name": "Andreas Pietschmann",
+     "role": "Cast",
+     "character": "The Stranger",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "tv:70523"
+    }
+   ],
+   "popularity": 27.2,
+   "detailsComplete": true
+  },
+  {
+   "id": "11f8433f-eced-5a25-a84e-a37972871d1c",
+   "type": "Movie",
+   "title": "La La Land",
+   "originalTitle": "Aşıklar Şehri",
+   "overview": "Hayatlarında yön bulmaya çalışan iki tutkulu insan Sebastian ve Mia'nın yolları, Los Angeles'ta trafiğin sıkışık olduğu bir gün kesişir. Her ikisi de sanat tutkunu olan bu iki insan, hayallerini gerçekleştirme yolunda düşe kalka ilerlemektedir. Sebastian Wilder geleneksel jazzın kolonlardan yükseldiği bir kulüp açma hayalinde, Mia Dolan ise kafesinde çalıştığı film platosunda kendine uygun tüm oyunculuk seçmelerine katılarak bir rol kapma telaşındadır. Bu iki insanın kalpleri birbiri için atmaya başladığında ortaya çıkan manzarayı hayat şartları bozacak, onları yavaş yavaş hayallerinden uzaklaştırmaya başlayacaktır.",
+   "tagline": "Here's to the fools who dream.",
+   "year": 2016,
+   "releaseDate": null,
+   "runtimeMinutes": 128,
+   "genres": [
+    "Komedi",
+    "Dram",
+    "Romantik"
+   ],
+   "countries": [],
+   "originalLanguage": null,
+   "status": null,
+   "posterUrl": "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+   "posterSmallUrl": "https://image.tmdb.org/t/p/w342/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+   "backdropUrl": "https://image.tmdb.org/t/p/w1280/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg",
+   "backdropSmallUrl": "https://image.tmdb.org/t/p/w780/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg",
+   "rating": {
+    "source": "TMDB",
+    "value": 7.9
+   },
+   "voteCount": null,
+   "credits": [
+    {
+     "personId": "e22dc6ab-2922-5df7-a2bc-b48b937643bb",
+     "name": "Damien Chazelle",
+     "role": "Director",
+     "character": null,
+     "profileUrl": null
+    },
+    {
+     "personId": "60fe7de1-7615-54b6-afb6-20ad158b7bf7",
+     "name": "Ryan Gosling",
+     "role": "Cast",
+     "character": "Sebastian",
+     "profileUrl": null
+    },
+    {
+     "personId": "ed411127-eb39-526c-894a-3fe4281a7cc7",
+     "name": "Emma Stone",
+     "role": "Cast",
+     "character": "Mia",
+     "profileUrl": null
+    },
+    {
+     "personId": "90b3f645-5be7-5cf0-a4af-1008e433a57f",
+     "name": "John Legend",
+     "role": "Cast",
+     "character": "Keith",
+     "profileUrl": null
+    }
+   ],
+   "externalIds": [
+    {
+     "provider": "tmdb",
+     "externalId": "movie:313369"
+    }
+   ],
+   "popularity": 23.2,
+   "detailsComplete": true
+  }
+ ]
+}
