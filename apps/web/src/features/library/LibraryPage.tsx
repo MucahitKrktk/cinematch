@@ -98,16 +98,16 @@ function LibraryView({ view }: { view: LibraryView }) {
           <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-fg-subtle" />
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Kütüphanende ara" className="h-10 w-full rounded-full border border-line bg-surface/60 pr-4 pl-10 text-[14px] text-fg placeholder:text-fg-subtle focus:border-fg-muted focus:outline-none" />
         </label>
-        <div role="radiogroup" aria-label="Yapım türü" className="flex h-10 items-center gap-0.5 rounded-full border border-line bg-surface/60 p-1">
+        <div role="radiogroup" aria-label="Yapım türü" className="flex h-10 items-center gap-0.5 rounded-full border border-line bg-surface/60 p-1 max-sm:w-full">
           {([undefined, 'movie', 'tv'] as const).map((t) => (
             <button key={t ?? 'all'} type="button" role="radio" aria-checked={filters.type === t} onClick={() => update({ type: t })}
-              className={cn('h-8 rounded-full px-3.5 text-[13.5px] transition-colors', filters.type === t ? 'bg-surface-raised text-fg shadow-[inset_0_0_0_1px_var(--line-strong)]' : 'text-fg-muted hover:text-fg')}>
+              className={cn('h-8 rounded-full px-3.5 text-[13.5px] transition-colors max-sm:flex-1', filters.type === t ? 'bg-surface-raised text-fg shadow-[inset_0_0_0_1px_var(--line-strong)]' : 'text-fg-muted hover:text-fg')}>
               {t === 'movie' ? 'Film' : t === 'tv' ? 'Dizi' : 'Tümü'}
             </button>
           ))}
         </div>
-        <div className="hidden gap-2.5 md:flex">{genreSelect}{decadeSelect}</div>
-        <button type="button" onClick={() => setSheet(true)} className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface/60 px-4 text-[13.5px] text-fg md:hidden">
+        <div className="hidden gap-2.5 lg:flex">{genreSelect}{decadeSelect}</div>
+        <button type="button" onClick={() => setSheet(true)} className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface/60 px-4 text-[13.5px] text-fg lg:hidden">
           <SlidersHorizontal aria-hidden className="size-4" /> Filtreler{filters.genre || filters.decade ? ' ·' : ''}
         </button>
         <label className="ml-auto">

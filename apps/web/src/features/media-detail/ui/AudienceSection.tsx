@@ -151,7 +151,7 @@ function YourRating({ detail }: { detail: MediaDetail }) {
         {ratingLabel(value)}
       </p>
       {rating.isError ? (
-        <p role="alert" className="mt-2 text-[12.5px] text-[#f08b8e] light:text-dislike">{toReviewError(rating.error)}</p>
+        <p role="alert" className="mt-2 text-[12.5px] text-[#f08b8e] light:text-[#b42328]">{toReviewError(rating.error)}</p>
       ) : (
         value === null && <p className="mt-1 text-[12.5px] text-fg-subtle">Puanlamak yapımı izlendi olarak işaretler.</p>
       )}

@@ -107,7 +107,7 @@ function ComposerForm({ mediaId, review, onClose, bodyRef }: Pick<Props, 'mediaI
             <Button variant="ghost" size="sm" onClick={() => setConfirmingDelete(false)} disabled={busy}>
               Vazgeç
             </Button>
-            <Button size="sm" className="border-dislike/50 bg-dislike/15 text-[#f4a3a6] hover:bg-dislike/25 light:text-dislike" onClick={confirmDelete} disabled={busy}>
+            <Button size="sm" className="border-dislike/50 bg-dislike/15 text-[#f4a3a6] hover:bg-dislike/25 light:text-[#b42328]" onClick={confirmDelete} disabled={busy}>
               {remove.isPending ? 'Siliniyor…' : 'Evet, sil'}
             </Button>
           </div>
@@ -115,7 +115,7 @@ function ComposerForm({ mediaId, review, onClose, bodyRef }: Pick<Props, 'mediaI
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
           {review ? (
-            <Button variant="ghost" onClick={() => setConfirmingDelete(true)} disabled={busy} className="hover:text-[#f4a3a6]">
+            <Button variant="ghost" onClick={() => setConfirmingDelete(true)} disabled={busy} className="hover:text-[#f4a3a6] light:hover:text-[#b42328]">
               Yorumu sil
             </Button>
           ) : (

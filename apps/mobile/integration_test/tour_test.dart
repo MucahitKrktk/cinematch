@@ -234,5 +234,30 @@ void main() {
     expect(app.needsOnboarding, isFalse);
     expect((await app.api.libraryCounts()).watched, 4);
     expect(LibraryView.values, isNotEmpty);
+
+    // ---- browsing without an account
+    await app.signOut();
+    await wait(t, 900);
+    go(t, '/welcome');
+    await wait(t, 900);
+    await t.tap(find.text('Hesapsız göz at'));
+    await shot(t, '40-guest-home', ms: 3000);
+    expect(app.guest, isTrue);
+    await scroll(t, 600);
+    await shot(t, '41-guest-home-rows');
+    go(t, '/swipe');
+    await shot(t, '42-guest-swipe', ms: 1500);
+    go(t, '/library');
+    await shot(t, '43-guest-library', ms: 1500);
+    go(t, '/profile');
+    await shot(t, '44-guest-profile', ms: 1500);
+    go(t, '/discover');
+    await shot(t, '45-guest-discover', ms: 2500);
+    final firstId = (await app.api.catalog(const CatalogQuery(), pageSize: 1)).items.first.media.id;
+    go(t, '/home/m/$firstId');
+    await shot(t, '46-guest-detail', ms: 3000);
+    await t.tap(find.text('İzleme Listesine Ekle'));
+    await shot(t, '47-guest-sign-in-sheet', ms: 1200);
+    expect(app.stateOf(firstId).inWatchlist, isFalse);
   });
 }

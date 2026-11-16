@@ -224,7 +224,7 @@ function CreateAndAdd({ mediaId, startOpen, atLimit }: { mediaId: string; startO
           {busy ? 'Ekleniyor…' : 'Oluştur ve ekle'}
         </Button>
       </div>
-      {error && <p id="new-list-error" role="alert" className="text-[12.5px] text-[#f08b8e] light:text-dislike">{error}</p>}
+      {error && <p id="new-list-error" role="alert" className="text-[12.5px] text-[#f08b8e] light:text-[#b42328]">{error}</p>}
     </form>
   )
 }

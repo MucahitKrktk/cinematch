@@ -100,7 +100,7 @@ function ListForm({ list, initialName, onClose, onSaved, nameRef }: Omit<ListFor
             errors.description ? 'border-dislike/70' : 'border-line',
           )}
         />
-        <p id={`${descriptionId}-hint`} className={cn('text-[12.5px]', errors.description ? 'text-[#f08b8e] light:text-dislike' : 'text-fg-subtle')}>
+        <p id={`${descriptionId}-hint`} className={cn('text-[12.5px]', errors.description ? 'text-[#f08b8e] light:text-[#b42328]' : 'text-fg-subtle')}>
           {errors.description ?? `${description.trim().length} / ${LIST_LIMITS.description}`}
         </p>
       </div>

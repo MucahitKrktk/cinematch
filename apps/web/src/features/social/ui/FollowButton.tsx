@@ -70,7 +70,7 @@ export function FollowButton({ user, variant = 'row' }: FollowButtonProps) {
         {following ? 'Takip ediliyor' : 'Takip et'}
       </button>
       {failed && (
-        <span role="alert" className="text-[12px] text-[#f08b8e] light:text-dislike">
+        <span role="alert" className="text-[12px] text-[#f08b8e] light:text-[#b42328]">
           Kaydedilemedi; geri alındı.
         </span>
       )}

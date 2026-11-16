@@ -15,7 +15,7 @@ import { toAccountError } from '../model/accountErrors'
 import { deleteAccountSchema, type DeleteAccountValues } from '../model/accountSchemas'
 import { SettingsSection } from './SettingsSection'
 
-const dangerButton = 'border-dislike/50 bg-dislike/15 text-[#f4a3a6] hover:border-dislike/70 hover:bg-dislike/25 light:text-dislike'
+const dangerButton = 'border-dislike/50 bg-dislike/15 text-[#f4a3a6] hover:border-dislike/70 hover:bg-dislike/25 light:text-[#b42328]'
 
 export function DeleteAccountSection() {
   const [open, setOpen] = useState(false)
