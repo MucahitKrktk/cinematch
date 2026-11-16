@@ -36,6 +36,19 @@ export function PrivacyPage() {
           ),
         },
         {
+          heading: 'Diğer üyeler neyi görür?',
+          body: (
+            <>
+              <p>
+                Görünen adın, yazdığın yorumlar ve o yapıma verdiğin puan herkese açıktır; seni takip edenler yeni yorumlarını akışlarında ve bildirimlerinde görür. Birini takip ettiğinde o kişi bunu bildirim olarak görür.
+              </p>
+              <p>
+                İzlediklerin, beğenilerin, izleme listen ve listelerin gizlidir. Bir listeyi yalnızca sen <strong>“Bağlantıyla paylaş”</strong>ı açarsan, bağlantıyı bilen herkes (hesabı olmayanlar dahil) o listenin adını, açıklamasını, yapımlarını ve görünen adını görebilir; paylaşımı istediğin an kapatabilirsin.
+              </p>
+            </>
+          ),
+        },
+        {
           heading: 'Çerezler ve izleme',
           body: (
             <>
@@ -51,7 +64,7 @@ export function PrivacyPage() {
           body: (
             <>
               <p>
-                Film ve dizi bilgileri ile görseller <strong>TMDB</strong>’den (The Movie Database) alınır. Afişler tarayıcın tarafından doğrudan TMDB’nin görsel sunucusundan yüklenir; bu sırada IP adresin TMDB’ye ulaşır. Hesap bilgilerini TMDB ile paylaşmayız. Bu ürün TMDB API’sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.
+                Film ve dizi bilgileri ile görseller <strong>TMDB</strong>’den (The Movie Database) alınır. Afişler tarayıcın tarafından doğrudan TMDB’nin görsel sunucusundan yüklenir; bu sırada IP adresin TMDB’ye ulaşır. Hesap bilgilerini TMDB ile paylaşmayız. Bu ürün TMDB API’sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz. Fragmanlar <strong>YouTube</strong>’un gizlilik odaklı oynatıcısıyla gösterilir; oynatıcı yalnızca “Fragman” düğmesine bastığında yüklenir ve o andan itibaren YouTube’un kendi koşulları geçerlidir.
               </p>
               <p>Şifre sıfırlama e-postaları, e-posta gönderim hizmeti sağlayıcımız üzerinden iletilir.</p>
             </>

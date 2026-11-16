@@ -1,3 +1,5 @@
+import '../../app/app_state.dart';
+
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -19,6 +21,8 @@ class MatchBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Without an account the percentage is not personal, so it is not shown as a "match" at all.
+    if (!AppScope.of(context).signedIn) return const SizedBox.shrink();
     final c = context.cm;
     final lightPage = onPage && !c.isDark;
     final fg = lightPage ? const Color(0xFF1F7A4A) : Cm.match;

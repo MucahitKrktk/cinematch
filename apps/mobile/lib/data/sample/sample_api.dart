@@ -503,6 +503,30 @@ class SampleApi implements CineMatchApi {
 
   static const _services = ['Netflix', 'Prime Video', 'Disney+', 'MUBI', 'BluTV', 'Apple TV'];
 
+  /// The sample layer has no video source: no trailer, so the button stays hidden instead of opening a made-up video.
+  @override
+  Future<Trailer?> trailer(String id) => _call(() => null);
+
+  @override
+  Future<PersonDetail> person(String id) => _call(() {
+    String? name, profileUrl;
+    final roles = <CreditRole, int>{};
+    final titles = <String>{};
+    for (final raw in _raw) {
+      for (final c in (raw['credits'] as List)) {
+        if (c['personId'] != id) continue;
+        name ??= c['name'] as String;
+        profileUrl ??= c['profileUrl'] as String?;
+        final role = CreditRole.parse(c['role'] as String);
+        roles[role] = (roles[role] ?? 0) + 1;
+        titles.add(raw['id'] as String);
+      }
+    }
+    if (name == null) throw const ApiException(ApiErrorKind.notFound);
+    final ordered = roles.keys.toList()..sort((a, b) => roles[b]!.compareTo(roles[a]!));
+    return PersonDetail(id: id, name: name, profileUrl: profileUrl, roles: ordered, titleCount: titles.length, isSample: true);
+  });
+
   @override
   Future<Availability> availability(String id) => _call(() {
     final h = _hash(id);
@@ -806,6 +830,7 @@ class SampleApi implements CineMatchApi {
     previewPosters: l.items.map((i) => _media[i.$1]?.posterSmallUrl).whereType<String>().take(4).toList(),
     updatedAt: l.updatedAt,
     containsMedia: membershipFor == null ? null : l.items.any((i) => i.$1 == membershipFor),
+    isPublic: l.isPublic,
   );
 
   _SampleList _list(String id) => _lists.firstWhere((l) => l.id == id, orElse: () => throw const ApiException(ApiErrorKind.notFound));
@@ -837,22 +862,86 @@ class SampleApi implements CineMatchApi {
   }
 
   @override
-  Future<ListSummary> createList(String name, String? description) => _call(() {
+  Future<ListSummary> createList(String name, String? description, {bool? isPublic}) => _call(() {
     _validateName(name);
-    final l = _SampleList(_id('list'), name.trim(), description?.trim().isEmpty ?? true ? null : description!.trim());
+    final l = _SampleList(_id('list'), name.trim(), description?.trim().isEmpty ?? true ? null : description!.trim())
+      ..isPublic = isPublic ?? false;
     _lists.add(l);
     return _summary(l);
   });
 
   @override
-  Future<ListSummary> updateList(String id, String name, String? description) => _call(() {
+  Future<ListSummary> updateList(String id, String name, String? description, {bool? isPublic}) => _call(() {
     _validateName(name, except: id);
     final l = _list(id)
+      ..isPublic = isPublic ?? _list(id).isPublic
       ..name = name.trim()
       ..description = description?.trim().isEmpty ?? true ? null : description!.trim()
       ..updatedAt = DateTime.now();
     return _summary(l);
   });
+
+  // ---- activity (sample): one review per followed member, and one member who follows you ------------------------------
+
+  bool _notificationsSeen = false;
+
+  List<FeedItem> _sampleFeed() {
+    final followed = sampleMembers.where((m) => _following.contains(m.id)).toList();
+    return [
+      for (final (i, m) in followed.indexed)
+        () {
+          final media = _all[_hash(m.id) % _all.length];
+          final (text, spoilers) = sampleReviewTexts[_hash(m.name) % sampleReviewTexts.length];
+          return FeedItem(
+            reviewId: 'feed-${m.id}',
+            authorId: m.id,
+            authorName: m.name,
+            mediaId: media.id,
+            mediaTitle: media.title,
+            mediaYear: media.year,
+            posterSmallUrl: media.posterSmallUrl,
+            body: text,
+            containsSpoilers: spoilers,
+            rating: 6 + _hash(m.id) % 4,
+            createdAt: DateTime.now().subtract(Duration(hours: 5 + i * 21)),
+          );
+        }(),
+    ];
+  }
+
+  @override
+  Future<PageOf<FeedItem>> feed({int page = 1}) => _call(() => PageOf.slice(_sampleFeed(), page, 10));
+
+  @override
+  Future<NotificationList> notifications() => _call(() {
+    final follower = sampleMembers.firstWhere((m) => !_following.contains(m.id), orElse: () => sampleMembers.last);
+    final items = [
+      AppNotification(
+        kind: NotificationKind.newFollower,
+        actorId: follower.id,
+        actorName: follower.name,
+        occurredAt: DateTime.now().subtract(const Duration(hours: 2)),
+        isUnread: !_notificationsSeen,
+      ),
+      for (final f in _sampleFeed())
+        AppNotification(
+          kind: NotificationKind.followeeReview,
+          actorId: f.authorId,
+          actorName: f.authorName,
+          mediaId: f.mediaId,
+          mediaTitle: f.mediaTitle,
+          occurredAt: f.createdAt,
+          isUnread: !_notificationsSeen,
+        ),
+    ]..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
+    return NotificationList(items, _notificationsSeen ? 0 : items.length);
+  });
+
+  @override
+  Future<int> unreadNotifications() => _call(() => _notificationsSeen ? 0 : 1 + _following.length);
+
+  @override
+  Future<void> markNotificationsSeen() => _call(() => _notificationsSeen = true);
 
   @override
   Future<void> deleteList(String id) => _call(() => _lists.removeWhere((l) => l.id == id));
@@ -981,5 +1070,6 @@ class _SampleList {
   String name;
   String? description;
   DateTime updatedAt;
+  bool isPublic = false;
   final List<(String, DateTime)> items = [];
 }

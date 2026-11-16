@@ -49,6 +49,12 @@ abstract interface class CineMatchApi {
   Future<List<Recommended>> similar(String id);
   Future<Availability> availability(String id);
 
+  /// GET /media/{id}/trailer — null when the title has none (or the source could not say).
+  Future<Trailer?> trailer(String id);
+
+  /// GET /people/{id}
+  Future<PersonDetail> person(String id);
+
   // interactions — POST /interactions; PUT/DELETE /media/{id}/rating
   Future<InteractionState> state(String mediaId);
   Future<InteractionState> interact(String mediaId, InteractionAction action, {required InteractionSource source});
@@ -78,8 +84,10 @@ abstract interface class CineMatchApi {
   // lists — /lists CRUD, /lists/membership/{mediaId}, /lists/{id}/items/{mediaId}
   Future<List<ListSummary>> lists({String? membershipFor});
   Future<ListDetail> listDetail(String id, {int page = 1});
-  Future<ListSummary> createList(String name, String? description);
-  Future<ListSummary> updateList(String id, String name, String? description);
+
+  /// [isPublic] null keeps the visibility as it is (a new list starts private).
+  Future<ListSummary> createList(String name, String? description, {bool? isPublic});
+  Future<ListSummary> updateList(String id, String name, String? description, {bool? isPublic});
   Future<void> deleteList(String id);
   Future<bool> setListMembership(String listId, String mediaId, bool inList);
 
@@ -89,6 +97,12 @@ abstract interface class CineMatchApi {
   Future<FollowingPage> following({int page = 1});
   Future<PublicProfile> publicProfile(String id);
   Future<bool> setFollow(String userId, bool follow);
+
+  // activity — GET /feed, /notifications, /notifications/unread-count; POST /notifications/seen
+  Future<PageOf<FeedItem>> feed({int page = 1});
+  Future<NotificationList> notifications();
+  Future<int> unreadNotifications();
+  Future<void> markNotificationsSeen();
 }
 
 class ApiException implements Exception {
@@ -113,7 +127,8 @@ abstract final class PageSizes {
   static const userSearch = 20;
 }
 
-enum ApiErrorKind { offline, notFound, invalidCredentials, validation, conflict, server, sessionExpired, rateLimited }
+/// [signInRequired]: a guest (browsing without an account) used something that needs one.
+enum ApiErrorKind { offline, notFound, invalidCredentials, validation, conflict, server, sessionExpired, rateLimited, signInRequired }
 
 /// Most titles GET /search returns (the API clamps `limit` to 1…12).
 const searchLimit = 12;

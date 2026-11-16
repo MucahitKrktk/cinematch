@@ -90,3 +90,19 @@ String reasonText(RecommendationReason r, MatchConfidence c) {
   MatchConfidence.medium => ('Zevkin netleşiyor', 'Her kararın önerilerini biraz daha keskinleştiriyor.'),
   _ => ('Zevkini tanıyoruz…', 'Daha iyi öneriler için birkaç yapım daha değerlendir.'),
 };
+
+String fullDate(DateTime d) => '${d.day} ${_months[d.month - 1]} ${d.year}';
+
+/// Whole years between two dates.
+int yearsBetween(DateTime from, DateTime to) {
+  final years = to.year - from.year;
+  return (to.month < from.month || (to.month == from.month && to.day < from.day)) ? years - 1 : years;
+}
+
+/// "18 Aralık 1963 (62 yaşında)" · "… – 14 Ocak 2016 (69 yaşında öldü)"; null without a birthday.
+String? lifeLine(DateTime? birthday, DateTime? deathday, {DateTime? now}) {
+  if (birthday == null) return null;
+  return deathday != null
+      ? '${fullDate(birthday)} – ${fullDate(deathday)} (${yearsBetween(birthday, deathday)} yaşında öldü)'
+      : '${fullDate(birthday)} (${yearsBetween(birthday, now ?? DateTime.now())} yaşında)';
+}

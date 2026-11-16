@@ -52,6 +52,8 @@ public static class DependencyInjection
         services.AddScoped<IInteractionService, InteractionService>();
         services.AddScoped<ISwipeService, SwipeService>();
         services.AddScoped<IMediaDetailService, MediaDetailService>();
+        services.AddScoped<ITrailerService, TrailerService>();
+        services.AddScoped<People.IPersonService, People.PersonService>();
         services.AddOptions<SeoOptions>(); // bound to configuration by Infrastructure
         services.AddSingleton<SeoUrls>();
         services.AddSingleton<SeoDocumentCache>();
@@ -65,6 +67,7 @@ public static class DependencyInjection
         services.AddScoped<ITrendsService, TrendsService>();
         services.AddScoped<IUserListService, UserListService>();
         services.AddScoped<ISocialService, SocialService>();
+        services.AddScoped<IActivityService, ActivityService>();
         services.AddScoped<IReviewService, ReviewService>();
 
         return services;

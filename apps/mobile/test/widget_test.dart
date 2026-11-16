@@ -71,6 +71,80 @@ void main() {
     expect(lists!.firstWhere((l) => l.name == 'Sessiz akşamlar').containsMedia, isTrue);
   });
 
+  testWidgets('person page: a cast card opens the person with their titles', (tester) async {
+    final app = (await tester.runAsync(signedInState))!;
+    final id = (await tester.runAsync(() => idOf(app.api, 'Interstellar')))!;
+    final credit = (await tester.runAsync(() => app.api.detail(id)))!.credits.first;
+    await pumpApp(tester, at: '/home/p/${credit.personId}', state: app);
+
+    expect(find.text(credit.name), findsWidgets);
+    expect(find.textContaining('Yapımları'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Interstellar')), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('notifications: the bell counts what is new and opening the list clears it', (tester) async {
+    final app = await pumpApp(tester);
+    expect(find.bySemanticsLabel(RegExp(r'^Bildirimler, \d+ yeni')), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel(RegExp(r'^Bildirimler, \d+ yeni')));
+    await settle(tester);
+    expect(find.textContaining('seni takip etmeye başladı.'), findsOneWidget);
+    expect(find.textContaining('için yorum yazdı.'), findsWidgets);
+    expect(find.text('Yeni'), findsWidgets);
+    expect(await tester.runAsync(app.api.unreadNotifications), 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('following: reviews of followed members appear as a feed; spoilers stay hidden until asked', (tester) async {
+    await pumpApp(tester, at: '/profile/following');
+
+    expect(find.text('Son paylaşımlar'), findsOneWidget);
+    expect(find.textContaining('/10'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('guest: browsing works without an account; members-only tabs explain themselves and saving asks to sign in', (tester) async {
+    final app = AppState(sampleApi())..continueAsGuest();
+    await tester.runAsync(app.api.genreFacets); // loads the sample catalog (file I/O needs real async)
+    await pumpApp(tester, state: app);
+
+    // Home is open, without personal promises: no match badges, no bell, one invitation.
+    expect(find.text('Çok Sevilenler'), findsOneWidget);
+    expect(find.text('Sana Özel Öneriler'), findsNothing);
+    expect(find.textContaining('eşleşme'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('^Bildirimler')), findsNothing);
+
+    // Saving from a card asks for an account and changes nothing.
+    await tester.tap(find.bySemanticsLabel(RegExp('izleme listesine ekle\$')).first);
+    await settle(tester);
+    expect(find.text('Ücretsiz hesap oluştur'), findsWidgets);
+    expect(find.text('Şimdilik göz atmaya devam et'), findsOneWidget);
+    await tester.tap(find.text('Şimdilik göz atmaya devam et'));
+    await settle(tester);
+
+    // Kaydır and Kütüphane keep their tabs and say what they are for.
+    await tester.tap(tab('Film kaydır'));
+    await settle(tester);
+    expect(find.text('Sola: ilgimi çekmedi'), findsOneWidget);
+    expect(find.text('Hesapsız göz atmaya devam et'), findsOneWidget);
+    await tester.tap(tab('Kütüphane'));
+    await settle(tester);
+    expect(find.text('İzleme listesi'), findsOneWidget);
+    expect(find.text('Ücretsiz hesap oluştur'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('guest: without choosing to browse, the app opens on the welcome screen, which offers it', (tester) async {
+    final app = AppState(sampleApi());
+    await tester.runAsync(app.api.genreFacets);
+    await pumpApp(tester, state: app);
+    expect(find.text('Hesapsız göz at'), findsOneWidget);
+    await tester.tap(find.text('Hesapsız göz at'));
+    await settle(tester);
+    expect(find.text('Çok Sevilenler'), findsOneWidget);
+  });
+
   testWidgets('library: removing a title leaves an undo line in place', (tester) async {
     final app = await pumpApp(tester, at: '/library?view=watchlist');
     expect(find.text('Past Lives'), findsOneWidget);

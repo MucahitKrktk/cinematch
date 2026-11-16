@@ -31,6 +31,13 @@ internal sealed class TmdbClient(HttpClient http, IOptions<TmdbOptions> options)
     public Task<TmdbWatchProviders?> GetWatchProvidersAsync(MediaType type, int id, CancellationToken cancellationToken) =>
         GetAsync<TmdbWatchProviders>($"{(type == MediaType.Movie ? "movie" : "tv")}/{id.ToString(CultureInfo.InvariantCulture)}/watch/providers", cancellationToken);
 
+    /// <param name="languages">Comma-separated ISO 639-1 codes of the video languages to include (plus "null" for language-less clips).</param>
+    public Task<TmdbVideos?> GetVideosAsync(MediaType type, int id, string languages, CancellationToken cancellationToken) =>
+        GetAsync<TmdbVideos>($"{(type == MediaType.Movie ? "movie" : "tv")}/{id.ToString(CultureInfo.InvariantCulture)}/videos?include_video_language={languages}", cancellationToken);
+
+    public Task<TmdbPerson?> GetPersonAsync(int id, string language, CancellationToken cancellationToken) =>
+        GetAsync<TmdbPerson>($"person/{id.ToString(CultureInfo.InvariantCulture)}?language={language}", cancellationToken);
+
     private async Task<T?> GetAsync<T>(string url, CancellationToken cancellationToken) where T : class
     {
         using var response = await http.GetAsync(url, cancellationToken);

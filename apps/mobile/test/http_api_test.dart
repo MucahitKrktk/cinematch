@@ -109,7 +109,19 @@ void main() {
       await api.logout();
       expect(store.token, isNull);
       server.down = false;
-      await expectLater(api.genreFacets(), throwsA(isA<ApiException>().having((e) => e.kind, 'kind', ApiErrorKind.sessionExpired)));
+      // Signed out is a guest: the next call goes out with no credentials at all, and a members-only answer (401)
+      // reads "an account is needed", never "your session expired".
+      server.routes['GET /library'] = (_) => json({'title': 'Unauthorized'}, status: 401);
+      await expectLater(api.libraryCounts(), throwsA(isA<ApiException>().having((e) => e.kind, 'kind', ApiErrorKind.signInRequired)));
+      final sent = server.to('/library').single;
+      expect(sent.headers.keys.map((k) => k.toLowerCase()), isNot(contains('authorization')));
+      expect(server.to('/auth/refresh'), isEmpty);
+    });
+
+    test('a guest reads public endpoints without a session', () async {
+      server.routes['GET /media/m1/trailer'] = (_) => json({'status': 'None', 'youTubeKey': null, 'name': null, 'language': null});
+      expect(await api.trailer('m1'), isNull);
+      expect(server.to('/auth/refresh'), isEmpty);
     });
 
     test('wrong credentials and rate limits come back as their own errors', () async {
@@ -137,6 +149,104 @@ void main() {
   });
 
   group('connection', () {
+    test('trailer: only an available YouTube id is used; anything else is no trailer', () async {
+      server.routes['GET /media/m1/trailer'] = (_) =>
+          json({'status': 'Available', 'youTubeKey': 'vVJeYMRam0o', 'name': 'Fragman', 'language': 'tr'});
+      server.routes['GET /media/m2/trailer'] = (_) => json({'status': 'None', 'youTubeKey': null, 'name': null, 'language': null});
+      server.routes['GET /media/m3/trailer'] = (_) =>
+          json({'status': 'Available', 'youTubeKey': 'x"><script>', 'name': null, 'language': null});
+
+      await api.login('deniz@ornek.com', 'sifre-1234');
+      final trailer = await api.trailer('m1');
+      expect(trailer!.watchUri.toString(), 'https://www.youtube.com/watch?v=vVJeYMRam0o');
+      expect(trailer.language, 'tr');
+      expect(await api.trailer('m2'), isNull);
+      expect(await api.trailer('m3'), isNull);
+    });
+
+    test('person: profile fields are read, missing ones stay empty', () async {
+      server.routes['GET /people/p1'] = (_) => json({
+        'id': 'p1',
+        'name': 'Christopher Nolan',
+        'profileUrl': 'https://image.example/p.jpg',
+        'roles': ['Director', 'Writer'],
+        'titleCount': 11,
+        'knownFor': 'Directing',
+        'biography': 'Yönetmen.',
+        'biographyLanguage': 'tr',
+        'birthday': '1970-07-30',
+        'deathday': null,
+        'placeOfBirth': 'London',
+        'profileComplete': true,
+      });
+
+      await api.login('deniz@ornek.com', 'sifre-1234');
+      final p = await api.person('p1');
+      expect((p.name, p.titleCount), ('Christopher Nolan', 11));
+      expect(p.roles, [CreditRole.director, CreditRole.writer]);
+      expect((p.birthday, p.deathday, p.biographyLanguage), (DateTime(1970, 7, 30), null, 'tr'));
+    });
+
+    test('activity: feed and notifications are read; a list is shared only when asked', () async {
+      final author = {'id': 'u2', 'displayName': 'Ece'};
+      final title = {'id': 'm1', 'title': 'Arrival', 'type': 'Movie', 'year': 2016, 'posterSmallUrl': null};
+      server.routes['GET /feed'] = (_) => json({
+        'items': [
+          {
+            'reviewId': 'r1',
+            'author': author,
+            'media': title,
+            'body': 'Güzel.',
+            'bodyTruncated': false,
+            'containsSpoilers': true,
+            'rating': 9,
+            'createdAtUtc': '2026-11-15T10:00:00Z',
+          },
+        ],
+        'page': 1,
+        'pageSize': 10,
+        'totalCount': 1,
+        'hasMore': false,
+      });
+      server.routes['GET /notifications'] = (_) => json({
+        'items': [
+          {'kind': 'FolloweeReview', 'actor': author, 'media': title, 'occurredAtUtc': '2026-11-15T10:00:00Z', 'isUnread': true},
+          {'kind': 'NewFollower', 'actor': author, 'media': null, 'occurredAtUtc': '2026-11-14T10:00:00Z', 'isUnread': false},
+        ],
+        'unreadCount': 1,
+      });
+      server.routes['GET /notifications/unread-count'] = (_) => json({'unreadCount': 1});
+      server.routes['POST /notifications/seen'] = (_) => const HttpResponseData(204, '');
+      Map<String, Object?> list(bool isPublic) => {
+        'id': 'l1',
+        'name': 'Liste',
+        'description': null,
+        'itemCount': 0,
+        'previewPosters': <String>[],
+        'createdAtUtc': '2026-11-15T10:00:00Z',
+        'updatedAtUtc': '2026-11-15T10:00:00Z',
+        'containsMedia': null,
+        'isPublic': isPublic,
+      };
+      server.routes['PUT /lists/l1'] = (r) => json(list((jsonDecode(r.body!) as Map)['isPublic'] == true));
+      await api.login('deniz@ornek.com', 'sifre-1234');
+
+      final item = (await api.feed()).items.single;
+      expect((item.authorName, item.mediaTitle, item.rating, item.containsSpoilers), ('Ece', 'Arrival', 9, true));
+      final n = await api.notifications();
+      expect(n.items.map((i) => (i.kind, i.isUnread, i.mediaTitle)), [
+        (NotificationKind.followeeReview, true, 'Arrival'),
+        (NotificationKind.newFollower, false, null),
+      ]);
+      expect((n.unreadCount, await api.unreadNotifications()), (1, 1));
+      await api.markNotificationsSeen();
+      expect(server.to('/notifications/seen').single.method, 'POST');
+
+      expect((await api.updateList('l1', 'Liste', null, isPublic: true)).isPublic, isTrue);
+      await api.updateList('l1', 'Liste', null);
+      expect((jsonDecode(server.to('/lists/l1').last.body!) as Map).containsKey('isPublic'), isFalse); // left out: visibility unchanged
+    });
+
     test('an unreachable server is an offline error, never sample data', () async {
       server.down = true;
       await expectLater(

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../social/activity_widgets.dart';
 import '../../app/app_state.dart';
 import '../../app/shell.dart';
 import '../../core/theme/tokens.dart';
@@ -87,10 +88,16 @@ class _HomeScreenState extends State<HomeScreen> {
     final trend = rowCardWidth(context, 196);
     final tile = rowCardWidth(context, 220);
     Widget gap([double h = Space.section]) => SliverToBoxAdapter(child: SizedBox(height: h));
+    // A guest has no taste profile: the same shelf is offered as what it is, the most loved titles.
+    final member = AppScope.of(context).signedIn;
     return [
       if (feed.recommendations.isNotEmpty) ...[
         gap(32),
-        SliverToBoxAdapter(child: SectionHeader('Sana Özel Öneriler', onMore: () => context.go('/discover?sort=match'))),
+        SliverToBoxAdapter(
+          child: member
+              ? SectionHeader('Sana Özel Öneriler', onMore: () => context.go('/discover?sort=match'))
+              : SectionHeader('Çok Sevilenler', onMore: () => context.go('/discover')),
+        ),
         gap(Space.headerGap),
         SliverToBoxAdapter(
           child: ScrollRow(
@@ -100,6 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ],
+      if (!member) ...[gap(), const SliverToBoxAdapter(child: _GuestInvite())],
       if (feed.watchlist.isNotEmpty) ...[
         gap(),
         SliverToBoxAdapter(
@@ -186,6 +194,7 @@ class _HeroState extends State<_Hero> {
     final size = MediaQuery.sizeOf(context);
     final top = MediaQuery.paddingOf(context).top;
     final active = widget.featured.isEmpty ? null : widget.featured[_index % widget.featured.length];
+    final member = AppScope.of(context).signedIn;
     final name = AppScope.of(context).user?.displayName.split(' ').first;
     // At least ~70% of the screen; taller when large text needs the room, so the copy never slides under the top bar.
     return ConstrainedBox(
@@ -245,6 +254,7 @@ class _HeroState extends State<_Hero> {
                     ),
                   ),
                 ),
+                if (AppScope.of(context).signedIn) ...[const NotificationBell(), const SizedBox(width: 6)],
                 GlassIconButton(icon: AppIcons.search, label: 'Ara', onTap: () => context.go('/discover/search')),
               ],
             ),
@@ -255,13 +265,19 @@ class _HeroState extends State<_Hero> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 EditorialHeader(
-                  eyebrow: name == null ? 'Bu gece sana özel' : 'Bu gece sana özel, $name',
+                  eyebrow: !member
+                      ? 'Bu gece ne izlesem'
+                      : name == null
+                      ? 'Bu gece sana özel'
+                      : 'Bu gece sana özel, $name',
                   title: 'Farklı dünyalara',
                   accent: 'hazır mısın?',
                   accentOnNewLine: true,
                   size: 44,
                   onArtwork: true,
-                  lead: 'Zevkine göre seçilmiş yapımlarla yeni hikâyeler seni bekliyor.',
+                  lead: member
+                      ? 'Zevkine göre seçilmiş yapımlarla yeni hikâyeler seni bekliyor.'
+                      : 'Üç kısa seçimle bu akşamın filmini bulalım; hesap gerekmez.',
                 ),
                 const SizedBox(height: 22),
                 Align(
@@ -533,6 +549,61 @@ class _GenreRowState extends State<_GenreRow> with AutomaticKeepAliveClientMixin
           ],
         );
       },
+    );
+  }
+}
+
+/// One quiet invitation on a guest's Home: what an account adds, said once, between the shelves.
+class _GuestInvite extends StatelessWidget {
+  const _GuestInvite();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cm;
+    return Gutter(
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(Radii.card),
+          border: Border.all(color: c.lineStrong),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                'Önerilerin sana özel olsun',
+                style: CmType.display(24, color: c.fg, weight: FontWeight.w600),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Bir hesapla beğendiklerini öğrenir, izleme listeni saklar ve her yapımın sana ne kadar uyduğunu gösteririz.',
+              style: CmType.body(c.fgMuted, size: 14.5),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                IntrinsicWidth(
+                  child: CmButton(label: 'Ücretsiz hesap oluştur', size: ButtonSize.sm, onPressed: () => context.push('/register')),
+                ),
+                IntrinsicWidth(
+                  child: CmButton(
+                    label: 'Giriş yap',
+                    variant: ButtonVariant.outline,
+                    size: ButtonSize.sm,
+                    onPressed: () => context.push('/login'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

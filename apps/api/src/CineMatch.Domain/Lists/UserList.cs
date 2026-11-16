@@ -4,7 +4,7 @@ using CineMatch.Domain.Common;
 namespace CineMatch.Domain.Lists;
 
 /// <summary>
-/// A user's own collection of titles ("Hafta sonu izleyeceklerim"). Private to its owner and independent of the
+/// A user's own collection of titles ("Hafta sonu izleyeceklerim"). Private unless its owner shares it, and independent of the
 /// interaction state (watchlist, likes…): adding a title here records no taste signal.
 /// </summary>
 public sealed class UserList : Entity, IAuditable
@@ -20,6 +20,9 @@ public sealed class UserList : Entity, IAuditable
     public Guid UserId { get; private set; }
     public string Name { get; private set; } = null!;
     public string? Description { get; private set; }
+
+    /// <summary>Shared by link: anyone may read it (name, description, titles, the owner's public name). Only the owner writes.</summary>
+    public bool IsPublic { get; private set; }
 
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
@@ -45,6 +48,8 @@ public sealed class UserList : Entity, IAuditable
         Name = trimmedName;
         Description = trimmedDescription;
     }
+
+    public void SetVisibility(bool isPublic) => IsPublic = isPublic;
 
     /// <summary>Starts an entry at the end of the list and marks the list as just changed.</summary>
     public UserListItem NewItem(Guid mediaId, int currentCount, DateTime nowUtc)

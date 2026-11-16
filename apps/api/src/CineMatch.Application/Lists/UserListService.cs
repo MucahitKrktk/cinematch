@@ -14,6 +14,8 @@ public interface IUserListService
 {
     Task<UserListPageDto> GetListsAsync(Guid userId, UserListsQuery query, CancellationToken cancellationToken);
     Task<UserListDetailDto> GetAsync(Guid userId, Guid listId, UserListItemsQuery query, CancellationToken cancellationToken);
+    /// <summary>A public list for anyone (also its owner, public or not). A private list of someone else is a 404, like a missing one.</summary>
+    Task<SharedListDto> GetSharedAsync(Guid? viewerId, Guid listId, UserListItemsQuery query, CancellationToken cancellationToken);
     Task<UserListSummaryDto> CreateAsync(Guid userId, UserListRequest request, CancellationToken cancellationToken);
     Task<UserListSummaryDto> UpdateAsync(Guid userId, Guid listId, UserListRequest request, CancellationToken cancellationToken);
     Task DeleteAsync(Guid userId, Guid listId, CancellationToken cancellationToken);
@@ -26,8 +28,8 @@ public interface IUserListService
 }
 
 /// <summary>
-/// Custom lists. Every read and write is scoped to the caller: someone else's list is indistinguishable from a missing
-/// one (404), so ids cannot be probed. Entries are keyed by (list, title), so a duplicate add — even a racing one — stays
+/// Custom lists. Every write is scoped to the caller, and so is every read except a list its owner made public
+/// (<see cref="GetSharedAsync"/>): someone else's private list is indistinguishable from a missing one (404), so ids cannot be probed. Entries are keyed by (list, title), so a duplicate add — even a racing one — stays
 /// one row; positions come from a database sequence (list order = order added). Adds to one list run behind its row
 /// lock (<see cref="IListWriteGate"/>), so the item limit holds under any concurrency. Name/description edits are
 /// last-writer-wins.
@@ -64,6 +66,28 @@ public sealed class UserListService(
         var summary = (await SummariesAsync(Owned(userId, listId).AsNoTracking(), null, cancellationToken)).SingleOrDefault()
             ?? throw new NotFoundException("List", listId);
 
+        var (items, hasMore) = await ItemsAsync(userId, listId, summary.ItemCount, query, cancellationToken);
+        return new UserListDetailDto(summary, items, query.Page, query.PageSize, summary.ItemCount, hasMore);
+    }
+
+    public async Task<SharedListDto> GetSharedAsync(Guid? viewerId, Guid listId, UserListItemsQuery query, CancellationToken cancellationToken)
+    {
+        await itemsValidator.ValidateAndThrowAsync(query, cancellationToken);
+        var visible = db.UserLists.AsNoTracking().Where(l => l.Id == listId && (l.IsPublic || l.UserId == viewerId));
+        var owner = await visible
+            .Join(db.Users, l => l.UserId, u => u.Id, (l, u) => new { u.Id, u.DisplayName })
+            .FirstOrDefaultAsync(cancellationToken)
+            ?? throw new NotFoundException("List", listId);
+        var summary = (await SummariesAsync(visible, null, cancellationToken)).Single();
+
+        var (items, hasMore) = await ItemsAsync(viewerId, listId, summary.ItemCount, query, cancellationToken);
+        return new SharedListDto(summary, owner.Id, owner.DisplayName, owner.Id == viewerId, items, query.Page, query.PageSize, summary.ItemCount, hasMore);
+    }
+
+    /// <summary>One page of a list's titles in list order. Matches are computed for <paramref name="viewerId"/>; none for a guest.</summary>
+    private async Task<(List<UserListItemDto> Items, bool HasMore)> ItemsAsync(
+        Guid? viewerId, Guid listId, int itemCount, UserListItemsQuery query, CancellationToken cancellationToken)
+    {
         var skip = (query.Page - 1) * query.PageSize;
         var entries = await db.UserListItems.AsNoTracking()
             .Where(i => i.ListId == listId)
@@ -72,12 +96,12 @@ public sealed class UserListService(
             .Select(i => new { i.MediaId, i.AddedAtUtc })
             .ToListAsync(cancellationToken);
         var ids = entries.Select(e => e.MediaId).ToList();
-        var rows = await db.Media.AsNoTracking().Where(m => ids.Contains(m.Id)).SelectSummaryRows().ToDictionaryAsync(r => r.Id, cancellationToken);
+        var rows = await db.Media.AsNoTracking().Where(m => ids.Contains(m.Id) && !m.IsAdult).SelectSummaryRows().ToDictionaryAsync(r => r.Id, cancellationToken);
 
         var matches = new Dictionary<Guid, int>();
-        if (rows.Count > 0)
+        if (rows.Count > 0 && viewerId is { } viewer)
         {
-            var taste = await tasteProfiles.BuildAsync(userId, cancellationToken);
+            var taste = await tasteProfiles.BuildAsync(viewer, cancellationToken);
             var ceiling = await db.PopularityCeilingAsync(cancellationToken);
             matches = recommendationEngine
                 .Rank(rows.Values.Select(r => new RecommendationCandidate(r.Id, r.PrimaryRating?.Value, r.Popularity, r.Genres)).ToList(), taste, ceiling)
@@ -88,7 +112,7 @@ public sealed class UserListService(
             .Where(e => rows.ContainsKey(e.MediaId))
             .Select(e => new UserListItemDto(rows[e.MediaId].ToDto(artwork), matches.TryGetValue(e.MediaId, out var match) ? match : null, e.AddedAtUtc))
             .ToList();
-        return new UserListDetailDto(summary, items, query.Page, query.PageSize, summary.ItemCount, skip + entries.Count < summary.ItemCount);
+        return (items, skip + entries.Count < itemCount);
     }
 
     public async Task<UserListSummaryDto> CreateAsync(Guid userId, UserListRequest request, CancellationToken cancellationToken)
@@ -98,6 +122,7 @@ public sealed class UserListService(
             throw new DomainException($"You can have at most {MaxListsPerUser} lists.");
 
         var list = UserList.Create(userId, request.Name, request.Description);
+        if (request.IsPublic is { } isPublic) list.SetVisibility(isPublic);
         db.UserLists.Add(list);
         await db.SaveChangesAsync(cancellationToken);
         return await SummaryAsync(userId, list.Id, cancellationToken);
@@ -110,6 +135,7 @@ public sealed class UserListService(
         {
             var list = await Owned(userId, listId).FirstOrDefaultAsync(cancellationToken) ?? throw new NotFoundException("List", listId);
             list.Edit(request.Name, request.Description);
+            if (request.IsPublic is { } isPublic) list.SetVisibility(isPublic);
             await db.SaveChangesAsync(cancellationToken);
             return list;
         });
@@ -211,6 +237,7 @@ public sealed class UserListService(
                 l.Description,
                 l.CreatedAtUtc,
                 l.UpdatedAtUtc,
+                l.IsPublic,
                 Count = l.Items.Count(),
                 Posters = l.Items.Where(i => i.Media.PosterPath != null).OrderBy(i => i.Position).Take(PreviewCount).Select(i => i.Media.PosterPath!).ToList(),
                 Contains = mediaId != null && l.Items.Any(i => i.MediaId == mediaId),
@@ -219,7 +246,7 @@ public sealed class UserListService(
         return rows.Select(r => new UserListSummaryDto(
                 r.Id, r.Name, r.Description, r.Count,
                 r.Posters.Select(p => artwork.Poster(p, ArtworkSize.Small)).OfType<string>().ToList(),
-                r.CreatedAtUtc, r.UpdatedAtUtc, mediaId is null ? null : r.Contains))
+                r.CreatedAtUtc, r.UpdatedAtUtc, mediaId is null ? null : r.Contains, r.IsPublic))
             .ToList();
     }
 }

@@ -10,7 +10,7 @@ namespace CineMatch.Api.Controllers;
 [ApiController]
 [Route("api/v1/media/{id:guid}")]
 [AllowAnonymous]
-public sealed class MediaController(IMediaDetailService detailService) : ControllerBase
+public sealed class MediaController(IMediaDetailService detailService, ITrailerService trailers) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<MediaDetailDto>(StatusCodes.Status200OK)]
@@ -28,4 +28,10 @@ public sealed class MediaController(IMediaDetailService detailService) : Control
     [ProducesResponseType<AvailabilityDto>(StatusCodes.Status200OK)]
     public Task<AvailabilityDto> Availability(Guid id, [FromQuery] string country = "TR", CancellationToken cancellationToken = default) =>
         detailService.GetAvailabilityAsync(id, country, cancellationToken);
+
+    /// <summary>The title's trailer (a YouTube video id) via ITrailerProvider.</summary>
+    [HttpGet("trailer")]
+    [ProducesResponseType<TrailerDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public Task<TrailerDto> Trailer(Guid id, CancellationToken cancellationToken) => trailers.GetAsync(id, cancellationToken);
 }

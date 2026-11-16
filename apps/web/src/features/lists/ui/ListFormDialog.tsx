@@ -34,6 +34,7 @@ function ListForm({ list, initialName, onClose, onSaved, nameRef }: Omit<ListFor
   const { create, update } = useListMutations()
   const [name, setName] = useState(list?.name ?? initialName ?? '')
   const [description, setDescription] = useState(list?.description ?? '')
+  const [isPublic, setIsPublic] = useState(list?.isPublic ?? false)
   const [errors, setErrors] = useState<ListFormErrors>({})
   const [failure, setFailure] = useState<string | null>(null)
   const descriptionId = useId()
@@ -49,7 +50,7 @@ function ListForm({ list, initialName, onClose, onSaved, nameRef }: Omit<ListFor
     if (found.name || found.description) return
     setFailure(null)
     inFlight.current = true
-    const input = toListInput(name, description)
+    const input = { ...toListInput(name, description), isPublic }
     const onError = (error: unknown) => {
       inFlight.current = false
       setFailure(
@@ -103,6 +104,22 @@ function ListForm({ list, initialName, onClose, onSaved, nameRef }: Omit<ListFor
           {errors.description ?? `${description.trim().length} / ${LIST_LIMITS.description}`}
         </p>
       </div>
+      <label className="flex cursor-pointer items-start gap-3 rounded-control border border-line bg-surface/50 px-4 py-3 hover:border-line-strong">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={isPublic}
+          onChange={(e) => setIsPublic(e.target.checked)}
+          className="peer sr-only"
+        />
+        <span aria-hidden className="relative mt-0.5 h-6 w-10 shrink-0 rounded-full bg-line-strong transition-colors duration-(--motion-fast) peer-checked:bg-cream peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-fg after:transition-transform after:duration-(--motion-fast) peer-checked:after:translate-x-4 peer-checked:after:bg-cream-fg" />
+        <span className="min-w-0">
+          <span className="block text-[14.5px] font-medium text-fg">Bağlantıyla paylaş</span>
+          <span className="mt-0.5 block text-[12.5px] leading-snug text-fg-muted">
+            {isPublic ? 'Bağlantıyı bilen herkes listeyi ve adını görebilir; yalnızca sen düzenleyebilirsin.' : 'Kapalıyken liste yalnızca sana görünür.'}
+          </span>
+        </span>
+      </label>
       {failure && <FormAlert>{failure}</FormAlert>}
       <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
         <Button type="button" variant="ghost" onClick={onClose}>Vazgeç</Button>

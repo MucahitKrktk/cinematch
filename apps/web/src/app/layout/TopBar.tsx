@@ -1,3 +1,4 @@
+import { NotificationBell } from '@/features/notifications/NotificationBell'
 import { Menu } from 'lucide-react'
 import { SearchTrigger } from '@/features/search/ui/SearchTrigger'
 import { cn } from '@/shared/lib/cn'
@@ -30,6 +31,7 @@ export function TopBar({ onOpenNav }: { onOpenNav: () => void }) {
       <SearchTrigger className="min-w-0 flex-1" />
 
       <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
+        <NotificationBell />
         <UserMenu />
       </div>
     </header>

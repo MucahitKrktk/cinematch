@@ -1,3 +1,6 @@
+import 'core/widgets/states.dart';
+import 'features/auth/guest.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -98,6 +101,13 @@ class CineMatchApp extends StatefulWidget {
 
 class _CineMatchAppState extends State<CineMatchApp> {
   late final GoRouter _router = buildRouter(widget.state, initialLocation: widget.initialLocation);
+
+  @override
+  void initState() {
+    super.initState();
+    // A guest's members-only action anywhere in the app opens the sign-in sheet instead of an error message.
+    onSignInRequired = showSignInSheet;
+  }
 
   @override
   void dispose() {

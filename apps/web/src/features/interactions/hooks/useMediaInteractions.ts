@@ -1,7 +1,6 @@
 import { useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
-import { loginPathFor } from '@/features/auth/model/returnTo'
+import { promptSignIn, signInReasons } from '@/features/auth/model/signInPrompt'
 import { applyInteraction, type InteractionSource, type InteractionState } from '../api/interactionsApi'
 import { actionFor, applyPatches, optimisticPatch, type DetailControl, type PendingPatch, type UserState } from '../model/interactionState'
 
@@ -18,7 +17,7 @@ export function invalidateAfterInteraction(queryClient: QueryClient, mediaId: st
 
 interface Options {
   mediaId: string
-  /** Current server state; null for guests (actions lead to login). */
+  /** Current server state; null for guests (actions open the sign-in prompt). */
   serverState: UserState | null
   source: InteractionSource
   /** Write the confirmed state into the caller's own cache (avoids flicker until refetch). */
@@ -32,8 +31,6 @@ interface Options {
  */
 export function useMediaInteractions({ mediaId, serverState, source, onServerState }: Options) {
   const queryClient = useQueryClient()
-  const navigate = useNavigate()
-  const location = useLocation()
   const [patches, setPatches] = useState<PendingPatch[]>([])
   const [failed, setFailed] = useState(false)
   const queue = useRef<Promise<unknown>>(Promise.resolve())
@@ -44,7 +41,8 @@ export function useMediaInteractions({ mediaId, serverState, source, onServerSta
   const act = useCallback(
     (control: DetailControl) => {
       if (!state) {
-        navigate(loginPathFor(location.pathname + location.search))
+        // A guest: say what the account is for, on the page they are on.
+        promptSignIn(control === 'watchlist' ? signInReasons.watchlist : control === 'watched' ? signInReasons.watched : signInReasons.taste)
         return
       }
       const action = actionFor(control, state)
@@ -65,7 +63,7 @@ export function useMediaInteractions({ mediaId, serverState, source, onServerSta
           void queryClient.invalidateQueries({ queryKey: ['media', mediaId] })
         })
     },
-    [state, mediaId, source, onServerState, queryClient, navigate, location.pathname, location.search],
+    [state, mediaId, source, onServerState, queryClient],
   )
 
   return { state, pending: patches.map((p) => p.control), failed, act, dismissFailure: () => setFailed(false) }

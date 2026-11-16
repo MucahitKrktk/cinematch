@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'activity_widgets.dart';
 import '../../app/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
@@ -90,6 +91,7 @@ class _FollowingScreenState extends State<FollowingScreen> {
                   builder: (context, page, _) => Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const FeedSection(),
                       Gutter(
                         bottom: 14,
                         child: Text.rich(

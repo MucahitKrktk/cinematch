@@ -8,12 +8,18 @@ class DevicePreferences {
 
   static const _swipeTutorialSeen = 'swipe_tutorial_seen';
   static const _installed = 'installed';
+  static const _guest = 'browse_as_guest';
 
   static Future<DevicePreferences> load() async => DevicePreferences._(await SharedPreferences.getInstance());
 
   bool get swipeTutorialSeen => _prefs.getBool(_swipeTutorialSeen) ?? false;
 
   Future<void> setSwipeTutorialSeen(bool value) => _prefs.setBool(_swipeTutorialSeen, value);
+
+  /// The person chose to look around without an account; the app then opens on Home instead of the welcome screen.
+  bool get browseAsGuest => _prefs.getBool(_guest) ?? false;
+
+  Future<void> setBrowseAsGuest(bool value) => _prefs.setBool(_guest, value);
 
   /// True on the first launch after an install. Preferences go with the app; the iOS Keychain does not, so a
   /// reinstall would otherwise silently restore the previous install's session.

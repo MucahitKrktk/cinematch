@@ -93,3 +93,12 @@ internal sealed record TmdbCountryProviders(
     IReadOnlyList<TmdbProviderEntry>? Buy);
 
 internal sealed record TmdbProviderEntry(int ProviderId, string? ProviderName, string? LogoPath, int? DisplayPriority);
+
+/// <summary>GET {movie|tv}/{id}/videos.</summary>
+internal sealed record TmdbVideos(IReadOnlyList<TmdbVideo>? Results);
+
+/// <param name="Iso6391">Language of the clip.</param>
+internal sealed record TmdbVideo(string? Key, string? Site, string? Type, string? Name, bool Official, [property: System.Text.Json.Serialization.JsonPropertyName("iso_639_1")] string? Iso6391, string? PublishedAt);
+
+/// <summary>GET person/{id}.</summary>
+internal sealed record TmdbPerson(int Id, string? Biography, string? Birthday, string? Deathday, string? PlaceOfBirth, string? KnownForDepartment, bool Adult);

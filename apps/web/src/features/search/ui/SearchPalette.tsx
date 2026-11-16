@@ -110,7 +110,7 @@ export function SearchPalette({ initialQuery, onClose }: { initialQuery: string;
         break
       case 'person':
         if (trimmed) remember(trimmed)
-        navigate(`/discover?person=${item.person.id}`)
+        navigate(routes.person(item.person.id))
         break
       case 'recent':
         setText(item.query)

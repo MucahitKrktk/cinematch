@@ -96,7 +96,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 size: ButtonSize.lg,
                 onPressed: () => context.push('/login'),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 6),
+              Center(
+                child: _Link('Hesapsız göz at', () {
+                  app.continueAsGuest();
+                  context.go('/home');
+                }),
+              ),
+              const SizedBox(height: 6),
               if (_notice(app) case final notice?) ...[
                 Container(
                   padding: const EdgeInsets.all(12),

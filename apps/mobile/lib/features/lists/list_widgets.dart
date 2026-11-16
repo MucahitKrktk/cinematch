@@ -213,6 +213,7 @@ class _ListEditor extends StatefulWidget {
 class _ListEditorState extends State<_ListEditor> {
   late final _name = TextEditingController(text: widget.existing?.name ?? widget.suggestedName ?? '');
   late final _description = TextEditingController(text: widget.existing?.description ?? '');
+  late bool _isPublic = widget.existing?.isPublic ?? false;
   String? _error;
   bool _busy = false;
 
@@ -236,8 +237,8 @@ class _ListEditorState extends State<_ListEditor> {
       final app = AppScope.read(context);
       final saved = await app.mutate(
         (api) => widget.existing == null
-            ? api.createList(_name.text, _description.text)
-            : api.updateList(widget.existing!.id, _name.text, _description.text),
+            ? api.createList(_name.text, _description.text, isPublic: _isPublic)
+            : api.updateList(widget.existing!.id, _name.text, _description.text, isPublic: _isPublic),
       );
       if (!mounted) return;
       Navigator.pop(context, saved);
@@ -273,6 +274,30 @@ class _ListEditorState extends State<_ListEditor> {
         minLines: 2,
         textCapitalization: TextCapitalization.sentences,
         helper: 'En fazla ${LimitsLists.description} karakter.',
+      ),
+      const SizedBox(height: 16),
+      MergeSemantics(
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Bağlantıyla paylaş', style: CmType.label(context.cm.fg, size: 15)),
+                  const SizedBox(height: 2),
+                  Text(
+                    _isPublic
+                        ? 'Bağlantıyı bilen herkes listeyi ve adını görebilir; yalnızca sen düzenleyebilirsin.'
+                        : 'Kapalıyken liste yalnızca sana görünür.',
+                    style: CmType.meta(context.cm.fgMuted, size: 12.5),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Switch.adaptive(value: _isPublic, activeTrackColor: Cm.cream, onChanged: (v) => setState(() => _isPublic = v)),
+          ],
+        ),
       ),
       const SizedBox(height: 20),
       CmButton(label: widget.existing == null ? 'Oluştur' : 'Kaydet', busy: _busy, onPressed: _save),

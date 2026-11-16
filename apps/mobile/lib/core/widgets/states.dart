@@ -99,6 +99,7 @@ String errorMessage(Object error, {String fallback = 'Bir şeyler ters gitti. Te
       ApiErrorKind.offline => 'Bağlantı yok. İnternetin geri geldiğinde tekrar dene.',
       ApiErrorKind.invalidCredentials => 'E-posta ya da şifre hatalı.',
       ApiErrorKind.notFound => 'Aradığın içerik bulunamadı.',
+      ApiErrorKind.signInRequired => 'Bunun için bir hesap gerekli.',
       _ => error.message ?? fallback,
     };
   }
@@ -292,4 +293,14 @@ void showMessage(BuildContext context, String message, {String? actionLabel, Voi
   );
 }
 
-void showError(BuildContext context, Object error) => showMessage(context, errorMessage(error));
+/// Set by the app: how a guest is asked to sign in when a members-only action was tried (kept out of this file so
+/// the core widgets do not depend on the auth feature).
+void Function(BuildContext context)? onSignInRequired;
+
+void showError(BuildContext context, Object error) {
+  if (error is ApiException && error.kind == ApiErrorKind.signInRequired && onSignInRequired != null) {
+    onSignInRequired!(context);
+    return;
+  }
+  showMessage(context, errorMessage(error));
+}

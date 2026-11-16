@@ -52,6 +52,9 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
   tasarım kararımız, Apple kuralı değil. Büyük yazıda üst çubuk başlığı çubukta gösterilmez; sayfa içindeki tam boyutlu
   başlık kalır. Kapat düğmesinin iOS'ta solda olması yalnızca tek görünümlü sheet'ler içindir (HIG, Sheets).
 
+## Hesapsız kullanım
+Karşılama ekranındaki "Hesapsız göz at" uygulamayı misafir olarak açar (cihazda hatırlanır; çıkış yapınca karşılama ekranına dönülür). Ana Sayfa, Keşfet, arama, trendler, detay, kişi ve "Bu akşam" açıktır. Kaydır, Kütüphane ve Profil sekmeleri yerinde kalır ama ne işe yaradıklarını anlatan bir kapı gösterir (`GuestGate`). Kaydetme, puan, yorum, liste ve takip gibi işlemler ekranda bir giriş sayfası açar (`showSignInSheet`); hiçbir şey değişmiş gibi görünmez. Misafire eşleşme yüzdesi gösterilmez; Ana Sayfa'da rafın adı "Çok Sevilenler" olur ve tek bir davet kartı çıkar.
+
 ## Ekranlar
 | Akış | Ekran |
 |---|---|
@@ -61,7 +64,9 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
 | Bu akşam | ruh hali → tür → süre (1 / 3 ilerleme), karar sahnesi, "Neden bu?", Başka bir şey seç, alternatifler |
 | Keşfet | başlık, kısayollar, Tümü/Film/Dizi, Filtreler alt sayfası, etkin filtre çipleri, 2 sütun afiş ızgarası; Arama (yapımlar + kişiler, son aramalar); Trendler |
 | Kaydır | Karışık/Film/Dizi, kart yığını (sürükle), üç düğme, geri al, oturum sonucu |
-| Detay | hero, eylemler, Özet, Neden sana uygun?, Oyuncular ve Ekip, Detaylar, Nerede izlenir?, İzleyenler ne düşünüyor? (puan + yorumlar), Sana Benzer |
+| Detay | hero, eylemler (fragman varsa "Fragmanı izle": YouTube'da açılır), Özet, Neden sana uygun?, Oyuncular ve Ekip, Detaylar, Nerede izlenir?, İzleyenler ne düşünüyor? (puan + yorumlar), Sana Benzer |
+| Kişi | portre, roller, ad, doğum/yaş · doğum yeri, biyografi (devamını oku), Yapımları ızgarası; oyuncu kartları ve kişi araması buraya açılır (`/<sekme>/p/:id`) |
+| Bildirimler | Ana Sayfa'daki zil (krem sayaç) → başlık, satırlar (avatar, tek cümle, zaman, "Yeni"); açılınca okundu sayılır (`/<sekme>/notifications`). Takip ekranında "Son paylaşımlar": takip edilenlerin yorumları |
 | Kütüphane | İzlenecekler / İzlediklerim / Favoriler / Listelerim; satır + geri al; liste detayı ve düzenleme |
 | Profil | avatar, sayılar, Film DNA, Yorumlarım, Takip Ettiklerim, üye profili, Ayarlar, Gizlilik, Koşullar |
 
@@ -86,6 +91,7 @@ Cormorant Garamond ve Inter (SIL Open Font License 1.1), Google Fonts'tan statik
   iOS simülatöründe Mac'teki API'ye ulaşır; Android emülatöründe `http://10.0.2.2:5080/api/v1`, gerçek telefonda Mac'in
   yerel ağ adresi gerekir (API'nin o adreste dinlemesiyle). Adres verilmezse uygulama örnek veriye geçmez, nasıl
   başlatılacağını gösterir; sunucuya ulaşılamazsa hata gösterir.
+- Liste paylaşımı: düzenleyicideki "Bağlantıyla paylaş" anahtarı; herkese açık listede "Bağlantıyı kopyala" web adresini (`/liste/{id}`) panoya alır. Adres `--dart-define=WEB_BASE_URL=…` ile verilir; verilmezse API'nin kök adresi kullanılır (üretimde site ve `/api` aynı adrestedir). Paylaşılan liste uygulama içinde açılmaz, web'de açılır.
 - Örnek veri yalnızca `--dart-define=DEMO=true` ile (örnek üyeyle açılır, bellekte kalır).
 - Gerçek cihaz (Mac ile aynı ağda):
   1. API telefondan erişilebilir dinlemeli: `ASPNETCORE_URLS=http://0.0.0.0:5080` (varsayılan yalnızca localhost);

@@ -219,6 +219,20 @@ void main() {
     expect(resetTokenFrom(Uri.parse('/reset-password')), isNull);
     expect(resetTokenFrom(Uri.parse('/reset-password#token=')), isNull);
   });
+
+  test('life line counts whole years for the living and the dead', () {
+    final now = DateTime(2026, 11, 15);
+    expect(lifeLine(DateTime(1963, 12, 18), null, now: now), '18 Aralık 1963 (62 yaşında)');
+    expect(lifeLine(DateTime(1946, 2, 21), DateTime(2016, 1, 14), now: now), '21 Şubat 1946 – 14 Ocak 2016 (69 yaşında öldü)');
+    expect(lifeLine(null, null, now: now), isNull);
+  });
+
+  test('only YouTube ids become a trailer link', () {
+    expect(Trailer.isValidKey('vVJeYMRam0o'), isTrue);
+    expect(Trailer.isValidKey('x y"><script>'), isFalse);
+    expect(Trailer.isValidKey(null), isFalse);
+    expect(const Trailer('vVJeYMRam0o').watchUri.toString(), 'https://www.youtube.com/watch?v=vVJeYMRam0o');
+  });
 }
 
 /// Holds swipe answers behind a gate to reproduce out-of-order responses.

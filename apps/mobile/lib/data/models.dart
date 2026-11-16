@@ -391,10 +391,14 @@ class ListSummary {
     required this.previewPosters,
     required this.updatedAt,
     this.containsMedia,
+    this.isPublic = false,
   });
   final String id;
   final String name;
   final String? description;
+
+  /// Shared by link: anyone may read it on the web.
+  final bool isPublic;
   final int itemCount;
   final List<String> previewPosters;
   final DateTime updatedAt;
@@ -655,3 +659,121 @@ class SessionUser {
 }
 
 enum OnboardingPreference { like, dislike, favorite }
+
+/// A title's trailer on YouTube (GET /media/{id}/trailer, when its status is Available).
+class Trailer {
+  const Trailer(this.youTubeKey, {this.name, this.language});
+  final String youTubeKey;
+  final String? name;
+  final String? language;
+
+  /// YouTube ids only: nothing else may shape the URL the app opens.
+  static final _id = RegExp(r'^[A-Za-z0-9_-]{6,20}$');
+  static bool isValidKey(String? key) => key != null && _id.hasMatch(key);
+
+  Uri get watchUri => Uri.https('www.youtube.com', '/watch', {'v': youTubeKey});
+}
+
+/// A cast or crew member (GET /people/{id}); their titles are the catalog filtered by person.
+class PersonDetail {
+  const PersonDetail({
+    required this.id,
+    required this.name,
+    this.profileUrl,
+    this.roles = const [],
+    this.titleCount = 0,
+    this.biography,
+    this.biographyLanguage,
+    this.birthday,
+    this.deathday,
+    this.placeOfBirth,
+    this.profileComplete = true,
+    this.isSample = false,
+  });
+  final String id;
+  final String name;
+  final String? profileUrl;
+  final List<CreditRole> roles;
+  final int titleCount;
+  final String? biography;
+  final String? biographyLanguage;
+  final DateTime? birthday;
+  final DateTime? deathday;
+  final String? placeOfBirth;
+
+  /// False when the biography source could not be reached.
+  final bool profileComplete;
+  final bool isSample;
+
+  factory PersonDetail.fromJson(Map<String, dynamic> j) => PersonDetail(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    profileUrl: j['profileUrl'] as String?,
+    roles: [for (final r in (j['roles'] as List? ?? const [])) CreditRole.parse(r as String)],
+    titleCount: j['titleCount'] as int? ?? 0,
+    biography: j['biography'] as String?,
+    biographyLanguage: j['biographyLanguage'] as String?,
+    birthday: DateTime.tryParse(j['birthday'] as String? ?? ''),
+    deathday: DateTime.tryParse(j['deathday'] as String? ?? ''),
+    placeOfBirth: j['placeOfBirth'] as String?,
+    profileComplete: j['profileComplete'] as bool? ?? true,
+  );
+}
+
+/// A review by a member the viewer follows (GET /feed). Nothing else about a member appears in the feed.
+class FeedItem {
+  const FeedItem({
+    required this.reviewId,
+    required this.authorId,
+    required this.authorName,
+    required this.mediaId,
+    required this.mediaTitle,
+    this.mediaYear,
+    this.posterSmallUrl,
+    required this.body,
+    this.bodyTruncated = false,
+    this.containsSpoilers = false,
+    this.rating,
+    required this.createdAt,
+  });
+  final String reviewId;
+  final String authorId;
+  final String authorName;
+  final String mediaId;
+  final String mediaTitle;
+  final int? mediaYear;
+  final String? posterSmallUrl;
+  final String body;
+  final bool bodyTruncated;
+  final bool containsSpoilers;
+  final int? rating;
+  final DateTime createdAt;
+}
+
+enum NotificationKind { newFollower, followeeReview }
+
+/// GET /notifications: a new follower, or a review by someone the viewer follows.
+class AppNotification {
+  const AppNotification({
+    required this.kind,
+    required this.actorId,
+    required this.actorName,
+    this.mediaId,
+    this.mediaTitle,
+    required this.occurredAt,
+    this.isUnread = false,
+  });
+  final NotificationKind kind;
+  final String actorId;
+  final String actorName;
+  final String? mediaId;
+  final String? mediaTitle;
+  final DateTime occurredAt;
+  final bool isUnread;
+}
+
+class NotificationList {
+  const NotificationList(this.items, this.unreadCount);
+  final List<AppNotification> items;
+  final int unreadCount;
+}

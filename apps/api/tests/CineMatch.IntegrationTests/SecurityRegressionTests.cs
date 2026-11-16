@@ -30,6 +30,10 @@ public sealed class SecurityRegressionTests(ApiFactory factory)
         "GET api/v1/home",
         "GET api/v1/media/{id:guid}", "GET api/v1/media/{id:guid}/similar", "GET api/v1/media/{id:guid}/availability",
         "GET api/v1/media/{mediaId:guid}/community", "GET api/v1/media/{mediaId:guid}/reviews",
+        // Catalog extras shown on public pages: the trailer of a title and a cast/crew member's page.
+        "GET api/v1/media/{id:guid}/trailer", "GET api/v1/people/{id:guid}",
+        // A list its owner chose to share by link (a private one answers 404 here, like a missing one).
+        "GET api/v1/lists/shared/{id:guid}",
         "GET api/v1/trends",
         "POST api/v1/recommendations/tonight",
         // Public pages and crawl files (served at the site root through the web proxy): crawlers are anonymous by nature.

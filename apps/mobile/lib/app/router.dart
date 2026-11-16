@@ -1,3 +1,5 @@
+import '../features/auth/guest.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,15 +23,22 @@ import '../features/swipe/swipe_screen.dart';
 import '../features/tonight/tonight_screen.dart';
 import '../features/trends/trends_screen.dart';
 import 'app_state.dart';
+import '../features/person/person_screen.dart';
+import '../features/social/activity_widgets.dart';
 import 'shell.dart';
 
 const _publicPaths = {'/welcome', '/login', '/register', '/forgot-password', '/reset-password', '/privacy', '/terms'};
 
-/// Titles and members open inside whichever tab you are in (`/<tab>/m/:id`, `/<tab>/u/:id`).
+/// Titles, people and members open inside whichever tab you are in (`/<tab>/m/:id`, `/<tab>/p/:id`, `/<tab>/u/:id`).
 List<RouteBase> _shared() => [
   GoRoute(
     path: 'm/:id',
     builder: (_, s) => DetailScreen(id: s.pathParameters['id']!),
+  ),
+  GoRoute(path: 'notifications', builder: (_, _) => const NotificationsScreen()),
+  GoRoute(
+    path: 'p/:id',
+    builder: (_, s) => PersonScreen(id: s.pathParameters['id']!),
   ),
   GoRoute(
     path: 'u/:id',
@@ -43,7 +52,11 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
   redirect: (context, state) {
     final path = state.uri.path;
     final public = _publicPaths.contains(path);
-    if (!app.signedIn) return public ? null : '/welcome';
+    if (!app.signedIn) {
+      if (public) return null;
+      if (!app.guest) return '/welcome';
+      return _guestRedirect(path);
+    }
     if (app.needsOnboarding) return path == '/onboarding' ? null : '/onboarding';
     if (path == '/onboarding' || (public && path != '/privacy' && path != '/terms' && path != '/reset-password')) return '/home';
     return null;
@@ -106,7 +119,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
           routes: [
             GoRoute(
               path: '/swipe',
-              builder: (_, _) => const TabRoot(index: 2, child: SwipeScreen()),
+              builder: (_, _) => const TabRoot(
+                index: 2,
+                child: MemberOnly(gate: GuestGateKind.swipe, child: SwipeScreen()),
+              ),
               routes: _shared(),
             ),
           ],
@@ -115,7 +131,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
           routes: [
             GoRoute(
               path: '/library',
-              builder: (_, s) => TabRoot(index: 3, child: LibraryScreen(initialTab: s.uri.queryParameters['view'])),
+              builder: (_, s) => TabRoot(
+                index: 3,
+                child: MemberOnly(
+                  gate: GuestGateKind.library,
+                  child: LibraryScreen(initialTab: s.uri.queryParameters['view']),
+                ),
+              ),
               routes: [
                 GoRoute(
                   path: 'lists/:id',
@@ -130,7 +152,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
           routes: [
             GoRoute(
               path: '/profile',
-              builder: (_, _) => const TabRoot(index: 4, child: ProfileScreen()),
+              builder: (_, _) => const TabRoot(
+                index: 4,
+                child: MemberOnly(gate: GuestGateKind.profile, child: ProfileScreen()),
+              ),
               routes: [
                 GoRoute(path: 'following', builder: (_, _) => const FollowingScreen()),
                 GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
@@ -155,4 +180,16 @@ String? resetTokenFrom(Uri uri) {
   if (uri.fragment.isEmpty) return null;
   final fromFragment = Uri.splitQueryString(uri.fragment)['token'];
   return fromFragment == null || fromFragment.isEmpty ? null : fromFragment;
+}
+
+/// Where a guest may go. Browsing (Home, Keşfet, search, trends, titles, people, "Bu akşam") is open; a members-only
+/// screen below a tab falls back to that tab, whose root explains what the area is for.
+String? _guestRedirect(String path) {
+  final segments = path.split('/').where((s) => s.isNotEmpty).toList();
+  if (segments.isEmpty) return null;
+  final tab = '/${segments.first}';
+  if (const {'/swipe', '/library', '/profile'}.contains(tab)) return segments.length > 1 ? tab : null;
+  // Member profiles and notifications can be reached from inside the open tabs.
+  if (segments.length > 1 && const {'u', 'notifications'}.contains(segments[1])) return '/profile';
+  return null;
 }

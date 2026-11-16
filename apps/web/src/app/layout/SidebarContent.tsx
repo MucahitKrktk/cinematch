@@ -1,3 +1,4 @@
+import { useSession } from '@/features/auth/model/useSession'
 import { NavLink, Link, useMatches } from 'react-router'
 import { ThemeToggle } from '@/features/theme/ThemeToggle'
 import { routes } from '@/shared/config/routes'
@@ -7,9 +8,10 @@ import { routeQuote } from '../routes/routeHandle'
 import { libraryNav, primaryNav, type NavItem } from './navigation'
 
 function NavList({ items, onNavigate }: { items: readonly NavItem[]; onNavigate: (() => void) | undefined }) {
+  const guest = useSession().status !== 'authenticated'
   return (
     <ul className="flex flex-col gap-0.5">
-      {items.map(({ label, to, icon: Icon, fillWhenActive }) => (
+      {items.map(({ label, to, icon: Icon, fillWhenActive, requiresAuth }) => (
         <li key={to}>
           <NavLink
             to={to}
@@ -29,6 +31,8 @@ function NavList({ items, onNavigate }: { items: readonly NavItem[]; onNavigate:
               <>
                 <Icon aria-hidden className={cn('size-[18px] shrink-0', isActive && fillWhenActive && 'fill-current')} strokeWidth={1.75} />
                 {label}
+                {/* Guests may browse everything in the menu; a members-only page explains itself when opened. */}
+                {guest && requiresAuth && <span className="sr-only"> (hesap gerekli)</span>}
               </>
             )}
           </NavLink>

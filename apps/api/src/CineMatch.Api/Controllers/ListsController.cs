@@ -33,6 +33,14 @@ public sealed class ListsController(IUserListService lists) : ControllerBase
     public Task<UserListDetailDto> Get(Guid id, [FromQuery] int page = 1, [FromQuery] int pageSize = 48, CancellationToken cancellationToken = default) =>
         lists.GetAsync(User.GetRequiredUserId(), id, new UserListItemsQuery(page, pageSize), cancellationToken);
 
+    /// <summary>A list by its share link: readable by anyone once its owner made it public (and always by the owner).</summary>
+    [HttpGet("shared/{id:guid}")]
+    [AllowAnonymous]
+    [ProducesResponseType<SharedListDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public Task<SharedListDto> GetShared(Guid id, [FromQuery] int page = 1, [FromQuery] int pageSize = 48, CancellationToken cancellationToken = default) =>
+        lists.GetSharedAsync(User.FindUserId(), id, new UserListItemsQuery(page, pageSize), cancellationToken);
+
     [HttpPut("{id:guid}")]
     [ProducesResponseType<UserListSummaryDto>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]

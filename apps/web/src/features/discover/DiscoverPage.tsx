@@ -73,7 +73,14 @@ export function DiscoverPage() {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <SegmentedControl label="Yapım türü" value={filters.type} options={typeOptions} onChange={(type) => update({ type })} />
+        {/* Phones: the type switch takes the first row; "Filtreler" and the sort share the second instead of the sort wrapping alone. */}
+        <SegmentedControl
+          label="Yapım türü"
+          value={filters.type}
+          options={typeOptions}
+          onChange={(type) => update({ type })}
+          className="max-sm:w-full max-sm:[&>button]:flex-1"
+        />
 
         <div className="hidden flex-wrap items-center gap-2.5 lg:flex">
           <Popover label={filters.genres.length ? `Tür · ${filters.genres.length}` : 'Tür'} active={filters.genres.length > 0} open={panel === 'genre'} onOpenChange={toggle('genre')} panelClassName="w-[26rem]">

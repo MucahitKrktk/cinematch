@@ -1,4 +1,4 @@
-import { Play, Shuffle } from 'lucide-react'
+import { Play, Shuffle, Compass } from 'lucide-react'
 import { Link } from 'react-router'
 import { routes } from '@/shared/config/routes'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
@@ -46,10 +46,18 @@ export function HomeHero({ featured, rotation, personal }: HomeHeroProps) {
               <Play aria-hidden className="fill-current" />
               Bana bir şey seç
             </Link>
-            <Link to={routes.swipe} className={buttonVariants({ variant: 'secondary' })}>
-              <Shuffle aria-hidden />
-              Film Swipe
-            </Link>
+            {personal ? (
+              <Link to={routes.swipe} className={buttonVariants({ variant: 'secondary' })}>
+                <Shuffle aria-hidden />
+                Film Swipe
+              </Link>
+            ) : (
+              // Film Swipe needs an account (it records every decision); a guest's second step is browsing.
+              <Link to={routes.discover} className={buttonVariants({ variant: 'secondary' })}>
+                <Compass aria-hidden />
+                Keşfet
+              </Link>
+            )}
           </div>
 
           <div className="mt-5">

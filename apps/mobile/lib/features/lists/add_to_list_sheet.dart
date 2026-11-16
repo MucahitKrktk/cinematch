@@ -1,3 +1,5 @@
+import '../auth/guest.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
@@ -13,7 +15,12 @@ import '../../data/models.dart';
 import '../../core/theme/app_icons.dart';
 
 /// "Listeye ekle": every list with a round check (cream when the title is in it) and a quick "Yeni liste".
-Future<void> showAddToList(BuildContext context, MediaSummary media) => showCmSheet(
+Future<void> showAddToList(BuildContext context, MediaSummary media) async {
+  if (!ensureMember(context, SignInReason.list)) return;
+  await _showPicker(context, media);
+}
+
+Future<void> _showPicker(BuildContext context, MediaSummary media) => showCmSheet(
   context,
   title: 'Listeye ekle',
   subtitle: media.title,

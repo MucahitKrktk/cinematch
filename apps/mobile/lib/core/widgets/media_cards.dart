@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_state.dart';
+import '../../data/api.dart';
 import '../../data/models.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
@@ -16,7 +17,18 @@ import '../theme/app_icons.dart';
 /// Opens a title inside the current tab, so the tab keeps its own back stack.
 void openMedia(BuildContext context, String id) => context.push('${tabRoot(context)}/m/$id');
 
-void openMember(BuildContext context, String id) => context.push('${tabRoot(context)}/u/$id');
+void openPerson(BuildContext context, String id) => context.push('${tabRoot(context)}/p/$id');
+
+void openNotifications(BuildContext context) => context.push('${tabRoot(context)}/notifications');
+
+/// Member profiles need an account; a guest is told so instead of being moved to another tab.
+void openMember(BuildContext context, String id) {
+  if (!AppScope.read(context).signedIn) {
+    showError(context, const ApiException(ApiErrorKind.signInRequired));
+    return;
+  }
+  context.push('${tabRoot(context)}/u/$id');
+}
 
 String tabRoot(BuildContext context) {
   final first = GoRouterState.of(context).matchedLocation.split('/').where((s) => s.isNotEmpty).firstOrNull;
@@ -41,7 +53,7 @@ class PosterCard extends StatelessWidget {
         media.title,
         formatYearType(media),
         if (rating != null) 'puan ${formatRating(rating.value)}',
-        if (matchPercent != null) formatMatch(matchPercent!),
+        if (matchPercent != null && AppScope.of(context).signedIn) formatMatch(matchPercent!),
       ].join(', '),
       excludeChildSemantics: true,
       child: Column(
@@ -107,7 +119,7 @@ class BackdropCard extends StatelessWidget {
           children: [
             Pressable(
               onTap: () => openMedia(context, m.id),
-              semanticLabel: '${m.title}, ${formatMeta(m)}, ${formatMatch(item.match.percent)}',
+              semanticLabel: [m.title, formatMeta(m), if (AppScope.of(context).signedIn) formatMatch(item.match.percent)].join(', '),
               excludeChildSemantics: true,
               child: Container(
                 decoration: BoxDecoration(

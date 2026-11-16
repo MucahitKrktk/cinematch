@@ -1,3 +1,7 @@
+import 'package:flutter/services.dart';
+
+import '../../data/config.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -95,7 +99,20 @@ class ListDetailScreen extends StatelessWidget {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            // A button fills the width it is offered; IntrinsicWidth keeps these two compact, side by side.
+                            if (l.isPublic && AppConfig.sharedListUrl(l.id) != null)
+                              IntrinsicWidth(
+                                child: CmButton(
+                                  label: 'Bağlantıyı kopyala',
+                                  icon: AppIcons.copy,
+                                  variant: ButtonVariant.secondary,
+                                  size: ButtonSize.sm,
+                                  onPressed: () async {
+                                    await Clipboard.setData(ClipboardData(text: AppConfig.sharedListUrl(l.id)!));
+                                    if (context.mounted) showMessage(context, 'Liste bağlantısı kopyalandı.');
+                                  },
+                                ),
+                              ),
+                            // A button fills the width it is offered; IntrinsicWidth keeps these compact, side by side.
                             IntrinsicWidth(
                               child: CmButton(
                                 label: 'Düzenle',

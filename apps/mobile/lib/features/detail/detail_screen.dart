@@ -1,3 +1,5 @@
+import 'package:url_launcher/url_launcher.dart';
+
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -86,7 +88,8 @@ class _DetailViewState extends State<_DetailView> {
             SliverToBoxAdapter(child: _Actions(detail: d)),
             const SliverToBoxAdapter(child: SizedBox(height: 44)),
             SliverToBoxAdapter(child: _Overview(detail: d)),
-            SliverToBoxAdapter(child: _MatchSection(detail: d)),
+            // Without an account the percentage says nothing about the viewer, so the section is left out.
+            if (AppScope.of(context).signedIn) SliverToBoxAdapter(child: _MatchSection(detail: d)),
             if (d.credits.isNotEmpty) SliverToBoxAdapter(child: _Credits(credits: d.credits)),
             SliverToBoxAdapter(child: _Facts(detail: d)),
             SliverToBoxAdapter(child: AvailabilitySection(mediaId: d.id)),
@@ -307,6 +310,7 @@ class _Actions extends StatelessWidget {
                 ? _run(context, InteractionAction.unwatched, 'İzlediklerinden çıkarıldı.', InteractionAction.watched)
                 : _run(context, InteractionAction.watched, 'İzlediklerine eklendi.', InteractionAction.unwatched),
           ),
+          _TrailerButton(mediaId: detail.id, title: title),
           const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -508,8 +512,8 @@ class _Credits extends StatelessWidget {
           final p = credits[i];
           final role = p.role == CreditRole.cast ? (p.character ?? 'Oyuncu') : p.role.label;
           return Pressable(
-            onTap: () => context.go(Uri(path: '/discover', queryParameters: {'person': p.personId, 'personName': p.name}).toString()),
-            semanticLabel: '${p.name}, $role. Yapımlarını keşfet.',
+            onTap: () => openPerson(context, p.personId),
+            semanticLabel: '${p.name}, $role. Sayfasını aç.',
             excludeChildSemantics: true,
             child: SizedBox(
               width: 104,
@@ -644,6 +648,56 @@ class _DetailSkeleton extends StatelessWidget {
           child: Column(children: [Skeleton(height: 52, radius: 26), SizedBox(height: 10), Skeleton(height: 46, radius: 23)]),
         ),
       ],
+    );
+  }
+}
+
+/// "Fragman": shown only when the title has a trailer; opens it in YouTube (the app or the browser).
+class _TrailerButton extends StatefulWidget {
+  const _TrailerButton({required this.mediaId, required this.title});
+  final String mediaId;
+  final String title;
+
+  @override
+  State<_TrailerButton> createState() => _TrailerButtonState();
+}
+
+class _TrailerButtonState extends State<_TrailerButton> {
+  Trailer? _trailer;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final trailer = await AppScope.read(context).api.trailer(widget.mediaId);
+      if (mounted && trailer != null) setState(() => _trailer = trailer);
+    } catch (_) {
+      // No trailer button is a fine answer to a failed lookup; the page itself is unaffected.
+    }
+  }
+
+  Future<void> _open() async {
+    final opened = await launchUrl(_trailer!.watchUri, mode: LaunchMode.externalApplication).catchError((_) => false);
+    if (!opened && mounted) showMessage(context, 'Fragman açılamadı.');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_trailer == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: CmButton(
+        label: 'Fragmanı izle',
+        icon: AppIcons.play,
+        variant: ButtonVariant.secondary,
+        expand: true,
+        semanticLabel: '${widget.title} fragmanını YouTube’da aç',
+        onPressed: _open,
+      ),
     );
   }
 }

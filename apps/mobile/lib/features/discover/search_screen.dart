@@ -322,8 +322,8 @@ class _SearchScreenState extends State<SearchScreen> {
             const _Label('Kişiler'),
             for (final p in r.people)
               Pressable(
-                onTap: () => context.go(Uri(path: '/discover', queryParameters: {'person': p.id, 'personName': p.name}).toString()),
-                semanticLabel: '${p.name}, ${p.knownFor.take(2).join(', ')}. Yapımlarını keşfet.',
+                onTap: () => openPerson(context, p.id),
+                semanticLabel: '${p.name}, ${p.knownFor.take(2).join(', ')}. Sayfasını aç.',
                 excludeChildSemantics: true,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),

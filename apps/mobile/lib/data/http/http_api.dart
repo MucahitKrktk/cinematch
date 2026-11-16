@@ -132,6 +132,12 @@ class HttpApi implements CineMatchApi {
   }) async {
     final uri = _uri(path, query);
     final session = _session;
+    if (_user == null && _accessToken == null) {
+      // Browsing without an account: public endpoints answer, members-only ones say so (never a "session expired").
+      final res = await _exchange(method, uri, body: body);
+      if (res.status == 401) throw const ApiException(ApiErrorKind.signInRequired, 'Bunun için bir hesap gerekli.');
+      return _decode(res, messages);
+    }
     if (_accessToken == null || _stale) await _renewOrExpire(session);
     final used = _accessToken;
     var res = await _exchange(method, uri, body: body, bearer: used);
@@ -344,6 +350,7 @@ class HttpApi implements CineMatchApi {
     previewPosters: (j['previewPosters'] as List).cast<String>(),
     updatedAt: _date(j['updatedAtUtc']) ?? DateTime.now(),
     containsMedia: j['containsMedia'] as bool?,
+    isPublic: j['isPublic'] as bool? ?? false,
   );
 
   static Review _review(Map<String, dynamic> j, {bool? isMine}) {
@@ -515,9 +522,12 @@ class HttpApi implements CineMatchApi {
   /// GET /library?view=Watchlist, first page.
   @override
   Future<HomeFeed> homeFeed() async {
+    final guest = _user == null && _accessToken == null; // no account: no watchlist to ask for
     final (home, watchlist) = await (
       _call('GET', '/home'),
-      _call('GET', '/library', query: {'view': 'Watchlist', 'page': 1, 'pageSize': 12}),
+      guest
+          ? Future<dynamic>.value(const <String, dynamic>{'items': <dynamic>[]})
+          : _call('GET', '/library', query: {'view': 'Watchlist', 'page': 1, 'pageSize': 12}),
     ).wait;
     final j = home as Map<String, dynamic>;
     return HomeFeed(
@@ -614,6 +624,17 @@ class HttpApi implements CineMatchApi {
   Future<List<Recommended>> similar(String id) async => [
     for (final r in await _call('GET', '/media/$id/similar', query: {'limit': 12}) as List) _recommended(r as Map<String, dynamic>),
   ];
+
+  @override
+  Future<Trailer?> trailer(String id) async {
+    final j = await _call('GET', '/media/$id/trailer') as Map<String, dynamic>;
+    final key = j['youTubeKey'] as String?;
+    if (j['status'] != 'Available' || !Trailer.isValidKey(key)) return null;
+    return Trailer(key!, name: j['name'] as String?, language: j['language'] as String?);
+  }
+
+  @override
+  Future<PersonDetail> person(String id) async => PersonDetail.fromJson(await _call('GET', '/people/$id') as Map<String, dynamic>);
 
   @override
   Future<Availability> availability(String id) async {
@@ -877,16 +898,69 @@ class HttpApi implements CineMatchApi {
   }
 
   @override
-  Future<ListSummary> createList(String name, String? description) async => _list(
-    await _call('POST', '/lists', body: {'name': name, 'description': description}, messages: _listMessages) as Map<String, dynamic>,
+  Future<ListSummary> createList(String name, String? description, {bool? isPublic}) async => _list(
+    await _call('POST', '/lists', body: {'name': name, 'description': description, 'isPublic': ?isPublic}, messages: _listMessages)
+        as Map<String, dynamic>,
   );
 
   static const _listMessages = <Object, String>{409: 'Bu adda bir listen zaten var.', 422: 'Liste sınırına ulaştın.'};
 
   @override
-  Future<ListSummary> updateList(String id, String name, String? description) async => _list(
-    await _call('PUT', '/lists/$id', body: {'name': name, 'description': description}, messages: _listMessages) as Map<String, dynamic>,
+  Future<ListSummary> updateList(String id, String name, String? description, {bool? isPublic}) async => _list(
+    await _call('PUT', '/lists/$id', body: {'name': name, 'description': description, 'isPublic': ?isPublic}, messages: _listMessages)
+        as Map<String, dynamic>,
   );
+
+  @override
+  Future<PageOf<FeedItem>> feed({int page = 1}) async {
+    final j = await _call('GET', '/feed', query: {'page': page, 'pageSize': 10}) as Map<String, dynamic>;
+    return PageOf(
+      [
+        for (final i in (j['items'] as List).cast<Map<String, dynamic>>())
+          FeedItem(
+            reviewId: i['reviewId'] as String,
+            authorId: (i['author'] as Map<String, dynamic>)['id'] as String,
+            authorName: (i['author'] as Map<String, dynamic>)['displayName'] as String,
+            mediaId: (i['media'] as Map<String, dynamic>)['id'] as String,
+            mediaTitle: (i['media'] as Map<String, dynamic>)['title'] as String,
+            mediaYear: (i['media'] as Map<String, dynamic>)['year'] as int?,
+            posterSmallUrl: (i['media'] as Map<String, dynamic>)['posterSmallUrl'] as String?,
+            body: i['body'] as String,
+            bodyTruncated: i['bodyTruncated'] as bool? ?? false,
+            containsSpoilers: i['containsSpoilers'] as bool? ?? false,
+            rating: i['rating'] as int?,
+            createdAt: _date(i['createdAtUtc']) ?? DateTime.now(),
+          ),
+      ],
+      page: j['page'] as int? ?? page,
+      totalCount: j['totalCount'] as int,
+      hasMore: j['hasMore'] as bool? ?? false,
+    );
+  }
+
+  @override
+  Future<NotificationList> notifications() async {
+    final j = await _call('GET', '/notifications') as Map<String, dynamic>;
+    return NotificationList([
+      for (final n in (j['items'] as List).cast<Map<String, dynamic>>())
+        AppNotification(
+          kind: n['kind'] == 'FolloweeReview' ? NotificationKind.followeeReview : NotificationKind.newFollower,
+          actorId: (n['actor'] as Map<String, dynamic>)['id'] as String,
+          actorName: (n['actor'] as Map<String, dynamic>)['displayName'] as String,
+          mediaId: (n['media'] as Map<String, dynamic>?)?['id'] as String?,
+          mediaTitle: (n['media'] as Map<String, dynamic>?)?['title'] as String?,
+          occurredAt: _date(n['occurredAtUtc']) ?? DateTime.now(),
+          isUnread: n['isUnread'] as bool? ?? false,
+        ),
+    ], j['unreadCount'] as int? ?? 0);
+  }
+
+  @override
+  Future<int> unreadNotifications() async =>
+      (await _call('GET', '/notifications/unread-count') as Map<String, dynamic>)['unreadCount'] as int? ?? 0;
+
+  @override
+  Future<void> markNotificationsSeen() async => _call('POST', '/notifications/seen');
 
   @override
   Future<void> deleteList(String id) async => _call('DELETE', '/lists/$id');

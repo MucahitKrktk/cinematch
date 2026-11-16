@@ -13,6 +13,8 @@ export const listSummarySchema = z.object({
   updatedAtUtc: z.string(),
   /** Only when the request asked about a title (the "Listeye ekle" picker). */
   containsMedia: z.boolean().nullable(),
+  /** Shared by link: anyone may read it at /liste/{id}. */
+  isPublic: z.boolean(),
 })
 
 const listPageSchema = z.object({
@@ -38,6 +40,13 @@ const listDetailSchema = z.object({
   hasMore: z.boolean(),
 })
 
+const sharedListSchema = listDetailSchema.extend({
+  ownerId: z.string().uuid(),
+  ownerName: z.string(),
+  /** The viewer owns it. */
+  isOwner: z.boolean(),
+})
+
 const itemChangeSchema = z.object({
   listId: z.string().uuid(),
   mediaId: z.string().uuid(),
@@ -50,10 +59,13 @@ export type ListSummary = z.infer<typeof listSummarySchema>
 export type ListPage = z.infer<typeof listPageSchema>
 export type ListItem = z.infer<typeof listItemSchema>
 export type ListDetail = z.infer<typeof listDetailSchema>
+export type SharedList = z.infer<typeof sharedListSchema>
 export type ListItemChange = z.infer<typeof itemChangeSchema>
 export interface ListInput {
   name: string
   description: string | null
+  /** Left out: the visibility stays as it is. */
+  isPublic?: boolean
 }
 
 /** Mirrors the API limits (UserList / UserListService). */
@@ -67,6 +79,7 @@ export const listKeys = {
   viewer: (viewer: string) => [...listKeys.all, viewer] as const,
   pages: (viewer: string) => [...listKeys.viewer(viewer), 'pages'] as const,
   detail: (viewer: string, id: string) => [...listKeys.viewer(viewer), 'detail', id] as const,
+  shared: (viewer: string, id: string) => [...listKeys.viewer(viewer), 'shared', id] as const,
   membership: (viewer: string, mediaId: string) => [...listKeys.viewer(viewer), 'membership', mediaId] as const,
 }
 
@@ -79,6 +92,10 @@ export const fetchMembership = (mediaId: string, signal?: AbortSignal) =>
 
 export const fetchListDetail = (id: string, page: number, signal?: AbortSignal) =>
   apiRequest(`/lists/${encodeURIComponent(id)}?page=${page}&pageSize=${LIST_ITEMS_PAGE_SIZE}`, listDetailSchema, { signal })
+
+/** A list by its share link: public lists for anyone, any own list for its owner. */
+export const fetchSharedList = (id: string, page: number, signal?: AbortSignal) =>
+  apiRequest(`/lists/shared/${encodeURIComponent(id)}?page=${page}&pageSize=${LIST_ITEMS_PAGE_SIZE}`, sharedListSchema, { signal })
 
 export const createList = (input: ListInput) => apiRequest('/lists', listSummarySchema, { method: 'POST', body: input })
 

@@ -1,8 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Check, ListPlus, Plus } from 'lucide-react'
 import { useReducer, useRef, useState, type FormEvent } from 'react'
-import { useLocation, useNavigate } from 'react-router'
-import { loginPathFor } from '@/features/auth/model/returnTo'
+import { promptSignIn, signInReasons } from '@/features/auth/model/signInPrompt'
 import { useSession, useViewerKey } from '@/features/auth/model/useSession'
 import { ApiError } from '@/shared/api/httpClient'
 import { cn } from '@/shared/lib/cn'
@@ -23,15 +22,13 @@ interface AddToListButtonProps {
   variant: 'hero' | 'row'
 }
 
-/** "Listeye ekle": opens the picker (guests go to login first). Separate from the watchlist "+", which it never touches. */
+/** "Listeye ekle": opens the picker (guests are asked to sign in first). Separate from the watchlist "+", which it never touches. */
 export function AddToListButton({ mediaId, title, variant }: AddToListButtonProps) {
   const session = useSession()
-  const navigate = useNavigate()
-  const location = useLocation()
   const [open, setOpen] = useState(false)
 
   const openPicker = () =>
-    session.status === 'authenticated' ? setOpen(true) : navigate(loginPathFor(location.pathname + location.search))
+    session.status === 'authenticated' ? setOpen(true) : promptSignIn(signInReasons.list)
 
   return (
     <>

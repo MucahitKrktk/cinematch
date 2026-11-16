@@ -1,5 +1,5 @@
 import { useQueryClient, type InfiniteData } from '@tanstack/react-query'
-import { ChevronLeft, Pencil, Trash2, X } from 'lucide-react'
+import { Check, ChevronLeft, Link2, Pencil, Trash2, X } from 'lucide-react'
 import { useReducer, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { formatGenres } from '@/entities/media/format'
@@ -55,12 +55,13 @@ export function ListDetailPage() {
         <div className="min-w-0 max-w-3xl">
           <p className="text-eyebrow font-medium text-fg-muted uppercase">
             Liste · {countLabel(list.itemCount)}
-            <span className="normal-case tracking-normal"> · {timeAgo(list.updatedAtUtc)} güncellendi</span>
+            <span className="normal-case tracking-normal"> · {timeAgo(list.updatedAtUtc)} güncellendi{list.isPublic && ' · herkese açık'}</span>
           </p>
           <h1 className="mt-4 font-display text-display font-semibold break-words text-fg">{list.name}</h1>
           {list.description && <p className="mt-4 max-w-xl text-[16px] whitespace-pre-line text-fg-muted">{list.description}</p>}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {list.isPublic && <CopyLinkButton listId={list.id} />}
           <Button variant="secondary" className="border-line-strong bg-surface text-fg" onClick={() => setDialog('edit')}>
             <Pencil aria-hidden /> Düzenle
           </Button>
@@ -217,5 +218,31 @@ function DetailSkeleton() {
         {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-[9.5rem]" />)}
       </div>
     </div>
+  )
+}
+
+/** Copies the public address of a shared list; says so for a moment, or shows the address when the clipboard is unavailable. */
+function CopyLinkButton({ listId }: { listId: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle')
+  const url = `${window.location.origin}${routes.sharedList(listId)}`
+  const copy = () => {
+    void navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        setState('copied')
+        window.setTimeout(() => setState('idle'), 2400)
+      })
+      .catch(() => setState('manual'))
+  }
+  if (state === 'manual') {
+    return (
+      <input readOnly value={url} aria-label="Liste bağlantısı" onFocus={(e) => e.currentTarget.select()} autoFocus className="h-11 w-64 max-w-full rounded-full border border-line-strong bg-surface px-4 text-[13.5px] text-fg" />
+    )
+  }
+  return (
+    <Button variant="secondary" className="border-line-strong bg-surface text-fg" onClick={copy}>
+      {state === 'copied' ? <Check aria-hidden /> : <Link2 aria-hidden />}
+      <span aria-live="polite">{state === 'copied' ? 'Bağlantı kopyalandı' : 'Bağlantıyı kopyala'}</span>
+    </Button>
   )
 }

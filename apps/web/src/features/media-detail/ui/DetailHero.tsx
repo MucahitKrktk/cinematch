@@ -62,9 +62,12 @@ export function DetailHero({ detail, interactions }: { detail: MediaDetail; inte
                 </span>
               </p>
             )}
-            <span className="[&>span]:px-2.5 [&>span]:py-1.5 [&>span]:text-[13px]">
-              <MatchBadge percent={detail.match.matchPercent} />
-            </span>
+            {/* Members only: without an account the figure is not personal, so it is not called a match. */}
+            {detail.userState !== null && (
+              <span className="[&>span]:px-2.5 [&>span]:py-1.5 [&>span]:text-[13px]">
+                <MatchBadge percent={detail.match.matchPercent} />
+              </span>
+            )}
           </div>
 
           <div className="mt-8">

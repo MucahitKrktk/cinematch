@@ -1,3 +1,5 @@
+import '../auth/guest.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
@@ -171,13 +173,17 @@ class _MyRating extends StatelessWidget {
           icon: rating == null ? AppIcons.star : AppIcons.starOn,
           variant: ButtonVariant.outline,
           tint: rating == null ? null : Cm.star,
-          onPressed: () => showRatingSheet(context, media),
+          onPressed: () {
+            if (ensureMember(context, SignInReason.review)) showRatingSheet(context, media);
+          },
         ),
         CmButton(
           label: mine == null ? 'Yorum yaz' : 'Yorumunu düzenle',
           icon: AppIcons.compose,
           variant: ButtonVariant.outline,
-          onPressed: () => showReviewSheet(context, media, mine),
+          onPressed: () {
+            if (ensureMember(context, SignInReason.review)) showReviewSheet(context, media, mine);
+          },
         ),
       ],
     );
@@ -415,7 +421,11 @@ class _ReviewTileState extends State<_ReviewTile> {
               if (r.rating != null) RatingBadge(r.rating!.toDouble()),
               if (!r.isMine)
                 Pressable(
-                  onTap: r.viewerReported ? null : () => _report(context),
+                  onTap: r.viewerReported
+                      ? null
+                      : () {
+                          if (ensureMember(context, SignInReason.review)) _report(context);
+                        },
                   semanticLabel: r.viewerReported ? 'Bildirildi' : 'Yorumu bildir',
                   excludeChildSemantics: true,
                   child: SizedBox.square(

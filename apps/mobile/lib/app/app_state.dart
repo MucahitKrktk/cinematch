@@ -40,6 +40,24 @@ class AppState extends ChangeNotifier {
   bool serverUnreachable = false;
 
   bool get signedIn => user != null;
+
+  /// Browsing without an account ("Hesapsız göz at"): Home, Keşfet, search, trends, title and person pages and
+  /// "Bu akşam" work; the library, swipe, lists, ratings and everything social ask for an account.
+  bool get guest => user == null && (_guest ??= device?.browseAsGuest ?? false);
+  bool? _guest;
+
+  void continueAsGuest() {
+    _guest = true;
+    device?.setBrowseAsGuest(true);
+    sessionNotice = null;
+    _changed();
+  }
+
+  /// Thrown before anything is sent or changed on screen, so a guest's tap never flashes a state it cannot keep.
+  void _requireMember() {
+    if (!signedIn) throw const ApiException(ApiErrorKind.signInRequired, 'Bunun için bir hesap gerekli.');
+  }
+
   bool get needsOnboarding => user != null && !user!.onboardingCompleted;
 
   bool get offlineSimulated => api is SampleApi && (api as SampleApi).offline;
@@ -115,6 +133,9 @@ class AppState extends ChangeNotifier {
   Future<void> signOut() async {
     await api.logout();
     _forgetMember();
+    // Signing out is a deliberate goodbye: back to the welcome screen, not into guest browsing.
+    _guest = false;
+    device?.setBrowseAsGuest(false);
     _changed();
   }
 
@@ -156,6 +177,7 @@ class AppState extends ChangeNotifier {
 
   /// Optimistic: the UI changes at once; if the call fails the previous state comes back and the error is rethrown.
   Future<void> interact(String mediaId, InteractionAction action, {required InteractionSource source}) async {
+    _requireMember();
     final previous = stateOf(mediaId);
     _states[mediaId] = SampleApi.applyAction(previous, action);
     notifyListeners();
@@ -170,6 +192,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> rate(String mediaId, int? rating) async {
+    _requireMember();
     final previous = stateOf(mediaId);
     _states[mediaId] = previous.copyWith(rating: () => rating, isWatched: rating != null ? true : previous.isWatched);
     notifyListeners();
@@ -185,6 +208,7 @@ class AppState extends ChangeNotifier {
 
   /// Runs any other mutation (lists, follows, reviews) and lets collection screens reload.
   Future<T> mutate<T>(Future<T> Function(CineMatchApi api) call) async {
+    _requireMember();
     final result = await call(api);
     _changed();
     return result;
@@ -197,6 +221,12 @@ class AppState extends ChangeNotifier {
       ..remove(t)
       ..insert(0, t);
     if (recentSearches.length > 6) recentSearches.removeLast();
+    notifyListeners();
+  }
+
+  /// Notifications were opened: screens that show the unread count read it again.
+  void notificationsSeen() {
+    revision++;
     notifyListeners();
   }
 }
