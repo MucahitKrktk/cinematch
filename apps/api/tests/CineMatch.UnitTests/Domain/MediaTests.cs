@@ -83,4 +83,28 @@ public sealed class MediaTests
 
         Assert.Null(media.EnrichmentRequestedAtUtc);
     }
+
+    [Fact]
+    public void Over_long_provider_text_is_clipped_to_fit_its_column()
+    {
+        var media = Media.Create(Metadata(new string('T', 400), tagline: new string('s', 600)), complete: true, Now);
+        var voices = string.Join(" / ", Enumerable.Range(1, 60).Select(i => $"Voice {i}"));
+        var person = Person.Create("tmdb", "1", new string('N', 250), null);
+        media.ReplaceCredits([(person, CreditRole.Cast, voices)]);
+
+        Assert.Equal(Media.MaxTitleLength, media.Title.Length);
+        Assert.EndsWith("…", media.Title);
+        Assert.Equal(Media.MaxTaglineLength, media.Tagline!.Length);
+        Assert.InRange(media.Credits.Single().Character!.Length, MediaCredit.MaxCharacterLength - 2, MediaCredit.MaxCharacterLength);
+        Assert.Equal(Person.MaxNameLength, person.Name.Length);
+    }
+
+    [Fact]
+    public void Clipping_never_splits_an_emoji_and_leaves_short_text_alone()
+    {
+        Assert.Equal("Arrival", CineMatch.Domain.Common.TextLimit.Clip("  Arrival ", 300));
+        Assert.Null(CineMatch.Domain.Common.TextLimit.Clip(null, 10));
+        var clipped = CineMatch.Domain.Common.TextLimit.Clip("abcd😀efgh", 6)!;
+        Assert.Equal("abcd…", clipped);
+    }
 }

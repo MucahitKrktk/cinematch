@@ -6,13 +6,15 @@ public sealed class MediaCredit : Entity
 {
     private MediaCredit() { }
 
+    public const int MaxCharacterLength = 300;
+
     internal MediaCredit(Media media, Person person, CreditRole role, string? character, int order)
     {
         MediaId = media.Id;
         PersonId = person.Id;
         Person = person;
         Role = role;
-        Character = character;
+        Character = TextLimit.Clip(character, MaxCharacterLength);
         Order = order;
     }
 

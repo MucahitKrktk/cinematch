@@ -14,10 +14,10 @@ internal sealed class MediaConfiguration : IEntityTypeConfiguration<Media>
             t.HasCheckConstraint("ck_media_popularity", "popularity >= 0");
         });
 
-        builder.Property(m => m.Title).HasMaxLength(300).IsRequired();
-        builder.Property(m => m.OriginalTitle).HasMaxLength(300);
-        builder.Property(m => m.LocalizedTitle).HasMaxLength(300);
-        builder.Property(m => m.Tagline).HasMaxLength(500);
+        builder.Property(m => m.Title).HasMaxLength(Media.MaxTitleLength).IsRequired();
+        builder.Property(m => m.OriginalTitle).HasMaxLength(Media.MaxTitleLength);
+        builder.Property(m => m.LocalizedTitle).HasMaxLength(Media.MaxTitleLength);
+        builder.Property(m => m.Tagline).HasMaxLength(Media.MaxTaglineLength);
         builder.Property(m => m.Overview).HasMaxLength(Media.MaxOverviewLength);
         builder.Property(m => m.OriginalLanguage).HasMaxLength(16);
         builder.Property(m => m.Status).HasMaxLength(32);
@@ -93,7 +93,7 @@ internal sealed class PersonConfiguration : IEntityTypeConfiguration<Person>
     public void Configure(EntityTypeBuilder<Person> builder)
     {
         builder.ToTable("people");
-        builder.Property(p => p.Name).HasMaxLength(200).IsRequired();
+        builder.Property(p => p.Name).HasMaxLength(Person.MaxNameLength).IsRequired();
         builder.Property(p => p.ProfileImageUrl).HasMaxLength(1024);
         builder.Property(p => p.ExternalProvider).HasMaxLength(32).IsRequired();
         builder.Property(p => p.ExternalId).HasMaxLength(128).IsRequired();
@@ -109,7 +109,7 @@ internal sealed class MediaCreditConfiguration : IEntityTypeConfiguration<MediaC
     public void Configure(EntityTypeBuilder<MediaCredit> builder)
     {
         builder.ToTable("media_credits");
-        builder.Property(c => c.Character).HasMaxLength(300);
+        builder.Property(c => c.Character).HasMaxLength(MediaCredit.MaxCharacterLength);
         builder.HasOne(c => c.Person).WithMany().HasForeignKey(c => c.PersonId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(c => new { c.MediaId, c.Role, c.Order });
         builder.HasIndex(c => new { c.PersonId, c.Role });

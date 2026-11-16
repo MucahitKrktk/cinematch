@@ -13,6 +13,8 @@ public sealed class Media : Entity, IAuditable
     private Media() { }
 
     public const int MaxOverviewLength = 4000;
+    public const int MaxTitleLength = 300;
+    public const int MaxTaglineLength = 500;
 
     public MediaType Type { get; private set; }
     public string Title { get; private set; } = null!;
@@ -76,14 +78,14 @@ public sealed class Media : Entity, IAuditable
         // Enrichment may have replaced a name the provider only has in a non-Latin script with a readable
         // fallback-language one; a later listing (which still carries the raw name) must not put it back.
         var keepsReadableTitle = !complete && Common.LatinScript.IsLatin(Title) && !string.IsNullOrEmpty(Title) && !Common.LatinScript.IsLatin(metadata.Title);
-        if (!keepsReadableTitle) Title = metadata.Title.Trim();
+        if (!keepsReadableTitle) Title = TextLimit.Clip(metadata.Title, MaxTitleLength)!;
         Popularity = Math.Max(0, metadata.Popularity);
         IsAdult = metadata.IsAdult;
 
-        OriginalTitle = Pick(metadata.OriginalTitle, OriginalTitle);
-        LocalizedTitle = Pick(metadata.LocalizedTitle, LocalizedTitle);
+        OriginalTitle = Pick(TextLimit.Clip(metadata.OriginalTitle, MaxTitleLength), OriginalTitle);
+        LocalizedTitle = Pick(TextLimit.Clip(metadata.LocalizedTitle, MaxTitleLength), LocalizedTitle);
         Overview = Pick(Truncate(metadata.Overview, MaxOverviewLength), Overview);
-        Tagline = Pick(metadata.Tagline, Tagline);
+        Tagline = Pick(TextLimit.Clip(metadata.Tagline, MaxTaglineLength), Tagline);
         ReleaseDate = complete ? metadata.ReleaseDate : metadata.ReleaseDate ?? ReleaseDate;
         ReleaseYear = complete
             ? metadata.ReleaseYear ?? metadata.ReleaseDate?.Year

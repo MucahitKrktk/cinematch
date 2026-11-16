@@ -6,6 +6,8 @@ public sealed class Person : Entity, IAuditable
 {
     private Person() { }
 
+    public const int MaxNameLength = 200;
+
     public string Name { get; private set; } = null!;
     public string SearchText { get; private set; } = "";
     public string? ProfileImageUrl { get; private set; }
@@ -19,14 +21,14 @@ public sealed class Person : Entity, IAuditable
         {
             ExternalProvider = provider,
             ExternalId = externalId,
-            Name = name.Trim(),
+            Name = TextLimit.Clip(name, MaxNameLength)!,
             SearchText = Common.SearchText.Normalize(name),
             ProfileImageUrl = profileImageUrl,
         };
 
     public void Update(string name, string? profileImageUrl)
     {
-        Name = name.Trim();
+        Name = TextLimit.Clip(name, MaxNameLength)!;
         SearchText = Common.SearchText.Normalize(name);
         ProfileImageUrl = profileImageUrl;
     }

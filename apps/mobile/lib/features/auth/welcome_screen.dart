@@ -12,6 +12,7 @@ import '../../core/widgets/buttons.dart';
 import '../../core/widgets/page.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/text_blocks.dart';
+import '../../data/models.dart';
 import 'auth_layout.dart';
 import '../../core/theme/app_icons.dart';
 
@@ -25,6 +26,15 @@ class WelcomeScreen extends StatefulWidget {
 class _WelcomeScreenState extends State<WelcomeScreen> {
   int _index = 0;
   Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    // The caption follows the backdrop, so it needs the same list.
+    AuthBackdrop.load(AppScope.read(context).api).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -77,6 +87,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (AuthBackdrop.current(_index) case final featured?) ...[
+                _FeaturedCaption(featured, () {
+                  app.continueAsGuest();
+                  context.go('/home/m/${featured.id}');
+                }),
+                const SizedBox(height: 20),
+              ],
               const EditorialHeader(
                 eyebrow: 'Film ve dizi önerileri',
                 title: 'İyi filmler',
@@ -153,6 +170,47 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       ),
     );
   }
+}
+
+/// "Bu hafta trend · Dune: Part Two ›" — names the title behind the welcome text and opens it.
+class _FeaturedCaption extends StatelessWidget {
+  const _FeaturedCaption(this.media, this.onTap);
+  final MediaSummary media;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: Motion.of(context, Motion.slow),
+    child: Pressable(
+      key: ValueKey(media.id),
+      onTap: onTap,
+      semanticLabel: 'Bu hafta trend: ${media.title}. Aç',
+      excludeChildSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Bu hafta trend', style: CmType.meta(Cm.mediaMuted, size: 12.5)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text('·', style: CmType.meta(Cm.mediaMuted, size: 12.5)),
+            ),
+            Flexible(
+              child: Text(
+                media.year == null ? media.title : '${media.title} (${media.year})',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: CmType.label(Cm.mediaFg, size: 13.5, weight: FontWeight.w600),
+              ),
+            ),
+            const SizedBox(width: 2),
+            Icon(AppIcons.disclosure, size: 16, color: Cm.mediaMuted),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class _Link extends StatelessWidget {
