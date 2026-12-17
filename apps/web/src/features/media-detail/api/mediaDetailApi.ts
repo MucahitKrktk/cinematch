@@ -51,6 +51,15 @@ const availabilitySchema = z.object({
   infoUrl: z.string().url().nullable(),
 })
 
+const trailerSchema = z.object({
+  status: z.enum(['NotConfigured', 'Available', 'None', 'Unavailable']),
+  /** YouTube video id; the API only passes ids in YouTube's own alphabet, re-checked here before it reaches a URL. */
+  youTubeKey: z.string().regex(/^[A-Za-z0-9_-]{6,20}$/).nullable(),
+  name: z.string().nullable(),
+  language: z.string().nullable(),
+})
+
+export type Trailer = z.infer<typeof trailerSchema>
 export type MediaDetail = z.infer<typeof mediaDetailSchema>
 export type Credit = MediaDetail['credits'][number]
 export type Availability = z.infer<typeof availabilitySchema>
@@ -59,6 +68,7 @@ export const mediaDetailKeys = {
   all: ['media'] as const,
   detail: (id: string, viewer: string) => [...mediaDetailKeys.all, id, viewer] as const,
   similar: (id: string, viewer: string) => [...mediaDetailKeys.all, id, viewer, 'similar'] as const,
+  trailer: (id: string) => [...mediaDetailKeys.all, id, 'trailer'] as const,
   availability: (id: string, country: string) => [...mediaDetailKeys.all, id, 'availability', country] as const,
 }
 
@@ -70,3 +80,6 @@ export const fetchSimilar = (id: string, signal?: AbortSignal) =>
 
 export const fetchAvailability = (id: string, country: string, signal?: AbortSignal) =>
   apiRequest(`/media/${encodeURIComponent(id)}/availability?country=${country}`, availabilitySchema, { signal })
+
+export const fetchTrailer = (id: string, signal?: AbortSignal) =>
+  apiRequest(`/media/${encodeURIComponent(id)}/trailer`, trailerSchema, { signal })

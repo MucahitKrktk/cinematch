@@ -34,8 +34,13 @@ test.describe('account lifecycle', () => {
     await expect(page.locator('[aria-haspopup="menu"]')).toContainText('Kayıt Deneme')
   })
 
-  test('guests are sent to login with a way back, and a wrong password is refused', async ({ page, request }) => {
+  test('guests see what a members-only page is for, sign in with a way back, and a wrong password is refused', async ({ page, request }) => {
     await page.goto('/library/watched')
+    // A guest stays in the app: the page explains itself instead of throwing them at a login form.
+    await expect(page).toHaveURL('/library/watched')
+    const gate = page.getByTestId('member-gate')
+    await expect(gate.getByRole('heading', { level: 1 })).toContainText('İzlediklerin')
+    await gate.getByRole('link', { name: 'Giriş yap' }).click()
     await expect(page).toHaveURL(/\/login\?returnTo=%2Flibrary%2Fwatched/)
 
     const member = await createMember(request)
@@ -64,6 +69,8 @@ test.describe('account lifecycle', () => {
 
     await signOutViaMenu(page)
     await page.goto('/profile')
-    await expect(page).toHaveURL(/\/login\?returnTo=%2Fprofile/) // a later guest visit still remembers where it was heading
+    // A later guest visit shows the gate, whose sign-in link still remembers where it was heading.
+    await page.getByTestId('member-gate').getByRole('link', { name: 'Giriş yap' }).click()
+    await expect(page).toHaveURL(/\/login\?returnTo=%2Fprofile/)
   })
 })

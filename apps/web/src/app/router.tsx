@@ -11,8 +11,11 @@ import { TermsPage } from '@/features/legal/TermsPage'
 import { LibraryPage } from '@/features/library/LibraryPage'
 import { ListDetailPage } from '@/features/lists/ListDetailPage'
 import { ListsPage } from '@/features/lists/ListsPage'
+import { SharedListPage } from '@/features/lists/SharedListPage'
 import { MediaDetailPage } from '@/features/media-detail/MediaDetailPage'
+import { NotificationsPage } from '@/features/notifications/NotificationsPage'
 import { OnboardingPage } from '@/features/onboarding/OnboardingPage'
+import { PersonPage } from '@/features/person/PersonPage'
 import { ProfilePage } from '@/features/profile/ProfilePage'
 import { SearchPage } from '@/features/search/SearchPage'
 import { FollowingPage } from '@/features/social/FollowingPage'
@@ -47,7 +50,6 @@ const publicUpcoming: RouteObject[] = [
 
 const personalUpcoming: RouteObject[] = [
   ...navItems.filter((item) => item.requiresAuth).map((item) => placeholder(item.to, item.label)),
-  placeholder(routes.notifications, 'Bildirimler'),
 ]
 
 export const router = createBrowserRouter([
@@ -88,6 +90,8 @@ export const router = createBrowserRouter([
                 }),
               ),
               { path: routes.discover, element: <DiscoverPage />, handle: { title: 'Keşfet' } satisfies RouteHandle },
+              { path: routes.sharedListPattern, element: <SharedListPage />, handle: { title: 'Paylaşılan liste' } satisfies RouteHandle },
+              { path: routes.personPattern, element: <PersonPage />, handle: { title: 'Kişi' } satisfies RouteHandle },
               { path: routes.search, element: <SearchPage />, handle: { title: 'Arama' } satisfies RouteHandle },
               { path: routes.tonight, element: <TonightPage />, handle: { title: 'Bu Akşam Ne İzlesem?' } satisfies RouteHandle },
               { path: routes.trends, element: <TrendsPage />, handle: { title: 'Trendler' } satisfies RouteHandle },
@@ -108,6 +112,7 @@ export const router = createBrowserRouter([
                   { path: routes.profile, element: <ProfilePage />, handle: { title: 'Profil' } satisfies RouteHandle },
                   { path: routes.lists, element: <ListsPage />, handle: { title: 'Listelerim' } satisfies RouteHandle },
                   { path: routes.listPattern, element: <ListDetailPage />, handle: { title: 'Liste' } satisfies RouteHandle },
+                  { path: routes.notifications, element: <NotificationsPage />, handle: { title: 'Bildirimler' } satisfies RouteHandle },
                   { path: routes.following, element: <FollowingPage />, handle: { title: 'Takip Ettiklerim' } satisfies RouteHandle },
                   { path: routes.userPattern, element: <UserProfilePage />, handle: { title: 'Üye profili' } satisfies RouteHandle },
                   ...personalUpcoming,

@@ -1,3 +1,4 @@
+import { SignInPromptHost } from '@/features/auth/ui/SignInPrompt'
 import { useCallback, useState } from 'react'
 import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router'
 import { routeFlag } from '../routes/routeHandle'
@@ -35,6 +36,7 @@ export function AppShell() {
             <Outlet />
           </main>
           {!hideFooter && <SiteFooter />}
+          <SignInPromptHost />
         </div>
 
         <ScrollRestoration />

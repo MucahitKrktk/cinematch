@@ -31,11 +31,19 @@ export const routes = {
   userPattern: '/users/:userId',
   /** Route pattern (not encoded). */
   listPattern: '/lists/:listId',
+  /** The share link of a public list (readable without an account). */
+  sharedList: (id: string) => `/liste/${encodeURIComponent(id)}`,
+  /** Route pattern (not encoded). */
+  sharedListPattern: '/liste/:listId',
   /** Route patterns (not encoded). The old /movie/{id} still opens (the server redirects it; inside the app it is replaced). */
   filmPattern: '/film/:slugAndId',
   seriesPattern: '/dizi/:slugAndId',
   moviePattern: '/movie/:mediaId',
-  /** Discover filtered to one person's titles (cast and crew cards link here; there is no person page). */
+  /** A cast or crew member's page. */
+  person: (personId: string) => `/kisi/${encodeURIComponent(personId)}`,
+  /** Route pattern (not encoded). */
+  personPattern: '/kisi/:personId',
+  /** Discover filtered to one person's titles (the person page links here for the full filters). */
   personTitles: (personId: string) => `/discover?person=${encodeURIComponent(personId)}`,
   searchFor: (query: string) => `/search?q=${encodeURIComponent(query)}`,
   discoverBy: (params: { collection?: string; mood?: string }) =>

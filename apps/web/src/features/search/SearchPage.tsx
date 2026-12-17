@@ -1,3 +1,4 @@
+import { routes } from '@/shared/config/routes'
 import { useQuery } from '@tanstack/react-query'
 import { Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
@@ -58,7 +59,7 @@ export function SearchPage() {
               <ul className="mt-4 flex flex-wrap gap-3">
                 {people.data?.people.map((p) => (
                   <li key={p.id}>
-                    <Link to={`/discover?person=${p.id}`} className="flex items-center gap-3 rounded-full border border-line bg-surface/60 py-1.5 pr-5 pl-1.5 transition-colors duration-(--motion-fast) hover:border-line-strong">
+                    <Link to={routes.person(p.id)} className="flex items-center gap-3 rounded-full border border-line bg-surface/60 py-1.5 pr-5 pl-1.5 transition-colors duration-(--motion-fast) hover:border-line-strong">
                       {p.profileUrl ? (
                         <Artwork src={p.profileUrl} alt="" className="size-10 rounded-full object-top" />
                       ) : (

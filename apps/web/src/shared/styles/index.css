@@ -193,6 +193,14 @@
   html {
     background-color: var(--canvas);
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  /* Headlines break into even lines; body copy avoids orphans. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   body {
     @apply bg-canvas font-sans text-fg antialiased;
@@ -210,6 +218,23 @@
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
+}
+
+/*
+ * Fine film grain over full-bleed artwork (hero, detail, auth, "Bu akşam"): breaks up gradient banding in the scrims
+ * and gives stills a projected, cinematic texture. Static, so reduced motion needs no exception.
+ */
+@utility film-grain {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    mix-blend-mode: overlay;
+    opacity: 0.16;
+  }
 }
 
 /* Smoothly retints surfaces when the ambient artwork colour changes. */

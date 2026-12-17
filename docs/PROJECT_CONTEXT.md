@@ -39,7 +39,12 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 | Ratings & reviews: 1–10 rating (implies watched), review write/edit/delete (one per member and title, spoiler flag), paginated reviews, community rating summary, review reports, Detail audience section, "Yorumlarım" on the profile | ✅ Phase 15 |
 | "Nerede izlenir?": TMDB watch/providers for TR (subscription / free / ads / rent / buy, logos, TTL cache, JustWatch attribution); cast and crew cards open `/discover?person=` | ✅ Phase 16 |
 | SEO Phase 1: permanent public URLs (`/film/{slug}-{id}`, `/dizi/{slug}-{id}`, 301 from `/movie/:id` and wrong slugs, real 404), title/description/canonical/Open Graph/Twitter/JSON-LD in the first response, `robots.txt`, sitemap index with separate film and series files (only adult-free, poster, overview, enriched titles), noindex for private/helper/parameterised pages and for the API | ✅ SEO Phase 1 |
-| Person detail, social feed/notifications, public lists, Admin | Planned — routes exist as placeholders |
+| Trailers (`GET /media/{id}/trailer`: TMDB videos, YouTube only, Turkish first; web plays YouTube's privacy-enhanced embed on click, mobile opens YouTube) and person pages (`/kisi/{id}`, `GET /people/{id}`: portrait, roles, biography with en-US fallback, life line, titles from the catalog; cast cards and people search open it) | ✅ Trailers & People |
+| Feed (`GET /feed`: reviews by followed members, on `/following` as "Son paylaşımlar"), notifications (`/notifications`, bell with unread count: new followers + followee reviews; read models over follows and reviews, nothing stored per recipient) and shared lists (owner toggles "Bağlantıyla paylaş"; `/liste/{id}` is readable without an account, read-only) | ✅ Feed, Notifications & Sharing |
+| Second UI language, push notifications, Admin | Planned |
+
+## Guests
+CineMatch works without an account: Home, Keşfet, search, trends, title and person pages, trailers, "Bu akşam" and shared lists are open. An account is needed for anything that is saved or personal — the library, lists, Film Swipe (it records every decision), ratings, reviews, follows, notifications — and for match percentages, which are never shown to guests. A guest who opens a members-only area sees what it is for (web `MemberGate`, mobile `GuestGate`); a members-only action opens a sign-in prompt on the spot instead of redirecting. Someone who signed out or whose session expired goes to the login screen as before.
 
 ## Decisions to keep
 - Reference screenshots (Home, Film Swipe) are the visual source of truth → `docs/DESIGN_SYSTEM.md`.
@@ -57,4 +62,5 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 
 ## Catalog data
 - Production: TMDB (tr-TR metadata, TMDB image CDN) via `Tmdb__ReadAccessToken`; ≈700 curated titles, refreshed daily in the background. TMDB terms require attribution ("This product uses the TMDB API but is not endorsed or certified by TMDB") — shown in the global footer (logo + "not endorsed or certified by TMDB").
+- Titles TMDB has no Turkish name for and returns in a non-Latin script take the fallback-language (en-US) name at detail enrichment; listings never put the raw name back. Existing rows pick this up as their details go stale.
 - Local fallback (no credentials): `apps/api/src/CineMatch.Infrastructure/Providers/Development/dev-catalog.json`, 30 titles with TMDB cross-references (merged into TMDB rows once credentials are added). Tests use fakes/fixtures only.

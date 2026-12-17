@@ -5,6 +5,7 @@ import { buttonVariants } from '@/shared/ui/buttonVariants'
 import type { DetailInteractions } from '../hooks/useDetailInteractions'
 import type { DetailControl } from '@/features/interactions/model/interactionState'
 import { AddToListButton } from '@/features/lists/ui/AddToList'
+import { TrailerButton } from './TrailerButton'
 
 const iconButton =
   'grid size-11 place-items-center rounded-full border backdrop-blur-md transition-[background-color,border-color,color,transform] duration-(--motion-fast) ease-standard active:scale-95 disabled:opacity-60'
@@ -47,7 +48,7 @@ export function DetailActions({ interactions, media }: { interactions: DetailInt
           aria-pressed={s ? inWatchlist : undefined}
           aria-busy={interactions.pending.includes('watchlist') || undefined}
           onClick={() => interactions.act('watchlist')}
-          className={cn(buttonVariants({ variant: inWatchlist ? 'secondary' : 'primary' }), 'max-sm:flex-1')}
+          className={cn(buttonVariants({ variant: inWatchlist ? 'secondary' : 'primary' }), 'max-sm:w-full')}
         >
           {inWatchlist ? <Check aria-hidden /> : <Plus aria-hidden />}
           {inWatchlist ? 'İzleme Listemde' : 'İzleme Listesine Ekle'}
@@ -62,6 +63,7 @@ export function DetailActions({ interactions, media }: { interactions: DetailInt
           {watched ? <Check aria-hidden /> : <Eye aria-hidden />}
           İzledim
         </button>
+        <TrailerButton mediaId={media.id} title={media.title} className="max-sm:flex-1" />
 
         <div className="flex gap-2 max-sm:w-full max-sm:justify-center" role="group" aria-label="Görüşün">
           <Toggle control="favorite" label={s?.isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'} pressed={Boolean(s?.isFavorite)}

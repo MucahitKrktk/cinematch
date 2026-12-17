@@ -659,6 +659,10 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(300)")
                         .HasColumnName("description");
 
+                    b.Property<bool>("IsPublic")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_public");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(80)
@@ -1352,6 +1356,10 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("LastLoginAtUtc")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_login_at_utc");
+
+                    b.Property<DateTime?>("NotificationsSeenAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("notifications_seen_at_utc");
 
                     b.Property<DateTime?>("OnboardingCompletedAtUtc")
                         .HasColumnType("timestamp with time zone")

@@ -3,7 +3,7 @@ import type { ListDetail, ListPage, ListSummary } from '../api/listsApi'
 import { applyChangeToPage, initialOptimistic, listMeta, optimisticReducer, removeFromDetail, shownValue, toListInput, validateListInput } from './lists'
 
 const summary = (id: string, overrides: Partial<ListSummary> = {}): ListSummary => ({
-  id, name: id, description: null, itemCount: 2, previewPosters: [], createdAtUtc: '2026-09-24T10:00:00Z', updatedAtUtc: '2026-09-24T10:00:00Z', containsMedia: false, ...overrides,
+  id, name: id, description: null, itemCount: 2, previewPosters: [], createdAtUtc: '2026-09-24T10:00:00Z', updatedAtUtc: '2026-09-24T10:00:00Z', containsMedia: false, isPublic: false, ...overrides,
 })
 const change = (listId: string, inList: boolean, itemCount: number) => ({ listId, mediaId: 'm1', inList, itemCount, updatedAtUtc: '2026-09-24T11:00:00Z' })
 

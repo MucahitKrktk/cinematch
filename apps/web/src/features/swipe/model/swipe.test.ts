@@ -159,7 +159,7 @@ describe('keyboard', () => {
 describe('reasonText', () => {
   it('builds a Turkish taste sentence with a similar title', () =>
     expect(reasonText({ kind: 'TasteMatch', genres: ['Suç', 'Gerilim'], similarTitle: 'Se7en' }, 'Medium')).toBe(
-      'suç ve gerilim filmlerini seviyorsun ve Se7en gibi filmleri beğendin.',
+      'Suç ve gerilim yapımlarını seviyorsun ve Se7en gibi yapımları beğendin.',
     ))
 
   it('adds a low-confidence note', () =>

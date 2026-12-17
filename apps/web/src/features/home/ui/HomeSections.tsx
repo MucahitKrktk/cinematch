@@ -14,14 +14,15 @@ const recommendationColumns =
 const trendingColumns = 'auto-cols-[clamp(10.5rem,12.6vw,14rem)]'
 const discoverGrid = 'grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6'
 
-export function RecommendationsSection({ items, inWatchlist }: { items: HomeFeed['recommendations']; inWatchlist: readonly string[] }) {
+/** `personal`: a signed-in member. Guests get the same row as an honest "popular" shelf, without match badges. */
+export function RecommendationsSection({ items, inWatchlist, personal }: { items: HomeFeed['recommendations']; inWatchlist: readonly string[]; personal: boolean }) {
   if (items.length === 0) return null
   return (
     <section aria-labelledby="home-recommendations">
-      <SectionHeader id="home-recommendations" title="Sana Özel Öneriler" to={routes.discover} />
-      <ScrollRow label="Sana özel öneriler" className={recommendationColumns}>
+      <SectionHeader id="home-recommendations" title={personal ? 'Sana Özel Öneriler' : 'Çok Sevilenler'} to={routes.discover} />
+      <ScrollRow label={personal ? 'Sana özel öneriler' : 'Çok sevilenler'} className={recommendationColumns}>
         {items.map((item) => (
-          <RecommendationCard key={item.media.id} item={item} inWatchlist={inWatchlist.includes(item.media.id)} />
+          <RecommendationCard key={item.media.id} item={item} inWatchlist={inWatchlist.includes(item.media.id)} personal={personal} />
         ))}
       </ScrollRow>
     </section>

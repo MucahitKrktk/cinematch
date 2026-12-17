@@ -8,13 +8,14 @@ import { ErrorState } from '@/shared/ui/ErrorState'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import { MIN_QUERY } from './api/socialApi'
 import { useFollowing, useUserSearch } from './hooks/useSocial'
+import { FeedSection } from './ui/FeedSection'
 import { UserRow } from './ui/UserRow'
 
 const list = 'grid grid-cols-1 gap-2.5 xl:grid-cols-2 xl:gap-x-3.5'
 
 /**
  * "Takip Ettiklerim": find members by name and keep the ones whose taste you trust. A quiet companion to deciding
- * what to watch — no feed, no messages. The search query lives in the URL.
+ * what to watch: the only "feed" is the reviews those members wrote; no messages. The search query lives in the URL.
  */
 export function FollowingPage() {
   const [params, setParams] = useSearchParams()
@@ -66,7 +67,14 @@ export function FollowingPage() {
         </div>
       </section>
 
-      {text.trim().length > 0 ? <SearchResults q={q} typed={text.trim()} /> : <FollowedList query={following} />}
+      {text.trim().length > 0 ? (
+        <SearchResults q={q} typed={text.trim()} />
+      ) : (
+        <>
+          <FeedSection />
+          <FollowedList query={following} />
+        </>
+      )}
     </div>
   )
 }

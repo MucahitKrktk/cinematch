@@ -80,6 +80,10 @@ test.describe('title page: rating, reviews, where to watch', () => {
     await expect(audience.getByRole('link', { name: 'Yorum yazmak için giriş yap' })).toBeVisible()
     await expect(audience.getByRole('button', { name: /puan ver/ })).toHaveCount(0)
     await audience.getByTestId('review-item').filter({ hasText: `Veren ${run}` }).first().getByRole('button', { name: 'Bildir' }).click()
+    // A guest is asked to sign in on the page (no sudden redirect); the prompt's link carries the way back.
+    const prompt = page.getByRole('dialog')
+    await expect(prompt).toContainText('Sen ne düşünüyorsun?')
+    await prompt.getByRole('link', { name: 'Giriş yap' }).click()
     await expect(page).toHaveURL(/\/login\?returnTo=%2F(film|dizi)%2F/)
   })
 
@@ -93,10 +97,10 @@ test.describe('title page: rating, reviews, where to watch', () => {
     await expect(where.getByText(/şu an sunulmuyor|bulunamadı|alınamadı/)).toBeVisible()
     await expect(where.locator('img')).toHaveCount(0)
 
-    const castLink = page.locator('#detail-cast').locator('xpath=ancestor::section[1]').locator('a[href^="/discover?person="]').first()
+    const castLink = page.locator('#detail-cast').locator('xpath=ancestor::section[1]').locator('a[href^="/kisi/"]').first()
     await expect(castLink).toBeVisible()
     await castLink.click()
-    await expect(page).toHaveURL(/\/discover\?person=[0-9a-f-]{36}/)
+    await expect(page).toHaveURL(/\/kisi\/[0-9a-f-]{36}/) // the person page lists their titles
     await expect(page.locator('a[href^="/film/"], a[href^="/dizi/"]').first()).toBeVisible()
   })
 })

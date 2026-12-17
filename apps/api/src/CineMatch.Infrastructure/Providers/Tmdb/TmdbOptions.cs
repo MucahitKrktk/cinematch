@@ -35,6 +35,9 @@ public sealed class TmdbOptions
     /// <summary>After a failed lookup the same title is not asked again for this long (a TMDB outage must not be hammered by page views).</summary>
     public TimeSpan WatchProvidersFailureTtl { get; set; } = TimeSpan.FromSeconds(30);
 
+    /// <summary>How long a trailer or person-profile answer is reused; both change rarely.</summary>
+    public TimeSpan ExtrasCacheTtl { get; set; } = TimeSpan.FromHours(24);
+
     /// <summary>Ratings with fewer votes are not stored (a 10.0 from 3 votes is noise).</summary>
     public int MinVoteCountForRating { get; set; } = 20;
 

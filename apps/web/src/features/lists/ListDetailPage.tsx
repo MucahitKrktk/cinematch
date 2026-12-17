@@ -1,5 +1,5 @@
 import { useQueryClient, type InfiniteData } from '@tanstack/react-query'
-import { ChevronLeft, Pencil, Trash2, X } from 'lucide-react'
+import { Check, ChevronLeft, Link2, Pencil, Trash2, X } from 'lucide-react'
 import { useReducer, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { formatGenres } from '@/entities/media/format'
@@ -55,16 +55,17 @@ export function ListDetailPage() {
         <div className="min-w-0 max-w-3xl">
           <p className="text-eyebrow font-medium text-fg-muted uppercase">
             Liste · {countLabel(list.itemCount)}
-            <span className="normal-case tracking-normal"> · {timeAgo(list.updatedAtUtc)} güncellendi</span>
+            <span className="normal-case tracking-normal"> · {timeAgo(list.updatedAtUtc)} güncellendi{list.isPublic && ' · herkese açık'}</span>
           </p>
           <h1 className="mt-4 font-display text-display font-semibold break-words text-fg">{list.name}</h1>
           {list.description && <p className="mt-4 max-w-xl text-[16px] whitespace-pre-line text-fg-muted">{list.description}</p>}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {list.isPublic && <CopyLinkButton listId={list.id} />}
           <Button variant="secondary" className="border-line-strong bg-surface text-fg" onClick={() => setDialog('edit')}>
             <Pencil aria-hidden /> Düzenle
           </Button>
-          <Button variant="ghost" onClick={() => setDialog('delete')} className="hover:text-[#f4a3a6]">
+          <Button variant="ghost" onClick={() => setDialog('delete')} className="hover:text-[#f4a3a6] light:hover:text-[#b42328]">
             <Trash2 aria-hidden /> Sil
           </Button>
         </div>
@@ -153,12 +154,14 @@ function ListItemRow({ item, onRemove }: { item: ListItem; onRemove: () => void 
           <Link to={routes.media(media)} className="min-w-0 rounded font-display text-[1.3rem] leading-tight font-semibold text-fg hover:text-emphasis sm:text-[1.4rem]">
             <span className="line-clamp-2">{media.title}</span>
           </Link>
-          {item.matchPercent != null && <span className="shrink-0 pt-1"><MatchBadge percent={item.matchPercent} surface /></span>}
+          {item.matchPercent != null && <span className="hidden shrink-0 pt-1 sm:block"><MatchBadge percent={item.matchPercent} surface /></span>}
         </div>
         <p className="mt-1 truncate text-[13px] text-fg-muted">
           {[media.year, media.type === 'TvShow' ? 'Dizi' : 'Film', formatGenres(media.genres, 2)].filter(Boolean).join(' · ')}
         </p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-fg-subtle [&_span]:text-fg-muted">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-fg-subtle [&>span]:text-fg-muted">
+          {/* On a phone the badge would squeeze the title into a narrow column, so it moves down here. */}
+          {item.matchPercent != null && <div className="sm:hidden"><MatchBadge percent={item.matchPercent} surface /></div>}
           {media.rating && <RatingBadge rating={media.rating} />}
           <span>{timeAgo(item.addedAtUtc)} eklendi</span>
         </div>
@@ -167,7 +170,7 @@ function ListItemRow({ item, onRemove }: { item: ListItem; onRemove: () => void 
             type="button"
             onClick={onRemove}
             aria-label={`${media.title} listeden çıkar`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-[13px] text-fg-muted transition-colors duration-(--motion-fast) hover:border-dislike/50 hover:text-[#f4a3a6]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-[13px] text-fg-muted transition-colors duration-(--motion-fast) hover:border-dislike/50 hover:text-[#f4a3a6] light:hover:text-[#b42328]"
           >
             <X aria-hidden className="size-4" /> Listeden çıkar
           </button>
@@ -195,7 +198,7 @@ function DeleteListDialog({ open, onClose, list }: { open: boolean; onClose: () 
         <Button ref={cancelRef} variant="ghost" onClick={onClose}>Vazgeç</Button>
         <Button
           variant="secondary"
-          className="border-dislike/50 bg-dislike/15 text-[#f4a3a6] hover:border-dislike/70 hover:bg-dislike/25 light:text-dislike"
+          className="border-dislike/50 bg-dislike/15 text-[#f4a3a6] hover:border-dislike/70 hover:bg-dislike/25 light:text-[#b42328]"
           disabled={remove.isPending}
           aria-busy={remove.isPending || undefined}
           onClick={() => remove.mutate(list.id, { onSuccess: () => navigate(routes.lists, { replace: true }) })}
@@ -217,5 +220,31 @@ function DetailSkeleton() {
         {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-[9.5rem]" />)}
       </div>
     </div>
+  )
+}
+
+/** Copies the public address of a shared list; says so for a moment, or shows the address when the clipboard is unavailable. */
+function CopyLinkButton({ listId }: { listId: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle')
+  const url = `${window.location.origin}${routes.sharedList(listId)}`
+  const copy = () => {
+    void navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        setState('copied')
+        window.setTimeout(() => setState('idle'), 2400)
+      })
+      .catch(() => setState('manual'))
+  }
+  if (state === 'manual') {
+    return (
+      <input readOnly value={url} aria-label="Liste bağlantısı" onFocus={(e) => e.currentTarget.select()} autoFocus className="h-11 w-64 max-w-full rounded-full border border-line-strong bg-surface px-4 text-[13.5px] text-fg" />
+    )
+  }
+  return (
+    <Button variant="secondary" className="border-line-strong bg-surface text-fg" onClick={copy}>
+      {state === 'copied' ? <Check aria-hidden /> : <Link2 aria-hidden />}
+      <span aria-live="polite">{state === 'copied' ? 'Bağlantı kopyalandı' : 'Bağlantıyı kopyala'}</span>
+    </Button>
   )
 }

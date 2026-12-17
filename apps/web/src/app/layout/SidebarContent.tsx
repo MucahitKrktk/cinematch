@@ -1,16 +1,17 @@
+import { useSession } from '@/features/auth/model/useSession'
 import { NavLink, Link, useMatches } from 'react-router'
 import { ThemeToggle } from '@/features/theme/ThemeToggle'
 import { routes } from '@/shared/config/routes'
 import { cn } from '@/shared/lib/cn'
 import { Logo } from '@/shared/ui/Logo'
 import { routeQuote } from '../routes/routeHandle'
-import { LanguageSelect } from './LanguageSelect'
 import { libraryNav, primaryNav, type NavItem } from './navigation'
 
 function NavList({ items, onNavigate }: { items: readonly NavItem[]; onNavigate: (() => void) | undefined }) {
+  const guest = useSession().status !== 'authenticated'
   return (
     <ul className="flex flex-col gap-0.5">
-      {items.map(({ label, to, icon: Icon, fillWhenActive }) => (
+      {items.map(({ label, to, icon: Icon, fillWhenActive, requiresAuth }) => (
         <li key={to}>
           <NavLink
             to={to}
@@ -18,7 +19,10 @@ function NavList({ items, onNavigate }: { items: readonly NavItem[]; onNavigate:
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'flex h-11 items-center gap-3 rounded-[10px] px-3 text-[14.5px] transition-colors duration-(--motion-fast) ease-standard',
+                'relative flex h-11 items-center gap-3 rounded-[10px] px-3 text-[14.5px] transition-colors duration-(--motion-fast) ease-standard',
+                // A short cream rule marks the current page (not colour alone: weight and background change too).
+                "before:absolute before:top-1/2 before:left-0 before:h-4 before:w-[2px] before:-translate-y-1/2 before:rounded-full before:bg-cream before:transition-opacity before:duration-(--motion-base) light:before:bg-emphasis",
+                isActive ? 'before:opacity-100' : 'before:opacity-0',
                 isActive ? 'bg-overlay-active font-medium text-fg' : 'text-fg/80 hover:bg-overlay-hover hover:text-fg',
               )
             }
@@ -27,6 +31,8 @@ function NavList({ items, onNavigate }: { items: readonly NavItem[]; onNavigate:
               <>
                 <Icon aria-hidden className={cn('size-[18px] shrink-0', isActive && fillWhenActive && 'fill-current')} strokeWidth={1.75} />
                 {label}
+                {/* Guests may browse everything in the menu; a members-only page explains itself when opened. */}
+                {guest && requiresAuth && <span className="sr-only"> (hesap gerekli)</span>}
               </>
             )}
           </NavLink>
@@ -60,7 +66,6 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="flex items-center justify-between gap-2 px-1.5">
         <ThemeToggle />
-        <LanguageSelect />
       </div>
     </div>
   )

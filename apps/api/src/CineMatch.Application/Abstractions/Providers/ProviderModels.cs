@@ -63,3 +63,9 @@ public sealed record StreamingOffer(string Service, StreamingOfferType Type, str
 public sealed record StreamingAvailability(IReadOnlyList<StreamingOffer> Offers, string? InfoUrl);
 
 public sealed record ExternalReview(string Source, string Author, string Body, decimal? Rating, string? Url, DateTime? PublishedAtUtc);
+
+/// <summary>A trailer hosted on YouTube. <paramref name="Language"/> is the ISO 639-1 code the source gives ("tr", "en").</summary>
+public sealed record MediaTrailer(string YouTubeKey, string? Name, string? Language);
+
+/// <summary>Biographical details of a person. Every field may be missing; the name and photo come from the catalog.</summary>
+public sealed record PersonProfile(string? Biography, string? BiographyLanguage, string? KnownFor, DateOnly? Birthday, DateOnly? Deathday, string? PlaceOfBirth);

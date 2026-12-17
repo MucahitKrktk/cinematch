@@ -1,7 +1,8 @@
 import { MessageSquareQuote, PenLine, Star } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { loginPathFor } from '@/features/auth/model/returnTo'
+import { promptSignIn, signInReasons } from '@/features/auth/model/signInPrompt'
 import { distributionRows, ratingLabel } from '@/features/reviews/model/reviewForm'
 import { useCommunity, useReviewList } from '@/features/reviews/hooks/useReviews'
 import { RatingControl } from '@/features/reviews/ui/RatingControl'
@@ -22,7 +23,6 @@ const number = new Intl.NumberFormat('tr-TR')
 /** "İzleyenler ne düşünüyor?": the community rating, the viewer's own rating, and the members' reviews (spoilers hidden until asked). */
 export function AudienceSection({ detail }: { detail: MediaDetail }) {
   const signedIn = detail.userState !== null
-  const navigate = useNavigate()
   const location = useLocation()
   const community = useCommunity(detail.id)
   const reviews = useReviewList(detail.id)
@@ -30,7 +30,7 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
   const [reporting, setReporting] = useState<string | null>(null)
 
   const items = reviews.data?.pages.flatMap((p) => p.items) ?? []
-  const toLogin = () => navigate(loginPathFor(location.pathname + location.search))
+  const toLogin = () => promptSignIn(signInReasons.review)
 
   return (
     <DetailSection
@@ -48,7 +48,7 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
         )
       }
     >
-      <div className="grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <div className="space-y-6">
           <CommunityRating community={community} />
           {signedIn && <YourRating detail={detail} />}
@@ -151,7 +151,7 @@ function YourRating({ detail }: { detail: MediaDetail }) {
         {ratingLabel(value)}
       </p>
       {rating.isError ? (
-        <p role="alert" className="mt-2 text-[12.5px] text-[#f08b8e] light:text-dislike">{toReviewError(rating.error)}</p>
+        <p role="alert" className="mt-2 text-[12.5px] text-[#f08b8e] light:text-[#b42328]">{toReviewError(rating.error)}</p>
       ) : (
         value === null && <p className="mt-1 text-[12.5px] text-fg-subtle">Puanlamak yapımı izlendi olarak işaretler.</p>
       )}

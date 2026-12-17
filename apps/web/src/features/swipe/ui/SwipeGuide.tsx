@@ -52,7 +52,7 @@ export function SwipeGuide({ onRefresh, refreshing }: { onRefresh: () => void; r
             to={routes.media(pick)}
             className="group flex w-full items-center gap-3.5 rounded-card border border-line bg-surface/60 p-4 backdrop-blur-md transition-colors duration-(--motion-fast) hover:border-line-strong"
           >
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-cream/12 text-cream">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-cream/12 text-cream light:bg-emphasis/10 light:text-emphasis">
               <WandSparkles aria-hidden className="size-[18px]" />
             </span>
             <span className="min-w-0 flex-1">

@@ -18,6 +18,9 @@ public sealed class User : Entity, IAuditable
     /// <summary>Set once the taste onboarding has been submitted (or skipped); never cleared.</summary>
     public DateTime? OnboardingCompletedAtUtc { get; private set; }
 
+    /// <summary>When the member last opened their notifications; anything newer counts as unread.</summary>
+    public DateTime? NotificationsSeenAtUtc { get; private set; }
+
     public bool HasCompletedOnboarding => OnboardingCompletedAtUtc is not null;
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
@@ -37,6 +40,12 @@ public sealed class User : Entity, IAuditable
 
     /// <summary>Idempotent: the first completion timestamp is kept.</summary>
     public void CompleteOnboarding(DateTime nowUtc) => OnboardingCompletedAtUtc ??= nowUtc;
+
+    /// <summary>Never moves backwards (two devices marking at once keep the later time).</summary>
+    public void MarkNotificationsSeen(DateTime nowUtc)
+    {
+        if (NotificationsSeenAtUtc is null || nowUtc > NotificationsSeenAtUtc) NotificationsSeenAtUtc = nowUtc;
+    }
 
     public void ChangePasswordHash(string passwordHash) => PasswordHash = passwordHash;
 

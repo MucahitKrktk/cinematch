@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app canvas (lib/core/theme/tokens.dart): the window never flashes white before the first frame. -->
+    <color name="canvas">#0A0B0D</color>
+</resources>

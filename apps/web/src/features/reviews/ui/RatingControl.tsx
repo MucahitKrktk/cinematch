@@ -17,7 +17,7 @@ export function RatingControl({ value, onChange, busy = false }: RatingControlPr
   const shown = hover ?? value ?? 0
 
   return (
-    <div role="group" aria-label="Puanın (1–10)" aria-busy={busy || undefined} className="flex flex-wrap items-center gap-x-0.5" onPointerLeave={() => setHover(null)}>
+    <div role="group" aria-label="Puanın (1–10)" aria-busy={busy || undefined} className="flex items-center" onPointerLeave={() => setHover(null)}>
       {Array.from({ length: MAX_RATING }, (_, i) => i + 1).map((n) => (
         <button
           key={n}
@@ -29,9 +29,9 @@ export function RatingControl({ value, onChange, busy = false }: RatingControlPr
           onFocus={() => setHover(n)}
           onBlur={() => setHover(null)}
           onClick={() => onChange(value === n ? null : n)}
-          className="grid size-8 place-items-center rounded-full transition-transform duration-(--motion-fast) hover:scale-110 focus-visible:scale-110 disabled:opacity-60 sm:size-9"
+          className="grid size-[30px] place-items-center rounded-full transition-transform duration-(--motion-fast) hover:scale-110 focus-visible:scale-110 disabled:opacity-60 sm:size-8"
         >
-          <Star aria-hidden className={cn('size-[22px] transition-colors duration-(--motion-fast)', n <= shown ? 'fill-star text-star' : 'text-fg-subtle')} />
+          <Star aria-hidden className={cn('size-5 transition-colors duration-(--motion-fast)', n <= shown ? 'fill-star text-star' : 'text-fg-subtle')} />
         </button>
       ))}
     </div>

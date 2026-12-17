@@ -165,5 +165,7 @@ public static class DependencyInjection
         services.AddSingleton<IMovieMetadataProvider, TmdbMetadataProvider>();
         // "Where to watch" uses the same credentials, request budget and retries.
         services.AddSingleton<IStreamingProvider, TmdbStreamingProvider>();
+        services.AddSingleton<ITrailerProvider, TmdbTrailerProvider>();
+        services.AddSingleton<IPersonProvider, TmdbPersonProvider>();
     }
 }

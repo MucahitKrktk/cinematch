@@ -26,6 +26,8 @@ Theme-independent (text and controls placed on artwork):
 `media-emphasis #d9c7ad` (italic accent on artwork); on the page background use `emphasis` (themed: `#d9c7ad` dark, `#7d5f36` light), `match #6fdc9c` on `match-bg`, `star #f4b740`, `alert #e5484d`.
 Swipe actions (reserved): `like #3fbf7f`, `dislike #e5484d`, `watchlist #4c8dff` (`skip #9a948c` is no longer used in Swipe).
 
+Film grain: the `film-grain` utility lays a static, fine noise (overlay, 16%) over full-bleed artwork only — Home hero, Detail hero, auth backdrop, "Bu akşam" stage. It hides gradient banding in the scrims; never use it on cards or the canvas.
+
 Ambient colour: `useAmbientColor(url)` samples the active artwork, clamps saturation/lightness and exposes it as
 `--ambient` for a faint radial tint (≤ 60% mix, 25% in light theme). Never use it for text.
 
@@ -71,9 +73,9 @@ Use the API's `*SmallUrl` artwork for cards, grids and thumbnails (and ambient s
 
 ## Components
 - **Button** (`shared/ui/Button`, `buttonVariants` for links): `primary` (cream, one per view), `secondary` (dark glass), `ghost`, `chip` (mood filters); sizes `sm` 32px, `md` 44px, `icon` 40px.
-- **Badges**: `MatchBadge` (“%96 eşleşme”, green tint; `surface` when it sits on the page background so the light theme gets dark-green ink), `RatingBadge` (gold star + value).
+- **Badges**: `MatchBadge` (“%96 eşleşme”; on artwork it carries its own dark green ground so it stays legible over bright stills; `surface` when it sits on the page background so the light theme gets dark-green ink), `RatingBadge` (gold star + value).
 - **Cards**: `RecommendationCard`, `TrendingCard`, `DiscoverTile` — artwork + scrim + text, whole card is a link; secondary actions (watchlist `+`) sit outside the link.
-- **Navigation**: active item = `overlay-active` background + medium weight; selected glyphs may fill (`fillWhenActive`).
+- **Navigation**: active item = `overlay-active` background + medium weight + a 2px cream rule at the left edge; selected glyphs may fill (`fillWhenActive`).
 - **SectionHeader**: title + chevron link; optional right action (“Tümünü Gör ›”).
 - **Skeleton**: same dimensions as final content (no layout shift), shimmer disabled under reduced motion.
 
@@ -81,6 +83,11 @@ Use the API's `*SmallUrl` artwork for cards, grids and thumbnails (and ambient s
 - **TextField**: 48px, `rounded-control`, `surface/70` + blur, label above (13px `fg-muted`), error text below in soft red; `aria-invalid` / `aria-describedby` wired. **FormAlert** for form-level errors/notices.
 - **Auth layout**: editorial split — featured backdrop (from the public home feed) with scrims and the serif line “İyi filmler / *doğru insanları bulur.*”; form column max 25rem with eyebrow + display title (italic `emphasis` accent). Mobile: artwork band on top.
 - **Onboarding**: full-screen, header with logo, 2-step indicator (hero-style bars) and “Şimdilik atla”; 2:3 poster toggles (cream ring + check when selected); preference pills use `like` / `dislike` / `cream` tints; sticky glass action bar; closing line “Film zevkini *tanımaya başladık.*”. Steps enter with `animate-page-in`.
+
+### Guests
+- **MemberGate** (a members-only route seen by a guest; the address and sidebar stay): 48px icon disc, eyebrow, display title with italic accent, one paragraph on what the area does, outline pills naming its parts, then one cream "Ücretsiz hesap oluştur", secondary "Giriş yap" and ghost "Hesapsız göz at".
+- **SignInPrompt** (a guest used a members-only control): the standard `Dialog` with a reason-specific title and sentence, the same two actions (both return to the page) and a text button to keep browsing. Never a silent redirect.
+- Guests never see match percentages: no `MatchBadge`, Home's shelf is "Çok Sevilenler", the hero's second action is "Keşfet", and the detail page offers "Sana uygun mu?" with a sign-in button instead of a number.
 
 ### Movie Swipe
 - Three-column desktop layout from the reference: left rail (eyebrow, serif title, progress ring card, “Son Değerlendirdiklerin” thumbnails with like/dislike/watchlist badges), centre deck, right rail (quote, gesture legend, “Önerilerimi Yenile”, “Bugünün Önerisi”). Right rail from `xl`, left rail from `lg`; mobile is a single touch-first column (compact header + ring, full-width card sized to the viewport height, thumb-reachable buttons).
@@ -91,7 +98,11 @@ Use the API's `*SmallUrl` artwork for cards, grids and thumbnails (and ambient s
 ### Movie Detail
 - Hero: full-bleed large backdrop (pulled under the top bar), left + bottom scrims, ambient tint inside the hero only (no seam). Copy column max 3xl: eyebrow (Film/Dizi · year), serif title clamp(2.6rem, 5.2vw, 4.9rem), italic original title in `emphasis`, meta line, glass genre chips, rating (source + votes) and `MatchBadge`.
 - Actions: primary cream "İzleme Listesine Ekle" (→ secondary "İzleme Listemde"; it is the watchlist — the custom-list picker is the separate "Listeye ekle" button), secondary "İzledim" (green when on), round glass toggles for favorite / like / dislike (cream / like / dislike tints, `aria-pressed`). Mobile: primary buttons full width, toggles centred below.
+- "Fragman" (secondary button with a filled play glyph) appears in the action row only when a trailer exists. It opens a full-viewport player: `media-scrim/88` + blur, title line, 16:9 frame (radius 14px, max 72rem, never taller than the viewport), close button top-right, Esc/scrim close, focus trapped and returned. The YouTube embed is created on click only.
 - Sections share Home's 22px headings with 64px rhythm: Özet (poster 13.5rem on lg + tagline + overview), Neden sana uygun? (big serif % + reason + 3-step confidence), Oyuncular ve Ekip (2:3 portraits, initials when no photo), Detaylar (uppercase-label definition list), Nerede izlenir?, İzleyenler ne düşünüyor? (dashed empty state), Sana Benzer Öneriler (`MatchCard` row).
+
+### Person (`/kisi/:id`)
+- Back link, then portrait (2:3, radius 14px, 9rem → 14rem; serif initials when there is no photo) beside the copy: eyebrow with the catalog roles ("Yönetmen · Senarist"), display name, one meta line (birth date and age, or life span; birthplace), biography capped to ~520 characters with "Devamını oku" (a note when it is not in Turkish). Below, "Yapımları · N" with a "Keşfet'te filtrele" link and the standard `PosterCard` grid.
 
 ### Discover & Search
 - Discover header follows the editorial pattern ("Ne izlemek *istiyorsun?*"). Shortcut chips (cream when active) → type segmented control + filter pills with popovers (`Popover`, cream tint when a value is set) → removable active-filter chips → count line → 2:3 `PosterCard` grid (2/3/4/5/6 columns). Mobile: one "Filtreler · n" button opening a bottom sheet; shortcuts scroll horizontally.
@@ -113,9 +124,14 @@ Use the API's `*SmallUrl` artwork for cards, grids and thumbnails (and ambient s
 - Member rows (1 column, 2 from `xl`): 44px initials disc, serif name (opens the profile), "N takipçi", compact follow button (outline "Takip et" / muted "Takip ediliyor" with check).
 - Public profile: back link, 80/96px serif initials avatar, eyebrow "CineMatch üyesi", serif name, counts; one follow action (cream when not following, full width on phones); own profile links to Film DNA instead. "Zevk özeti": third-person stage headline ("Belirgin bir *zevki var*"), `ShareBars` of liked genres (→ Discover), outline pills for movie/series lean and favourite era; a dashed note while the taste is still forming.
 
+### Bildirimler & akış
+- Top bar bell (members only): 40px round ghost button; unread count in a cream pill (18px, tabular, "99+" cap). `/notifications`: editorial header ("Senden sonra *neler oldu?*"), rows like member rows — 44px initials disc, one sentence with the member and title as links, time below, a cream "Yeni" pill and `surface` + `line-strong` border on rows that were unread when the page opened.
+- "Son paylaşımlar" on `/following` (hidden when empty): cards with a 68px poster, author line (24px initials, name, time), serif title + year + gold star rating, then the review (600 characters, "Devamı" to the title; spoilers behind a tap).
+
 ### Listelerim (`/lists`, `/lists/:id`)
 - Header like Library/Discover: eyebrow, "Kendi *koleksiyonların*", one sentence; cream "Yeni liste" (right) once lists exist.
 - List cards (1 / 2 / 3 / 4 columns): cover of the first four posters side by side (2.2:1 on phones, 16:9 from `sm`; empty list = quiet icon), serif name, two-line description, "12 yapım · 3 saat önce güncellendi". Whole card links.
+- Sharing: the list form has a "Bağlantıyla paylaş" switch (cream when on) with one line saying who can see it; a public list shows "herkese açık" in its eyebrow and a "Bağlantıyı kopyala" button. The shared page `/liste/:id` is read-only: eyebrow "Paylaşılan liste", title, description, "Hazırlayan: …", the standard `PosterCard` grid; guests get one cream "Kendi listeni oluştur".
 - Empty state: dashed panel with three tilted blank poster frames, serif "İlk listeni oluştur", one cream action and suggestion pills that prefill the name.
 - List page: back link, eyebrow (size · freshness), serif title, description, "Düzenle" (secondary) / "Sil" (ghost, red on hover). Rows reuse the Library row language (2:3 poster, serif title, meta, rating, `MatchBadge`, "… eklendi") with a "Listeden çıkar" pill.
 - `Dialog`: `sidebar` panel, 18px radius (22px top on phones), serif title, `animate-rise-in`, scrim `black/60`. Picker rows: 2:3 thumb, name, count, round check (cream when included). "Listeye ekle" = `ListPlus` glass disc on Detail (after a hairline divider), 36px outline button in Library rows.

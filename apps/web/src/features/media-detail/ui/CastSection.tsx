@@ -34,8 +34,7 @@ export function CastSection({ detail }: { detail: MediaDetail }) {
       <ScrollRow focusable label="Oyuncular ve ekip" className="auto-cols-[7.75rem] sm:auto-cols-[8.75rem]">
         {credits.map((credit) => (
           <div role="listitem" key={`${credit.personId}-${credit.role}`} className="snap-start">
-            {/* No person page yet: the card opens Discover filtered to this person's titles. */}
-            <Link to={routes.personTitles(credit.personId)} className="group block rounded-card focus-visible:outline-2 focus-visible:outline-offset-2">
+            <Link to={routes.person(credit.personId)} className="group block rounded-card focus-visible:outline-2 focus-visible:outline-offset-2">
               <Portrait credit={credit} />
               <p className="mt-2.5 line-clamp-2 text-[14px] leading-tight font-semibold text-fg group-hover:underline">{credit.name}</p>
               <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-fg-muted">{creditCaption(credit)}</p>

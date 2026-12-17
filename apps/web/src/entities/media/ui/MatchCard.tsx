@@ -9,7 +9,8 @@ import { RatingBadge } from './RatingBadge'
 
 interface MatchCardProps {
   media: MediaSummary
-  matchPercent: number
+  /** Omit for guests: without a taste profile the percentage is not personal, so no badge is shown. */
+  matchPercent?: number | undefined
   /** Optional control in the top-right corner (kept outside the link). */
   action?: ReactNode
 }
@@ -39,9 +40,11 @@ export function MatchCard({ media, matchPercent, action }: MatchCardProps) {
           )}
         </div>
       </Link>
-      <div className="pointer-events-none absolute top-3 left-3">
-        <MatchBadge percent={matchPercent} />
-      </div>
+      {matchPercent !== undefined && (
+        <div className="pointer-events-none absolute top-3 left-3">
+          <MatchBadge percent={matchPercent} />
+        </div>
+      )}
       {action && <div className="absolute top-3 right-3">{action}</div>}
     </div>
   )

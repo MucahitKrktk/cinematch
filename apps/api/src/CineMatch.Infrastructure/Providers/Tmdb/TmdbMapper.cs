@@ -41,6 +41,9 @@ internal static class TmdbMapper
         return (useOriginal ? original : localized ?? original)?.Trim() ?? "";
     }
 
+    /// <summary>True when every letter is Latin (including Turkish and other extended Latin letters); digits and punctuation are ignored.</summary>
+    public static bool IsLatinScript(string? text) => CineMatch.Domain.Common.LatinScript.IsLatin(text);
+
     /// <summary>Discovery listing item → partial metadata, or null with a skip reason.</summary>
     /// <param name="strict">
     /// Discover slices only: the catalog is being widened, so the bar is higher than for the classic lists — a poster (cards and
@@ -101,7 +104,8 @@ internal static class TmdbMapper
     }
 
     /// <summary>Detail payload (with credits + external ids) → complete metadata.</summary>
-    public static ProviderMedia FromDetails(TmdbDetails details, MediaType type, TmdbOptions options, string? fallbackOverview)
+    /// <param name="fallbackTitle">The fallback-language name, used only when the display title is not in Latin script and this one is.</param>
+    public static ProviderMedia FromDetails(TmdbDetails details, MediaType type, TmdbOptions options, string? fallbackOverview, string? fallbackTitle = null)
     {
         var localized = details.Title ?? details.Name;
         var original = details.OriginalTitle ?? details.OriginalName;
@@ -112,9 +116,12 @@ internal static class TmdbMapper
             ? details.OriginCountry
             : details.ProductionCountries?.Select(c => c.Iso31661).ToArray();
 
+        var display = DisplayTitle(original, localized, details.OriginalLanguage);
+        if (!IsLatinScript(display) && !string.IsNullOrWhiteSpace(fallbackTitle) && IsLatinScript(fallbackTitle)) display = fallbackTitle.Trim();
+
         var metadata = new MediaMetadata(
             type,
-            DisplayTitle(original, localized, details.OriginalLanguage) is { Length: > 0 } title ? title : $"#{details.Id}",
+            display is { Length: > 0 } title ? title : $"#{details.Id}",
             original,
             localized,
             string.IsNullOrWhiteSpace(details.Overview) ? fallbackOverview : details.Overview,

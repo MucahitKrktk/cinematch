@@ -28,7 +28,7 @@ export function AuthLayout({ eyebrow, title, description, children }: AuthLayout
       style={ambient ? ({ '--ambient': ambient } as CSSProperties) : undefined}
     >
       <aside className="relative isolate flex h-[34vh] min-h-56 flex-col justify-between overflow-hidden bg-media-scrim p-(--gutter) lg:sticky lg:top-0 lg:h-dvh">
-        <div aria-hidden className="absolute inset-0 -z-10">
+        <div aria-hidden className="film-grain absolute inset-0 -z-10">
           <Artwork src={featured?.backdropUrl} alt="" loading="eager" fetchPriority="high" className="size-full object-[center_30%]" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(8_9_11/0.75)_0%,rgb(8_9_11/0.25)_55%,rgb(8_9_11/0.55)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(0deg,rgb(8_9_11/0.95),transparent)]" />
