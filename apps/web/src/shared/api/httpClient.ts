@@ -6,7 +6,7 @@ const problemSchema = z
     title: z.string().optional(),
     detail: z.string().nullish(),
     status: z.number().optional(),
-    errors: z.record(z.array(z.string())).optional(),
+    errors: z.record(z.string(), z.array(z.string())).optional(),
   })
   .passthrough()
 
