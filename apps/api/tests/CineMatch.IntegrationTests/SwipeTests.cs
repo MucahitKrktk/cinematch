@@ -1,4 +1,5 @@
 using System.Net;
+using CineMatch.Application.Swipe;
 using CineMatch.Domain.Catalog;
 using CineMatch.Domain.Interactions;
 using CineMatch.IntegrationTests.Infrastructure;
@@ -76,12 +77,12 @@ public sealed class SwipeTests(ApiFactory factory)
         var now = DateTime.UtcNow;
         MediaMetadata Meta(CineMatch.Domain.Catalog.MediaType type, string title, double popularity) =>
             new(type, title, title, null, "x", null, new DateOnly(2020, 1, 1), null, 100, "en", ["US"], "/p.jpg", "/b.jpg", popularity, false, null);
-        var films = Enumerable.Range(0, 520).Select(i => CineMatch.Domain.Catalog.Media.Create(Meta(CineMatch.Domain.Catalog.MediaType.Movie, $"Crowd film {i}", 1_000_000 + i), true, now)).ToList();
+        var films = Enumerable.Range(0, SwipeService.PoolPerType + 20).Select(i => CineMatch.Domain.Catalog.Media.Create(Meta(CineMatch.Domain.Catalog.MediaType.Movie, $"Crowd film {i}", 1_000_000 + i), true, now)).ToList();
         var quiet = CineMatch.Domain.Catalog.Media.Create(Meta(CineMatch.Domain.Catalog.MediaType.TvShow, "Quiet series", 0.001), true, now);
         await factory.WithDbAsync(async db => { db.Media.AddRange(films); db.Media.Add(quiet); await db.SaveChangesAsync(); return 0; });
         try
         {
-            // 520 films are more popular than the 500-title pool; a series filtered after that cut would never be offered.
+            // More popular films than one pool holds; a series filtered after that cut would never be offered.
             var series = await BatchAsync(token, "?limit=30&type=TvShow");
             Assert.Contains(series.Items, c => c.Media.Id == quiet.Id);
             Assert.All(await TypesAsync(series.Items.Select(c => c.Media.Id)), kv => Assert.Equal(CineMatch.Domain.Catalog.MediaType.TvShow, kv.Value));
@@ -95,6 +96,60 @@ public sealed class SwipeTests(ApiFactory factory)
             var ids = films.Select(f => f.Id).Append(quiet.Id).ToList();
             await factory.WithDbAsync(async db => await db.Media.Where(m => ids.Contains(m.Id)).ExecuteDeleteAsync());
         }
+    }
+
+    /// <summary>More films than one pool holds, all of them more popular than anything in the seeded catalog.</summary>
+    private async Task WithCrowdOfPopularFilmsAsync(Func<HashSet<Guid>, Task> test)
+    {
+        var films = Enumerable.Range(0, SwipeService.PoolPerType + 20).Select(i => CineMatch.Domain.Catalog.Media.Create(
+            new MediaMetadata(CineMatch.Domain.Catalog.MediaType.Movie, $"Crowd film {i}", $"Crowd film {i}", null, "x", null, new DateOnly(2020, 1, 1), null, 100, "en", ["US"], "/p.jpg", "/b.jpg", 1_000_000 + i, false, null),
+            true, DateTime.UtcNow)).ToList();
+        var ids = films.Select(f => f.Id).ToHashSet();
+        await factory.WithDbAsync(async db => { db.Media.AddRange(films); await db.SaveChangesAsync(); return 0; });
+        try
+        {
+            await test(ids);
+        }
+        finally
+        {
+            await factory.WithDbAsync(async db => await db.Media.Where(m => ids.Contains(m.Id)).ExecuteDeleteAsync());
+        }
+    }
+
+    [Fact]
+    public async Task The_usual_mix_keeps_series_even_when_films_fill_a_whole_pool()
+    {
+        var (token, _, _) = await OnboardedUserAsync();
+        await WithCrowdOfPopularFilmsAsync(async _ =>
+        {
+            var mixed = await BatchAsync(token, "?limit=30");
+            Assert.Contains((await TypesAsync(mixed.Items.Select(c => c.Media.Id))).Values, t => t == CineMatch.Domain.Catalog.MediaType.TvShow);
+        });
+    }
+
+    [Fact]
+    public async Task Someone_who_judged_all_the_most_popular_films_is_offered_the_next_ones()
+    {
+        var (token, userId, _) = await OnboardedUserAsync();
+        await WithCrowdOfPopularFilmsAsync(async popular =>
+        {
+            await factory.WithDbAsync(async db =>
+            {
+                foreach (var id in popular)
+                {
+                    var state = UserMediaInteraction.Start(userId, id);
+                    state.React(Reaction.Dislike, InteractionSource.Swipe, DateTime.UtcNow);
+                    db.UserMediaInteractions.Add(state);
+                }
+                await db.SaveChangesAsync();
+                return 0;
+            });
+
+            var films = await BatchAsync(token, "?limit=30&type=Movie");
+
+            Assert.NotEmpty(films.Items);
+            Assert.DoesNotContain(films.Items, c => popular.Contains(c.Media.Id));
+        });
     }
 
     [Fact]

@@ -49,7 +49,7 @@ public sealed class V1Recommender(HomeExclusionMode homeExclusion = HomeExclusio
         return Rank(data, pool.Where(m => !trending.Contains(m.Id) && !excluded.Contains(m.Id)), taste).Take(count).ToList();
     }
 
-    /// <summary>SwipeService: top-500 popular with a poster, minus anything judged and recently/repeatedly skipped; SwipeMix composes.</summary>
+    /// <summary>SwipeService: the most popular films and series with a poster that were not judged or recently/repeatedly skipped; SwipeMix composes.</summary>
     private List<Recommendation> Swipe(
         EvalDataset data, IReadOnlyList<EvalEvent> history, Dictionary<Guid, UserMediaInteraction> states, TasteProfile taste, int count, DateTime nowUtc)
     {
@@ -62,8 +62,9 @@ public sealed class V1Recommender(HomeExclusionMode homeExclusion = HomeExclusio
             .Select(g => g.Key);
         var excluded = judged.Concat(skipped).ToHashSet();
 
-        var rows = data.Catalog.Where(m => m.HasPoster).OrderByDescending(m => m.Popularity).ThenBy(m => m.Id)
-            .Take(CandidatePoolSize).Where(m => !excluded.Contains(m.Id)).ToList();
+        var rows = data.Catalog.Where(m => m.HasPoster && !excluded.Contains(m.Id))
+            .GroupBy(m => m.Type)
+            .SelectMany(g => g.OrderByDescending(m => m.Popularity).ThenBy(m => m.Id).Take(SwipeService.PoolPerType)).ToList();
         var ranked = _engine.Rank(rows.Select(Candidate).ToList(), taste, data.PopularityCeiling);
         var picks = SwipeMix.Compose(ranked, rows.ToDictionary(m => m.Id, m => m.Genres), taste, count);
         return picks.Select(p => new Recommendation(p.Score.MediaId, p.Score.MatchPercent, p.Score.Score, p.Exploration)).ToList();

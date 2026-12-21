@@ -4,6 +4,7 @@ using CineMatch.Application.Catalog;
 using System.Diagnostics;
 using CineMatch.Application.Recommendations;
 using CineMatch.Application.Recommendations.Observation;
+using CineMatch.Domain.Catalog;
 using CineMatch.Domain.Interactions;
 using CineMatch.Domain.Recommendations;
 using FluentValidation;
@@ -29,7 +30,12 @@ public sealed class SwipeService(
     IArtworkUrlResolver artwork,
     IRecommendationObserver observer) : ISwipeService
 {
-    private const int CandidatePoolSize = 500;
+    /// <summary>
+    /// The most popular films, and as many series, that the user has not judged yet. Per type because popularity is not
+    /// comparable across them (the top 500 overall are nine tenths series), and counted after the exclusions so the pool
+    /// moves down the catalog as the user swipes instead of running dry.
+    /// </summary>
+    public const int PoolPerType = 1000;
     private const int RecentCount = 3;
 
     /// <summary>A skipped title may come back after this long, unless it was skipped repeatedly.</summary>
@@ -47,15 +53,20 @@ public sealed class SwipeService(
         var excluded = await ExcludedMediaAsync(userId, cancellationToken);
         excluded.UnionWith(request.Exclude);
 
-        var candidates = db.Media.AsNoTracking().Where(m => m.PosterPath != null && !m.IsAdult);
-        // Narrowed before the pool is cut to its most popular titles, so "series only" is a full pool of series, not the series among the top movies.
-        if (request.Type is { } type) candidates = candidates.Where(m => m.Type == type);
-        var pool = await candidates
-            .OrderByDescending(m => m.Popularity)
-            .Take(CandidatePoolSize)
-            .SelectSummaryRows()
-            .ToListAsync(cancellationToken);
-        var rows = pool.Where(r => !excluded.Contains(r.Id)).ToDictionary(r => r.Id);
+        MediaType[] types = request.Type is { } only ? [only] : [MediaType.Movie, MediaType.TvShow];
+        var rows = new Dictionary<Guid, MediaSummaryRow>();
+        foreach (var type in types)
+        {
+            var pool = await db.Media
+                .AsNoTracking()
+                .Where(m => m.Type == type && m.PosterPath != null && !m.IsAdult && !excluded.Contains(m.Id))
+                .OrderByDescending(m => m.Popularity)
+                .ThenBy(m => m.Id)
+                .Take(PoolPerType)
+                .SelectSummaryRows()
+                .ToListAsync(cancellationToken);
+            foreach (var row in pool) rows.Add(row.Id, row);
+        }
 
         var taste = await tasteProfiles.BuildAsync(userId, cancellationToken);
         var ranked = recommendationEngine.Rank(
