@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import 'app/app_state.dart';
 import 'app/device_preferences.dart';
+import 'app/launch.dart';
 import 'app/router.dart';
 import 'core/theme/theme.dart';
 import 'core/theme/tokens.dart';
@@ -23,7 +24,7 @@ import 'data/sample/sample_api.dart';
 /// on-device sample, signed in as the sample member. Without either the app explains how to start it.
 const _start = String.fromEnvironment('START', defaultValue: '/home');
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
@@ -38,6 +39,15 @@ Future<void> main() async {
     runApp(const _NotConfigured());
     return;
   }
+  runApp(
+    LaunchGate(
+      prepare: () => _prepare(api),
+      builder: (ready, link) => CineMatchApp(state: ready.$1, initialLocation: link ?? _start, materials: ready.$2),
+    ),
+  );
+}
+
+Future<(AppState, MaterialPreferences)> _prepare(CineMatchApi api) async {
   final device = await DevicePreferences.load();
   if (device.isFirstLaunch) {
     await SecureRefreshTokenStore().clear();
@@ -51,7 +61,7 @@ Future<void> main() async {
   } else {
     await app.restoreSession();
   }
-  runApp(CineMatchApp(state: app, initialLocation: _start, materials: materials));
+  return (app, materials);
 }
 
 /// Shown when the build names no data source; never falls back to sample data on its own.

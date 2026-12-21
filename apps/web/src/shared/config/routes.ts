@@ -20,6 +20,7 @@ export const routes = {
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   settings: '/settings',
+  moderation: '/moderation',
   privacy: '/privacy',
   terms: '/terms',
   onboarding: '/onboarding',

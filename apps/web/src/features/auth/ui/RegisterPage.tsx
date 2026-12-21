@@ -58,11 +58,11 @@ export function RegisterPage() {
           <Link to={routes.terms} target="_blank" className="rounded text-fg-muted underline underline-offset-4 hover:text-fg">
             Kullanım Koşulları
           </Link>
-          ’nı kabul etmiş ve{' '}
+          ’nı kabul edersin. Verilerini nasıl işlediğimizi{' '}
           <Link to={routes.privacy} target="_blank" className="rounded text-fg-muted underline underline-offset-4 hover:text-fg">
             Gizlilik Politikası
           </Link>
-          ’nı okuduğunu onaylarsın.
+          ’nda anlatıyoruz.
         </p>
       </form>
 

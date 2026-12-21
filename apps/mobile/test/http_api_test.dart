@@ -575,6 +575,33 @@ void main() {
       expect((page.page, page.totalCount, page.hasMore, page.items.length), (2, 31, true, 1));
     });
 
+    test('blocking, reporting a member and the blocked list use their endpoints', () async {
+      server.routes['PUT /users/u9/block'] = (_) => const HttpResponseData(204, '');
+      server.routes['DELETE /users/u9/block'] = (_) => const HttpResponseData(204, '');
+      server.routes['POST /users/u9/report'] = (_) => const HttpResponseData(204, '');
+      server.routes['GET /users/me/blocked'] = (_) => json([
+        {'id': 'u9', 'displayName': 'Ece', 'blockedAtUtc': '2026-12-20T10:00:00Z'},
+      ]);
+      await api.blockUser('u9');
+      expect((await api.blockedUsers()).single.displayName, 'Ece');
+      await api.unblockUser('u9');
+      expect(server.to('/users/u9/block').map((r) => r.method), ['PUT', 'DELETE']);
+      await api.reportMember('u9', 'Spam ya da reklam');
+      expect(jsonDecode(server.to('/users/u9/report').single.body!), {'reason': 'Spam'});
+    });
+
+    test('text the content filter refuses gets its own message', () async {
+      server.routes['PUT /media/m1/review'] = (_) => json({
+        'errors': {
+          'body': ['This text contains language that is not allowed.'],
+        },
+      }, status: 400);
+      await expectLater(
+        api.saveReview('m1', 'x', false),
+        throwsA(isA<ApiException>().having((e) => e.message, 'message', startsWith('Topluluk kurallarına uymayan'))),
+      );
+    });
+
     test('follow and unfollow return the server state; a public profile maps its taste', () async {
       server.routes['PUT /users/u9/follow'] = (_) => json({'userId': 'u9', 'isFollowing': true, 'followerCount': 4});
       server.routes['DELETE /users/u9/follow'] = (_) => json({'userId': 'u9', 'isFollowing': false, 'followerCount': 3});

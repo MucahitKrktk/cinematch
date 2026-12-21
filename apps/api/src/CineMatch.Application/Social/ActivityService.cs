@@ -107,7 +107,7 @@ public sealed class ActivityService(
         var followers = await (
                 from f in db.UserFollows.AsNoTracking()
                 where f.FolloweeId == viewerId
-                join u in db.Users on f.FollowerId equals u.Id
+                join u in db.VisibleUsers(viewerId) on f.FollowerId equals u.Id
                 orderby f.CreatedAtUtc descending
                 select new { u.Id, u.DisplayName, f.CreatedAtUtc })
             .Take(MaxNotifications)
@@ -153,7 +153,7 @@ public sealed class ActivityService(
 
     /// <summary>Reviews of non-adult titles by the members the viewer follows.</summary>
     private IQueryable<Domain.Reviews.Review> FolloweeReviews(Guid viewerId) =>
-        db.Reviews.AsNoTracking().Where(r =>
+        db.VisibleReviews(viewerId).Where(r =>
             db.UserFollows.Any(f => f.FollowerId == viewerId && f.FolloweeId == r.UserId)
             && db.Media.Any(m => m.Id == r.MediaId && !m.IsAdult));
 
@@ -164,7 +164,8 @@ public sealed class ActivityService(
 
     private async Task<int> CountUnreadAsync(Guid viewerId, DateTime? seenAt, CancellationToken cancellationToken)
     {
-        var followers = db.UserFollows.Where(f => f.FolloweeId == viewerId);
+        var visible = db.VisibleUsers(viewerId);
+        var followers = db.UserFollows.Where(f => f.FolloweeId == viewerId && visible.Any(u => u.Id == f.FollowerId));
         var reviews = FolloweeReviews(viewerId);
         if (seenAt is { } since)
         {

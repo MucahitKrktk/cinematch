@@ -18,6 +18,7 @@ import '../features/profile/legal_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/profile/settings_screen.dart';
 import '../features/social/following_screen.dart';
+import '../features/social/safety.dart';
 import '../features/social/member_screen.dart';
 import '../features/swipe/swipe_screen.dart';
 import '../features/tonight/tonight_screen.dart';
@@ -158,7 +159,11 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
               ),
               routes: [
                 GoRoute(path: 'following', builder: (_, _) => const FollowingScreen()),
-                GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+                GoRoute(
+                  path: 'settings',
+                  builder: (_, _) => const SettingsScreen(),
+                  routes: [GoRoute(path: 'blocked', builder: (_, _) => const BlockedScreen())],
+                ),
                 ..._shared(),
               ],
             ),

@@ -12,8 +12,8 @@ public enum ReportReason
 }
 
 /// <summary>
-/// A member's report of someone else's review. Reports never change a review by themselves: they wait in the table for
-/// moderation (there is no admin tooling yet). One report per reporter and review.
+/// A member's report of someone else's review. Reports never change a review by themselves: they wait for a moderator.
+/// One report per reporter and review.
 /// </summary>
 public sealed class ReviewReport : Entity
 {
@@ -26,12 +26,21 @@ public sealed class ReviewReport : Entity
     public ReportReason Reason { get; private set; }
     public string? Note { get; private set; }
     public DateTime CreatedAtUtc { get; private set; }
+    /// <summary>Set when a moderator has dealt with it.</summary>
+    public DateTime? ResolvedAtUtc { get; private set; }
 
     public static ReviewReport File(Guid reviewId, Guid reviewAuthorId, Guid reporterId, ReportReason reason, string? note, DateTime nowUtc)
     {
         if (reporterId == reviewAuthorId) throw new DomainException("You cannot report your own review.");
+        return new ReviewReport { ReviewId = reviewId, ReporterId = reporterId, Reason = reason, Note = CleanNote(note), CreatedAtUtc = nowUtc };
+    }
+
+    public void Resolve(DateTime nowUtc) => ResolvedAtUtc ??= nowUtc;
+
+    internal static string? CleanNote(string? note)
+    {
         var trimmed = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
         if (trimmed?.Length > MaxNoteLength) throw new DomainException($"A report note holds at most {MaxNoteLength} characters.");
-        return new ReviewReport { ReviewId = reviewId, ReporterId = reporterId, Reason = reason, Note = trimmed, CreatedAtUtc = nowUtc };
+        return trimmed;
     }
 }

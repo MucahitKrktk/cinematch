@@ -1119,6 +1119,10 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at_utc");
 
+                    b.Property<DateTime?>("HiddenAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("hidden_at_utc");
+
                     b.Property<Guid>("MediaId")
                         .HasColumnType("uuid")
                         .HasColumnName("media_id");
@@ -1169,6 +1173,10 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("reporter_id");
 
+                    b.Property<DateTime?>("ResolvedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("resolved_at_utc");
+
                     b.Property<Guid>("ReviewId")
                         .HasColumnType("uuid")
                         .HasColumnName("review_id");
@@ -1177,7 +1185,8 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasName("pk_review_reports");
 
                     b.HasIndex("CreatedAtUtc")
-                        .HasDatabaseName("ix_review_reports_created_at_utc");
+                        .HasDatabaseName("ix_review_reports_created_at_utc")
+                        .HasFilter("resolved_at_utc IS NULL");
 
                     b.HasIndex("ReporterId")
                         .HasDatabaseName("ix_review_reports_reporter_id");
@@ -1187,6 +1196,90 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_review_reports_review_id_reporter_id");
 
                     b.ToTable("review_reports", (string)null);
+                });
+
+            modelBuilder.Entity("CineMatch.Domain.Social.MemberReport", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<Guid?>("ListId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("list_id");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("note");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("reason");
+
+                    b.Property<Guid>("ReportedUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("reported_user_id");
+
+                    b.Property<Guid>("ReporterId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("reporter_id");
+
+                    b.Property<DateTime?>("ResolvedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("resolved_at_utc");
+
+                    b.HasKey("Id")
+                        .HasName("pk_member_reports");
+
+                    b.HasIndex("CreatedAtUtc")
+                        .HasDatabaseName("ix_member_reports_created_at_utc")
+                        .HasFilter("resolved_at_utc IS NULL");
+
+                    b.HasIndex("ListId")
+                        .HasDatabaseName("ix_member_reports_list_id");
+
+                    b.HasIndex("ReporterId")
+                        .HasDatabaseName("ix_member_reports_reporter_id");
+
+                    b.HasIndex("ReportedUserId", "ReporterId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_member_reports_reported_user_id_reporter_id")
+                        .HasFilter("resolved_at_utc IS NULL");
+
+                    b.ToTable("member_reports", (string)null);
+                });
+
+            modelBuilder.Entity("CineMatch.Domain.Social.UserBlock", b =>
+                {
+                    b.Property<Guid>("BlockerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("blocker_id");
+
+                    b.Property<Guid>("BlockedId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("blocked_id");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.HasKey("BlockerId", "BlockedId")
+                        .HasName("pk_user_blocks");
+
+                    b.HasIndex("BlockedId")
+                        .HasDatabaseName("ix_user_blocks_blocked_id");
+
+                    b.ToTable("user_blocks", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_user_blocks_not_self", "blocker_id <> blocked_id");
+                        });
                 });
 
             modelBuilder.Entity("CineMatch.Domain.Social.UserFollow", b =>
@@ -1353,6 +1446,12 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(254)")
                         .HasColumnName("email");
 
+                    b.Property<bool>("IsModerator")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_moderator");
+
                     b.Property<DateTime?>("LastLoginAtUtc")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_login_at_utc");
@@ -1376,6 +1475,10 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("search_text");
+
+                    b.Property<DateTime?>("SuspendedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("suspended_at_utc");
 
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("timestamp with time zone")
@@ -1602,6 +1705,46 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_review_reports_reviews_review_id");
+                });
+
+            modelBuilder.Entity("CineMatch.Domain.Social.MemberReport", b =>
+                {
+                    b.HasOne("CineMatch.Domain.Lists.UserList", null)
+                        .WithMany()
+                        .HasForeignKey("ListId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_member_reports_user_lists_list_id");
+
+                    b.HasOne("CineMatch.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("ReportedUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_member_reports_users_reported_user_id");
+
+                    b.HasOne("CineMatch.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("ReporterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_member_reports_users_reporter_id");
+                });
+
+            modelBuilder.Entity("CineMatch.Domain.Social.UserBlock", b =>
+                {
+                    b.HasOne("CineMatch.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("BlockedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_blocks_users_blocked_id");
+
+                    b.HasOne("CineMatch.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("BlockerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_blocks_users_blocker_id");
                 });
 
             modelBuilder.Entity("CineMatch.Domain.Social.UserFollow", b =>

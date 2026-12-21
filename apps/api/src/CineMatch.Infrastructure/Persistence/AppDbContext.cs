@@ -31,6 +31,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<UserList> UserLists => Set<UserList>();
     public DbSet<UserListItem> UserListItems => Set<UserListItem>();
     public DbSet<UserFollow> UserFollows => Set<UserFollow>();
+    public DbSet<UserBlock> UserBlocks => Set<UserBlock>();
+    public DbSet<MemberReport> MemberReports => Set<MemberReport>();
     public DbSet<RecommendationImpression> RecommendationImpressions => Set<RecommendationImpression>();
     public DbSet<ShadowComparison> ShadowComparisons => Set<ShadowComparison>();
     public DbSet<ShadowRecommendation> ShadowRecommendations => Set<ShadowRecommendation>();

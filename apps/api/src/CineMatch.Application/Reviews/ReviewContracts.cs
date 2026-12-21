@@ -20,9 +20,10 @@ public sealed record ReviewAuthorDto(Guid Id, string DisplayName);
 /// <param name="Rating">The author's own 1–10 rating of the title, when they gave one.</param>
 /// <param name="IsMine">The viewer wrote it (only ever true for a signed-in viewer).</param>
 /// <param name="ViewerReported">The viewer has already reported it.</param>
+/// <param name="IsHidden">A moderator removed it; only its author still gets it.</param>
 public sealed record ReviewDto(
     Guid Id, Guid MediaId, ReviewAuthorDto Author, string Body, bool ContainsSpoilers, int? Rating,
-    DateTime CreatedAtUtc, DateTime UpdatedAtUtc, bool IsEdited, bool IsMine, bool ViewerReported);
+    DateTime CreatedAtUtc, DateTime UpdatedAtUtc, bool IsEdited, bool IsMine, bool ViewerReported, bool IsHidden = false);
 
 public sealed record ReviewPageDto(IReadOnlyList<ReviewDto> Items, int Page, int PageSize, int TotalCount, bool HasMore);
 
@@ -33,6 +34,6 @@ public sealed record CommunityDto(int RatingCount, double? Average, IReadOnlyLis
 
 public sealed record MyReviewDto(
     Guid Id, Guid MediaId, string Title, MediaType Type, int? Year, string? PosterSmallUrl, string Body, bool ContainsSpoilers, int? Rating,
-    DateTime CreatedAtUtc, DateTime UpdatedAtUtc, bool IsEdited);
+    DateTime CreatedAtUtc, DateTime UpdatedAtUtc, bool IsEdited, bool IsHidden = false);
 
 public sealed record MyReviewPageDto(IReadOnlyList<MyReviewDto> Items, int Page, int PageSize, int TotalCount, bool HasMore);

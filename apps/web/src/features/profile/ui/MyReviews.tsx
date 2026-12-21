@@ -79,6 +79,7 @@ function MyReviewRow({ review }: { review: MyReview }) {
         <p className="text-[12.5px] text-fg-subtle">
           {timeAgo(review.updatedAtUtc)}
           {review.isEdited && ' · düzenlendi'}
+          {review.isHidden && ' · kurallara aykırı bulunduğu için kaldırıldı'}
         </p>
         {revealed ? (
           <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed whitespace-pre-line text-fg/90">{review.body}</p>

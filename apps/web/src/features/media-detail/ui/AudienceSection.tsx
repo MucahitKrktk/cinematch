@@ -9,6 +9,7 @@ import { RatingControl } from '@/features/reviews/ui/RatingControl'
 import { ReportDialog } from '@/features/reviews/ui/ReportDialog'
 import { ReviewComposerDialog } from '@/features/reviews/ui/ReviewComposerDialog'
 import { ReviewItem } from '@/features/reviews/ui/ReviewItem'
+import { BlockDialog } from '@/features/social/ui/BlockDialog'
 import { toReviewError } from '@/features/reviews/model/reviewForm'
 import { Button } from '@/shared/ui/Button'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
@@ -28,6 +29,7 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
   const reviews = useReviewList(detail.id)
   const [composer, setComposer] = useState(false)
   const [reporting, setReporting] = useState<string | null>(null)
+  const [blocking, setBlocking] = useState<{ id: string; displayName: string } | null>(null)
 
   const items = reviews.data?.pages.flatMap((p) => p.items) ?? []
   const toLogin = () => promptSignIn(signInReasons.review)
@@ -76,6 +78,7 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
                     signedIn={signedIn}
                     onEdit={() => setComposer(true)}
                     onReport={() => (signedIn ? setReporting(review.id) : toLogin())}
+                    onBlock={() => setBlocking(review.author)}
                   />
                 ))}
               </ul>
@@ -92,7 +95,8 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
       </div>
 
       {signedIn && <ReviewComposerDialog open={composer} onClose={() => setComposer(false)} mediaId={detail.id} title={detail.title} review={community.data?.mine ?? null} />}
-      {reporting && <ReportDialog open onClose={() => setReporting(null)} mediaId={detail.id} reviewId={reporting} />}
+      {reporting && <ReportDialog open onClose={() => setReporting(null)} target={{ kind: 'review', reviewId: reporting }} />}
+      {blocking && <BlockDialog user={blocking} onClose={() => setBlocking(null)} />}
     </DetailSection>
   )
 }

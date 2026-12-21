@@ -1,4 +1,4 @@
-import { EyeOff, Flag, Pencil, Star } from 'lucide-react'
+import { Ban, EyeOff, Flag, Pencil, Star } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import type { Review } from '@/entities/review/model'
@@ -12,10 +12,11 @@ interface ReviewItemProps {
   onEdit: () => void
   /** Asked to report someone else's review (guests are sent to login by the caller). */
   onReport: () => void
+  onBlock: () => void
 }
 
 /** One review. A spoiler review stays hidden until the reader asks — except the author's own. */
-export function ReviewItem({ review, signedIn, onEdit, onReport }: ReviewItemProps) {
+export function ReviewItem({ review, signedIn, onEdit, onReport, onBlock }: ReviewItemProps) {
   const [revealed, setRevealed] = useState(!review.containsSpoilers || review.isMine)
   const author = review.author.displayName
 
@@ -56,7 +57,16 @@ export function ReviewItem({ review, signedIn, onEdit, onReport }: ReviewItemPro
         </button>
       )}
 
-      <div className="mt-3 flex justify-end">
+      {review.isHidden && (
+        <p className="mt-3 text-[13px] text-fg-muted">Bu yorum topluluk kurallarına aykırı bulunduğu için kaldırıldı; yalnızca sen görüyorsun.</p>
+      )}
+
+      <div className="mt-3 flex justify-end gap-1">
+        {signedIn && !review.isMine && (
+          <button type="button" onClick={onBlock} aria-label={`${author} adlı üyeyi engelle`} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] text-fg-subtle hover:bg-overlay-hover hover:text-fg-muted">
+            <Ban aria-hidden className="size-3.5" /> Engelle
+          </button>
+        )}
         {review.isMine ? (
           <button type="button" onClick={onEdit} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] text-fg-muted hover:bg-overlay-hover hover:text-fg">
             <Pencil aria-hidden className="size-3.5" /> Düzenle

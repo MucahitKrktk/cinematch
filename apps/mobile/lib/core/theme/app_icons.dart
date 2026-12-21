@@ -88,6 +88,7 @@ abstract final class AppIcons {
   static IconData get match => _p(CupertinoIcons.scope, Icons.track_changes_rounded);
   static IconData get bell => _p(CupertinoIcons.bell, Icons.notifications_none_rounded);
   static IconData get people => _p(CupertinoIcons.person_2, Icons.group_outlined);
+  static IconData get mail => _p(CupertinoIcons.mail, Icons.mail_outline_rounded);
   static IconData get follow => _p(CupertinoIcons.person_badge_plus, Icons.person_add_alt_1_outlined);
   static IconData get noPerson => _p(CupertinoIcons.person_badge_minus, Icons.person_off_outlined);
   static IconData get taste => _p(CupertinoIcons.sparkles, Icons.insights_rounded);

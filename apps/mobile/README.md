@@ -1,17 +1,41 @@
-# cinematch_mobile
+# CineMatch mobile
 
-CineMatch mobil uygulaması
+Flutter app for iOS and Android. Turkish only; phones only (portrait).
 
-## Getting Started
+## Run
 
-This project is a starting point for a Flutter application.
+```bash
+flutter run --dart-define=DEMO=true                                        # sample data on the device
+flutter run --dart-define=API_BASE_URL=http://localhost:5080/api/v1        # a local API, from the iOS Simulator
+```
 
-A few resources to get you started if this is your first Flutter project:
+`lib/data/config.dart` lists every build-time setting.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Release builds
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+A public release needs the https API and a contact address (shown in the legal texts):
+
+```bash
+flutter build ipa --release --dart-define=API_BASE_URL=https://DOMAIN/api/v1 --dart-define=CONTACT_EMAIL=ADDRESS
+flutter build appbundle --release --dart-define=API_BASE_URL=https://DOMAIN/api/v1 --dart-define=CONTACT_EMAIL=ADDRESS
+```
+
+Raise `version` in `pubspec.yaml` for every upload.
+
+**Android upload key** — create it once, keep it and its password outside the repository and backed up:
+
+```bash
+keytool -genkey -v -keystore ~/cinematch-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+Then write `android/key.properties` (gitignored). Without this file release builds are signed with the debug key, which Google Play refuses.
+
+```properties
+storeFile=/absolute/path/cinematch-upload.jks
+storePassword=…
+keyAlias=upload
+keyPassword=…
+```
+
+**Before the first upload:** the application ids (`com.cinematch.cinematch_mobile` on Android, `com.cinematch.cinematchMobile` on iOS) cannot be changed afterwards.
+`ios/Runner/PrivacyInfo.xcprivacy`, the privacy policy and the store questionnaires must say the same thing.

@@ -1,4 +1,5 @@
 import { useSession } from '@/features/auth/model/useSession'
+import { BlockedSection } from './ui/BlockedSection'
 import { DataSection } from './ui/DataSection'
 import { DeleteAccountSection } from './ui/DeleteAccountSection'
 import { PasswordSection } from './ui/PasswordSection'
@@ -23,6 +24,7 @@ export function SettingsPage() {
       <div className="mt-9 flex max-w-2xl flex-col gap-5">
         <ProfileSection user={session.user} />
         <PasswordSection />
+        <BlockedSection />
         <DataSection />
         <DeleteAccountSection />
       </div>

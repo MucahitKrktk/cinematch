@@ -1,4 +1,5 @@
 import '../auth/guest.dart';
+import '../social/safety.dart';
 
 import 'package:flutter/material.dart';
 
@@ -424,9 +425,9 @@ class _ReviewTileState extends State<_ReviewTile> {
                   onTap: r.viewerReported
                       ? null
                       : () {
-                          if (ensureMember(context, SignInReason.review)) _report(context);
+                          if (ensureMember(context, SignInReason.review)) reportReview(context, r);
                         },
-                  semanticLabel: r.viewerReported ? 'Bildirildi' : 'Yorumu bildir',
+                  semanticLabel: r.viewerReported ? 'Bildirildi' : 'Yorumu bildir ya da üyeyi engelle',
                   excludeChildSemantics: true,
                   child: SizedBox.square(
                     dimension: 40,
@@ -456,6 +457,13 @@ class _ReviewTileState extends State<_ReviewTile> {
                 ),
               ),
             ),
+          if (r.isHidden) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Topluluk kurallarına aykırı bulunduğu için kaldırıldı; yalnızca sen görüyorsun.',
+              style: CmType.meta(c.fgMuted, size: 12.5),
+            ),
+          ],
           if (r.viewerReported) ...[
             const SizedBox(height: 8),
             Text('Bildirdin; ekibimiz inceleyecek.', style: CmType.meta(c.fgSubtle, size: 12)),
@@ -463,39 +471,5 @@ class _ReviewTileState extends State<_ReviewTile> {
         ],
       ),
     );
-  }
-
-  Future<void> _report(BuildContext context) async {
-    const reasons = ['Spoiler işaretlenmemiş', 'Hakaret ya da taciz', 'Spam ya da reklam', 'Başka bir sorun'];
-    final reason = await showCmSheet<String>(
-      context,
-      title: 'Yorumu bildir',
-      subtitle: 'Neden uygun değil?',
-      builder: (sheet) => Column(
-        children: [
-          for (final r in reasons)
-            Pressable(
-              onTap: () => Navigator.pop(sheet, r),
-              semanticLabel: r,
-              excludeChildSemantics: true,
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: sheet.cm.line)),
-                ),
-                child: Text(r, style: CmType.label(sheet.cm.fg, size: 15.5)),
-              ),
-            ),
-        ],
-      ),
-    );
-    if (reason == null || !context.mounted) return;
-    try {
-      await AppScope.read(context).mutate((api) => api.reportReview(widget.review.id, reason));
-      if (context.mounted) showMessage(context, 'Teşekkürler, bildirimin alındı.');
-    } catch (e) {
-      if (context.mounted) showError(context, e);
-    }
   }
 }

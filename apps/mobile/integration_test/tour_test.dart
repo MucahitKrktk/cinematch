@@ -193,6 +193,18 @@ void main() {
     await shot(t, '29-following', ms: 2000);
     go(t, '/profile/u/u-zeynep');
     await shot(t, '30-member', ms: 2000);
+    await t.tap(find.text('Bildir'));
+    await shot(t, '30b-report-member');
+    await t.tap(find.text('Spam ya da reklam'));
+    await wait(t);
+    await t.tap(find.text('Engelle'));
+    await wait(t);
+    await t.tap(find.text('Engelle').last);
+    await shot(t, '30c-blocked-member', ms: 2500);
+    push(t, '/profile/settings/blocked');
+    await shot(t, '30d-blocked-list', ms: 2000);
+    await t.tap(find.text('Engeli kaldır').last);
+    await wait(t);
     go(t, '/profile/settings');
     await shot(t, '31-settings', ms: 1500);
 

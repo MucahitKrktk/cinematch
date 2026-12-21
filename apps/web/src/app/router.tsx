@@ -13,6 +13,7 @@ import { ListDetailPage } from '@/features/lists/ListDetailPage'
 import { ListsPage } from '@/features/lists/ListsPage'
 import { SharedListPage } from '@/features/lists/SharedListPage'
 import { MediaDetailPage } from '@/features/media-detail/MediaDetailPage'
+import { ModerationPage } from '@/features/moderation/ModerationPage'
 import { NotificationsPage } from '@/features/notifications/NotificationsPage'
 import { OnboardingPage } from '@/features/onboarding/OnboardingPage'
 import { PersonPage } from '@/features/person/PersonPage'
@@ -113,6 +114,7 @@ export const router = createBrowserRouter([
                   { path: routes.lists, element: <ListsPage />, handle: { title: 'Listelerim' } satisfies RouteHandle },
                   { path: routes.listPattern, element: <ListDetailPage />, handle: { title: 'Liste' } satisfies RouteHandle },
                   { path: routes.notifications, element: <NotificationsPage />, handle: { title: 'Bildirimler' } satisfies RouteHandle },
+                  { path: routes.moderation, element: <ModerationPage />, handle: { title: 'Moderasyon' } satisfies RouteHandle },
                   { path: routes.following, element: <FollowingPage />, handle: { title: 'Takip Ettiklerim' } satisfies RouteHandle },
                   { path: routes.userPattern, element: <UserProfilePage />, handle: { title: 'Üye profili' } satisfies RouteHandle },
                   ...personalUpcoming,

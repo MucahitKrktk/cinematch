@@ -1,4 +1,5 @@
 using CineMatch.Application.Taste;
+using CineMatch.Domain.Reviews;
 using FluentValidation;
 
 namespace CineMatch.Application.Social;
@@ -28,11 +29,26 @@ public sealed record PublicGenreDto(string Slug, string Name, double Share);
 /// </summary>
 public sealed record PublicTasteDto(TasteStage Stage, IReadOnlyList<PublicGenreDto> TopGenres, TypeShare? Types, string? FavoriteEra);
 
+/// <param name="IsBlocked">The viewer blocked this member: only the name is given, so the block can be undone.</param>
 /// <param name="Taste">Null while the profile is still starting (too few signals to say anything meaningful).</param>
 public sealed record PublicProfileDto(
-    Guid Id, string DisplayName, int FollowerCount, int FollowingCount, bool IsFollowing, bool IsSelf, PublicTasteDto? Taste);
+    Guid Id, string DisplayName, int FollowerCount, int FollowingCount, bool IsFollowing, bool IsSelf, PublicTasteDto? Taste, bool IsBlocked = false);
 
 public sealed record FollowStateDto(Guid UserId, bool IsFollowing, int FollowerCount);
+
+public sealed record BlockedUserDto(Guid Id, string DisplayName, DateTime BlockedAtUtc);
+
+/// <param name="ListId">The shared list the report was filed from, if any.</param>
+public sealed record ReportMemberRequest(ReportReason Reason, string? Note, Guid? ListId = null);
+
+public sealed class ReportMemberRequestValidator : AbstractValidator<ReportMemberRequest>
+{
+    public ReportMemberRequestValidator()
+    {
+        RuleFor(x => x.Reason).IsInEnum();
+        RuleFor(x => x.Note).MaximumLength(ReviewReport.MaxNoteLength);
+    }
+}
 
 public sealed class UserSearchQueryValidator : AbstractValidator<UserSearchQuery>
 {

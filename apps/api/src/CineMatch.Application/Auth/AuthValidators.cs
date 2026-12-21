@@ -1,3 +1,4 @@
+using CineMatch.Domain.Common;
 using FluentValidation;
 
 namespace CineMatch.Application.Auth;
@@ -9,7 +10,7 @@ public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest
     public RegisterRequestValidator()
     {
         RuleFor(x => x.Email).NotEmpty().EmailAddress().MaximumLength(254);
-        RuleFor(x => x.DisplayName).NotEmpty().Length(2, 50);
+        RuleFor(x => x.DisplayName).NotEmpty().Length(2, 50).Must(ContentFilter.IsAllowed).WithMessage(ContentFilter.Message);
         RuleFor(x => x.Password)
             .NotEmpty()
             .Length(MinPasswordLength, 128)

@@ -69,6 +69,8 @@ public static class DependencyInjection
         services.AddScoped<ISocialService, SocialService>();
         services.AddScoped<IActivityService, ActivityService>();
         services.AddScoped<IReviewService, ReviewService>();
+        services.AddScoped<Moderation.IModerationService, Moderation.ModerationService>();
+        services.AddScoped<Moderation.IModeratorAlerts, Moderation.ModeratorAlerts>();
 
         return services;
     }

@@ -1,6 +1,8 @@
 using CineMatch.Application.Abstractions;
 using CineMatch.Application.Abstractions.Persistence;
 using CineMatch.Application.Common.Exceptions;
+using CineMatch.Application.Moderation;
+using CineMatch.Application.Social;
 using CineMatch.Domain.Reviews;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +41,7 @@ public sealed class ReviewService(
     IValidator<ReportReviewRequest> reportValidator,
     IValidator<ReviewListQuery> listValidator,
     IValidator<MyReviewsQuery> mineValidator,
+    IModeratorAlerts moderatorAlerts,
     ILogger<ReviewService> logger) : IReviewService
 {
     private DateTime UtcNow => timeProvider.GetUtcNow().UtcDateTime;
@@ -78,7 +81,7 @@ public sealed class ReviewService(
         await listValidator.ValidateAndThrowAsync(query, cancellationToken);
         await EnsureMediaAsync(mediaId, cancellationToken);
 
-        var total = await db.Reviews.AsNoTracking().CountAsync(r => r.MediaId == mediaId, cancellationToken);
+        var total = await db.VisibleReviews(viewerId).CountAsync(r => r.MediaId == mediaId, cancellationToken);
         var rows = await Query(mediaId, viewerId)
             .OrderByDescending(r => r.CreatedAtUtc).ThenBy(r => r.Id)
             .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)
@@ -100,7 +103,7 @@ public sealed class ReviewService(
         var ratingCount = distribution.Sum();
         double? average = ratingCount == 0 ? null : Math.Round(counts.Sum(c => (double)c.Rating * c.Count) / ratingCount, 1);
 
-        var reviewCount = await db.Reviews.AsNoTracking().CountAsync(r => r.MediaId == mediaId, cancellationToken);
+        var reviewCount = await db.VisibleReviews(viewerId).CountAsync(r => r.MediaId == mediaId, cancellationToken);
         ReviewDto? mine = null;
         if (viewerId is { } viewer)
             mine = (await Query(mediaId, viewer).Where(r => r.AuthorId == viewer).FirstOrDefaultAsync(cancellationToken))?.ToDto();
@@ -120,13 +123,13 @@ public sealed class ReviewService(
             join i in db.UserMediaInteractions on new { r.UserId, r.MediaId } equals new { i.UserId, i.MediaId } into own
             from i in own.DefaultIfEmpty()
             orderby r.UpdatedAtUtc descending, r.Id
-            select new { r.Id, r.MediaId, m.Title, m.Type, Year = m.ReleaseYear, m.PosterPath, r.Body, r.ContainsSpoilers, Rating = (int?)i.Rating, r.CreatedAtUtc, r.UpdatedAtUtc })
+            select new { r.Id, r.HiddenAtUtc, r.MediaId, m.Title, m.Type, Year = m.ReleaseYear, m.PosterPath, r.Body, r.ContainsSpoilers, Rating = (int?)i.Rating, r.CreatedAtUtc, r.UpdatedAtUtc })
             .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)
             .ToListAsync(cancellationToken);
 
         var items = rows.Select(r => new MyReviewDto(
             r.Id, r.MediaId, r.Title, r.Type, r.Year, artwork.Poster(r.PosterPath, ArtworkSize.Small), r.Body, r.ContainsSpoilers, r.Rating,
-            r.CreatedAtUtc, r.UpdatedAtUtc, ReviewRow.WasEdited(r.CreatedAtUtc, r.UpdatedAtUtc))).ToList();
+            r.CreatedAtUtc, r.UpdatedAtUtc, ReviewRow.WasEdited(r.CreatedAtUtc, r.UpdatedAtUtc), r.HiddenAtUtc != null)).ToList();
         return new MyReviewPageDto(items, query.Page, query.PageSize, total, query.Page * query.PageSize < total);
     }
 
@@ -134,7 +137,7 @@ public sealed class ReviewService(
     {
         await reportValidator.ValidateAndThrowAsync(request, cancellationToken);
 
-        var review = await db.Reviews.AsNoTracking().Where(r => r.Id == reviewId).Select(r => new { r.Id, r.UserId }).FirstOrDefaultAsync(cancellationToken)
+        var review = await db.VisibleReviews(userId).Where(r => r.Id == reviewId).Select(r => new { r.Id, r.UserId }).FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException("Review", reviewId);
         var report = ReviewReport.File(review.Id, review.UserId, userId, request.Reason, request.Note, UtcNow);
 
@@ -143,6 +146,7 @@ public sealed class ReviewService(
         try
         {
             await db.SaveChangesAsync(cancellationToken);
+            await moderatorAlerts.ReportFiledAsync(cancellationToken);
             logger.LogInformation("User {UserId} reported review {ReviewId} ({Reason})", userId, reviewId, request.Reason);
         }
         catch (DbUpdateException)
@@ -160,7 +164,7 @@ public sealed class ReviewService(
 
     /// <summary>Reviews of one title with the author's public name, their rating, and the viewer's own relation to each.</summary>
     private IQueryable<ReviewRow> Query(Guid mediaId, Guid? viewerId) =>
-        from r in db.Reviews.AsNoTracking()
+        from r in db.VisibleReviews(viewerId)
         where r.MediaId == mediaId
         join u in db.Users on r.UserId equals u.Id
         join i in db.UserMediaInteractions on new { r.UserId, r.MediaId } equals new { i.UserId, i.MediaId } into own
@@ -177,6 +181,7 @@ public sealed class ReviewService(
             CreatedAtUtc = r.CreatedAtUtc,
             UpdatedAtUtc = r.UpdatedAtUtc,
             IsMine = viewerId != null && u.Id == viewerId,
+            IsHidden = r.HiddenAtUtc != null,
             ViewerReported = viewerId != null && db.ReviewReports.Any(x => x.ReviewId == r.Id && x.ReporterId == viewerId),
         };
 
@@ -192,6 +197,7 @@ public sealed class ReviewService(
         public DateTime CreatedAtUtc { get; init; }
         public DateTime UpdatedAtUtc { get; init; }
         public bool IsMine { get; init; }
+        public bool IsHidden { get; init; }
         public bool ViewerReported { get; init; }
 
         /// <summary>The audit timestamps are set within the same save, so a few seconds apart still means "never edited".</summary>
@@ -199,6 +205,6 @@ public sealed class ReviewService(
 
         public ReviewDto ToDto() => new(
             Id, MediaId, new ReviewAuthorDto(AuthorId, AuthorName), Body, ContainsSpoilers, Rating,
-            CreatedAtUtc, UpdatedAtUtc, WasEdited(CreatedAtUtc, UpdatedAtUtc), IsMine, ViewerReported);
+            CreatedAtUtc, UpdatedAtUtc, WasEdited(CreatedAtUtc, UpdatedAtUtc), IsMine, ViewerReported, IsHidden);
     }
 }

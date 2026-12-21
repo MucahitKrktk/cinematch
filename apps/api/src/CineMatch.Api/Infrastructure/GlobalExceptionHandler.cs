@@ -30,6 +30,7 @@ internal sealed class GlobalExceptionHandler(
             NotFoundException => Problem(StatusCodes.Status404NotFound, "Not found", exception.Message),
             ConflictException => Problem(StatusCodes.Status409Conflict, "Conflict", exception.Message),
             AuthenticationFailedException => Problem(StatusCodes.Status401Unauthorized, "Unauthorized", exception.Message),
+            ForbiddenException => Problem(StatusCodes.Status403Forbidden, "Forbidden", exception.Message),
             TooManyAttemptsException => Problem(StatusCodes.Status429TooManyRequests, "Too many requests", "Please wait a moment and try again."),
             DomainException => Problem(StatusCodes.Status422UnprocessableEntity, "Business rule violated", exception.Message),
             DbUpdateConcurrencyException or DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } } =>

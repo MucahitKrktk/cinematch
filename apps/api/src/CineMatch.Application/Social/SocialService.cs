@@ -1,5 +1,6 @@
 using CineMatch.Application.Abstractions.Persistence;
 using CineMatch.Application.Common.Exceptions;
+using CineMatch.Application.Moderation;
 using CineMatch.Application.Taste;
 using CineMatch.Domain.Common;
 using CineMatch.Domain.Social;
@@ -19,6 +20,18 @@ public interface ISocialService
 
     /// <summary>Idempotent: unfollowing someone not followed changes nothing.</summary>
     Task<FollowStateDto> UnfollowAsync(Guid viewerId, Guid userId, CancellationToken cancellationToken);
+
+    /// <summary>Members the viewer has blocked, most recent first.</summary>
+    Task<IReadOnlyList<BlockedUserDto>> BlockedAsync(Guid viewerId, CancellationToken cancellationToken);
+
+    /// <summary>Blocks a member and ends any follow between the two. Idempotent.</summary>
+    Task BlockAsync(Guid viewerId, Guid userId, CancellationToken cancellationToken);
+
+    /// <summary>Idempotent. Earlier follows are not brought back.</summary>
+    Task UnblockAsync(Guid viewerId, Guid userId, CancellationToken cancellationToken);
+
+    /// <summary>Reports another member for moderation. Reporting again while the first report is open changes nothing.</summary>
+    Task ReportAsync(Guid viewerId, Guid userId, ReportMemberRequest request, CancellationToken cancellationToken);
 }
 
 /// <summary>
@@ -30,7 +43,9 @@ public sealed class SocialService(
     ITasteSignalReader signals,
     TimeProvider timeProvider,
     IValidator<UserSearchQuery> searchValidator,
-    IValidator<FollowingQuery> followingValidator) : ISocialService
+    IValidator<FollowingQuery> followingValidator,
+    IValidator<ReportMemberRequest> reportValidator,
+    IModeratorAlerts moderatorAlerts) : ISocialService
 {
     public const int PublicTopGenres = 5;
     /// <summary>Each failed insert means another request committed in between, so this bounds by concurrency.</summary>
@@ -42,7 +57,7 @@ public sealed class SocialService(
         var normalized = SearchText.Normalize(query.Q);
         var terms = normalized.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-        var matches = db.Users.AsNoTracking().Where(u => u.Id != viewerId);
+        var matches = db.VisibleUsers(viewerId).Where(u => u.Id != viewerId);
         foreach (var term in terms) matches = matches.Where(u => u.SearchText.Contains(term));
 
         var total = await matches.CountAsync(cancellationToken);
@@ -62,9 +77,10 @@ public sealed class SocialService(
     public async Task<FollowingPageDto> FollowingAsync(Guid viewerId, FollowingQuery query, CancellationToken cancellationToken)
     {
         await followingValidator.ValidateAndThrowAsync(query, cancellationToken);
-        var followed = db.UserFollows.AsNoTracking().Where(f => f.FollowerId == viewerId);
+        var visible = db.VisibleUsers(viewerId);
+        var followed = db.UserFollows.AsNoTracking().Where(f => f.FollowerId == viewerId && visible.Any(u => u.Id == f.FolloweeId));
         var followingCount = await followed.CountAsync(cancellationToken);
-        var followerCount = await db.UserFollows.CountAsync(f => f.FolloweeId == viewerId, cancellationToken);
+        var followerCount = await db.UserFollows.CountAsync(f => f.FolloweeId == viewerId && visible.Any(u => u.Id == f.FollowerId), cancellationToken);
 
         var skip = (query.Page - 1) * query.PageSize;
         // Most recently followed first.
@@ -81,7 +97,15 @@ public sealed class SocialService(
 
     public async Task<PublicProfileDto> ProfileAsync(Guid viewerId, Guid userId, CancellationToken cancellationToken)
     {
-        var card = await Cards(db.Users.AsNoTracking().Where(u => u.Id == userId), viewerId).FirstOrDefaultAsync(cancellationToken)
+        // A member the viewer blocked still opens as a bare card, so the block can be undone there.
+        var blocked = await db.UserBlocks.AsNoTracking().AnyAsync(b => b.BlockerId == viewerId && b.BlockedId == userId, cancellationToken);
+        if (blocked)
+        {
+            var name = await db.Users.AsNoTracking().Where(u => u.Id == userId).Select(u => u.DisplayName).FirstAsync(cancellationToken);
+            return new PublicProfileDto(userId, name, 0, 0, false, false, null, IsBlocked: true);
+        }
+
+        var card = await Cards(db.VisibleUsers(viewerId).Where(u => u.Id == userId), viewerId).FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException("User", userId);
         var followingCount = await db.UserFollows.CountAsync(f => f.FollowerId == userId, cancellationToken);
 
@@ -100,7 +124,7 @@ public sealed class SocialService(
     public async Task<FollowStateDto> FollowAsync(Guid viewerId, Guid userId, CancellationToken cancellationToken)
     {
         if (userId == viewerId) throw new DomainException("You cannot follow yourself.");
-        await EnsureUserAsync(userId, cancellationToken);
+        if (!await db.VisibleUsers(viewerId).AnyAsync(u => u.Id == userId, cancellationToken)) throw new NotFoundException("User", userId);
 
         for (var attempt = 1; ; attempt++)
         {
@@ -138,6 +162,75 @@ public sealed class SocialService(
             }
         }
         return await StateAsync(viewerId, userId, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<BlockedUserDto>> BlockedAsync(Guid viewerId, CancellationToken cancellationToken) =>
+        await (
+            from b in db.UserBlocks.AsNoTracking()
+            where b.BlockerId == viewerId
+            join u in db.Users on b.BlockedId equals u.Id
+            orderby b.CreatedAtUtc descending, u.Id
+            select new BlockedUserDto(u.Id, u.DisplayName, b.CreatedAtUtc))
+        .ToListAsync(cancellationToken);
+
+    public async Task BlockAsync(Guid viewerId, Guid userId, CancellationToken cancellationToken)
+    {
+        if (userId == viewerId) throw new DomainException("You cannot block yourself.");
+        await EnsureUserAsync(userId, cancellationToken);
+
+        for (var attempt = 1; ; attempt++)
+        {
+            if (!await db.UserBlocks.AnyAsync(b => b.BlockerId == viewerId && b.BlockedId == userId, cancellationToken))
+                db.UserBlocks.Add(UserBlock.Create(viewerId, userId, timeProvider.GetUtcNow().UtcDateTime));
+            db.UserFollows.RemoveRange(await db.UserFollows
+                .Where(f => (f.FollowerId == viewerId && f.FolloweeId == userId) || (f.FollowerId == userId && f.FolloweeId == viewerId))
+                .ToListAsync(cancellationToken));
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+                return;
+            }
+            catch (DbUpdateException) when (attempt < MaxAttempts)
+            {
+                db.DiscardChanges(); // a parallel block or unfollow got there first: look again
+            }
+        }
+    }
+
+    public async Task UnblockAsync(Guid viewerId, Guid userId, CancellationToken cancellationToken)
+    {
+        var block = await db.UserBlocks.FirstOrDefaultAsync(b => b.BlockerId == viewerId && b.BlockedId == userId, cancellationToken);
+        if (block is null) return;
+        db.UserBlocks.Remove(block);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            db.DiscardChanges(); // already removed by a parallel request
+        }
+    }
+
+    public async Task ReportAsync(Guid viewerId, Guid userId, ReportMemberRequest request, CancellationToken cancellationToken)
+    {
+        await reportValidator.ValidateAndThrowAsync(request, cancellationToken);
+        await EnsureUserAsync(userId, cancellationToken);
+        // Only a list the reporter could have opened counts as context; anything else is dropped, not confirmed.
+        var listId = request.ListId is { } id && await db.UserLists.AnyAsync(l => l.Id == id && l.UserId == userId && l.IsPublic, cancellationToken) ? id : (Guid?)null;
+        var report = MemberReport.File(userId, viewerId, listId, request.Reason, request.Note, timeProvider.GetUtcNow().UtcDateTime);
+
+        if (await db.MemberReports.AnyAsync(r => r.ReportedUserId == userId && r.ReporterId == viewerId && r.ResolvedAtUtc == null, cancellationToken)) return;
+        db.MemberReports.Add(report);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            await moderatorAlerts.ReportFiledAsync(cancellationToken);
+        }
+        catch (DbUpdateException)
+        {
+            db.DiscardChanges(); // the same report from another tab: it is on file either way
+        }
     }
 
     private IQueryable<UserCardDto> Cards(IQueryable<Domain.Users.User> users, Guid viewerId) =>

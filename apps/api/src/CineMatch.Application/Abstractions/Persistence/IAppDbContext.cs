@@ -27,6 +27,8 @@ public interface IAppDbContext
     DbSet<UserList> UserLists { get; }
     DbSet<UserListItem> UserListItems { get; }
     DbSet<UserFollow> UserFollows { get; }
+    DbSet<UserBlock> UserBlocks { get; }
+    DbSet<MemberReport> MemberReports { get; }
     DbSet<RecommendationImpression> RecommendationImpressions { get; }
     DbSet<ShadowRecommendation> ShadowRecommendations { get; }
 

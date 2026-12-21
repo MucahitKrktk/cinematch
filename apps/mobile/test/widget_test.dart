@@ -632,6 +632,25 @@ void main() {
     expect(GoRouter.of(tester.element(find.byType(Scaffold).first)).routerDelegate.currentConfiguration.uri.path, '/home');
   });
 
+  testWidgets('a member can be blocked from the profile and unblocked again in settings', (tester) async {
+    final app = await pumpApp(tester, at: '/profile/u/u-zeynep');
+    final name = (await tester.runAsync(() => app.api.publicProfile('u-zeynep')))!.displayName;
+    await tester.ensureVisible(find.text('Engelle'));
+    await tester.tap(find.text('Engelle'));
+    await settle(tester);
+    await tester.tap(find.text('Engelle').last);
+    await settle(tester);
+    expect(find.textContaining('Bu üyeyi engelledin'), findsOneWidget);
+    expect((await tester.runAsync(() => app.api.searchUsers(name)))!.items, isEmpty);
+
+    await tester.pumpWidget(const SizedBox()); // a fresh router, so the start location counts
+    await pumpApp(tester, at: '/profile/settings/blocked', state: app);
+    expect(find.text(name), findsOneWidget);
+    await tester.tap(find.text('Engeli kaldır'));
+    await settle(tester);
+    expect(find.text('Kimseyi engellemedin'), findsOneWidget);
+  });
+
   testWidgets('a busy button says it is loading to screen readers', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

@@ -13,6 +13,8 @@ export const reviewSchema = z.object({
   isEdited: z.boolean(),
   isMine: z.boolean(),
   viewerReported: z.boolean(),
+  /** A moderator removed it: only its author still sees it. */
+  isHidden: z.boolean(),
 })
 
 export type Review = z.infer<typeof reviewSchema>

@@ -19,6 +19,10 @@ abstract final class AppConfig {
     return api == null || !api.hasScheme || api.host.isEmpty ? null : api.origin;
   }
 
+  /// --dart-define=CONTACT_EMAIL=…  where members write about their data (the web's VITE_CONTACT_EMAIL); shown in the
+  /// legal texts when set. A public release needs it.
+  static const contactEmail = String.fromEnvironment('CONTACT_EMAIL');
+
   /// The web address of a shared list (`/liste/{id}`), or null when no site is known.
   static String? sharedListUrl(String listId) => webBaseUrl == null ? null : '$webBaseUrl/liste/$listId';
 }

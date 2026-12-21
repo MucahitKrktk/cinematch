@@ -385,7 +385,11 @@ class _MyReviews extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                [relativeTime(r.createdAt), if (r.containsSpoilers) 'spoiler'].join(' · '),
+                                [
+                                  relativeTime(r.createdAt),
+                                  if (r.containsSpoilers) 'spoiler',
+                                  if (r.isHidden) 'kurallara aykırı bulunduğu için kaldırıldı',
+                                ].join(' · '),
                                 style: CmType.meta(c.fgSubtle, size: 12),
                               ),
                             ],

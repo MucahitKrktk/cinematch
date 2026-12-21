@@ -1,9 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { Pencil } from 'lucide-react'
-import { useEffect } from 'react'
+import { Flag, Pencil } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { PosterCard } from '@/entities/media/ui/PosterCard'
+import { promptSignIn, signInReasons } from '@/features/auth/model/signInPrompt'
 import { useSession, useViewerKey } from '@/features/auth/model/useSession'
+import { ReportDialog } from '@/features/reviews/ui/ReportDialog'
 import { routes } from '@/shared/config/routes'
 import { timeAgo } from '@/shared/lib/relativeTime'
 import { Button } from '@/shared/ui/Button'
@@ -24,6 +26,7 @@ export function SharedListPage() {
   const { listId = '' } = useParams()
   const viewer = useViewerKey()
   const signedIn = useSession().status === 'authenticated'
+  const [reporting, setReporting] = useState(false)
   const query = useInfiniteQuery({
     queryKey: listKeys.shared(viewer, listId),
     initialPageParam: 1,
@@ -86,6 +89,16 @@ export function SharedListPage() {
               <span className="font-medium text-fg">{isOwner ? 'sen' : ownerName}</span>
             )}
           </p>
+          {!isOwner && (
+            <button
+              type="button"
+              onClick={() => (signedIn ? setReporting(true) : promptSignIn(signInReasons.report))}
+              className="mt-2 -ml-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] text-fg-subtle hover:bg-overlay-hover hover:text-fg-muted"
+            >
+              <Flag aria-hidden className="size-3.5" /> Listeyi bildir
+            </button>
+          )}
+          {reporting && <ReportDialog open onClose={() => setReporting(false)} target={{ kind: 'list', userId: ownerId, listId: list.id }} />}
         </div>
         {isOwner ? (
           <Link to={routes.list(list.id)} className={buttonVariants({ variant: 'secondary', className: 'border-line-strong bg-surface text-fg' })}>

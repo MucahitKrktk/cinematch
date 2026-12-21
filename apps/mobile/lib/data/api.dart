@@ -98,6 +98,12 @@ abstract interface class CineMatchApi {
   Future<PublicProfile> publicProfile(String id);
   Future<bool> setFollow(String userId, bool follow);
 
+  // safety — GET /users/me/blocked, PUT + DELETE /users/{id}/block, POST /users/{id}/report
+  Future<List<BlockedUser>> blockedUsers();
+  Future<void> blockUser(String userId);
+  Future<void> unblockUser(String userId);
+  Future<void> reportMember(String userId, String reason);
+
   // activity — GET /feed, /notifications, /notifications/unread-count; POST /notifications/seen
   Future<PageOf<FeedItem>> feed({int page = 1});
   Future<NotificationList> notifications();

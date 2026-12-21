@@ -1,3 +1,4 @@
+import { REFUSED_TEXT_COPY, refusedFields } from '@/shared/api/contentPolicy'
 import { ApiError } from '@/shared/api/httpClient'
 
 export type AuthField = 'email' | 'password' | 'displayName'
@@ -24,12 +25,14 @@ export function toAuthError(error: unknown, mode: 'login' | 'register'): AuthErr
       const fields = Object.fromEntries(
         Object.keys(error.problem?.errors ?? {})
           .filter((key): key is AuthField => key in fieldMessages)
-          .map((key) => [key, fieldMessages[key]]),
+          .map((key) => [key, refusedFields(error).includes(key) ? REFUSED_TEXT_COPY : fieldMessages[key]]),
       )
       return { message: 'Bilgileri kontrol et.', fields }
     }
     case 401:
       return { message: mode === 'login' ? 'E-posta veya şifre hatalı.' : 'Oturum açılamadı.', fields: {} }
+    case 403:
+      return { message: 'Hesabın topluluk kurallarına aykırı kullanım nedeniyle askıya alındı.', fields: {} }
     case 409:
       return { message: 'Bu e-posta ile kayıtlı bir hesap zaten var.', fields: { email: 'Bu e-posta kullanımda.' } }
     case 429:

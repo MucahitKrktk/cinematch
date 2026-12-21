@@ -160,6 +160,19 @@ public sealed class AccountService(
             .Select(x => new ExportReportDto(x.Title, x.Reason.ToString(), x.Note, x.CreatedAtUtc))
             .ToList();
 
+        // The reported member is left out: naming them is not the caller's data.
+        var memberReports = (await db.MemberReports.AsNoTracking().Where(r => r.ReporterId == userId).OrderBy(r => r.CreatedAtUtc)
+                .Select(r => new { r.Reason, r.Note, r.CreatedAtUtc }).ToListAsync(cancellationToken))
+            .Select(r => new ExportMemberReportDto(r.Reason.ToString(), r.Note, r.CreatedAtUtc))
+            .ToList();
+        var blocked = await (
+            from b in db.UserBlocks.AsNoTracking()
+            join u in db.Users on b.BlockedId equals u.Id
+            where b.BlockerId == userId
+            orderby b.CreatedAtUtc descending
+            select new ExportBlockDto(u.Id, u.DisplayName, b.CreatedAtUtc))
+            .ToListAsync(cancellationToken);
+
         // Other members appear only as the public name of someone the caller chose to follow; followers are a count.
         var following = await (
             from f in db.UserFollows.AsNoTracking()
@@ -183,7 +196,7 @@ public sealed class AccountService(
             .Select(x => new ExportImpressionDto(x.MediaId, x.Title, x.Surface.ToString(), x.Position, x.ShownAtUtc))
             .ToList();
 
-        return new AccountExportDto(UtcNow, account, library, history, lists, reviews, reports, following, followers, impressions, truncated);
+        return new AccountExportDto(UtcNow, account, library, history, lists, reviews, reports, memberReports, blocked, following, followers, impressions, truncated);
     }
 
     /// <summary>

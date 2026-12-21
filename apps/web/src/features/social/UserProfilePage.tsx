@@ -1,6 +1,8 @@
-import { ChevronLeft } from 'lucide-react'
+import { Ban, ChevronLeft, Flag } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { initials } from '@/features/auth/model/initials'
+import { ReportDialog } from '@/features/reviews/ui/ReportDialog'
 import { ShareBars } from '@/features/profile/ui/ShareBars'
 import { routes } from '@/shared/config/routes'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
@@ -9,7 +11,9 @@ import { Skeleton } from '@/shared/ui/Skeleton'
 import type { PublicProfile } from './api/socialApi'
 import { isNotFound, usePublicProfile } from './hooks/useSocial'
 import { eraLabel, genreHref, publicStageCopy, typeLean } from './model/social'
+import { BlockDialog } from './ui/BlockDialog'
 import { FollowButton } from './ui/FollowButton'
+import { UnblockButton } from './ui/UnblockButton'
 
 /** A member's public profile: name, follow counts and the shareable part of their Film DNA. Nothing private. */
 export function UserProfilePage() {
@@ -33,6 +37,14 @@ export function UserProfilePage() {
           ) : (
             <ErrorState title="Profil şu an yüklenemedi." description="Bağlantını kontrol edip tekrar dene." onRetry={() => void query.refetch()} />
           )}
+        </div>
+      ) : query.data.isBlocked ? (
+        <div className="mt-8 flex flex-col items-center gap-5 rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
+          <div>
+            <p className="font-display text-[1.8rem] leading-tight font-semibold break-words text-fg">{query.data.displayName}</p>
+            <p className="mt-2 max-w-md text-[14.5px] text-fg-muted">Bu üyeyi engelledin. Birbirinizin yorumlarını ve listelerini göremezsiniz.</p>
+          </div>
+          <UnblockButton user={query.data} />
         </div>
       ) : (
         <Profile profile={query.data} />
@@ -64,7 +76,10 @@ function Profile({ profile }: { profile: PublicProfile }) {
             Bu senin profilin — Film DNA’na git
           </Link>
         ) : (
-          <FollowButton user={profile} variant="lead" />
+          <div className="flex flex-col gap-2 sm:items-end">
+            <FollowButton user={profile} variant="lead" />
+            <SafetyActions profile={profile} />
+          </div>
         )}
       </header>
 
@@ -100,6 +115,19 @@ function Profile({ profile }: { profile: PublicProfile }) {
         )}
       </section>
     </>
+  )
+}
+
+function SafetyActions({ profile }: { profile: PublicProfile }) {
+  const [open, setOpen] = useState<'report' | 'block' | null>(null)
+  const quiet = 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] text-fg-muted hover:bg-overlay-hover hover:text-fg'
+  return (
+    <div className="flex justify-center gap-1">
+      <button type="button" className={quiet} onClick={() => setOpen('report')}><Flag aria-hidden className="size-3.5" /> Bildir</button>
+      <button type="button" className={quiet} onClick={() => setOpen('block')}><Ban aria-hidden className="size-3.5" /> Engelle</button>
+      {open === 'report' && <ReportDialog open onClose={() => setOpen(null)} target={{ kind: 'member', userId: profile.id }} />}
+      {open === 'block' && <BlockDialog user={profile} onClose={() => setOpen(null)} />}
+    </div>
   )
 }
 

@@ -12,6 +12,8 @@ public sealed class Review : Entity, IAuditable
     public Guid MediaId { get; private set; }
     public string Body { get; private set; } = null!;
     public bool ContainsSpoilers { get; private set; }
+    /// <summary>Set when a moderator removed it: only its author still sees it. Editing does not bring it back.</summary>
+    public DateTime? HiddenAtUtc { get; private set; }
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
 
@@ -30,4 +32,8 @@ public sealed class Review : Entity, IAuditable
         Body = trimmed;
         ContainsSpoilers = containsSpoilers;
     }
+
+    public void Hide(DateTime nowUtc) => HiddenAtUtc ??= nowUtc;
+
+    public void Restore() => HiddenAtUtc = null;
 }

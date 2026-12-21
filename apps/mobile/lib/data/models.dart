@@ -291,6 +291,7 @@ class Review {
     this.isEdited = false,
     this.isMine = false,
     this.viewerReported = false,
+    this.isHidden = false,
   });
 
   final String id;
@@ -305,6 +306,9 @@ class Review {
   final bool isMine;
   final bool viewerReported;
 
+  /// A moderator removed it: only its author still sees it.
+  final bool isHidden;
+
   Review copyWith({String? body, bool? containsSpoilers, int? Function()? rating, bool? isEdited, bool? viewerReported}) => Review(
     id: id,
     mediaId: mediaId,
@@ -317,6 +321,7 @@ class Review {
     isEdited: isEdited ?? this.isEdited,
     isMine: isMine,
     viewerReported: viewerReported ?? this.viewerReported,
+    isHidden: isHidden,
   );
 }
 
@@ -481,6 +486,7 @@ class PublicProfile {
     required this.followingCount,
     required this.isFollowing,
     required this.isSelf,
+    this.isBlocked = false,
     this.taste,
   });
   final String id;
@@ -489,7 +495,16 @@ class PublicProfile {
   final int followingCount;
   final bool isFollowing;
   final bool isSelf;
+
+  /// The viewer blocked this member: only the name is known, so the block can be undone.
+  final bool isBlocked;
   final Taste? taste;
+}
+
+class BlockedUser {
+  const BlockedUser(this.id, this.displayName);
+  final String id;
+  final String displayName;
 }
 
 class FollowingPage {

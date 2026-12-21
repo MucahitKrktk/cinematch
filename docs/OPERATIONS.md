@@ -68,7 +68,7 @@ Several API replicas: run migrations as a one-off step instead (`dotnet ef datab
   A restore of a specific dump next to the live database: `ops/restore.sh backups/cinematch-<stamp>.dump` (creates `cinematch_restore`).
 - **Disaster recovery:** `CONFIRM_RESTORE=yes ops/restore.sh backups/cinematch-<stamp>.dump --replace-live` stops web/api, replaces the database, restarts them.
   Verified by drill: with all data deleted, the replace restored every row and the API returned to healthy.
-- The dump contains personal data (e-mails, password hashes, interactions): keep it as protected as the database; delete copies of accounts a user asked to be erased only after they age out under your retention (state this in your privacy policy).
+- The dump contains personal data (e-mails, password hashes, interactions): keep it as protected as the database; delete copies of accounts a user asked to be erased only after they age out under your retention. **The privacy policy promises 14 days**, so keep `BACKUP_KEEP_DAYS` at 14 and prune the off-host copies on the same schedule (or change the text on web and mobile with it).
 
 ## 5. Monitoring and alerting (no extra stack)
 
@@ -106,6 +106,14 @@ Run before every release (all are automated in CI except the dependency review o
 Local run of the whole gate (does not touch your dev/prod stack — own compose project and volume):
 `ops/stack.sh up` → `cd apps/web && npx playwright test` (set `E2E_BASE_URL`, `PW_CHANNEL=chrome` to use installed Chrome) → `ops/smoke.sh` → `ops/stack.sh down`.
 Use `STACK_WEB_PORT/STACK_API_PORT/STACK_DB_PORT` when the default ports are taken.
+
+### Community moderation
+
+Members can report reviews, members and shared lists; the terms promise a review **within 24 hours**. Reports wait at `/moderation` (link in the account menu, moderators only).
+
+- Make an existing account a moderator: `ops/moderator.sh grant someone@example.com` (`revoke` takes it back). Without a moderator nobody is mailed and nobody can open the queue — grant at least one before launch.
+- Moderators get one e-mail when reports start coming in (at most one per hour); this needs working SMTP.
+- "Kaldır" hides a review from everyone but its author; "Askıya al" blocks sign-in, ends open sessions and hides everything the member wrote. Both can be undone under "Kaldırılanlar".
 
 ## 7. Shadow rollout (V2 recommendation engine)
 

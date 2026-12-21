@@ -3,7 +3,7 @@ import { env } from '@/shared/config/env'
 import { routes } from '@/shared/config/routes'
 import { LegalDocument } from './LegalDocument'
 
-export const LEGAL_UPDATED = '1 Ekim 2026'
+export const LEGAL_UPDATED = '21 Aralık 2026'
 
 export function PrivacyPage() {
   return (
@@ -18,7 +18,8 @@ export function PrivacyPage() {
           body: (
             <ul>
               <li><strong>Hesap bilgilerin:</strong> e-posta adresin, görünen adın ve şifren. Şifren yalnızca geri döndürülemez (hash’lenmiş) biçimde saklanır; kimse göremez.</li>
-              <li><strong>Kullanım verilerin:</strong> beğendiğin, beğenmediğin, izlediğin, izleyeceklerine eklediğin ve favorilediğin yapımlar, verdiğin puanlar, oluşturduğun listeler, takip ettiğin üyeler ve zevk profilin.</li>
+              <li><strong>Kullanım verilerin:</strong> beğendiğin, beğenmediğin, izlediğin, izleyeceklerine eklediğin ve favorilediğin yapımlar, verdiğin puanlar, yazdığın yorumlar, oluşturduğun listeler, takip ettiğin üyeler ve zevk profilin.</li>
+              <li><strong>Bildirimler ve engeller:</strong> bildirdiğin içerik, seçtiğin neden ve yazdığın not yalnızca inceleme için moderatörlerimizce görülür; engellediğin üyeler yalnızca sana görünür. Kimin bildirdiği ya da engellediği karşı tarafa söylenmez.</li>
               <li><strong>Öneri kayıtları:</strong> sana hangi yapımların, hangi sırayla önerildiği. Bu kayıtlar 30 gün sonra otomatik silinir.</li>
               <li><strong>Teknik veriler:</strong> güvenlik ve hata ayıklama için sunucu günlüklerinde IP adresin ve istek bilgileri tutulur.</li>
             </ul>
@@ -75,7 +76,7 @@ export function PrivacyPage() {
           body: (
             <ul>
               <li>Hesap ve kullanım verilerin, hesabını silene kadar saklanır.</li>
-              <li>Hesabını sildiğinde hesabına bağlı tüm veriler hemen ve kalıcı olarak silinir.</li>
+              <li>Hesabını sildiğinde hesabına bağlı tüm veriler hemen ve kalıcı olarak silinir; felaket kurtarma yedeklerindeki kopyalar 14 günlük saklama süreleri dolunca silinir.</li>
               <li>Öneri kayıtları 30 gün, süresi dolan oturum kayıtları ve şifre sıfırlama bağlantıları kısa süre sonra otomatik silinir.</li>
             </ul>
           ),

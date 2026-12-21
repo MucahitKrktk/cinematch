@@ -3,6 +3,7 @@ using CineMatch.Application.Abstractions.Persistence;
 using CineMatch.Application.Catalog;
 using CineMatch.Application.Common.Exceptions;
 using CineMatch.Application.Recommendations;
+using CineMatch.Application.Social;
 using CineMatch.Domain.Common;
 using CineMatch.Domain.Lists;
 using FluentValidation;
@@ -75,7 +76,7 @@ public sealed class UserListService(
         await itemsValidator.ValidateAndThrowAsync(query, cancellationToken);
         var visible = db.UserLists.AsNoTracking().Where(l => l.Id == listId && (l.IsPublic || l.UserId == viewerId));
         var owner = await visible
-            .Join(db.Users, l => l.UserId, u => u.Id, (l, u) => new { u.Id, u.DisplayName })
+            .Join(db.VisibleUsers(viewerId), l => l.UserId, u => u.Id, (l, u) => new { u.Id, u.DisplayName })
             .FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException("List", listId);
         var summary = (await SummariesAsync(visible, null, cancellationToken)).Single();

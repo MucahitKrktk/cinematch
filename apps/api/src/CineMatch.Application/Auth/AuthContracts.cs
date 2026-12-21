@@ -6,9 +6,9 @@ public sealed record RegisterRequest(string Email, string DisplayName, string Pa
 
 public sealed record LoginRequest(string Email, string Password);
 
-public sealed record UserDto(Guid Id, string Email, string DisplayName, bool OnboardingCompleted)
+public sealed record UserDto(Guid Id, string Email, string DisplayName, bool OnboardingCompleted, bool IsModerator = false)
 {
-    public static UserDto From(User user) => new(user.Id, user.Email, user.DisplayName, user.HasCompletedOnboarding);
+    public static UserDto From(User user) => new(user.Id, user.Email, user.DisplayName, user.HasCompletedOnboarding, user.IsModerator);
 }
 
 /// <summary>Response body. The refresh token is deliberately absent: the API layer delivers it as an httpOnly cookie.</summary>

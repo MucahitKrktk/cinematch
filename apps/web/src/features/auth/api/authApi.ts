@@ -6,6 +6,8 @@ export const userSchema = z.object({
   email: z.string(),
   displayName: z.string(),
   onboardingCompleted: z.boolean(),
+  /** Shows the moderation link; the API checks the right itself on every call. */
+  isModerator: z.boolean().optional(),
 })
 
 export const authResponseSchema = z.object({

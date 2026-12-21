@@ -20,6 +20,7 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.SearchText).HasMaxLength(100).IsRequired();
         builder.HasIndex(u => u.SearchText).HasMethod("gin").HasOperators("gin_trgm_ops");
         builder.Ignore(u => u.HasCompletedOnboarding);
+        builder.Property(u => u.IsModerator).HasDefaultValue(false);
 
         // Optimistic concurrency on PostgreSQL's xmin: concurrent onboarding submissions cannot both win.
         builder.Property<uint>("Version").IsRowVersion();
@@ -125,7 +126,7 @@ internal sealed class ReviewReportConfiguration : IEntityTypeConfiguration<Revie
         // One report per reporter and review: a double tap or a second tab cannot pile up duplicates.
         builder.HasIndex(r => new { r.ReviewId, r.ReporterId }).IsUnique();
         builder.HasIndex(r => r.ReporterId);
-        builder.HasIndex(r => r.CreatedAtUtc); // moderation queue: newest first
+        builder.HasIndex(r => r.CreatedAtUtc).HasFilter("resolved_at_utc IS NULL"); // moderation queue
     }
 }
 
@@ -139,5 +140,34 @@ internal sealed class UserFollowConfiguration : IEntityTypeConfiguration<UserFol
         builder.HasOne<User>().WithMany().HasForeignKey(f => f.FollowerId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne<User>().WithMany().HasForeignKey(f => f.FolloweeId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(f => f.FolloweeId); // follower counts
+    }
+}
+
+internal sealed class UserBlockConfiguration : IEntityTypeConfiguration<UserBlock>
+{
+    public void Configure(EntityTypeBuilder<UserBlock> builder)
+    {
+        builder.ToTable("user_blocks", t => t.HasCheckConstraint("ck_user_blocks_not_self", "blocker_id <> blocked_id"));
+        builder.HasKey(b => new { b.BlockerId, b.BlockedId });
+        builder.HasOne<User>().WithMany().HasForeignKey(b => b.BlockerId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<User>().WithMany().HasForeignKey(b => b.BlockedId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(b => b.BlockedId); // the block hides content in both directions
+    }
+}
+
+internal sealed class MemberReportConfiguration : IEntityTypeConfiguration<MemberReport>
+{
+    public void Configure(EntityTypeBuilder<MemberReport> builder)
+    {
+        builder.ToTable("member_reports");
+        builder.Property(r => r.Note).HasMaxLength(ReviewReport.MaxNoteLength);
+        builder.HasOne<User>().WithMany().HasForeignKey(r => r.ReportedUserId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<User>().WithMany().HasForeignKey(r => r.ReporterId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<Domain.Lists.UserList>().WithMany().HasForeignKey(r => r.ListId).OnDelete(DeleteBehavior.SetNull);
+        // One open report per pair; once it is dealt with, new behaviour can be reported again.
+        builder.HasIndex(r => new { r.ReportedUserId, r.ReporterId }).IsUnique().HasFilter("resolved_at_utc IS NULL");
+        builder.HasIndex(r => r.ReporterId);
+        builder.HasIndex(r => r.ListId);
+        builder.HasIndex(r => r.CreatedAtUtc).HasFilter("resolved_at_utc IS NULL"); // moderation queue
     }
 }

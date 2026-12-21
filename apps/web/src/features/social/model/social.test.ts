@@ -21,7 +21,7 @@ describe('follow cache updates', () => {
   })
 
   it('updates only the matching profile', () => {
-    const profile: PublicProfile = { id: 'a', displayName: 'A', followerCount: 1, followingCount: 0, isFollowing: true, isSelf: false, taste: null }
+    const profile: PublicProfile = { id: 'a', displayName: 'A', followerCount: 1, followingCount: 0, isFollowing: true, isSelf: false, isBlocked: false, taste: null }
     expect(applyFollowToProfile(profile, { userId: 'a', isFollowing: false, followerCount: 0 })).toMatchObject({ isFollowing: false, followerCount: 0 })
     expect(applyFollowToProfile(profile, { userId: 'b', isFollowing: false, followerCount: 0 })).toBe(profile)
   })

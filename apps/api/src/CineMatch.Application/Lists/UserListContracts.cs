@@ -1,4 +1,5 @@
 using CineMatch.Application.Catalog;
+using CineMatch.Domain.Common;
 using CineMatch.Domain.Lists;
 using FluentValidation;
 
@@ -48,9 +49,11 @@ public sealed class UserListRequestValidator : AbstractValidator<UserListRequest
     public UserListRequestValidator()
     {
         RuleFor(x => x.Name).Must(n => !string.IsNullOrWhiteSpace(n)).WithMessage("Name is required.")
-            .Must(n => n is null || n.Trim().Length <= UserList.MaxNameLength).WithMessage($"Name must be at most {UserList.MaxNameLength} characters.");
+            .Must(n => n is null || n.Trim().Length <= UserList.MaxNameLength).WithMessage($"Name must be at most {UserList.MaxNameLength} characters.")
+            .Must(ContentFilter.IsAllowed).WithMessage(ContentFilter.Message);
         RuleFor(x => x.Description).Must(d => d is null || d.Trim().Length <= UserList.MaxDescriptionLength)
-            .WithMessage($"Description must be at most {UserList.MaxDescriptionLength} characters.");
+            .WithMessage($"Description must be at most {UserList.MaxDescriptionLength} characters.")
+            .Must(ContentFilter.IsAllowed).WithMessage(ContentFilter.Message);
     }
 }
 

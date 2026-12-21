@@ -13,6 +13,7 @@ export const signInReasons = {
   taste: { title: 'Zevkini tanıyalım', body: 'Beğenilerin ve favorilerin önerilerini kişiselleştirir. Kaydetmek için ücretsiz bir hesap oluştur.' },
   list: { title: 'Kendi listelerini oluştur', body: 'Yapımları listelere eklemek ve paylaşmak için bir hesap gerekli.' },
   review: { title: 'Sen ne düşünüyorsun?', body: 'Puan vermek, yorum yazmak ve yorumları bildirmek için giriş yapmalısın.' },
+  report: { title: 'Bize bildir', body: 'Kurallara aykırı bir içeriği bildirmek için giriş yapmalısın.' },
 } as const satisfies Record<string, SignInReason>
 
 let current: SignInReason | null = null

@@ -31,7 +31,11 @@ public sealed record ExportFollowingDto(Guid UserId, string DisplayName, DateTim
 
 public sealed record ExportImpressionDto(Guid MediaId, string Title, string Surface, int Position, DateTime ShownAtUtc);
 
-/// <summary>Everything the service holds about one member, and nothing about anyone else except the display names of the people they follow.</summary>
+public sealed record ExportMemberReportDto(string Reason, string? Note, DateTime FiledAtUtc);
+
+public sealed record ExportBlockDto(Guid UserId, string DisplayName, DateTime BlockedAtUtc);
+
+/// <summary>Everything the service holds about one member, and nothing about anyone else except the display names of the people they follow or blocked.</summary>
 public sealed record AccountExportDto(
     DateTime ExportedAtUtc,
     ExportAccountDto Account,
@@ -40,6 +44,8 @@ public sealed record AccountExportDto(
     IReadOnlyList<ExportListDto> Lists,
     IReadOnlyList<ExportReviewDto> Reviews,
     IReadOnlyList<ExportReportDto> ReviewReportsFiled,
+    IReadOnlyList<ExportMemberReportDto> MemberReportsFiled,
+    IReadOnlyList<ExportBlockDto> Blocked,
     IReadOnlyList<ExportFollowingDto> Following,
     int FollowerCount,
     IReadOnlyList<ExportImpressionDto> RecommendationHistory,

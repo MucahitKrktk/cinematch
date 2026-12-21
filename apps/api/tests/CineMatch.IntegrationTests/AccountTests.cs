@@ -315,6 +315,9 @@ public sealed partial class AccountTests(ApiFactory factory)
             var friendReview = Review.Write(friend.User.Id, whiplash, "Arkadaşın yorumu", containsSpoilers: false);
             db.Reviews.Add(friendReview);
             db.ReviewReports.Add(ReviewReport.File(friendReview.Id, friend.User.Id, member.Body.User.Id, ReportReason.Spam, "şüpheli", DateTime.UtcNow)); // filed by the member
+            db.UserBlocks.Add(Domain.Social.UserBlock.Create(member.Body.User.Id, friend.User.Id, DateTime.UtcNow));
+            db.UserBlocks.Add(Domain.Social.UserBlock.Create(friend.User.Id, member.Body.User.Id, DateTime.UtcNow));
+            db.MemberReports.Add(Domain.Social.MemberReport.File(member.Body.User.Id, friend.User.Id, null, Domain.Reviews.ReportReason.Abuse, null, DateTime.UtcNow));
             db.RecommendationImpressions.Add(RecommendationImpression.Create(member.Body.User.Id, joker, RecommendationSurface.Home, 1, "v1", 1, null, null, DateTime.UtcNow));
             db.ShadowRecommendations.Add(ShadowRecommendation.Create(member.Body.User.Id, joker, RecommendationSurface.Home, 1, "v2", 1, 0.5, 0.5, 2, DateTime.UtcNow));
             await db.SaveChangesAsync();
@@ -334,6 +337,8 @@ public sealed partial class AccountTests(ApiFactory factory)
         + await db.Reviews.CountAsync(r => r.UserId == userId)
         + await db.ReviewReports.CountAsync(r => r.ReporterId == userId || db.Reviews.Any(v => v.Id == r.ReviewId && v.UserId == userId))
         + await db.UserFollows.CountAsync(f => f.FollowerId == userId || f.FolloweeId == userId)
+        + await db.UserBlocks.CountAsync(b => b.BlockerId == userId || b.BlockedId == userId)
+        + await db.MemberReports.CountAsync(r => r.ReporterId == userId || r.ReportedUserId == userId)
         + await db.RecommendationImpressions.CountAsync(i => i.UserId == userId)
         + await db.ShadowRecommendations.CountAsync(s => s.UserId == userId));
 

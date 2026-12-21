@@ -1,3 +1,4 @@
+import { REFUSED_TEXT_COPY, refusedFields } from '@/shared/api/contentPolicy'
 import { ApiError } from '@/shared/api/httpClient'
 import { waitText } from '@/features/auth/model/authErrors'
 
@@ -26,7 +27,7 @@ export function toAccountError(error: unknown): AccountErrorView {
       const fields = Object.fromEntries(
         Object.keys(error.problem?.errors ?? {})
           .filter((key): key is AccountField => key in fieldMessages)
-          .map((key) => [key, fieldMessages[key]]),
+          .map((key) => [key, refusedFields(error).includes(key) ? REFUSED_TEXT_COPY : fieldMessages[key]]),
       )
       return { message: fields.token ?? 'Bilgileri kontrol et.', fields }
     }

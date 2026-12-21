@@ -36,6 +36,7 @@ class SampleApi implements CineMatchApi {
   final List<_SampleList> _lists = [];
   final Map<String, List<Review>> _reviews = {};
   final Set<String> _following = {};
+  final Set<String> _blocked = {};
   final Map<String, int> _extraFollowers = {};
   int _seq = 0;
 
@@ -257,6 +258,7 @@ class SampleApi implements CineMatchApi {
     _judgedAt.clear();
     _lists.clear();
     _following.clear();
+    _blocked.clear();
     _extraFollowers.clear();
     for (final list in _reviews.values) {
       list.removeWhere((r) => r.isMine);
@@ -616,7 +618,7 @@ class SampleApi implements CineMatchApi {
 
   @override
   Future<PageOf<Review>> reviews(String mediaId, {int page = 1}) => _call(() {
-    final list = [...?_reviews[mediaId]]
+    final list = [...?_reviews[mediaId]?.where((r) => !_blocked.contains(r.authorId))]
       ..sort((a, b) {
         if (a.isMine != b.isMine) return a.isMine ? -1 : 1;
         return b.createdAt.compareTo(a.createdAt);
@@ -640,7 +642,7 @@ class SampleApi implements CineMatchApi {
       ratingCount: total,
       average: total == 0 ? null : sum / total,
       distribution: dist,
-      reviewCount: _reviews[mediaId]?.length ?? 0,
+      reviewCount: _reviews[mediaId]?.where((r) => !_blocked.contains(r.authorId)).length ?? 0,
       mine: _reviews[mediaId]?.where((r) => r.isMine).firstOrNull,
     );
   });
@@ -914,7 +916,10 @@ class SampleApi implements CineMatchApi {
 
   @override
   Future<NotificationList> notifications() => _call(() {
-    final follower = sampleMembers.firstWhere((m) => !_following.contains(m.id), orElse: () => sampleMembers.last);
+    final follower = sampleMembers.firstWhere(
+      (m) => !_following.contains(m.id) && !_blocked.contains(m.id),
+      orElse: () => sampleMembers.last,
+    );
     final items = [
       AppNotification(
         kind: NotificationKind.newFollower,
@@ -1014,7 +1019,11 @@ class SampleApi implements CineMatchApi {
   Future<PageOf<UserCard>> searchUsers(String q, {int page = 1}) => _call(() {
     final n = normalize(q.trim());
     if (n.length < 2) return const PageOf([], totalCount: 0);
-    return PageOf.slice(sampleMembers.where((m) => normalize(m.name).contains(n)).map(_card).toList(), page, PageSizes.userSearch);
+    return PageOf.slice(
+      sampleMembers.where((m) => !_blocked.contains(m.id) && normalize(m.name).contains(n)).map(_card).toList(),
+      page,
+      PageSizes.userSearch,
+    );
   });
 
   @override
@@ -1029,6 +1038,17 @@ class SampleApi implements CineMatchApi {
   @override
   Future<PublicProfile> publicProfile(String id) => _call(() {
     final m = sampleMembers.firstWhere((m) => m.id == id, orElse: () => throw const ApiException(ApiErrorKind.notFound));
+    if (_blocked.contains(id)) {
+      return PublicProfile(
+        id: m.id,
+        displayName: m.name,
+        followerCount: 0,
+        followingCount: 0,
+        isFollowing: false,
+        isSelf: false,
+        isBlocked: true,
+      );
+    }
     final c = _card(m);
     return PublicProfile(
       id: m.id,
@@ -1062,6 +1082,23 @@ class SampleApi implements CineMatchApi {
     }
     return follow;
   });
+
+  @override
+  Future<List<BlockedUser>> blockedUsers() =>
+      _call(() => [for (final m in sampleMembers.where((m) => _blocked.contains(m.id))) BlockedUser(m.id, m.name)]);
+
+  @override
+  Future<void> blockUser(String userId) => _call(() {
+    _blocked.add(userId);
+    _following.remove(userId);
+    _extraFollowers.remove(userId);
+  });
+
+  @override
+  Future<void> unblockUser(String userId) => _call(() => _blocked.remove(userId));
+
+  @override
+  Future<void> reportMember(String userId, String reason) => _call(() {});
 }
 
 class _SampleList {

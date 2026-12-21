@@ -1,4 +1,4 @@
-import { ChevronDown, LogOut, Settings, UserRound } from 'lucide-react'
+import { ChevronDown, LogOut, Settings, ShieldCheck, UserRound } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { routes } from '@/shared/config/routes'
@@ -78,6 +78,11 @@ export function AccountMenu({ user }: { user: User }) {
           <Link role="menuitem" to={routes.settings} onClick={() => setOpen(false)} className={itemClass}>
             <Settings aria-hidden className="size-4 text-fg-muted" /> Ayarlar
           </Link>
+          {user.isModerator && (
+            <Link role="menuitem" to={routes.moderation} onClick={() => setOpen(false)} className={itemClass}>
+              <ShieldCheck aria-hidden className="size-4 text-fg-muted" /> Moderasyon
+            </Link>
+          )}
           <button role="menuitem" type="button" onClick={() => void signOut()} className={itemClass}>
             <LogOut aria-hidden className="size-4 text-fg-muted" /> Çıkış yap
           </button>

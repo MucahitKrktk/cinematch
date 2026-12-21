@@ -21,6 +21,12 @@ public sealed class User : Entity, IAuditable
     /// <summary>When the member last opened their notifications; anything newer counts as unread.</summary>
     public DateTime? NotificationsSeenAtUtc { get; private set; }
 
+    /// <summary>May open the moderation queue. Granted by whoever runs the service (<c>ops/moderator.sh</c>), never through the API.</summary>
+    public bool IsModerator { get; private set; }
+
+    /// <summary>Set when a moderator suspended the account: it cannot sign in and nothing it shared is shown.</summary>
+    public DateTime? SuspendedAtUtc { get; private set; }
+
     public bool HasCompletedOnboarding => OnboardingCompletedAtUtc is not null;
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
@@ -46,6 +52,14 @@ public sealed class User : Entity, IAuditable
     {
         if (NotificationsSeenAtUtc is null || nowUtc > NotificationsSeenAtUtc) NotificationsSeenAtUtc = nowUtc;
     }
+
+    public void Suspend(DateTime nowUtc)
+    {
+        if (IsModerator) throw new DomainException("A moderator cannot be suspended.");
+        SuspendedAtUtc ??= nowUtc;
+    }
+
+    public void Reinstate() => SuspendedAtUtc = null;
 
     public void ChangePasswordHash(string passwordHash) => PasswordHash = passwordHash;
 

@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { REFUSED_TEXT_COPY, refusedFields } from '@/shared/api/contentPolicy'
 import { ApiError } from '@/shared/api/httpClient'
 import { cn } from '@/shared/lib/cn'
 import { Button } from '@/shared/ui/Button'
@@ -53,6 +54,11 @@ function ListForm({ list, initialName, onClose, onSaved, nameRef }: Omit<ListFor
     const input = { ...toListInput(name, description), isPublic }
     const onError = (error: unknown) => {
       inFlight.current = false
+      const refused = refusedFields(error)
+      if (refused.length > 0) {
+        setErrors({ ...(refused.includes('name') && { name: REFUSED_TEXT_COPY }), ...(refused.includes('description') && { description: REFUSED_TEXT_COPY }) })
+        return
+      }
       setFailure(
         error instanceof ApiError && error.status === 422
           ? `En fazla ${LIST_LIMITS.lists} liste oluşturabilirsin.`

@@ -1,3 +1,4 @@
+using CineMatch.Domain.Common;
 using CineMatch.Domain.Interactions;
 using CineMatch.Domain.Reviews;
 using FluentValidation;
@@ -16,7 +17,8 @@ public sealed class SaveReviewRequestValidator : AbstractValidator<SaveReviewReq
         RuleFor(x => x.Body)
             .NotNull()
             .Must(b => b is not null && b.Trim().Length is > 0 and <= Review.MaxBodyLength)
-            .WithMessage($"Review body must be 1-{Review.MaxBodyLength} characters.");
+            .WithMessage($"Review body must be 1-{Review.MaxBodyLength} characters.")
+            .Must(ContentFilter.IsAllowed).WithMessage(ContentFilter.Message);
 }
 
 public sealed class ReportReviewRequestValidator : AbstractValidator<ReportReviewRequest>

@@ -5,6 +5,7 @@ import {
   fetchCommunity,
   fetchMyReviews,
   fetchReviews,
+  reportMember,
   reportReview,
   reviewKeys,
   saveReview,
@@ -39,7 +40,19 @@ export function useMyReviews() {
   })
 }
 
-/** Write / delete / report; every view of this title's reviews (and "Yorumlarım") refreshes afterwards. */
+export type ReportTarget = { kind: 'review'; reviewId: string } | { kind: 'member'; userId: string } | { kind: 'list'; userId: string; listId: string }
+
+export function useReport(target: ReportTarget) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ reason, note }: { reason: ReportReason; note: string }) =>
+      target.kind === 'review' ? reportReview(target.reviewId, reason, note) : reportMember(target.userId, reason, note, target.kind === 'list' ? target.listId : undefined),
+    // "Bildirdin" shows on the review afterwards.
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: reviewKeys.all }),
+  })
+}
+
+/** Write / delete; every view of this title's reviews (and "Yorumlarım") refreshes afterwards. */
 export function useReviewMutations(mediaId: string) {
   const queryClient = useQueryClient()
   const refresh = () => queryClient.invalidateQueries({ queryKey: reviewKeys.all })
@@ -47,9 +60,5 @@ export function useReviewMutations(mediaId: string) {
   return {
     save: useMutation({ mutationFn: (input: ReviewInput) => saveReview(mediaId, input), onSuccess: refresh }),
     remove: useMutation({ mutationFn: () => deleteReview(mediaId), onSuccess: refresh }),
-    report: useMutation({
-      mutationFn: ({ reviewId, reason, note }: { reviewId: string; reason: ReportReason; note: string }) => reportReview(reviewId, reason, note),
-      onSuccess: refresh,
-    }),
   }
 }

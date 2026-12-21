@@ -34,6 +34,8 @@ const myReviewSchema = z.object({
   createdAtUtc: z.string(),
   updatedAtUtc: z.string(),
   isEdited: z.boolean(),
+  /** A moderator removed it: only its author still sees it. */
+  isHidden: z.boolean(),
 })
 
 const myReviewPageSchema = z.object({
@@ -79,6 +81,13 @@ export const reportReview = (reviewId: string, reason: ReportReason, note: strin
   apiRequest(`/reviews/${encodeURIComponent(reviewId)}/report`, z.null(), {
     method: 'POST',
     body: { reason, ...(note.trim() ? { note: note.trim() } : {}) },
+  })
+
+/** Reports a member, or one of their shared lists ([listId]). */
+export const reportMember = (userId: string, reason: ReportReason, note: string, listId?: string) =>
+  apiRequest(`/users/${encodeURIComponent(userId)}/report`, z.null(), {
+    method: 'POST',
+    body: { reason, ...(note.trim() ? { note: note.trim() } : {}), ...(listId ? { listId } : {}) },
   })
 
 /** Sets (1–10) or removes (null) the viewer's rating; the response is the full interaction state (rating implies watched). */

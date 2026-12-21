@@ -227,6 +227,9 @@ class HttpApi implements CineMatchApi {
     'rating': 'Puan 1 ile 10 arasında olmalı.',
   };
 
+  /// The API's message for text its content filter refuses; the one place the app relies on a server text.
+  static const _refused = 'This text contains language that is not allowed.';
+
   /// [messages] overrides the copy for this call, by status code (int) or invalid field (String).
   dynamic _decode(HttpResponseData res, [Map<Object, String> messages = const {}]) {
     final Object? payload;
@@ -254,6 +257,10 @@ class HttpApi implements CineMatchApi {
     final errors = problem['errors'];
     if (errors is Map) {
       for (final field in errors.keys.whereType<String>()) {
+        final reasons = errors[field];
+        if (reasons is List && reasons.contains(_refused)) {
+          return ApiException(ApiErrorKind.validation, 'Topluluk kurallarına uymayan bir ifade var. Düzeltip tekrar dene.', field);
+        }
         final text = messages[field] ?? _fieldMessages[field];
         if (text != null) return ApiException(ApiErrorKind.validation, override ?? text, field);
       }
@@ -367,6 +374,7 @@ class HttpApi implements CineMatchApi {
       isEdited: j['isEdited'] as bool? ?? false,
       isMine: isMine ?? j['isMine'] as bool? ?? false,
       viewerReported: j['viewerReported'] as bool? ?? false,
+      isHidden: j['isHidden'] as bool? ?? false,
     );
   }
 
@@ -414,7 +422,12 @@ class HttpApi implements CineMatchApi {
   Future<SessionUser> login(String email, String password) async {
     _forgetSession();
     return _acceptAuth(
-      await _anonymous('POST', '/auth/login', body: {'email': email.trim(), 'password': password}) as Map<String, dynamic>,
+      await _anonymous(
+        'POST',
+        '/auth/login',
+        body: {'email': email.trim(), 'password': password},
+        messages: const {403: 'Hesabın topluluk kurallarına aykırı kullanım nedeniyle askıya alındı.'},
+      ) as Map<String, dynamic>,
     );
   }
 
@@ -1020,6 +1033,7 @@ class HttpApi implements CineMatchApi {
       followingCount: j['followingCount'] as int,
       isFollowing: j['isFollowing'] as bool,
       isSelf: j['isSelf'] as bool,
+      isBlocked: j['isBlocked'] as bool? ?? false,
       taste: t == null
           ? null
           : Taste(
@@ -1040,4 +1054,20 @@ class HttpApi implements CineMatchApi {
   @override
   Future<bool> setFollow(String userId, bool follow) async =>
       ((await _call(follow ? 'PUT' : 'DELETE', '/users/$userId/follow')) as Map<String, dynamic>)['isFollowing'] as bool;
+
+  @override
+  Future<List<BlockedUser>> blockedUsers() async => [
+    for (final j in (await _call('GET', '/users/me/blocked') as List).cast<Map<String, dynamic>>())
+      BlockedUser(j['id'] as String, j['displayName'] as String),
+  ];
+
+  @override
+  Future<void> blockUser(String userId) async => _call('PUT', '/users/$userId/block');
+
+  @override
+  Future<void> unblockUser(String userId) async => _call('DELETE', '/users/$userId/block');
+
+  @override
+  Future<void> reportMember(String userId, String reason) async =>
+      _call('POST', '/users/$userId/report', body: {'reason': _reportReasons[reason] ?? 'Other'});
 }

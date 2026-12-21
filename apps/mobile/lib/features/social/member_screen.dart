@@ -11,6 +11,7 @@ import '../../core/widgets/text_blocks.dart';
 import '../../data/models.dart';
 import '../profile/taste_widgets.dart';
 import 'follow_button.dart';
+import 'safety.dart';
 import '../../core/theme/app_icons.dart';
 
 /// Public member profile: name, counts, one follow action and a minimal third-person taste summary.
@@ -32,6 +33,14 @@ class MemberScreen extends StatelessWidget {
             builder: (context, p, _) {
               final c = context.cm;
               final t = p.taste;
+              if (p.isBlocked) {
+                return EmptyState(
+                  title: p.displayName,
+                  body: 'Bu üyeyi engelledin. Birbirinizin yorumlarını ve listelerini göremezsiniz.',
+                  icon: AppIcons.noPerson,
+                  action: UnblockButton(id: p.id, name: p.displayName),
+                );
+              }
               return Gutter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,8 +76,32 @@ class MemberScreen extends StatelessWidget {
                     const SizedBox(height: 18),
                     if (p.isSelf)
                       CmButton(label: 'Film DNA’nı gör', icon: AppIcons.taste, expand: true, onPressed: () => context.go('/profile'))
-                    else
+                    else ...[
                       FollowButton(userId: p.id, name: p.displayName, following: p.isFollowing),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CmButton(
+                              label: 'Bildir',
+                              icon: AppIcons.flag,
+                              variant: ButtonVariant.ghost,
+                              size: ButtonSize.sm,
+                              onPressed: () => reportMember(context, p.id),
+                            ),
+                          ),
+                          Expanded(
+                            child: CmButton(
+                              label: 'Engelle',
+                              icon: AppIcons.noPerson,
+                              variant: ButtonVariant.ghost,
+                              size: ButtonSize.sm,
+                              onPressed: () => blockMember(context, p.id, p.displayName),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: 40),
                     Text('Zevk özeti', style: CmType.section(c.fg)),
                     const SizedBox(height: 14),

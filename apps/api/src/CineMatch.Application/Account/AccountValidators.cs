@@ -1,4 +1,5 @@
 using CineMatch.Application.Auth;
+using CineMatch.Domain.Common;
 using FluentValidation;
 
 namespace CineMatch.Application.Account;
@@ -15,7 +16,8 @@ internal static class PasswordRules
 
 public sealed class UpdateProfileRequestValidator : AbstractValidator<UpdateProfileRequest>
 {
-    public UpdateProfileRequestValidator() => RuleFor(x => x.DisplayName).NotEmpty().Length(2, 50);
+    public UpdateProfileRequestValidator() => RuleFor(x => x.DisplayName)
+        .NotEmpty().Length(2, 50).Must(ContentFilter.IsAllowed).WithMessage(ContentFilter.Message);
 }
 
 public sealed class ChangePasswordRequestValidator : AbstractValidator<ChangePasswordRequest>

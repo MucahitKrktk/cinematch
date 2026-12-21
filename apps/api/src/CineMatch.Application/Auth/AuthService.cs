@@ -94,6 +94,9 @@ public sealed class AuthService(
             throw new AuthenticationFailedException();
         }
 
+        // Only after the password matched: the state of an account is not something to probe for.
+        if (user.SuspendedAtUtc is not null) throw new AccountSuspendedException();
+
         user.RecordLogin(UtcNow);
         var (result, _) = IssueTokens(user);
         await db.SaveChangesAsync(cancellationToken);
@@ -112,7 +115,7 @@ public sealed class AuthService(
         {
             if (token is { RevokedAtUtc: { } revokedAt, ReplacedByTokenId: not null } && now - revokedAt <= RotationGracePeriod && now < token.ExpiresAtUtc)
             {
-                var concurrentUser = await db.Users.FirstOrDefaultAsync(u => u.Id == token.UserId, cancellationToken)
+                var concurrentUser = await db.Users.FirstOrDefaultAsync(u => u.Id == token.UserId && u.SuspendedAtUtc == null, cancellationToken)
                     ?? throw new AuthenticationFailedException("Invalid refresh token.");
                 logger.LogInformation("Concurrent refresh for user {UserId} within the rotation grace period", token.UserId);
                 var (concurrentResult, _) = IssueTokens(concurrentUser);
@@ -129,7 +132,7 @@ public sealed class AuthService(
             throw new AuthenticationFailedException("Invalid refresh token.");
         }
 
-        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == token.UserId, cancellationToken)
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == token.UserId && u.SuspendedAtUtc == null, cancellationToken)
             ?? throw new AuthenticationFailedException("Invalid refresh token.");
 
         var (result, replacement) = IssueTokens(user);
@@ -151,7 +154,7 @@ public sealed class AuthService(
         await db.Users
             .AsNoTracking()
             .Where(u => u.Id == userId)
-            .Select(u => new UserDto(u.Id, u.Email, u.DisplayName, u.OnboardingCompletedAtUtc != null))
+            .Select(u => new UserDto(u.Id, u.Email, u.DisplayName, u.OnboardingCompletedAtUtc != null, u.IsModerator))
             .FirstOrDefaultAsync(cancellationToken)
         ?? throw new NotFoundException("User", userId);
 

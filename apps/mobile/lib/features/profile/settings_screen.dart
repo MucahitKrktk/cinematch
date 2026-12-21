@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import 'legal_screen.dart';
+
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
@@ -113,6 +116,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                 ),
                 _Section(
+                  title: 'Topluluk',
+                  children: [
+                    _Row(icon: AppIcons.noPerson, label: 'Engellenen üyeler', onTap: () => context.push('/profile/settings/blocked')),
+                  ],
+                ),
+                _Section(
                   title: 'Verilerin',
                   children: [
                     _Row(
@@ -157,6 +166,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     _Row(icon: AppIcons.document, label: 'Kullanım Koşulları', onTap: () => context.push('/terms')),
                   ],
                 ),
+                const _Section(title: 'Veri kaynağı', children: [TmdbCredit()]),
                 CmButton(
                   label: 'Çıkış yap',
                   icon: AppIcons.logout,

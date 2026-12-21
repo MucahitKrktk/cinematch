@@ -31,13 +31,23 @@ export function TermsPage() {
             <ul>
               <li>Hizmeti otomatik araçlarla aşırı yüklememeli, güvenlik önlemlerini aşmaya çalışmamalısın.</li>
               <li>Başkalarının hesaplarına erişmeye çalışmamalı, yasa dışı veya başkalarına zarar veren bir amaçla kullanmamalısın.</li>
-              <li>Oluşturduğun listelerin adları ve görünen adın başkalarına hakaret içermemeli, hukuka aykırı olmamalıdır.</li>
+            </ul>
+          ),
+        },
+        {
+          heading: 'Topluluk kuralları',
+          body: (
+            <ul>
+              <li>Yorumlarında, görünen adında ve paylaştığın listelerde hakaret, taciz, tehdit, nefret söylemi, cinsel içerik, spam, reklam ve hukuka aykırı içerik yasaktır; bunlara hiçbir şekilde izin vermeyiz.</li>
+              <li>Başkalarının kişisel bilgilerini paylaşma; bir yapımın sürprizini bozan yorumları spoiler olarak işaretle.</li>
+              <li>Uygunsuz bir yorumu, üyeyi ya da listeyi “Bildir” ile bize iletebilir, bir üyeyi “Engelle” ile tamamen görünmez yapabilirsin.</li>
+              <li>Bildirimleri 24 saat içinde inceleriz. Kurallara aykırı içeriği kaldırır, kuralları çiğneyen üyelerin hesabını askıya alırız.</li>
             </ul>
           ),
         },
         {
           heading: 'İçerik ve veri kaynakları',
-          body: <p>Film ve dizi bilgileri ile görseller TMDB’den alınır ve ilgili hak sahiplerine aittir. Bu ürün TMDB API’sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz. Senin oluşturduğun içerik (listeler, puanlar) sana aittir; bunları hizmeti sunmak için kullanmamıza izin vermiş olursun.</p>,
+          body: <p>Film ve dizi bilgileri ile görseller TMDB’den alınır ve ilgili hak sahiplerine aittir. Bu ürün TMDB API’sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz. Senin oluşturduğun içerik (yorumlar, listeler, puanlar) sana aittir; bunları hizmeti sunmak için kullanmamıza izin vermiş olursun.</p>,
         },
         {
           heading: 'Sorumluluk',
