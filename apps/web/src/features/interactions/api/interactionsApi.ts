@@ -10,8 +10,6 @@ export type InteractionAction =
   | 'WatchlistRemove'
   | 'Watched'
   | 'Unwatched'
-  | 'Favorite'
-  | 'Unfavorite'
   /** "Bunu İzle" on a recommendation: an event only, never like/watched. */
   | 'AcceptRecommendation'
 export type InteractionSource = 'Home' | 'Swipe' | 'Detail' | 'Search' | 'Library' | 'Tonight' | 'Trends'
@@ -20,7 +18,6 @@ export const interactionStateSchema = z.object({
   mediaId: z.string().uuid(),
   isWatched: z.boolean(),
   inWatchlist: z.boolean(),
-  isFavorite: z.boolean(),
   reaction: z.enum(['None', 'Like', 'Dislike']),
   rating: z.number().int().nullable(),
 })

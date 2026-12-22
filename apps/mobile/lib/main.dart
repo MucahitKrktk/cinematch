@@ -80,7 +80,7 @@ class _NotConfigured extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(Space.gutter),
               children: [
-                Text('API adresi tanımlı değil', style: CmType.display(30, color: c.fg)),
+                Text('API adresi tanımlı değil', style: CmType.display(28, color: c.fg)),
                 const SizedBox(height: 12),
                 Text(
                   'Uygulamayı CineMatch API adresiyle başlat:\n'

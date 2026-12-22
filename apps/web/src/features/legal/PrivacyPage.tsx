@@ -18,7 +18,7 @@ export function PrivacyPage() {
           body: (
             <ul>
               <li><strong>Hesap bilgilerin:</strong> e-posta adresin, görünen adın ve şifren. Şifren yalnızca geri döndürülemez (hash’lenmiş) biçimde saklanır; kimse göremez.</li>
-              <li><strong>Kullanım verilerin:</strong> beğendiğin, beğenmediğin, izlediğin, izleyeceklerine eklediğin ve favorilediğin yapımlar, verdiğin puanlar, yazdığın yorumlar, oluşturduğun listeler, takip ettiğin üyeler ve zevk profilin.</li>
+              <li><strong>Kullanım verilerin:</strong> beğendiğin, beğenmediğin, izlediğin ve izleyeceklerine eklediğin yapımlar, verdiğin puanlar, yazdığın yorumlar, oluşturduğun listeler, takip ettiğin üyeler ve zevk profilin.</li>
               <li><strong>Bildirimler ve engeller:</strong> bildirdiğin içerik, seçtiğin neden ve yazdığın not yalnızca inceleme için moderatörlerimizce görülür; engellediğin üyeler yalnızca sana görünür. Kimin bildirdiği ya da engellediği karşı tarafa söylenmez.</li>
               <li><strong>Öneri kayıtları:</strong> sana hangi yapımların, hangi sırayla önerildiği. Bu kayıtlar 30 gün sonra otomatik silinir.</li>
               <li><strong>Teknik veriler:</strong> güvenlik ve hata ayıklama için sunucu günlüklerinde IP adresin ve istek bilgileri tutulur.</li>

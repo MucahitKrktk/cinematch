@@ -6,7 +6,6 @@ public enum OnboardingPreference
     None = 0,
     Like = 1,
     Dislike = 2,
-    Favorite = 3,
 }
 
 public sealed record OnboardingSelection(Guid MediaId, OnboardingPreference Preference);

@@ -51,24 +51,15 @@ class MemberScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     Semantics(
                       header: true,
-                      child: DisplayHeading(
-                        p.displayName,
-                        style: CmType.display(36, color: c.fg, weight: FontWeight.w600),
-                      ),
+                      child: DisplayHeading(p.displayName, style: CmType.display(28, color: c.fg)),
                     ),
                     const SizedBox(height: 6),
                     Text.rich(
                       TextSpan(
                         children: [
-                          TextSpan(
-                            text: '${p.followerCount}',
-                            style: CmType.display(20, color: c.fg, weight: FontWeight.w600),
-                          ),
+                          TextSpan(text: '${p.followerCount}', style: CmType.number(c.fg, size: 17)),
                           TextSpan(text: ' takipçi · ', style: CmType.body(c.fgMuted, size: 14)),
-                          TextSpan(
-                            text: '${p.followingCount}',
-                            style: CmType.display(20, color: c.fg, weight: FontWeight.w600),
-                          ),
+                          TextSpan(text: '${p.followingCount}', style: CmType.number(c.fg, size: 17)),
                           TextSpan(text: ' takip ettiği', style: CmType.body(c.fgMuted, size: 14)),
                         ],
                       ),
@@ -115,10 +106,10 @@ class MemberScreen extends StatelessWidget {
                       EditorialHeader(
                         title: t.stage == TasteStage.strong ? 'Belirgin bir' : 'Zevki',
                         accent: t.stage == TasteStage.strong ? 'zevki var' : 'şekilleniyor',
-                        size: 30,
+                        size: 28,
                       ),
                       const SizedBox(height: 10),
-                      Text(tasteSummary(t, thirdPerson: true), style: CmType.display(20, color: c.fg, italic: true).copyWith(height: 1.35)),
+                      Text(tasteSummary(t, thirdPerson: true), style: CmType.body(c.fg, size: 16)),
                       const SizedBox(height: 18),
                       for (final g in t.topGenres)
                         ShareBar(

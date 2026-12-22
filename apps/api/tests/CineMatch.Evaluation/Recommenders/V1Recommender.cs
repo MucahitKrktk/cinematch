@@ -54,7 +54,7 @@ public sealed class V1Recommender(HomeExclusionMode homeExclusion = HomeExclusio
         EvalDataset data, IReadOnlyList<EvalEvent> history, Dictionary<Guid, UserMediaInteraction> states, TasteProfile taste, int count, DateTime nowUtc)
     {
         var judged = states.Values
-            .Where(s => s.IsWatched || s.InWatchlist || s.IsFavorite || s.Reaction != Reaction.None || s.Rating != null)
+            .Where(s => s.IsWatched || s.InWatchlist || s.Reaction != Reaction.None || s.Rating != null)
             .Select(s => s.MediaId);
         var cooldownStart = nowUtc - SwipeService.SkipCooldown;
         var skipped = history.Where(e => e.Action == EvalAction.Skip).GroupBy(e => e.MediaId)
@@ -100,7 +100,7 @@ public sealed class V1Recommender(HomeExclusionMode homeExclusion = HomeExclusio
             {
                 case EvalAction.Like: s.React(Reaction.Like, source, e.AtUtc); break;
                 case EvalAction.Dislike: s.React(Reaction.Dislike, source, e.AtUtc); break;
-                case EvalAction.Favorite: s.SetFavorite(true, source, e.AtUtc); break;
+                case EvalAction.Favorite: s.React(Reaction.Like, source, e.AtUtc); break;
                 case EvalAction.Watched: s.MarkWatched(source, e.AtUtc); break;
                 case EvalAction.Watchlist: s.AddToWatchlist(source, e.AtUtc); break;
                 case EvalAction.Skip: s.Skip(source, e.AtUtc); break;

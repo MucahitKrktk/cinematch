@@ -12,7 +12,7 @@ export function Alternatives({ picks, onChoose }: { picks: readonly TonightPick[
   return (
     <section aria-labelledby="tonight-alternatives" className="px-(--gutter) pt-2 pb-16">
       <h2 id="tonight-alternatives" className="text-[17px] font-semibold text-fg">
-        Ya da <em className="font-display text-[1.25em] font-medium text-emphasis">bunlardan biri</em>
+        Ya da <em className="font-display text-[1em] font-semibold text-emphasis">bunlardan biri</em>
       </h2>
       <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:max-w-5xl">
         {picks.map((pick, i) => (

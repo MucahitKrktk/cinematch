@@ -57,7 +57,7 @@ function TrailerPlayer({ youTubeKey, title, turkish, onClose }: { youTubeKey: st
       <div aria-hidden className="absolute inset-0 animate-fade-in bg-media-scrim/88 backdrop-blur-md" onClick={onClose} />
       <div ref={panelRef} role="dialog" aria-modal="true" aria-label={`${title} fragmanı`} className="relative w-full max-w-[min(72rem,calc((100dvh-9rem)*16/9))] animate-rise-in">
         <div className="mb-3 flex items-center justify-between gap-4">
-          <p className="min-w-0 truncate font-display text-[1.35rem] leading-tight font-semibold text-media-fg">
+          <p className="min-w-0 truncate font-display text-[1.08rem] leading-tight font-semibold text-media-fg">
             {title} <span className="font-sans text-[13px] font-normal text-media-muted">· Fragman{turkish ? '' : ' (özgün dilinde)'}</span>
           </p>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Fragmanı kapat" className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-media-scrim/60 text-media-fg hover:border-white/30">

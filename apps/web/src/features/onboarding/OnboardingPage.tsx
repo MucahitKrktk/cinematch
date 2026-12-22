@@ -73,10 +73,10 @@ export function OnboardingPage() {
               eyebrow="Zevkini tanıyalım · 1 / 2"
               title={
                 <>
-                  Daha önce <em className="font-medium text-emphasis">izlediklerini seç.</em>
+                  Daha önce <em className="text-emphasis">izlediklerini seç.</em>
                 </>
               }
-              description="Birkaç film yeter. Ne kadar çok seçersen öneriler o kadar isabetli olur."
+              description="10 film kaydır, seni tanısın; sonra ne izleyeceğini sen aramazsın. İlk adım bu: izlediklerinden birkaçına dokun."
             />
             <section aria-label="Film seçimi" className="mt-10">
               {catalog.isPending ? (
@@ -107,7 +107,7 @@ export function OnboardingPage() {
               eyebrow="Zevkini tanıyalım · 2 / 2"
               title={
                 <>
-                  Peki, <em className="font-medium text-emphasis">nasıl buldun?</em>
+                  Peki, <em className="text-emphasis">nasıl buldun?</em>
                 </>
               }
               description="İstediklerini işaretle, gerisini boş bırakabilirsin. İzlemiş olman da bize çok şey anlatıyor."

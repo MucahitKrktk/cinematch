@@ -10,7 +10,7 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
 - **Afiş üstündeki metin** her zaman `media-scrim #08090b` geçişi üstünde, `media-fg #f5efe6` / `media-muted #c9c1b6`.
 - **Vurgular:** krem ana eylem `#f3e9da` (ekranda bir tane), eşleşme `#6fdc9c` (%22 yeşil zemin), yıldız `#f4b740`,
   beğen `#3fbf7f`, beğenme `#e5484d`, izleme listesi `#4c8dff`. Neon, parıltı, yoğun gradyan yok.
-- **Tipografi:** başlıklar Cormorant Garamond 500/600 (ikinci satır italik `emphasis #d9c7ad`), arayüz Inter 400/500/600.
+- **Tipografi:** başlıklar Plus Jakarta Sans 600/700, italik yok (ikinci satır `emphasis #d9c7ad` rengiyle ayrılır; ölçek 34/28/22/18), sayılar ve arayüz Inter 400/500/600.
   Eyebrow 12 px büyük harf, geniş aralık; bölüm başlığı 22 px 600 + chevron; kart başlığı 16.5 px; meta 13 px; ayırıcı ` · `.
   Puan tek ondalık noktalı (`8.5`), süre `2s 49dk`, eşleşme `%96 eşleşme`. Sayılar tabular.
 - **Biçim:** kart 10 px yarıçap, kontrol 12 px, düğme/çip/arama tamamen yuvarlak; 1 px ince kenarlık; gölge yalnızca dinlenen
@@ -46,8 +46,8 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
   (iOS, AppDelegate'teki küçük kanal) veya Kontrastı Artır açıkken opak; Hareketi Azalt'ta animasyonsuz; erişilebilirlik
   yazı boyutlarında uzun basış büyük içerik görüntüleyicisini açar. Kaydırırken küçülme uygulanmadı (HIG bunu aksesuarlı
   sekme çubukları için tarif ediyor; burada okunabilirlik ve bulunabilirlik önce).
-- **Büyük yazı:** hero ve karar sahneleri en az yükseklikte başlar, metin büyüdükçe uzar/kayar; 30 pt üstü serif
-  başlıklar ve gövde metni tam ölçeklenir; düğmeler iki satıra geçebilir. Yalnızca sabit boyutlu görsel kutulardaki serif
+- **Büyük yazı:** hero ve karar sahneleri en az yükseklikte başlar, metin büyüdükçe uzar/kayar; 30 pt üstü
+  başlıklar ve gövde metni tam ölçeklenir; düğmeler iki satıra geçebilir. Yalnızca sabit boyutlu görsel kutulardaki
   sayı/başlıklar (trend sırası, kaydırma kartı başlığı, avatar harfleri, topluluk puanı) en fazla 1,4× büyür — bu bizim
   tasarım kararımız, Apple kuralı değil. Büyük yazıda üst çubuk başlığı çubukta gösterilmez; sayfa içindeki tam boyutlu
   başlık kalır. Kapat düğmesinin iOS'ta solda olması yalnızca tek görünümlü sheet'ler içindir (HIG, Sheets).
@@ -59,15 +59,15 @@ Karşılama ekranındaki "Hesapsız göz at" uygulamayı misafir olarak açar (c
 | Akış | Ekran |
 |---|---|
 | Giriş | Karşılama (afiş bandı + "İyi filmler / *doğru insanları bulur.*"), Giriş, Kayıt, Şifremi unuttum, Yeni şifre |
-| Onboarding | 1) izlediklerini seç (2:3 afiş ızgarası) 2) nasıl buldun (beğendim / beğenmedim / favori) → "Film zevkini *tanımaya başladık.*" |
+| Onboarding | 1) izlediklerini seç (2:3 afiş ızgarası) 2) nasıl buldun (beğendim / beğenmedim) → "Film zevkini *tanımaya başladık.*" |
 | Ana Sayfa | Hero karusel + "Bana bir şey seç", ruh hali çipleri, Sana Özel Öneriler, İzleme listen, Bu Hafta Yükselenler, Keşfet karoları |
 | Bu akşam | ruh hali → tür → süre (1 / 3 ilerleme), karar sahnesi, "Neden bu?", Başka bir şey seç, alternatifler |
 | Keşfet | başlık, kısayollar, Tümü/Film/Dizi, Filtreler alt sayfası, etkin filtre çipleri, 2 sütun afiş ızgarası; Arama (yapımlar + kişiler, son aramalar); Trendler |
-| Kaydır | Karışık/Film/Dizi, kart yığını (sürükle), üç düğme, geri al, oturum sonucu |
+| Kaydır | Karışık/Film/Dizi, kart yığını (sürükledikçe yönün rengi, büyüyen simge ve kararın adı; ilgili düğme parlar), kartın altında sonuç satırı ve yazılı üç yön (← beğenmedim, ↑ izledim, → beğendim; dokunarak da seçilir; izleme listesi “…” menüsünde), geri al, oturum sonucu; ilk 10 kararda "Seni tanımaya başladım" özeti |
 | Detay | hero, eylemler (fragman varsa "Fragmanı izle": YouTube'da açılır), Özet, Neden sana uygun?, Oyuncular ve Ekip, Detaylar, Nerede izlenir?, İzleyenler ne düşünüyor? (puan + yorumlar), Sana Benzer |
 | Kişi | portre, roller, ad, doğum/yaş · doğum yeri, biyografi (devamını oku), Yapımları ızgarası; oyuncu kartları ve kişi araması buraya açılır (`/<sekme>/p/:id`) |
 | Bildirimler | Ana Sayfa'daki zil (krem sayaç) → başlık, satırlar (avatar, tek cümle, zaman, "Yeni"); açılınca okundu sayılır (`/<sekme>/notifications`). Takip ekranında "Son paylaşımlar": takip edilenlerin yorumları |
-| Kütüphane | İzlenecekler / İzlediklerim / Favoriler / Listelerim; satır + geri al; liste detayı ve düzenleme |
+| Kütüphane | İzlenecek / Beğenilen / İzlenen / Listeler; satır + geri al; liste detayı ve düzenleme |
 | Profil | avatar, sayılar, Film DNA, Yorumlarım, Takip Ettiklerim, üye profili, Ayarlar, Gizlilik, Koşullar |
 
 ## Veri
@@ -84,7 +84,7 @@ Android 13 temalı simge dahil). Açılış ekranı ve Android pencere arka plan
 kareden önce beyaz parlama olmaz.
 
 ## Fontlar
-Cormorant Garamond ve Inter (SIL Open Font License 1.1), Google Fonts'tan statik TTF olarak `assets/fonts/` altında.
+Plus Jakarta Sans ve Inter (SIL Open Font License 1.1), Google Fonts'tan statik TTF olarak `assets/fonts/` altında.
 
 ## Çalıştırma ve kontrol
 - Gerçek API: `flutter run --dart-define=API_BASE_URL=http://localhost:5080/api/v1`. `localhost` cihazın kendisidir:

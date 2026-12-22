@@ -28,8 +28,8 @@ function StackPanel({ children }: { children: ReactNode }) {
 export function StackError({ onRetry }: { onRetry: () => void }) {
   return (
     <StackPanel>
-      <p role="alert" className="font-display text-[1.9rem] leading-tight font-semibold text-fg">
-        Filmler şu an <em className="font-medium text-emphasis">yüklenemedi.</em>
+      <p role="alert" className="font-display text-[1.52rem] leading-tight font-semibold text-fg">
+        Filmler şu an <em className="text-emphasis">yüklenemedi.</em>
       </p>
       <p className="mt-3 text-[14px] text-fg-muted">Bağlantını kontrol edip tekrar dene.</p>
       <Button variant="secondary" size="sm" className="mt-6 border-line-strong bg-surface text-fg" onClick={onRetry}>
@@ -43,8 +43,8 @@ export function StackEmpty() {
   return (
     <StackPanel>
       <Clapperboard aria-hidden className="size-8 text-fg-subtle" strokeWidth={1.5} />
-      <p className="mt-6 font-display text-[1.9rem] leading-tight font-semibold text-fg">
-        Şimdilik yeni film <em className="font-medium text-emphasis">kalmadı.</em>
+      <p className="mt-6 font-display text-[1.52rem] leading-tight font-semibold text-fg">
+        Şimdilik yeni film <em className="text-emphasis">kalmadı.</em>
       </p>
       <p className="mt-3 max-w-[17rem] text-[14px] text-fg-muted">Kataloğa yeni filmler eklendikçe burada seni bekliyor olacaklar.</p>
       <Link to={routes.home} className={buttonVariants({ variant: 'primary', size: 'sm', className: 'mt-6' })}>

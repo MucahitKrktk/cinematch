@@ -137,7 +137,7 @@ class _Header extends StatelessWidget {
                     : Text(
                         'CineMatch',
                         textScaler: TextScaler.noScaling,
-                        style: CmType.display(23, color: c.fg, weight: FontWeight.w600),
+                        style: CmType.display(18, color: c.fg),
                         maxLines: 1,
                         overflow: TextOverflow.fade,
                         softWrap: false,
@@ -188,7 +188,8 @@ class _PickStep extends StatelessWidget {
               eyebrow: '1 / 2 · Zevkini tanıyalım',
               title: 'İzlediklerini',
               accent: 'seç.',
-              lead: 'Daha önce izlediğin yapımlara dokun. En az $_suggested seçim önerilerini belirgin şekilde iyileştirir.',
+              lead:
+                  '10 film kaydır, seni tanısın; sonra ne izleyeceğini sen aramazsın. İlk adım bu: izlediklerinden en az $_suggested tanesine dokun.',
             ),
           ),
         ),
@@ -270,7 +271,7 @@ class _PreferenceStep extends StatelessWidget {
           eyebrow: '2 / 2 · Son adım',
           title: 'Bunları',
           accent: 'nasıl buldun?',
-          lead: 'Beğendiklerin öne çıkar, beğenmediklerin daha az önerilir. Kalbini çalanları favori yap.',
+          lead: 'Beğendiklerinin benzerleri öne çıkar, beğenmediklerin bir daha önerilmez.',
         ),
         const SizedBox(height: 24),
         for (final m in items)
@@ -308,7 +309,6 @@ class _PreferenceStep extends StatelessWidget {
                           for (final (p, label, tint) in [
                             (OnboardingPreference.like, 'Beğendim', Cm.like),
                             (OnboardingPreference.dislike, 'Beğenmedim', Cm.dislike),
-                            (OnboardingPreference.favorite, 'Favori', Cm.cream),
                           ])
                             _PrefPill(
                               label: label,

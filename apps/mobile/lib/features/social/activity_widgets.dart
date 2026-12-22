@@ -111,10 +111,7 @@ class _FeedRowState extends State<_FeedRow> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          f.mediaTitle,
-                          style: CmType.display(21, color: c.fg, weight: FontWeight.w600).copyWith(height: 1.15),
-                        ),
+                        Text(f.mediaTitle, style: CmType.display(18, color: c.fg).copyWith(height: 1.15)),
                         const SizedBox(height: 4),
                         Wrap(
                           crossAxisAlignment: WrapCrossAlignment.center,
@@ -191,10 +188,7 @@ class NotificationsScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Semantics(
                   header: true,
-                  child: DisplayHeading(
-                    'Senden sonra neler oldu?',
-                    style: CmType.display(34, color: context.cm.fg, weight: FontWeight.w600),
-                  ),
+                  child: DisplayHeading('Senden sonra neler oldu?', style: CmType.display(28, color: context.cm.fg)),
                 ),
                 const SizedBox(height: 8),
                 Text(

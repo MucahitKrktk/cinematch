@@ -114,12 +114,12 @@ public sealed class AccountService(
         var library = (await (
             from i in db.UserMediaInteractions.AsNoTracking()
             join m in db.Media on i.MediaId equals m.Id
-            where i.UserId == userId && (i.IsWatched || i.InWatchlist || i.IsFavorite || i.Reaction != Domain.Interactions.Reaction.None || i.Rating != null)
+            where i.UserId == userId && (i.IsWatched || i.InWatchlist || i.Reaction != Domain.Interactions.Reaction.None || i.Rating != null)
             orderby i.UpdatedAtUtc descending
             select new { i, Title = m.LocalizedTitle ?? m.Title, m.Type }).ToListAsync(cancellationToken))
             .Select(x => new ExportLibraryItemDto(
                 x.i.MediaId, x.Title, x.Type.ToString(), x.i.IsWatched, x.i.WatchedAtUtc, x.i.InWatchlist, x.i.WatchlistedAtUtc,
-                x.i.IsFavorite, x.i.FavoritedAtUtc, x.i.Reaction.ToString(), x.i.ReactedAtUtc, x.i.Rating, x.i.RatedAtUtc))
+                x.i.Reaction.ToString(), x.i.ReactedAtUtc, x.i.Rating, x.i.RatedAtUtc))
             .ToList();
 
         var history = (await (

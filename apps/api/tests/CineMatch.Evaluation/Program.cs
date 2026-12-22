@@ -232,7 +232,7 @@ switch (command)
 
         // What-if (measurement only): the same exclusion applied to every engine's Home list.
         Func<CineMatch.Domain.Interactions.UserMediaInteraction, bool> evaluated = st =>
-            st.IsFavorite || st.Reaction is CineMatch.Domain.Interactions.Reaction.Like or CineMatch.Domain.Interactions.Reaction.Dislike || st.IsWatched;
+            st.Reaction is CineMatch.Domain.Interactions.Reaction.Like or CineMatch.Domain.Interactions.Reaction.Dislike || st.IsWatched;
         Func<CineMatch.Domain.Interactions.UserMediaInteraction, bool> evaluatedOrListed = st => evaluated(st) || st.InWatchlist;
         var excluding = four.Select(e => (IRecommender)new ExcludingRecommender(e, evaluated, "+evaluated"))
             .Concat(four.Select(e => (IRecommender)new ExcludingRecommender(e, evaluatedOrListed, "+evaluated+watchlist"))).ToList();

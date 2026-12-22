@@ -34,7 +34,7 @@ export function ListDetailPage() {
       <div className="px-(--gutter) pt-10 pb-20">
         {isNotFound(query.error) ? (
           <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
-            <p className="font-display text-[1.8rem] leading-tight font-semibold text-fg">Bu liste bulunamadı.</p>
+            <p className="font-display text-[1.44rem] leading-tight font-semibold text-fg">Bu liste bulunamadı.</p>
             <p className="mt-2 max-w-md text-[14.5px] text-fg-muted">Silinmiş olabilir ya da sana ait değil.</p>
             <Link to={routes.lists} className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'mt-5' })}>Listelerime dön</Link>
           </div>
@@ -74,7 +74,7 @@ export function ListDetailPage() {
       <div className="mt-9">
         {items.length === 0 ? (
           <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
-            <p className="font-display text-[1.8rem] leading-tight font-semibold text-fg">Bu liste henüz boş.</p>
+            <p className="font-display text-[1.44rem] leading-tight font-semibold text-fg">Bu liste henüz boş.</p>
             <p className="mt-2 max-w-md text-[14.5px] text-fg-muted">Bir film ya da dizi sayfasında “Listeye ekle”yi seç; yapım burada, eklediğin sırayla yer alır.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2.5">
               <Link to={routes.discover} className={buttonVariants({ variant: 'primary' })}>Keşfet</Link>
@@ -151,7 +151,7 @@ function ListItemRow({ item, onRemove }: { item: ListItem; onRemove: () => void 
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
-          <Link to={routes.media(media)} className="min-w-0 rounded font-display text-[1.3rem] leading-tight font-semibold text-fg hover:text-emphasis sm:text-[1.4rem]">
+          <Link to={routes.media(media)} className="min-w-0 rounded font-display text-[1.04rem] leading-tight font-semibold text-fg hover:text-emphasis sm:text-[1.12rem]">
             <span className="line-clamp-2">{media.title}</span>
           </Link>
           {item.matchPercent != null && <span className="hidden shrink-0 pt-1 sm:block"><MatchBadge percent={item.matchPercent} surface /></span>}

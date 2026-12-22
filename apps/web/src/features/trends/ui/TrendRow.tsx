@@ -16,7 +16,7 @@ export function TrendRow({ item, onWatchlistChange }: { item: TrendItem; onWatch
 
   return (
     <div className="group relative flex items-center gap-3 rounded-card border border-line bg-surface/60 p-2.5 transition-[background-color,border-color] duration-(--motion-base) ease-standard hover:border-line-strong hover:bg-surface-raised/70 sm:gap-4">
-      <span aria-hidden className="w-8 shrink-0 text-right font-display text-[1.75rem] leading-none font-medium tracking-tight text-fg-subtle italic sm:w-10 sm:text-[2.1rem]">
+      <span aria-hidden className="w-8 shrink-0 text-right font-display text-[1.4rem] leading-none font-semibold tracking-tight text-fg-subtle sm:w-10 sm:text-[1.68rem]">
         {rank}
       </span>
       <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-[8px] bg-surface sm:w-40">

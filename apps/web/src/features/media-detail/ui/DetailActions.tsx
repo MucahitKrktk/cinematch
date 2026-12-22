@@ -1,4 +1,4 @@
-import { Check, Eye, Heart, Plus, ThumbsDown, ThumbsUp, X } from 'lucide-react'
+import { Check, Eye, Heart, Plus, ThumbsDown, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '@/shared/lib/cn'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
@@ -34,7 +34,7 @@ function Toggle({ control, label, pressed, pressedClass, children, interactions 
   )
 }
 
-/** İzledim · İzleme listesi · Favori · Beğendim / Beğenmedim through the shared interaction API; "Listeye ekle" opens the custom-list picker. */
+/** İzledim · İzleme listesi · Beğendim / Beğenmedim through the shared interaction API; "Listeye ekle" opens the custom-list picker. */
 export function DetailActions({ interactions, media }: { interactions: DetailInteractions; media: { id: string; title: string } }) {
   const s = interactions.state
   const inWatchlist = Boolean(s?.inWatchlist)
@@ -66,13 +66,9 @@ export function DetailActions({ interactions, media }: { interactions: DetailInt
         <TrailerButton mediaId={media.id} title={media.title} className="max-sm:flex-1" />
 
         <div className="flex gap-2 max-sm:w-full max-sm:justify-center" role="group" aria-label="Görüşün">
-          <Toggle control="favorite" label={s?.isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'} pressed={Boolean(s?.isFavorite)}
-            pressedClass="border-cream/60 bg-cream/15 text-cream [&_svg]:fill-current" interactions={interactions}>
-            <Heart aria-hidden className="size-[18px]" />
-          </Toggle>
           <Toggle control="like" label="Beğendim" pressed={s?.reaction === 'Like'}
             pressedClass="border-like/55 bg-like/18 text-[#86e3b4] [&_svg]:fill-current" interactions={interactions}>
-            <ThumbsUp aria-hidden className="size-[18px]" />
+            <Heart aria-hidden className="size-[18px]" />
           </Toggle>
           <Toggle control="dislike" label="Beğenmedim" pressed={s?.reaction === 'Dislike'}
             pressedClass="border-dislike/55 bg-dislike/18 text-[#f4a3a6]" interactions={interactions}>

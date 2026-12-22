@@ -24,7 +24,7 @@ final _moodIcons = {
   Mood.thrilling: AppIcons.thrilling,
   Mood.thoughtful: AppIcons.thoughtful,
   Mood.fun: AppIcons.fun,
-  Mood.romantic: AppIcons.favorite,
+  Mood.romantic: AppIcons.like,
   Mood.dark: AppIcons.dark,
 };
 
@@ -466,7 +466,7 @@ class _DecisionView extends StatelessWidget {
                 title: decision.status == TonightStatus.exhausted ? 'Bu seçimlerle' : 'Şimdilik uygun',
                 accent: decision.status == TonightStatus.exhausted ? 'önerecek başka yapım kalmadı.' : 'bir yapım bulamadık.',
                 accentOnNewLine: true,
-                size: 34,
+                size: 28,
                 onArtwork: true,
                 lead: 'Ruh halini ya da süreyi değiştirip yeniden deneyebilirsin.',
               ),
@@ -527,7 +527,7 @@ class _DecisionView extends StatelessWidget {
                                 header: true,
                                 child: DisplayHeading(
                                   m.title,
-                                  style: CmType.display(42, color: Cm.mediaFg, weight: FontWeight.w600),
+                                  style: CmType.display(34, color: Cm.mediaFg),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                 ),

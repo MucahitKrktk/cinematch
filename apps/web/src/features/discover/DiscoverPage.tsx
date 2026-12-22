@@ -63,7 +63,7 @@ export function DiscoverPage() {
       <header className="animate-rise-in">
         <p className="text-eyebrow font-medium text-fg-muted uppercase">Keşfet</p>
         <h1 className="mt-4 font-display text-display font-semibold text-fg">
-          Ne izlemek <em className="font-medium text-emphasis">istiyorsun?</em>
+          Ne izlemek <em className="text-emphasis">istiyorsun?</em>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Tür, dönem ya da ruh hali seç; gerisini katalogdan getirelim.</p>
       </header>

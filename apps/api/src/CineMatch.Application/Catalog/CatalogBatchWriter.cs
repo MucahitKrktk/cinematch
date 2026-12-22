@@ -27,6 +27,8 @@ public sealed class CatalogBatchWriter(IAppDbContext db, TimeProvider timeProvid
         var genres = await LoadGenresAsync(items, cancellationToken);
         var people = needsCredits ? await LoadPeopleAsync(provider, items, cancellationToken) : [];
 
+        var similar = new List<(Media Media, IReadOnlyList<string> ExternalIds)>();
+
         int inserted = 0, updated = 0, skipped = 0;
         foreach (var item in items)
         {
@@ -60,12 +62,39 @@ public sealed class CatalogBatchWriter(IAppDbContext db, TimeProvider timeProvid
             if (item.IsComplete)
                 media.ReplaceCredits(item.Credits.Select(c => (ResolvePerson(people, provider, c.Person), c.Role, c.Character)).ToList());
 
+            if (item.SimilarExternalIds is { } similarIds) similar.Add((media, similarIds));
+
             foreach (var rating in item.Ratings)
                 media.UpsertRating(rating.Source, rating.Value, rating.VoteCount, now);
         }
 
+        if (similar.Count > 0) await ReplaceSimilarAsync(provider, similar, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
         return new(inserted, updated, skipped);
+    }
+
+    /// <summary>Brings the stored "people also liked" lists in line with the provider's; titles the catalog does not hold are left out.</summary>
+    private async Task ReplaceSimilarAsync(string provider, List<(Media Media, IReadOnlyList<string> ExternalIds)> lists, CancellationToken cancellationToken)
+    {
+        var externalIds = lists.SelectMany(l => l.ExternalIds).Distinct().ToList();
+        var known = await db.Media
+            .SelectMany(m => m.ExternalIds)
+            .Where(e => e.Provider == provider && externalIds.Contains(e.ExternalId))
+            .ToDictionaryAsync(e => e.ExternalId, e => e.MediaId, cancellationToken);
+        var mediaIds = lists.Select(l => l.Media.Id).ToList();
+        var stored = (await db.MediaSimilars.Where(s => mediaIds.Contains(s.MediaId)).ToListAsync(cancellationToken)).ToLookup(s => s.MediaId);
+
+        foreach (var (media, ids) in lists)
+        {
+            var wanted = ids.Where(known.ContainsKey).Select(id => known[id]).Where(id => id != media.Id).Distinct().ToList();
+            var current = stored[media.Id].ToDictionary(s => s.SimilarId);
+            for (var i = 0; i < wanted.Count; i++)
+            {
+                if (current.Remove(wanted[i], out var row)) row.MoveTo(i + 1);
+                else db.MediaSimilars.Add(new MediaSimilar(media.Id, wanted[i], i + 1));
+            }
+            db.MediaSimilars.RemoveRange(current.Values);
+        }
     }
 
     /// <summary>

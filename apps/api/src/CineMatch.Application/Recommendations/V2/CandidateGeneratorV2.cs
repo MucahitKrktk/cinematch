@@ -37,7 +37,7 @@ public sealed class UserStateV2
     public IReadOnlyList<TitleSignal> Signals { get; }
     /// <summary>Pre-13C Home policy: watched or disliked (<see cref="HomeExclusionMode.Legacy"/>).</summary>
     public IReadOnlySet<Guid> WatchedOrDisliked { get; }
-    /// <summary>Current Home policy (<see cref="HomeExclusion"/>): watched, disliked, liked/favorite or rated. Same rule as V1.</summary>
+    /// <summary>Current Home policy (<see cref="HomeExclusion"/>): watched, disliked, liked or rated. Same rule as V1.</summary>
     public IReadOnlySet<Guid> HomeExcluded { get; }
     /// <summary>Titles with any state: Swipe never shows them again (V1 policy).</summary>
     public IReadOnlySet<Guid> Judged { get; }

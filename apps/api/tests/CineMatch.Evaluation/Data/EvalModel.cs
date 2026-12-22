@@ -6,6 +6,7 @@ public enum EvalAction
 {
     Like,
     Dislike,
+    /// <summary>A strong like in the synthetic histories; replayed as a like since favorites were merged into likes.</summary>
     Favorite,
     Watched,
     Watchlist,

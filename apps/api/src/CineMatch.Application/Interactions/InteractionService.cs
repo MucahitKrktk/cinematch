@@ -108,8 +108,6 @@ public sealed class InteractionService(
             case InteractionAction.WatchlistRemove: interaction.RemoveFromWatchlist(source, now); break;
             case InteractionAction.Watched: interaction.MarkWatched(source, now); break;
             case InteractionAction.Unwatched: interaction.MarkUnwatched(source, now); break;
-            case InteractionAction.Favorite: interaction.SetFavorite(true, source, now); break;
-            case InteractionAction.Unfavorite: interaction.SetFavorite(false, source, now); break;
             case InteractionAction.AcceptRecommendation: interaction.AcceptRecommendation(source, now); break;
             default: throw new ArgumentOutOfRangeException(nameof(action), action, null);
         }

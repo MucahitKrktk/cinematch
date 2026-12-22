@@ -20,7 +20,6 @@ import { LibraryItemRow } from './ui/LibraryItemRow'
 const tabs: { view: LibraryView; label: string; count: keyof LibraryCounts }[] = [
   { view: 'watchlist', label: 'İzleme Listem', count: 'watchlist' },
   { view: 'watched', label: 'İzlediklerim', count: 'watched' },
-  { view: 'favorites', label: 'Favorilerim', count: 'favorites' },
   { view: 'liked', label: 'Beğendiklerim', count: 'liked' },
 ]
 
@@ -71,7 +70,7 @@ function LibraryView({ view }: { view: LibraryView }) {
     <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
       <p className="text-eyebrow font-medium text-fg-muted uppercase">Kütüphanem</p>
       <h1 className="mt-4 font-display text-display font-semibold text-fg">
-        {copy.title}<em className="font-medium text-emphasis">{copy.emphasis}</em>
+        {copy.title}<em className="text-emphasis">{copy.emphasis}</em>
       </h1>
 
       <nav aria-label="Kütüphane" className="scrollbar-none -mx-(--gutter) mt-7 flex gap-1 overflow-x-auto border-b border-line px-(--gutter)">
@@ -158,7 +157,7 @@ function LibraryView({ view }: { view: LibraryView }) {
 function EmptyPanel({ title, body, action }: { title: string; body?: string; action?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
-      <p className="font-display text-[1.8rem] leading-tight font-semibold text-balance text-fg">{title}</p>
+      <p className="font-display text-[1.44rem] leading-tight font-semibold text-balance text-fg">{title}</p>
       {body && <p className="mt-2 max-w-md text-[14.5px] text-fg-muted">{body}</p>}
       {action && <div className="mt-6 flex flex-wrap justify-center gap-2.5">{action}</div>}
     </div>
@@ -168,8 +167,7 @@ function EmptyPanel({ title, body, action }: { title: string; body?: string; act
 const empty: Record<LibraryView, { title: string; body: string; Icon: typeof Bookmark }> = {
   watchlist: { title: 'İzleme listen henüz boş.', body: 'Merak ettiğin yapımları + ile ekle; hepsi burada seni bekler.', Icon: Bookmark },
   watched: { title: 'Henüz izlediğin bir yapımı işaretlemedin.', body: 'İzlediklerini işaretledikçe arşivin ve zevk profilin şekillenir.', Icon: Flame },
-  favorites: { title: 'Henüz bir favorin yok.', body: 'Kalbini çalan yapımları favorilerine ekle.', Icon: Heart },
-  liked: { title: 'Henüz beğendiğin bir yapım yok.', body: 'Swipe’ta sağa kaydırdıkların burada birikir.', Icon: Heart },
+  liked: { title: 'Henüz beğendiğin bir yapım yok.', body: 'Sağa kaydırdıkların ve kalp verdiklerin burada birikir.', Icon: Heart },
 }
 
 function ViewEmpty({ view }: { view: LibraryView }) {

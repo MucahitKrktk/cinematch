@@ -23,7 +23,7 @@ public sealed class ValidationSupportTests
         {
             Ev(1, InteractionType.WatchlistAdded, TimeSpan.FromHours(1)),
             Ev(1, InteractionType.Watched, TimeSpan.FromHours(2)),        // watching leaves the watchlist
-            Ev(2, InteractionType.Favorited, TimeSpan.FromHours(3)),      // favorite implies like
+            Ev(2, InteractionType.Favorited, TimeSpan.FromHours(3)),      // history: replayed as a like
             Ev(2, InteractionType.Liked, TimeSpan.FromHours(3)),          // the log also holds the like: replay stays idempotent
             Ev(3, InteractionType.Liked, TimeSpan.FromHours(4)),
             Ev(3, InteractionType.ReactionCleared, TimeSpan.FromHours(5)),
@@ -34,7 +34,6 @@ public sealed class ValidationSupportTests
 
         Assert.True(states[Media(1)].IsWatched);
         Assert.False(states[Media(1)].InWatchlist);
-        Assert.True(states[Media(2)].IsFavorite);
         Assert.Equal(Reaction.Like, states[Media(2)].Reaction);
         Assert.Equal(Reaction.None, states[Media(3)].Reaction);
         Assert.False(states.ContainsKey(Media(4)));

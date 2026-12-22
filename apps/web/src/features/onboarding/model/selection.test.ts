@@ -15,7 +15,7 @@ describe('onboarding selection', () => {
     expect(watched.get('a')).toBe('None')
     expect(liked.get('a')).toBe('Like')
     expect(choosePreference(liked, 'a', 'Like').get('a')).toBe('None')
-    expect(choosePreference(liked, 'a', 'Favorite').get('a')).toBe('Favorite')
+    expect(choosePreference(liked, 'a', 'Dislike').get('a')).toBe('Dislike')
   })
 
   it('ignores preferences for titles that are not selected', () => {

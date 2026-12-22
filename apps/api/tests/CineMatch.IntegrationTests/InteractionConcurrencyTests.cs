@@ -11,9 +11,9 @@ public sealed class InteractionConcurrencyTests(ApiFactory factory)
     private readonly HttpClient _client = factory.CreateApiClient();
 
     [Theory]
-    [InlineData("Favorite", "Dislike")]
+    [InlineData("Watched", "WatchlistAdd")]
     [InlineData("Like", "Dislike")]
-    [InlineData("Favorite", "ClearReaction")]
+    [InlineData("Like", "ClearReaction")]
     public async Task Concurrent_conflicting_actions_keep_domain_rules_and_never_fail(string first, string second)
     {
         var (session, _) = await _client.RegisterSessionAsync();
@@ -28,8 +28,9 @@ public sealed class InteractionConcurrencyTests(ApiFactory factory)
 
         var states = await factory.WithDbAsync(db => db.UserMediaInteractions.Where(i => i.UserId == session.User.Id).ToListAsync());
         Assert.Equal(titles.Count, states.Count);
-        // Holds after any serial order of these actions; a lost update (stale read) is the only way to break it.
-        Assert.DoesNotContain(states, s => s.IsFavorite && s.Reaction != Reaction.Like);
+        // The timestamp always belongs to the state it was written with; a lost update (stale read) could split them.
+        Assert.All(states, s => Assert.Equal(s.Reaction != Reaction.None, s.ReactedAtUtc is not null));
+        Assert.All(states, s => Assert.Equal(s.IsWatched, s.WatchedAtUtc is not null));
     }
 
     [Fact]
@@ -45,7 +46,7 @@ public sealed class InteractionConcurrencyTests(ApiFactory factory)
             {
                 var a = await first.UserMediaInteractions.SingleAsync(i => i.UserId == session.User.Id && i.MediaId == mediaId);
                 var b = await second.UserMediaInteractions.SingleAsync(i => i.UserId == session.User.Id && i.MediaId == mediaId);
-                a.SetFavorite(true, InteractionSource.Detail, DateTime.UtcNow);
+                a.MarkWatched(InteractionSource.Detail, DateTime.UtcNow);
                 await first.SaveChangesAsync();
                 b.React(Reaction.Dislike, InteractionSource.Detail, DateTime.UtcNow);
                 return await second.SaveChangesAsync();

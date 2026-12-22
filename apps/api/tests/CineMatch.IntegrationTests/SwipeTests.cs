@@ -19,7 +19,7 @@ public sealed record SwipeProfileBody(int SignalCount, string Confidence);
 
 public sealed record SwipeBatchBody(IReadOnlyList<SwipeCardBody> Items, bool HasMore, SwipeProfileBody Profile, IReadOnlyList<SwipeRecentBody> Recent);
 
-public sealed record StateBody(Guid MediaId, bool IsWatched, bool InWatchlist, bool IsFavorite, string Reaction);
+public sealed record StateBody(Guid MediaId, bool IsWatched, bool InWatchlist, string Reaction);
 
 [Collection(ApiCollection.Name)]
 public sealed class SwipeTests(ApiFactory factory)
@@ -272,6 +272,25 @@ public sealed class SwipeTests(ApiFactory factory)
         Assert.False(remove.InWatchlist);
         Assert.Contains(await factory.WithDbAsync(db => db.InteractionEvents
             .Where(e => e.UserId == userId && e.MediaId == watchlisted).Select(e => e.Type).ToListAsync()), t => t == InteractionType.WatchlistRemoved);
+    }
+
+    [Fact]
+    public async Task Marking_a_card_watched_puts_it_in_the_library_and_a_judged_title_is_listed_by_its_judgement()
+    {
+        var (token, _, _) = await OnboardedUserAsync();
+        var cards = (await BatchAsync(token, "?limit=2")).Items.Select(c => c.Media.Id).ToList();
+
+        await InteractAsync(token, cards[0], "Like");
+        await InteractAsync(token, cards[0], "Watched");
+        var watched = await (await InteractAsync(token, cards[1], "Watched")).ReadAsync<StateBody>();
+
+        Assert.True(watched.IsWatched);
+        Assert.Equal("None", watched.Reaction); // having seen it is not an opinion
+        var batch = await BatchAsync(token, "?limit=30");
+        Assert.DoesNotContain(batch.Items, c => c.Media.Id == cards[1]);
+        Assert.Equal((cards[1], "Watched"), (batch.Recent[0].Media.Id, batch.Recent[0].Type));
+        var onboarded = batch.Recent.Where(r => !cards.Contains(r.Media.Id)).ToList();
+        Assert.All(onboarded, r => Assert.NotEqual("Watched", r.Type)); // watched and judged in one step: the judgement
     }
 
     [Fact]

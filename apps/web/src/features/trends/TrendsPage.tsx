@@ -42,7 +42,7 @@ export function TrendsPage() {
           </p>
           <h1 className="mt-4 font-display text-display font-semibold text-fg">
             Trendler
-            <em className="block font-medium text-emphasis">{headline(choices.window)}</em>
+            <em className="block text-emphasis">{headline(choices.window)}</em>
           </h1>
           <p className="mt-4 max-w-xl text-[16px] text-fg-muted">
             Sıralama TMDB’nin güncel trend listesinden gelir.{' '}
@@ -120,7 +120,7 @@ function TrendsEmpty() {
   return (
     <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
       <TrendingUp aria-hidden className="size-7 text-fg-subtle" strokeWidth={1.5} />
-      <p className="mt-5 font-display text-[1.7rem] leading-tight font-semibold text-fg">Trend listesi henüz hazır değil.</p>
+      <p className="mt-5 font-display text-[1.36rem] leading-tight font-semibold text-fg">Trend listesi henüz hazır değil.</p>
       <p className="mt-2 max-w-sm text-[14px] text-fg-muted">Katalog TMDB’nin güncel listelerini aldığında burada görünecek. Bu arada popüler yapımlara göz atabilirsin.</p>
       <Link to={routes.discoverBy({ collection: 'trending' })} className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'mt-5')}>
         Popüler yapımları keşfet

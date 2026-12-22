@@ -48,7 +48,7 @@ export function DecisionHero({ pick, mood, header, next, busy, onAccept }: Decis
           <h1
             id="tonight-title"
             style={stagger(1)}
-            className="mt-4 animate-rise-in font-display text-[clamp(2.7rem,5.8vw,5.4rem)] leading-[0.95] font-semibold text-balance text-media-fg"
+            className="mt-4 animate-rise-in font-display text-[clamp(2.16rem,4.64vw,4.32rem)] leading-[1.1] font-semibold text-balance text-media-fg"
           >
             {media.title}
           </h1>
@@ -68,12 +68,8 @@ export function DecisionHero({ pick, mood, header, next, busy, onAccept }: Decis
               </span>
             )}
           </div>
-          <div style={stagger(2)} className="mt-3.5 flex animate-rise-in flex-wrap gap-2">
-            {media.genres.map((genre) => (
-              <span key={genre} className="rounded-full border border-white/12 bg-white/[0.07] px-3 py-1 text-[12.5px] text-media-fg backdrop-blur-md">
-                {genre}
-              </span>
-            ))}
+          <div style={stagger(2)} className="mt-3.5 animate-rise-in">
+            {media.genres.length > 0 && <p className="text-[15px] font-medium text-media-fg">{media.genres.join(' · ')}</p>}
           </div>
 
           <div style={stagger(3)} className="mt-6 max-w-xl animate-rise-in border-l-2 border-cream/60 pl-4">

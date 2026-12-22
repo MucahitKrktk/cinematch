@@ -20,7 +20,7 @@ public sealed record TitleFeatures(
 
 /// <summary>
 /// One title the user has done something with. <see cref="StateWeight"/> is the production meaning of the current state
-/// (<see cref="TasteProfile.WeightOf"/>: favorite +2, like +1, dislike −1.2, rating ±1, watched-only +0.25, watchlist +0.5),
+/// (<see cref="TasteProfile.WeightOf"/>: like +1, dislike 0, rating up to +1, watched-only +0.25, watchlist +0.5),
 /// so V2 never re-interprets the domain; the other fields carry what the state alone cannot express.
 /// </summary>
 /// <param name="Source">Where the latest opinion came from (onboarding picks count a little less).</param>

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { SwipeCardData } from '../api/swipeApi'
-import { BATCH_SIZE, buildDeck, deckReducer, excludeIds, initialDeckState, loadStoredSession, mergeRecent, PREFETCH_AT } from './deck'
+import { BATCH_SIZE, buildDeck, deckReducer, excludeIds, initialDeckState, loadStoredSession, mergeRecent, PREFETCH_AT, summaryPicks } from './deck'
 import { dragIntent, dragRotation, resolveGesture } from './gesture'
 import { isEditableTarget, keyToCommand } from './keyboard'
 import { createDecisionPipeline } from './pipeline'
@@ -26,12 +26,12 @@ describe('resolveGesture', () => {
     expect(resolveGesture({ dx: 90, dy: 0, vx: 0.2, vy: 0 })).toBeNull()
   })
 
-  it('has no vertical gesture: dragging or flicking up or down never commits', () => {
-    expect(resolveGesture({ dx: 15, dy: -115, vx: 0, vy: 0 })).toBeNull()
-    expect(resolveGesture({ dx: 0, dy: -300, vx: 0, vy: -2 })).toBeNull()
-    expect(resolveGesture({ dx: 0, dy: -40, vx: 0, vy: -0.8 })).toBeNull()
+  it('dragging or flicking up means "izledim"; down, or a short lift, springs back', () => {
+    expect(resolveGesture({ dx: 0, dy: -130, vx: 0, vy: 0 })).toBe('watched')
+    expect(resolveGesture({ dx: 0, dy: -40, vx: 0, vy: -0.8 })).toBe('watched')
+    expect(resolveGesture({ dx: 50, dy: -300, vx: 1, vy: -2 })).toBe('watched') // mostly upward, even with a sideways flick
+    expect(resolveGesture({ dx: 15, dy: -90, vx: 0, vy: 0 })).toBeNull()
     expect(resolveGesture({ dx: 0, dy: 200, vx: 0, vy: 1 })).toBeNull()
-    expect(resolveGesture({ dx: 50, dy: -300, vx: 1, vy: -2 })).toBeNull() // mostly vertical, even with a sideways flick
   })
 
   it('accepts fast flicks but not taps', () => {
@@ -41,7 +41,8 @@ describe('resolveGesture', () => {
 
   it('reports intent strength and caps rotation', () => {
     expect(dragIntent({ dx: 60, dy: 0 })).toEqual({ decision: 'like', strength: 0.5 })
-    expect(dragIntent({ dx: 0, dy: -220 })).toEqual({ decision: null, strength: 0 }) // no upward intent any more
+    expect(dragIntent({ dx: 0, dy: -60 })).toEqual({ decision: 'watched', strength: 0.5 })
+    expect(dragIntent({ dx: 0, dy: 220 })).toEqual({ decision: null, strength: 0 })
     expect(dragRotation(10_000)).toBe(8)
     expect(dragRotation(-60)).toBe(-2)
   })
@@ -57,6 +58,14 @@ describe('deckReducer', () => {
     expect(deckReducer(state, { type: 'decide', card: card('b'), decision: 'watchlist' }).evaluated).toBe(2)
   })
 
+  it('collects likes for the first summary, which suggests the closest matches and no exploration', () => {
+    const state = deckReducer(deckReducer(fresh(), { type: 'decide', card: card('a'), decision: 'like' }), { type: 'exited', id: 'a' })
+    expect(state.liked.map((l) => l.media.id)).toEqual(['a'])
+    const items = [60, 90, 80, 70].map((matchPercent, i) => ({ ...card(String(i)), matchPercent }))
+    items.push({ ...card('x'), matchPercent: 99, reason: { kind: 'Exploration', genres: [], similarTitle: null } })
+    expect(summaryPicks(items).map((c) => c.matchPercent)).toEqual([90, 80, 70])
+  })
+
   it('restores a card to the front and rolls back progress when persistence fails', () => {
     const joker = card('a', 'Joker')
     const cards = [joker, card('b'), card('c')]
@@ -69,6 +78,7 @@ describe('deckReducer', () => {
     expect(buildDeck(cards, state).map((c) => c.media.id)).toEqual(['a', 'b', 'c'])
     expect(state.evaluated).toBe(0)
     expect(state.recent).toEqual([])
+    expect(state.liked).toEqual([])
     expect(state.notice).toEqual({ kind: 'decision-failed', title: 'Joker' })
   })
 
@@ -88,6 +98,7 @@ describe('deckReducer', () => {
     state = deckReducer(state, { type: 'watchlistFailed', media, value: false })
     expect(state.watchlist.a).toBe(false)
     expect(state.recent).toEqual([])
+    expect(state.liked).toEqual([])
   })
 
   it('has no session limit: decisions keep counting far past 20', () => {
@@ -130,6 +141,15 @@ describe('deckReducer', () => {
     expect(new Set(ids).size).toBe(100)
   })
 
+  it('says what the last decision did, and takes it back when saving failed', () => {
+    const joker = card('a', 'Joker')
+    expect(fresh().last).toBeNull()
+    let state = deckReducer(fresh(), { type: 'decide', card: joker, decision: 'watched' })
+    expect(state.last).toEqual({ title: 'Joker', decision: 'watched' })
+    state = deckReducer(state, { type: 'persistFailed', card: joker, decision: 'watched' })
+    expect(state.last).toBeNull()
+  })
+
   it('merges local and server recents without duplicates', () => {
     const a = card('a').media
     const b = card('b').media
@@ -141,13 +161,8 @@ describe('deckReducer', () => {
 })
 
 describe('keyboard', () => {
-  it('maps arrows and plus', () => {
-    expect(['ArrowLeft', 'ArrowUp', 'ArrowRight'].map(keyToCommand)).toEqual(['dislike', 'watchlist', 'like'])
-  })
-
-  it('↑ is the watchlist (the command of the on-screen "+" button), not a like and not a skip', () => {
-    expect(keyToCommand('ArrowUp')).toBe('watchlist')
-    expect(keyToCommand('ArrowUp')).not.toBe('like')
+  it('maps the arrows to the same directions as the gestures', () => {
+    expect(['ArrowLeft', 'ArrowUp', 'ArrowRight'].map(keyToCommand)).toEqual(['dislike', 'watched', 'like'])
   })
 
   it('has no "+" shortcut and no other keys: +, =, Add, ArrowDown and unrelated keys do nothing', () => {
@@ -157,6 +172,11 @@ describe('keyboard', () => {
 })
 
 describe('reasonText', () => {
+  it('names the liked titles behind a similarity pick', () =>
+    expect(reasonText({ kind: 'BecauseYouLiked', genres: ['Suç'], similarTitle: 'Ezel', likedTitles: ['Ezel', 'Çukur'] }, 'Medium')).toBe(
+      'Bunları beğendiğin için: Ezel ve Çukur.',
+    ))
+
   it('builds a Turkish taste sentence with a similar title', () =>
     expect(reasonText({ kind: 'TasteMatch', genres: ['Suç', 'Gerilim'], similarTitle: 'Se7en' }, 'Medium')).toBe(
       'Suç ve gerilim yapımlarını seviyorsun ve Se7en gibi yapımları beğendin.',
@@ -196,16 +216,16 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
     return { pipeline, calls, onPersisted, state: () => state }
   }
 
-  it('maps the three actions to their own signals: interest → Like, no interest → Dislike, "+" → WatchlistAdd only (never a Like, never a Skip)', () => {
+  it('maps every decision to its own signal: right → Like, left → Dislike, up → Watched, "Listeme ekle" → WatchlistAdd only (never a Skip)', () => {
     const t = setup(() => Promise.resolve())
-    for (const [id, decision] of [['a', 'like'], ['b', 'dislike'], ['c', 'watchlist']] as const) {
+    for (const [id, decision] of [['a', 'like'], ['b', 'dislike'], ['c', 'watchlist'], ['d', 'watched']] as const) {
       expect(t.pipeline.decide(card(id), decision)).toBe(true)
       t.pipeline.exited(id)
     }
 
-    expect(t.calls).toEqual([['a', 'Like'], ['b', 'Dislike'], ['c', 'WatchlistAdd']])
+    expect(t.calls).toEqual([['a', 'Like'], ['b', 'Dislike'], ['c', 'WatchlistAdd'], ['d', 'Watched']])
     expect(t.calls.map(([, action]) => action)).not.toContain('Skip')
-    expect(t.state().recent.map((r) => r.kind)).toEqual(['watchlist', 'dislike', 'like']) // "Son değerlendirdiklerin" keeps all three kinds
+    expect(t.state().recent.map((r) => r.kind)).toEqual(['watched', 'watchlist', 'dislike', 'like']) // "Son değerlendirdiklerin" keeps every kind
   })
 
   it('saves WatchlistAdd, exits the card, shows the next one and counts progress', async () => {
@@ -263,11 +283,6 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
     }
     expect(t.calls).toHaveLength(45)
     expect(t.state().evaluated).toBe(45)
-  })
-
-  it('↑ on the keyboard maps to the same command as the "+" button (the "+" key itself is no shortcut)', () => {
-    expect(keyToCommand('ArrowUp')).toBe('watchlist')
-    expect(keyToCommand('+')).toBeNull()
   })
 })
 

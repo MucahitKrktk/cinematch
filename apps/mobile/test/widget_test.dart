@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:cinematch_mobile/app/app_state.dart';
 import 'package:flutter/rendering.dart';
 import 'package:cinematch_mobile/core/widgets/buttons.dart';
@@ -104,18 +106,46 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('home hero: each swipe moves one title, both ways', (tester) async {
+    await pumpApp(tester);
+    int selected() => [for (var i = 1; i <= 5; i++) i].firstWhere(
+      (i) => tester.getSemantics(find.bySemanticsLabel(RegExp('^Öne çıkan $i / '))).flagsCollection.isSelected == Tristate.isTrue,
+    );
+    Future<void> swipe(double dx) async {
+      await tester.timedDragFrom(Offset(dx < 0 ? 300 : 60, 200), Offset(dx, 0), const Duration(milliseconds: 300));
+      await settle(tester);
+    }
+
+    expect(selected(), 1);
+    await swipe(-240);
+    expect(selected(), 2);
+    await swipe(-240);
+    expect(selected(), 3);
+    // Taken over by hand: it no longer moves on its own.
+    await tester.pump(const Duration(seconds: 10));
+    await settle(tester);
+    expect(selected(), 3);
+    await swipe(240);
+    expect(selected(), 2);
+    await swipe(240);
+    expect(selected(), 1);
+  });
+
   testWidgets('guest: browsing works without an account; members-only tabs explain themselves and saving asks to sign in', (tester) async {
     final app = AppState(sampleApi())..continueAsGuest();
     await tester.runAsync(app.api.genreFacets); // loads the sample catalog (file I/O needs real async)
     await pumpApp(tester, state: app);
 
     // Home is open, without personal promises: no match badges, no bell, one invitation.
-    expect(find.text('Çok Sevilenler'), findsOneWidget);
+    expect(find.text('10 film kaydır, seni tanısın.'), findsOneWidget);
+    expect(find.text('Kaydırmaya başla'), findsOneWidget);
     expect(find.text('Sana Özel Öneriler'), findsNothing);
     expect(find.textContaining('eşleşme'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('^Bildirimler')), findsNothing);
 
     // Saving from a card asks for an account and changes nothing.
+    await tester.scrollUntilVisible(find.text('Çok Sevilenler'), 300, scrollable: find.byType(Scrollable).first);
+    await settle(tester);
     await tester.tap(find.bySemanticsLabel(RegExp('izleme listesine ekle\$')).first);
     await settle(tester);
     expect(find.text('Ücretsiz hesap oluştur'), findsWidgets);
@@ -126,7 +156,7 @@ void main() {
     // Kaydır and Kütüphane keep their tabs and say what they are for.
     await tester.tap(tab('Film kaydır'));
     await settle(tester);
-    expect(find.text('Sola: ilgimi çekmedi'), findsOneWidget);
+    expect(find.text('Sola: beğenmedim'), findsOneWidget);
     expect(find.text('Hesapsız göz atmaya devam et'), findsOneWidget);
     await tester.tap(tab('Kütüphane'));
     await settle(tester);
@@ -142,7 +172,7 @@ void main() {
     expect(find.text('Hesapsız göz at'), findsOneWidget);
     await tester.tap(find.text('Hesapsız göz at'));
     await settle(tester);
-    expect(find.text('Çok Sevilenler'), findsOneWidget);
+    expect(find.text('10 film kaydır, seni tanısın.'), findsOneWidget);
   });
 
   testWidgets('library: removing a title leaves an undo line in place', (tester) async {
@@ -162,13 +192,13 @@ void main() {
   testWidgets('swipe: the guide shows on the first visit only, can be skipped and reopened', (tester) async {
     final app = await pumpApp(tester, at: '/swipe');
     expect(find.text('NASIL KULLANILIR · 1/4'), findsOneWidget);
-    expect(find.text('Sağa kaydır: ilgimi çekti'), findsOneWidget);
+    expect(find.text('Sağa kaydır: beğendim'), findsOneWidget);
     await tester.tap(find.text('İleri'));
     await settle(tester);
-    expect(find.text('Sola kaydır: ilgimi çekmedi'), findsOneWidget);
+    expect(find.text('Sola kaydır: beğenmedim'), findsOneWidget);
     await tester.tap(find.text('İleri'));
     await settle(tester);
-    expect(find.text('Yukarı kaydır: izleme listesine ekle'), findsOneWidget);
+    expect(find.text('Yukarı kaydır: izledim'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Anlatımı atla'));
     await settle(tester);
     expect(find.textContaining('NASIL KULLANILIR'), findsNothing);
@@ -227,7 +257,7 @@ void main() {
     expect(find.text('NASIL KULLANILIR · 1/4'), findsOneWidget);
   });
 
-  testWidgets('swipe: right likes, left dislikes, up adds to the watchlist; undo brings the card back', (tester) async {
+  testWidgets('swipe: right goes to Beğendiklerim, up to İzlediklerim, left to neither; undo brings the card back', (tester) async {
     final state = await tester.runAsync(signedInState);
     state!.swipeTutorialSeen = true;
     final app = await pumpApp(tester, at: '/swipe', state: state);
@@ -248,11 +278,14 @@ void main() {
     await settle(tester);
     expect(find.bySemanticsLabel('Son kararı geri al: $disliked'), findsOneWidget);
 
-    final saved = topTitle();
+    final seen = topTitle();
     await tester.drag(card.last, const Offset(0, -300));
     await settle(tester);
-    final watchlist = await tester.runAsync(() => app.api.library(LibraryView.watchlist));
-    expect(watchlist!.items.map((i) => i.media.title), contains(saved));
+    Future<List<String>> titles(LibraryView view) async => [
+      for (final i in (await tester.runAsync(() => app.api.library(view)))!.items) i.media.title,
+    ];
+    expect(await titles(LibraryView.liked), allOf(contains(liked), isNot(contains(disliked)), isNot(contains(seen))));
+    expect(await titles(LibraryView.watched), allOf(contains(seen), isNot(contains(disliked)), isNot(contains(liked))));
 
     // A short vertical drag (or a downward one) is not a decision: the card springs back.
     final staying = topTitle();
@@ -263,23 +296,100 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel(RegExp('Son kararı geri al')));
     await settle(tester);
-    expect(topTitle(), saved);
-    final after = await tester.runAsync(() => app.api.library(LibraryView.watchlist));
-    expect(after!.items.map((i) => i.media.title), isNot(contains(saved)));
+    expect(topTitle(), seen);
+    expect(await titles(LibraryView.watched), isNot(contains(seen)));
+  });
+
+  testWidgets('swipe: while dragging, the decision is named in words that stay on screen', (tester) async {
+    final state = await tester.runAsync(signedInState);
+    state!.swipeTutorialSeen = true;
+    await pumpApp(tester, at: '/swipe', state: state);
+    final card = find.bySemanticsLabel(RegExp('Sağa kaydır')).last;
+    const screen = Rect.fromLTWH(0, 0, 390, 844);
+
+    for (final (move, label, outcome) in const [
+      (Offset(13, 0), 'Beğendim', 'Beğendiklerine eklenir, benzerleri öne çıkar'),
+      (Offset(-13, 0), 'Beğenmedim', 'Bir daha önerilmez, türü önerilmeye devam eder'),
+      (Offset(0, -13), 'İzledim', 'İzlediklerine eklenir'),
+    ]) {
+      final gesture = await tester.startGesture(tester.getCenter(card));
+      for (var i = 0; i < 12; i++) {
+        await gesture.moveBy(move);
+      }
+      await tester.pump();
+      final badge = find.descendant(of: find.byKey(const ValueKey('swipe-intent')), matching: find.text(label));
+      expect(badge, findsOneWidget);
+      final box = tester.getRect(badge);
+      expect(screen.contains(box.topLeft) && screen.contains(box.bottomRight), isTrue, reason: '$label is cut off: $box');
+      expect(find.text(outcome), findsOneWidget);
+      // Back to the middle: nothing is decided.
+      for (var i = 0; i < 12; i++) {
+        await gesture.moveBy(-move);
+      }
+      await gesture.up();
+      await settle(tester);
+      expect(find.bySemanticsLabel(RegExp('Son kararı geri al')), findsNothing);
+    }
+  });
+
+  testWidgets('swipe: a decision is saved even when the tab is left while the card is still flying out', (tester) async {
+    final state = await tester.runAsync(signedInState);
+    state!.swipeTutorialSeen = true;
+    final app = await pumpApp(tester, at: '/swipe', state: state);
+    final card = find.bySemanticsLabel(RegExp('Sağa kaydır')).last;
+    final title = tester.getSemantics(card).label.split(',').first;
+
+    await tester.drag(card, const Offset(260, 0));
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tap(tab('Kütüphane'));
+    await settle(tester);
+
+    final liked = await tester.runAsync(() => app.api.library(LibraryView.liked));
+    expect(liked!.items.map((i) => i.media.title), contains(title));
+    await tester.tap(tab('Film kaydır'));
+    await settle(tester);
+    expect(find.bySemanticsLabel('Son kararı geri al: $title'), findsOneWidget);
+  });
+
+  testWidgets('swipe: labelled directions decide by tap, and the result stays readable until undone', (tester) async {
+    final state = await tester.runAsync(signedInState);
+    state!.swipeTutorialSeen = true;
+    await pumpApp(tester, at: '/swipe', state: state);
+    final card = find.bySemanticsLabel(RegExp('Sağa kaydır'));
+    String topTitle() => tester.getSemantics(card.last).label.split(',').first;
+    Finder status(String text) => find.descendant(of: find.byKey(const ValueKey('swipe-status')), matching: find.text(text));
+
+    expect(find.text('Kartı bir yöne kaydır ya da aşağıdan seç'), findsOneWidget);
+    for (final (button, text) in const [
+      ('Beğendim', 'beğendiklerine eklendi'),
+      ('Beğenmedim', 'bir daha önerilmeyecek'),
+      ('İzledim', 'izlediklerine eklendi'),
+    ]) {
+      final title = topTitle();
+      await tester.tap(find.bySemanticsLabel(button));
+      await settle(tester);
+      expect(topTitle(), isNot(title));
+      expect(status(title), findsOneWidget);
+      expect(status(text), findsOneWidget);
+    }
+
+    await tester.tap(find.bySemanticsLabel(RegExp('Son kararı geri al')));
+    await settle(tester);
+    expect(find.text('izlediklerine eklendi'), findsNothing);
   });
 
   testWidgets('swipe: the "…" menu offers every action without gestures', (tester) async {
     final state = await tester.runAsync(signedInState);
     state!.swipeTutorialSeen = true;
-    await pumpApp(tester, at: '/swipe', state: state);
+    final app = await pumpApp(tester, at: '/swipe', state: state);
     final card = find.bySemanticsLabel(RegExp('Sağa kaydır'));
     final title = tester.getSemantics(card.last).label.split(',').first;
 
     await tester.tap(find.bySemanticsLabel('Diğer işlemler'));
     await settle(tester);
-    expect(find.bySemanticsLabel('İzleme listesine ekle. Yukarı kaydır'), findsOneWidget);
-    expect(find.bySemanticsLabel('İlgimi çekmedi. Sola kaydır'), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('İlgimi çekti. Sağa kaydır'));
+    expect(find.bySemanticsLabel('İzledim. Yukarı kaydır'), findsOneWidget);
+    expect(find.bySemanticsLabel('Beğenmedim. Sola kaydır'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Beğendim. Sağa kaydır'));
     await settle(tester);
     expect(find.bySemanticsLabel('Son kararı geri al: $title'), findsOneWidget);
 
@@ -289,6 +399,26 @@ void main() {
     await settle(tester);
     expect(find.bySemanticsLabel(RegExp('Son kararı geri al')), findsNothing);
     expect(tester.getSemantics(card.last).label.split(',').first, title);
+
+    // Saving for later has no direction of its own; it lives here.
+    await tester.tap(find.bySemanticsLabel('Diğer işlemler'));
+    await settle(tester);
+    await tester.tap(find.bySemanticsLabel(RegExp('^İzleme listesine ekle')));
+    await settle(tester);
+    final watchlist = await tester.runAsync(() => app.api.library(LibraryView.watchlist));
+    expect(watchlist!.items.map((i) => i.media.title), contains(title));
+  });
+
+  testWidgets('library: Beğenilen lists what was liked, on a narrow phone too', (tester) async {
+    final state = await tester.runAsync(signedInState);
+    final app = await pumpApp(tester, at: '/library?view=liked', state: state);
+    final liked = await tester.runAsync(() => app.api.library(LibraryView.liked));
+    expect(liked!.items, isNotEmpty);
+    expect(find.bySemanticsLabel(RegExp('^Beğenilen, ')), findsOneWidget);
+    expect(find.text(liked.items.first.media.title), findsWidgets);
+    for (final tab in ['İzlenecek', 'Beğenilen', 'İzlenen', 'Listeler']) {
+      expect(tester.getRect(find.text(tab)).right, lessThanOrEqualTo(390), reason: tab);
+    }
   });
 
   testWidgets('swipe: the card offers the same actions to VoiceOver / TalkBack', (tester) async {
@@ -297,8 +427,8 @@ void main() {
     await pumpApp(tester, at: '/swipe', state: state);
     final semantics = tester.getSemantics(find.bySemanticsLabel(RegExp('Sağa kaydır')).last);
     final actions = semantics.getSemanticsData().customSemanticsActionIds!.map((id) => CustomSemanticsAction.getAction(id)!.label);
-    expect(actions, containsAll(['İlgimi çekti', 'İlgimi çekmedi', 'İzleme listesine ekle']));
-    expect(semantics.label, contains('yukarı: izleme listesine ekle'));
+    expect(actions, containsAll(['Beğendim', 'Beğenmedim', 'İzledim', 'İzleme listesine ekle']));
+    expect(semantics.label, contains('yukarı: izledim'));
   });
 
   testWidgets('home: tapping Ana Sayfa again scrolls to the top; switching tabs keeps the position', (tester) async {
@@ -435,12 +565,12 @@ void main() {
     await settle(tester, 3);
     await tester.tap(find.text('Devam et'));
     await settle(tester);
-    await tester.tap(find.text('Favori').first);
+    await tester.tap(find.text('Beğenmedim').first);
     await tester.tap(find.text('Tamamla'));
     await settle(tester, 20);
     expect(app.needsOnboarding, isFalse);
     final counts = await tester.runAsync(app.api.libraryCounts);
-    expect(counts!.favorites, 1);
+    expect(counts!.liked, 1);
     expect(counts.watched, 2);
   });
 

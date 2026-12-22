@@ -44,31 +44,4 @@ public sealed class UserMediaInteractionTests
 
         Assert.Single(interaction.PendingEvents);
     }
-
-    [Fact]
-    public void Favoriting_implies_a_like()
-    {
-        var interaction = UserMediaInteraction.Start(Guid.NewGuid(), Guid.NewGuid());
-
-        interaction.SetFavorite(true, InteractionSource.Onboarding, Now);
-
-        Assert.Equal(Reaction.Like, interaction.Reaction);
-        Assert.Equal([InteractionType.Favorited, InteractionType.Liked], interaction.PendingEvents.Select(e => e.Type));
-    }
-
-    [Theory]
-    [InlineData(Reaction.Dislike)]
-    [InlineData(Reaction.None)]
-    public void Withdrawing_the_like_withdraws_the_favorite(Reaction reaction)
-    {
-        var interaction = UserMediaInteraction.Start(Guid.NewGuid(), Guid.NewGuid());
-        interaction.SetFavorite(true, InteractionSource.Detail, Now);
-        interaction.ClearPendingEvents();
-
-        interaction.React(reaction, InteractionSource.Detail, Now);
-
-        Assert.False(interaction.IsFavorite);
-        Assert.Equal(reaction, interaction.Reaction);
-        Assert.Contains(interaction.PendingEvents, e => e.Type == InteractionType.Unfavorited);
-    }
 }

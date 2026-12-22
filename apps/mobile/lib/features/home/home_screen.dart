@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -71,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
             slivers: [
               SliverToBoxAdapter(child: _Hero(featured: feed.featured)),
               const SliverToBoxAdapter(child: _MoodRow()),
+              if (!app.signedIn) ...const [SliverToBoxAdapter(child: SizedBox(height: 28)), SliverToBoxAdapter(child: _GuestInvite())],
               ..._sections(context, feed),
               _GenreShelves(revision: app.revision),
               SliverToBoxAdapter(child: SizedBox(height: bottomClearance(context, 32))),
@@ -107,7 +109,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ],
-      if (!member) ...[gap(), const SliverToBoxAdapter(child: _GuestInvite())],
       if (feed.watchlist.isNotEmpty) ...[
         gap(),
         SliverToBoxAdapter(
@@ -161,7 +162,8 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-/// Full-bleed featured backdrop that cross-fades every 9 s (stops under reduced motion), editorial copy on scrims.
+/// Full-bleed featured backdrops, swiped by hand or picked from the bars. They advance on their own every 9 s until
+/// the first touch (never under reduced motion); editorial copy stays put on scrims.
 class _Hero extends StatefulWidget {
   const _Hero({required this.featured});
   final List<Recommended> featured;
@@ -171,21 +173,38 @@ class _Hero extends StatefulWidget {
 }
 
 class _HeroState extends State<_Hero> {
-  int _index = 0;
+  // Starts far from zero so it can be swiped backwards from the first title too.
+  static const _start = 10000;
+  final _pages = PageController(initialPage: _start);
+  int _page = _start;
+  bool _touched = false;
+  Drag? _drag;
   Timer? _timer;
+
+  int get _count => widget.featured.length;
+  int get _index => _count == 0 ? 0 : (_page - _start) % _count;
+
+  void _goTo(int page) =>
+      Motion.reduced(context) ? _pages.jumpToPage(page) : _pages.animateToPage(page, duration: Motion.slow, curve: Motion.emphasized);
+
+  void _takeOver() {
+    _touched = true;
+    _timer?.cancel();
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _timer?.cancel();
-    if (!Motion.reduced(context) && widget.featured.length > 1) {
-      _timer = Timer.periodic(const Duration(seconds: 9), (_) => setState(() => _index = (_index + 1) % widget.featured.length));
+    if (!Motion.reduced(context) && !_touched && _count > 1) {
+      _timer = Timer.periodic(const Duration(seconds: 9), (_) => _goTo(_page + 1));
     }
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _pages.dispose();
     super.dispose();
   }
 
@@ -193,115 +212,142 @@ class _HeroState extends State<_Hero> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final top = MediaQuery.paddingOf(context).top;
-    final active = widget.featured.isEmpty ? null : widget.featured[_index % widget.featured.length];
+    final active = widget.featured.isEmpty ? null : widget.featured[_index];
     final member = AppScope.of(context).signedIn;
     final name = AppScope.of(context).user?.displayName.split(' ').first;
     // At least ~70% of the screen; taller when large text needs the room, so the copy never slides under the top bar.
-    return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: (size.height * 0.7).clamp(500.0, 640.0)),
-      child: Stack(
-        alignment: AlignmentDirectional.bottomStart,
-        children: [
-          Positioned.fill(
-            child: AnimatedSwitcher(
-              duration: Motion.of(context, Motion.crossfade),
-              child: KeyedSubtree(
-                key: ValueKey(active?.media.id),
-                child: Artwork(active?.media.backdropUrl, alignment: const Alignment(0.2, -0.44)),
-              ),
+    // The copy lies over the pages, so the whole hero takes the drag and hands it to them.
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: _count < 2
+          ? null
+          : (d) {
+              _takeOver();
+              _drag = _pages.position.drag(d, () => _drag = null);
+            },
+      onHorizontalDragUpdate: _count < 2 ? null : (d) => _drag?.update(d),
+      onHorizontalDragEnd: _count < 2 ? null : (d) => _drag?.end(d),
+      onHorizontalDragCancel: () => _drag?.cancel(),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: (size.height * 0.7).clamp(500.0, 640.0)),
+        child: Stack(
+          alignment: AlignmentDirectional.bottomStart,
+          children: [
+            Positioned.fill(
+              child: _count == 0
+                  ? const Artwork(null)
+                  : ExcludeSemantics(
+                      // Whichever recognizer wins the drag (the pages' own or the one above), a finger stops the autoplay.
+                      child: NotificationListener<ScrollStartNotification>(
+                        onNotification: (n) {
+                          if (n.dragDetails != null) _takeOver();
+                          return false;
+                        },
+                        child: PageView.builder(
+                          controller: _pages,
+                          itemCount: _count == 1 ? _start + 1 : null,
+                          onPageChanged: (p) => setState(() => _page = p),
+                          itemBuilder: (_, p) =>
+                              Artwork(widget.featured[(p - _start) % _count].media.backdropUrl, alignment: const Alignment(0.2, -0.44)),
+                        ),
+                      ),
+                    ),
             ),
-          ),
-          const Positioned.fill(child: Scrim(stops: [0, 0.5, 1], strength: 1)),
-          const Positioned.fill(
-            child: Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.22, 0.4], strength: 0.75),
-          ),
-          const Positioned.fill(
-            child: Scrim(from: Alignment.centerLeft, to: Alignment.centerRight, stops: [0, 0.5, 1], strength: 0.55),
-          ),
-          // Dark theme dissolves into the canvas; light theme keeps the hero a crisp dark band (a fade to the pale
-          // canvas would wash out the caption and pager, as on the web).
-          if (context.cm.isDark)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 48,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                    colors: [context.cm.canvas, context.cm.canvas.withValues(alpha: 0)],
-                  ),
-                ),
-              ),
+            const Positioned.fill(child: Scrim(stops: [0, 0.5, 1], strength: 1)),
+            const Positioned.fill(
+              child: Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.22, 0.4], strength: 0.75),
             ),
-          // Top bar: wordmark, search, profile.
-          Positioned(
-            top: top + 6,
-            left: Space.gutter,
-            right: 8,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      'CineMatch',
-                      textScaler: TextScaler.noScaling,
-                      style: CmType.display(26, color: Cm.mediaFg, weight: FontWeight.w600),
-                      maxLines: 1,
+            const Positioned.fill(
+              child: Scrim(from: Alignment.centerLeft, to: Alignment.centerRight, stops: [0, 0.5, 1], strength: 0.55),
+            ),
+            // Dark theme dissolves into the canvas; light theme keeps the hero a crisp dark band (a fade to the pale
+            // canvas would wash out the caption and pager, as on the web).
+            if (context.cm.isDark)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 48,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: [context.cm.canvas, context.cm.canvas.withValues(alpha: 0)],
                     ),
                   ),
                 ),
-                if (AppScope.of(context).signedIn) ...[const NotificationBell(), const SizedBox(width: 6)],
-                GlassIconButton(icon: AppIcons.search, label: 'Ara', onTap: () => context.go('/discover/search')),
-              ],
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(Space.gutter, top + 72, Space.gutter, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                EditorialHeader(
-                  eyebrow: !member
-                      ? 'Bu gece ne izlesem'
-                      : name == null
-                      ? 'Bu gece sana özel'
-                      : 'Bu gece sana özel, $name',
-                  title: 'Farklı dünyalara',
-                  accent: 'hazır mısın?',
-                  accentOnNewLine: true,
-                  size: 44,
-                  onArtwork: true,
-                  lead: member
-                      ? 'Zevkine göre seçilmiş yapımlarla yeni hikâyeler seni bekliyor.'
-                      : 'Üç kısa seçimle bu akşamın filmini bulalım; hesap gerekmez.',
-                ),
-                const SizedBox(height: 22),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: CmButton(
-                    label: 'Bana bir şey seç',
-                    icon: AppIcons.play,
-                    size: ButtonSize.lg,
-                    onPressed: () => context.push('/tonight'),
+              ),
+            // Top bar: wordmark, search, profile.
+            Positioned(
+              top: top + 6,
+              left: Space.gutter,
+              right: 8,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        'CineMatch',
+                        textScaler: TextScaler.noScaling,
+                        style: CmType.display(22, color: Cm.mediaFg),
+                        maxLines: 1,
+                      ),
+                    ),
                   ),
-                ),
-                if (active != null) ...[
-                  const SizedBox(height: 18),
-                  _Caption(
-                    item: active,
-                    count: widget.featured.length,
-                    index: _index % widget.featured.length,
-                    onPick: (i) => setState(() => _index = i),
-                  ),
+                  if (AppScope.of(context).signedIn) ...[const NotificationBell(), const SizedBox(width: 6)],
+                  GlassIconButton(icon: AppIcons.search, label: 'Ara', onTap: () => context.go('/discover/search')),
                 ],
-              ],
+              ),
             ),
-          ),
-        ],
+            Padding(
+              padding: EdgeInsets.fromLTRB(Space.gutter, top + 72, Space.gutter, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  EditorialHeader(
+                    eyebrow: !member
+                        ? 'Bu gece ne izlesem'
+                        : name == null
+                        ? 'Bu gece sana özel'
+                        : 'Bu gece sana özel, $name',
+                    title: 'Farklı dünyalara',
+                    accent: 'hazır mısın?',
+                    accentOnNewLine: true,
+                    size: 34,
+                    onArtwork: true,
+                    lead: member
+                        ? 'Zevkine göre seçilmiş yapımlarla yeni hikâyeler seni bekliyor.'
+                        : 'Üç kısa seçimle bu akşamın filmini bulalım; hesap gerekmez.',
+                  ),
+                  const SizedBox(height: 22),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: CmButton(
+                      label: 'Bana bir şey seç',
+                      icon: AppIcons.play,
+                      size: ButtonSize.lg,
+                      onPressed: () => context.push('/tonight'),
+                    ),
+                  ),
+                  if (active != null) ...[
+                    const SizedBox(height: 18),
+                    _Caption(
+                      item: active,
+                      count: widget.featured.length,
+                      index: _index,
+                      onPick: (i) {
+                        _takeOver();
+                        _goTo(_page + i - _index);
+                      },
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -557,12 +603,18 @@ class _GenreRowState extends State<_GenreRow> with AutomaticKeepAliveClientMixin
 class _GuestInvite extends StatelessWidget {
   const _GuestInvite();
 
+  static final _steps = [
+    (AppIcons.swipe, 'Kaydır', 'Sağa beğendim, sola beğenmedim, yukarı izledim.'),
+    (() => AppIcons.taste, 'Seni tanısın', 'Beğendiklerini seven insanların neler sevdiğine bakar.'),
+    (() => AppIcons.watchlist, 'Bu akşam hazır', 'Ne izleyeceğin, neden sana uyduğuyla birlikte önünde.'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final c = context.cm;
     return Gutter(
       child: Container(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: c.surface,
           borderRadius: BorderRadius.circular(Radii.card),
@@ -573,34 +625,38 @@ class _GuestInvite extends StatelessWidget {
           children: [
             Semantics(
               header: true,
-              child: Text(
-                'Önerilerin sana özel olsun',
-                style: CmType.display(24, color: c.fg, weight: FontWeight.w600),
-              ),
+              child: Text('10 film kaydır, seni tanısın.', style: CmType.display(22, color: c.fg)),
             ),
             const SizedBox(height: 6),
-            Text(
-              'Bir hesapla beğendiklerini öğrenir, izleme listeni saklar ve her yapımın sana ne kadar uyduğunu gösteririz.',
-              style: CmType.body(c.fgMuted, size: 14.5),
-            ),
-            const SizedBox(height: 14),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                IntrinsicWidth(
-                  child: CmButton(label: 'Ücretsiz hesap oluştur', size: ButtonSize.sm, onPressed: () => context.push('/register')),
-                ),
-                IntrinsicWidth(
-                  child: CmButton(
-                    label: 'Giriş yap',
-                    variant: ButtonVariant.outline,
-                    size: ButtonSize.sm,
-                    onPressed: () => context.push('/login'),
+            Text('Sonra ne izleyeceğini sen aramazsın.', style: CmType.body(c.fgMuted, size: 15)),
+            const SizedBox(height: 18),
+            for (final (i, (icon, title, body)) in _steps.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: MergeSemantics(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(icon(), size: 22, color: c.fg),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('${i + 1}. $title', style: CmType.label(c.fg, size: 15, weight: FontWeight.w600)),
+                            const SizedBox(height: 2),
+                            Text(body, style: CmType.body(c.fgMuted, size: 14)),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            const SizedBox(height: 4),
+            CmButton(label: 'Kaydırmaya başla', expand: true, onPressed: () => context.push('/register')),
+            const SizedBox(height: 4),
+            CmButton(label: 'Zaten hesabım var', variant: ButtonVariant.ghost, expand: true, onPressed: () => context.push('/login')),
           ],
         ),
       ),

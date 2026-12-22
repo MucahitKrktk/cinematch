@@ -10,7 +10,7 @@ namespace CineMatch.Api.Controllers;
 [AllowAnonymous]
 public sealed class HomeController(IHomeFeedService homeFeedService) : ControllerBase
 {
-    /// <summary>Home feed. Anonymous users get the cold-start feed; signed-in users never see titles they already watched, liked, favorited, disliked or rated (watchlist stays).</summary>
+    /// <summary>Home feed. Anonymous users get the cold-start feed; signed-in users never see titles they already watched, liked, disliked or rated (watchlist stays).</summary>
     [HttpGet]
     [ProducesResponseType<HomeFeedDto>(StatusCodes.Status200OK)]
     public Task<HomeFeedDto> Get(CancellationToken cancellationToken) =>

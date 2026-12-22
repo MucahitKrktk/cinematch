@@ -22,8 +22,6 @@ public sealed class UserMediaInteraction : IAuditable
     public DateTime? WatchedAtUtc { get; private set; }
     public bool InWatchlist { get; private set; }
     public DateTime? WatchlistedAtUtc { get; private set; }
-    public bool IsFavorite { get; private set; }
-    public DateTime? FavoritedAtUtc { get; private set; }
     public Reaction Reaction { get; private set; }
     public DateTime? ReactedAtUtc { get; private set; }
     public byte? Rating { get; private set; }
@@ -33,7 +31,7 @@ public sealed class UserMediaInteraction : IAuditable
     public DateTime UpdatedAtUtc { get; set; }
 
     /// <summary>True when the row carries any library/taste state worth persisting.</summary>
-    public bool HasState => IsWatched || InWatchlist || IsFavorite || Reaction != Reaction.None || Rating is not null;
+    public bool HasState => IsWatched || InWatchlist || Reaction != Reaction.None || Rating is not null;
 
     /// <summary>Events produced since load; the application layer persists and clears them.</summary>
     public IReadOnlyList<InteractionEvent> PendingEvents => _pendingEvents;
@@ -76,17 +74,6 @@ public sealed class UserMediaInteraction : IAuditable
         Emit(InteractionType.WatchlistRemoved, source, nowUtc);
     }
 
-    public void SetFavorite(bool favorite, InteractionSource source, DateTime nowUtc)
-    {
-        if (IsFavorite == favorite) return;
-        IsFavorite = favorite;
-        FavoritedAtUtc = favorite ? nowUtc : null;
-        Emit(favorite ? InteractionType.Favorited : InteractionType.Unfavorited, source, nowUtc);
-
-        // A favorite is by definition something the user liked.
-        if (favorite) React(Reaction.Like, source, nowUtc);
-    }
-
     public void React(Reaction reaction, InteractionSource source, DateTime nowUtc)
     {
         if (Reaction == reaction) return;
@@ -98,10 +85,6 @@ public sealed class UserMediaInteraction : IAuditable
             Reaction.Dislike => InteractionType.Disliked,
             _ => InteractionType.ReactionCleared,
         }, source, nowUtc);
-
-        // The converse of "a favorite is liked": withdrawing the like withdraws the favorite, so an explicit dislike
-        // is never outweighed by a stale favorite.
-        if (reaction != Reaction.Like && IsFavorite) SetFavorite(false, source, nowUtc);
     }
 
     /// <summary>Records that the user passed on the item without judging it (e.g. swipe up).</summary>

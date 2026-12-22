@@ -18,7 +18,7 @@ export function SettingsSection({
       aria-labelledby={id}
       className={cn('animate-rise-in rounded-card border bg-surface/40 p-5 sm:p-6', danger ? 'border-dislike/30' : 'border-line')}
     >
-      <h2 id={id} className="font-display text-[1.55rem] leading-tight font-semibold text-fg">
+      <h2 id={id} className="font-display text-[1.24rem] leading-tight font-semibold text-fg">
         {title}
       </h2>
       <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-fg-muted">{description}</p>

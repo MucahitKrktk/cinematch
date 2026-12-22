@@ -279,6 +279,37 @@ public sealed class CatalogSyncTests(CatalogApiFactory factory) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Enrichment_stores_what_people_also_liked_for_titles_in_the_catalog_and_follows_its_changes()
+    {
+        ScriptStandardCatalog();
+        await factory.Sync.RunDiscoveryAsync(CancellationToken.None);
+        var similar = new[] { "movie:5", "movie:99999", "movie:0", "movie:3" }; // unknown to the catalog, and the title itself
+        _provider.SetDetails("movie:0", () => Item(0, complete: true, similar: similar));
+
+        async Task<List<string>> StoredAsync()
+        {
+            await using (var scope = factory.Services.CreateAsyncScope())
+            {
+                var id = await factory.WithDbAsync(db => db.Media.Where(m => m.ExternalIds.Any(e => e.ExternalId == "movie:0")).Select(m => m.Id).SingleAsync());
+                await scope.ServiceProvider.GetRequiredService<ICatalogEnrichmentRequests>().RequestAsync(id, CancellationToken.None);
+            }
+            await factory.Sync.RunEnrichmentAsync(CancellationToken.None);
+            return await factory.WithDbAsync(db => (
+                from s in db.MediaSimilars
+                orderby s.Rank
+                select s.Rank + ":" + db.Media.Where(m => m.Id == s.SimilarId).SelectMany(m => m.ExternalIds).Select(e => e.ExternalId).First()).ToListAsync());
+        }
+
+        Assert.Equal(["1:movie:5", "2:movie:3"], await StoredAsync());
+        similar = ["movie:3", "movie:7"];
+        Assert.Equal(["1:movie:3", "2:movie:7"], await StoredAsync());
+
+        // Every title that was asked for is done: the backfill does not ask again for lists that came back empty or missing.
+        for (var i = 0; i < 20 && await factory.Sync.RunEnrichmentAsync(CancellationToken.None) is not null; i++) { }
+        Assert.Null(await factory.Sync.RunEnrichmentAsync(CancellationToken.None));
+    }
+
+    [Fact]
     public async Task Cross_referenced_titles_merge_instead_of_duplicating()
     {
         // A title first imported by the development catalog, cross-referenced to TMDB.

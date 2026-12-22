@@ -121,7 +121,7 @@ function CommunityRating({ community }: { community: ReturnType<typeof useCommun
       <p className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Topluluk puanı</p>
       <p className="mt-2 flex items-baseline gap-2">
         <Star aria-hidden className="size-5 self-center fill-star text-star" />
-        <span className="font-display text-[2.6rem] leading-none font-semibold text-fg">{average.toFixed(1)}</span>
+        <span className="font-display text-[2.08rem] leading-none font-semibold text-fg">{average.toFixed(1)}</span>
         <span className="text-[13px] text-fg-muted">
           {number.format(ratingCount)} puan{reviewCount > 0 && ` · ${number.format(reviewCount)} yorum`}
         </span>

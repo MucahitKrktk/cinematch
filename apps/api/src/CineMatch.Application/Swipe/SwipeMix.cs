@@ -27,7 +27,7 @@ public static class SwipeMix
         // Exploration only makes sense once there is a taste to step outside of.
         var exploration = taste.Confidence == MatchConfidence.None
             ? []
-            : ranked.Where(r => taste.IsUnexplored(GenresOf(r.MediaId))).ToList();
+            : ranked.Where(r => taste.IsUnexplored(GenresOf(r.MediaId)) && !taste.Similar.ContainsKey(r.MediaId)).ToList();
 
         while (picks.Count < limit)
         {

@@ -7,7 +7,7 @@ namespace CineMatch.IntegrationTests;
 
 public sealed record LibraryItemBody(CatalogMediaBody Media, StateBody State, DateTime? AddedAtUtc, int? MatchPercent);
 
-public sealed record CountsBody(int Watchlist, int Watched, int Favorites, int Liked);
+public sealed record CountsBody(int Watchlist, int Watched, int Liked);
 
 public sealed record LibraryPageBody(IReadOnlyList<LibraryItemBody> Items, int TotalCount, bool HasMore, CountsBody Counts);
 
@@ -55,7 +55,7 @@ public sealed class LibraryProfileTests(ApiFactory factory)
 
         var library = await LibraryAsync(token, "?view=Watchlist");
         Assert.Empty(library.Items);
-        Assert.Equal(new CountsBody(0, 0, 0, 0), library.Counts);
+        Assert.Equal(new CountsBody(0, 0, 0), library.Counts);
 
         var profile = await ProfileAsync(token);
         Assert.Equal("Starting", profile.Taste.Stage);
@@ -94,10 +94,10 @@ public sealed class LibraryProfileTests(ApiFactory factory)
         string[] titles = ["Interstellar", "Arrival", "Dark", "Parasite", "Se7en"];
         foreach (var title in titles) await ActAsync(token, await IdAsync(title), "WatchlistAdd");
         await ActAsync(token, await IdAsync("Joker"), "Watched");
-        await ActAsync(token, await IdAsync("Whiplash"), "Favorite");
+        await ActAsync(token, await IdAsync("Whiplash"), "Like");
 
         var watchlist = await LibraryAsync(token, "?view=Watchlist");
-        Assert.Equal(new CountsBody(5, 1, 1, 1), watchlist.Counts); // favorite implies like
+        Assert.Equal(new CountsBody(5, 1, 1), watchlist.Counts);
         Assert.Equal("Se7en", watchlist.Items[0].Media.Title); // most recently added first
         Assert.All(watchlist.Items, i => Assert.NotNull(i.MatchPercent));
         Assert.All(watchlist.Items, i => Assert.NotNull(i.AddedAtUtc));
@@ -118,7 +118,7 @@ public sealed class LibraryProfileTests(ApiFactory factory)
         var watched = await LibraryAsync(token, "?view=Watched");
         Assert.Equal("Joker", Assert.Single(watched.Items).Media.Title);
         Assert.Null(watched.Items[0].MatchPercent); // match only where a decision is pending
-        Assert.Equal("Whiplash", Assert.Single((await LibraryAsync(token, "?view=Favorites")).Items).Media.Title);
+        Assert.Equal("Whiplash", Assert.Single((await LibraryAsync(token, "?view=Liked")).Items).Media.Title);
 
         Assert.Equal(HttpStatusCode.BadRequest, (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/library?view=Everything", token)).StatusCode);
     }

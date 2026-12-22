@@ -22,7 +22,6 @@ public sealed class HomeExclusionTests
         ["watched", (Action<UserMediaInteraction>)(s => s.MarkWatched(InteractionSource.Detail, Now)), true, true],
         ["disliked", (Action<UserMediaInteraction>)(s => s.React(Reaction.Dislike, InteractionSource.Detail, Now)), true, true],
         ["liked", (Action<UserMediaInteraction>)(s => s.React(Reaction.Like, InteractionSource.Detail, Now)), true, false],
-        ["favorite", (Action<UserMediaInteraction>)(s => s.SetFavorite(true, InteractionSource.Detail, Now)), true, false],
         ["rated", (Action<UserMediaInteraction>)(s => s.Rate(8, InteractionSource.Detail, Now)), true, true], // rating implies watched
         ["watchlist", (Action<UserMediaInteraction>)(s => s.AddToWatchlist(InteractionSource.Detail, Now)), false, false],
         ["skipped only", (Action<UserMediaInteraction>)(s => s.Skip(InteractionSource.Swipe, Now)), false, false],

@@ -24,6 +24,7 @@ public interface IAppDbContext
     DbSet<ReviewReport> ReviewReports { get; }
     DbSet<CatalogSyncRun> CatalogSyncRuns { get; }
     DbSet<MediaTrend> MediaTrends { get; }
+    DbSet<MediaSimilar> MediaSimilars { get; }
     DbSet<UserList> UserLists { get; }
     DbSet<UserListItem> UserListItems { get; }
     DbSet<UserFollow> UserFollows { get; }

@@ -78,7 +78,13 @@ internal sealed record TmdbDetails(
     string? ImdbId,
     TmdbCredits? Credits,
     TmdbExternalIds? ExternalIds,
-    IReadOnlyList<TmdbCreator>? CreatedBy);
+    IReadOnlyList<TmdbCreator>? CreatedBy,
+    TmdbRecommendations? Recommendations = null);
+
+/// <summary>First page (20 titles) of what members who liked a title also liked, closest first.</summary>
+internal sealed record TmdbRecommendations(IReadOnlyList<TmdbRecommendation>? Results);
+
+internal sealed record TmdbRecommendation(int Id, string? MediaType);
 
 /// <summary>GET {movie|tv}/{id}/watch/providers: availability per country, keyed by ISO 3166-1 code (data supplied by JustWatch).</summary>
 internal sealed record TmdbWatchProviders(IReadOnlyDictionary<string, TmdbCountryProviders>? Results);

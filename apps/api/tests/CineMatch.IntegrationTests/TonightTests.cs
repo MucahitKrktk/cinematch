@@ -194,7 +194,7 @@ public sealed class TonightTests(ApiFactory factory)
         var accepted = await ActAsync(session.AccessToken, mediaId, "AcceptRecommendation");
         Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
         var state = await accepted.ReadAsync<StateBody>();
-        Assert.False(state.IsWatched || state.InWatchlist || state.IsFavorite);
+        Assert.False(state.IsWatched || state.InWatchlist);
         Assert.Equal("None", state.Reaction);
 
         Assert.Equal(HttpStatusCode.OK, (await ActAsync(session.AccessToken, mediaId, "WatchlistAdd")).StatusCode);

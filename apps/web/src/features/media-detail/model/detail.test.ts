@@ -3,7 +3,7 @@ import type { Credit } from '../api/mediaDetailApi'
 import { countryNames, creditCaption, externalLinks, languageName, makers, releaseDateLabel, shareDescription, statusLabel } from './format'
 import { actionFor, applyPatches, optimisticPatch, type UserState } from '@/features/interactions/model/interactionState'
 
-const idle: UserState = { isWatched: false, inWatchlist: false, isFavorite: false, reaction: 'None' }
+const idle: UserState = { isWatched: false, inWatchlist: false, reaction: 'None' }
 
 describe('interaction controls', () => {
   it('toggle based on the current state', () => {
@@ -11,7 +11,6 @@ describe('interaction controls', () => {
     expect(actionFor('watchlist', { ...idle, inWatchlist: true })).toBe('WatchlistRemove')
     expect(actionFor('like', { ...idle, reaction: 'Like' })).toBe('ClearReaction')
     expect(actionFor('dislike', { ...idle, reaction: 'Like' })).toBe('Dislike')
-    expect(actionFor('favorite', idle)).toBe('Favorite')
     expect(actionFor('watched', { ...idle, isWatched: true })).toBe('Unwatched')
   })
 
@@ -26,7 +25,6 @@ describe('interaction controls', () => {
 
   it('patch only the directly affected field (server resolves derived rules)', () => {
     expect(optimisticPatch('Watched')).toEqual({ isWatched: true })
-    expect(optimisticPatch('Favorite')).toEqual({ isFavorite: true })
     expect(optimisticPatch('ClearReaction')).toEqual({ reaction: 'None' })
     expect(optimisticPatch('Skip')).toEqual({})
   })

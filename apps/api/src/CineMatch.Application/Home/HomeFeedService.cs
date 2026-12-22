@@ -53,14 +53,17 @@ public sealed class HomeFeedService(
         var trending = await TrendingAsync(pool, cancellationToken);
         var trendingIds = trending.Select(t => t.Media.Id).ToHashSet();
 
+        // Same engine and taste as Swipe, so a title shows the same match % everywhere.
+        var taste = await tasteProfiles.BuildAsync(userId, cancellationToken);
+
         // Home rows should not repeat each other; trending already covers the most popular titles.
         var rowsById = pool.ToDictionary(r => r.Id);
-        var candidates = pool
+        foreach (var row in await db.SimilarRowsAsync(taste, id => !excluded.Contains(id) && !rowsById.ContainsKey(id), cancellationToken))
+            rowsById.Add(row.Id, row);
+        var candidates = rowsById.Values
             .Where(r => !trendingIds.Contains(r.Id) && !excluded.Contains(r.Id))
             .Select(r => new RecommendationCandidate(r.Id, r.PrimaryRating?.Value, r.Popularity, r.Genres))
             .ToList();
-        // Same engine and taste as Swipe, so a title shows the same match % everywhere.
-        var taste = await tasteProfiles.BuildAsync(userId, cancellationToken);
         var ceiling = await db.PopularityCeilingAsync(cancellationToken);
         var recommendations = recommendationEngine
             .Rank(candidates, taste, ceiling)

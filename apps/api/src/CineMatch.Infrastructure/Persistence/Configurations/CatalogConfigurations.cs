@@ -128,6 +128,17 @@ internal sealed class MediaTrendConfiguration : IEntityTypeConfiguration<MediaTr
     }
 }
 
+internal sealed class MediaSimilarConfiguration : IEntityTypeConfiguration<MediaSimilar>
+{
+    public void Configure(EntityTypeBuilder<MediaSimilar> builder)
+    {
+        builder.ToTable("media_similar", t => t.HasCheckConstraint("ck_media_similar_rank", "rank >= 1"));
+        builder.HasKey(s => new { s.MediaId, s.SimilarId });
+        builder.HasOne<Media>().WithMany().HasForeignKey(s => s.MediaId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<Media>().WithMany().HasForeignKey(s => s.SimilarId).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
 internal sealed class CatalogSyncRunConfiguration : IEntityTypeConfiguration<CatalogSyncRun>
 {
     public void Configure(EntityTypeBuilder<CatalogSyncRun> builder)

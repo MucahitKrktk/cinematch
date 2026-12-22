@@ -10,21 +10,14 @@
  * Metric-matched fallbacks while the web fonts load (font-display: swap). Without them the wider fallbacks wrap
  * headlines onto extra lines and the page jumps when the fonts arrive (measured CLS 0.18 on Discover, mobile).
  * size-adjust = web font advance width ÷ fallback advance width, measured on UI copy; ascent/descent keep
- * Cormorant's 0.92 / 0.29 em after scaling.
+ * Plus Jakarta Sans' 1.038 / 0.222 em after scaling.
  */
 @font-face {
-  font-family: 'Cormorant Fallback Georgia';
-  src: local('Georgia');
-  size-adjust: 75.6%;
-  ascent-override: 121.7%;
-  descent-override: 38.4%;
-}
-@font-face {
-  font-family: 'Cormorant Fallback Times';
-  src: local('Times New Roman'), local('Times');
-  size-adjust: 90.6%;
-  ascent-override: 101.5%;
-  descent-override: 32%;
+  font-family: 'Jakarta Fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 106%;
+  ascent-override: 97.9%;
+  descent-override: 20.9%;
 }
 @font-face {
   font-family: 'Inter Fallback';
@@ -111,11 +104,11 @@
   --color-alert: #e5484d;
 
   --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Cormorant Garamond', 'Cormorant Fallback Georgia', 'Cormorant Fallback Times', serif;
+  --font-display: 'Plus Jakarta Sans', 'Jakarta Fallback', ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.5rem, 3.7vw, 3.75rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.01em;
+  --text-display: clamp(2rem, 3vw, 3rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.018em;
   --text-section: 1.375rem;
   --text-section--line-height: 1.2;
   --text-eyebrow: 0.75rem;
@@ -194,6 +187,10 @@
     background-color: var(--canvas);
     -webkit-text-size-adjust: 100%;
     scrollbar-color: var(--line-strong) transparent;
+  }
+  /* The accent part of a headline differs by colour, not by slant. */
+  em {
+    font-style: normal;
   }
   /* Headlines break into even lines; body copy avoids orphans. */
   h1, h2, h3 {

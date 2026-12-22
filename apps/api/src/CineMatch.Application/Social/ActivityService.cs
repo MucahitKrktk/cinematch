@@ -87,7 +87,7 @@ public sealed class ActivityService(
                 join i in db.UserMediaInteractions on new { r.UserId, r.MediaId } equals new { i.UserId, i.MediaId } into ratings
                 from i in ratings.DefaultIfEmpty()
                 orderby r.CreatedAtUtc descending, r.Id
-                select new { r.Id, r.UserId, u.DisplayName, r.MediaId, m.Title, m.Type, Year = m.ReleaseYear, m.PosterPath, r.Body, r.ContainsSpoilers, Rating = (int?)i.Rating, r.CreatedAtUtc })
+                select new { r.Id, r.UserId, u.DisplayName, r.MediaId, m.Title, m.Type, Year = m.ReleaseYear, m.PosterPath, r.Body, ContainsSpoilers = r.ContainsSpoilers || r.AutoSpoiler, Rating = (int?)i.Rating, r.CreatedAtUtc })
             .Skip(skip).Take(query.PageSize)
             .ToListAsync(cancellationToken);
 

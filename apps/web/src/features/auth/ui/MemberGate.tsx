@@ -22,7 +22,7 @@ const gates: readonly (GateCopy & { match: (path: string) => boolean })[] = [
     title: 'Kaydırdıkça',
     accent: 'seni tanıyoruz.',
     body: 'Film Swipe her kararını zevk profiline işler; bu yüzden bir hesapla çalışır. Kaydırdıkların kaybolmaz, önerilerin her kartta biraz daha sana benzer.',
-    points: ['Sağa kaydır: ilgimi çekti', 'Sola kaydır: ilgimi çekmedi', 'Yukarı kaydır: izleme listeme ekle'],
+    points: ['Sağa kaydır: beğendim', 'Sola kaydır: beğenmedim', 'Yukarı kaydır: izledim'],
   },
   {
     match: (p) => p.startsWith('/library'),
@@ -30,8 +30,8 @@ const gates: readonly (GateCopy & { match: (path: string) => boolean })[] = [
     eyebrow: 'Kütüphanem',
     title: 'İzlediklerin ve',
     accent: 'izleyeceklerin tek yerde.',
-    body: 'Kütüphanen sana özeldir: izleme listen, izlediklerin, favorilerin ve beğendiklerin bir hesapla saklanır ve her cihazında seninle gelir.',
-    points: ['İzleme listesi', 'İzlediklerim ve puanlarım', 'Favoriler'],
+    body: 'Kütüphanen sana özeldir: izleme listen, izlediklerin ve beğendiklerin bir hesapla saklanır ve her cihazında seninle gelir.',
+    points: ['İzleme listesi', 'İzlediklerim ve puanlarım', 'Beğendiklerim'],
   },
   {
     match: (p) => p.startsWith(routes.lists),
@@ -88,7 +88,7 @@ export function MemberGate() {
         </span>
         <p className="mt-7 text-eyebrow font-medium text-fg-muted uppercase">{eyebrow}</p>
         <h1 className="mt-4 font-display text-display font-semibold text-fg">
-          {title} <em className="font-medium text-emphasis">{accent}</em>
+          {title} <em className="text-emphasis">{accent}</em>
         </h1>
         <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-fg-muted">{body}</p>
         {points.length > 0 && (

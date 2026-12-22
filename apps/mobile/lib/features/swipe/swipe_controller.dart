@@ -28,11 +28,33 @@ class SwipeController extends ChangeNotifier {
   bool loading = false;
   Object? error;
   MatchConfidence confidence = MatchConfidence.none;
+  MatchConfidence? _startConfidence;
   int _ticket = 0;
 
   /// Decisions since the last summary; the summary shows when it reaches [summaryEvery].
   int sinceSummary = 0;
   bool get showSummary => sinceSummary >= summaryEvery;
+
+  /// The first summary of someone still being learned: "Seni tanımaya başladım".
+  bool get firstSummary => showSummary && history.length <= summaryEvery && _startConfidence != MatchConfidence.high;
+
+  /// Up to two of this session's likes, the closest matches first.
+  List<Recommended> get bestLikes {
+    final liked = [
+      for (final h in history)
+        if (h.decision == SwipeDecision.liked) h.item,
+    ]..sort((a, b) => b.match.percent.compareTo(a.match.percent));
+    return liked.take(2).toList();
+  }
+
+  /// The three closest matches right now, asked fresh so the last decisions count; exploration cards stay out.
+  Future<List<Recommended>> suggestions() async {
+    final batch = await app.api.swipeBatch(batchSize, [..._seen], type);
+    final picks = batch.items.where((i) => i.match.reason?.kind != ReasonKind.exploration).toList()
+      ..sort((a, b) => b.match.percent.compareTo(a.match.percent));
+    return picks.take(3).toList();
+  }
+
   bool get finished => deck.isEmpty && !hasMore && !loading && error == null;
 
   Recommended? get top => deck.isEmpty ? null : deck.first;
@@ -70,6 +92,7 @@ class SwipeController extends ChangeNotifier {
       }
       hasMore = batch.hasMore;
       confidence = batch.confidence;
+      _startConfidence ??= batch.confidence;
     } catch (e) {
       if (ticket != _ticket) return;
       error = e;
@@ -101,6 +124,7 @@ class SwipeController extends ChangeNotifier {
       await app.interact(item.media.id, switch (decision) {
         SwipeDecision.liked => InteractionAction.like,
         SwipeDecision.disliked => InteractionAction.dislike,
+        SwipeDecision.watched => InteractionAction.watched,
         SwipeDecision.watchlistAdded => InteractionAction.watchlistAdd,
       }, source: InteractionSource.swipe);
     } catch (e) {
@@ -124,6 +148,7 @@ class SwipeController extends ChangeNotifier {
     notifyListeners();
     await app.interact(record.item.media.id, switch (record.decision) {
       SwipeDecision.liked || SwipeDecision.disliked => InteractionAction.clearReaction,
+      SwipeDecision.watched => InteractionAction.unwatched,
       SwipeDecision.watchlistAdded => InteractionAction.watchlistRemove,
     }, source: InteractionSource.swipe);
   }

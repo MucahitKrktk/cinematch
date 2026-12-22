@@ -21,7 +21,7 @@ export function Logo({ withTagline = true, onMedia = false }: { withTagline?: bo
     <span className={cn('flex items-center gap-2.5', onMedia ? 'text-media-fg' : 'text-fg')}>
       <LogoMark />
       <span className="flex flex-col">
-        <span className="font-display text-[1.45rem] leading-none font-semibold tracking-[-0.01em]">CineMatch</span>
+        <span className="font-display text-[1.16rem] leading-none font-semibold tracking-[-0.01em]">CineMatch</span>
         {withTagline && <span className={cn('mt-1 text-[9.5px] tracking-[0.02em] whitespace-nowrap', onMedia ? 'text-media-muted' : 'text-fg-subtle')}>Good films. Better moods.</span>}
       </span>
     </span>

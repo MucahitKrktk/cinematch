@@ -11,7 +11,7 @@ export const routes = {
   following: '/following',
   watched: '/library/watched',
   watchlist: '/library/watchlist',
-  favorites: '/library/favorites',
+  liked: '/library/liked',
   search: '/search',
   profile: '/profile',
   notifications: '/notifications',

@@ -20,6 +20,9 @@ abstract final class AppIcons {
   static IconData get disclosure => _p(CupertinoIcons.chevron_forward, Icons.chevron_right_rounded);
   static IconData get expand => _p(CupertinoIcons.chevron_down, Icons.expand_more_rounded);
   static IconData get forward => _p(CupertinoIcons.arrow_right, Icons.arrow_forward_rounded);
+  static IconData get towardLeft => _p(CupertinoIcons.arrow_left, Icons.arrow_back_rounded);
+  static IconData get towardUp => _p(CupertinoIcons.arrow_up, Icons.arrow_upward_rounded);
+  static IconData get towardRight => _p(CupertinoIcons.arrow_right, Icons.arrow_forward_rounded);
   static IconData get open => _p(CupertinoIcons.arrow_up_right, Icons.north_east_rounded);
   static IconData get search => _p(CupertinoIcons.search, Icons.search_rounded);
   static IconData get noResults => _p(CupertinoIcons.search, Icons.search_off_rounded);
@@ -74,10 +77,8 @@ abstract final class AppIcons {
   static IconData get watchlistOn => _p(CupertinoIcons.bookmark_fill, Icons.bookmark_added_rounded);
   static IconData get watched => _p(CupertinoIcons.eye, Icons.visibility_outlined);
   static IconData get hidden => _p(CupertinoIcons.eye_slash, Icons.visibility_off_outlined);
-  static IconData get favorite => _p(CupertinoIcons.heart, Icons.favorite_border_rounded);
-  static IconData get favoriteOn => _p(CupertinoIcons.heart_fill, Icons.favorite_rounded);
-  static IconData get like => _p(CupertinoIcons.hand_thumbsup, Icons.thumb_up_outlined);
-  static IconData get likeOn => _p(CupertinoIcons.hand_thumbsup_fill, Icons.thumb_up_rounded);
+  static IconData get like => _p(CupertinoIcons.heart, Icons.favorite_border_rounded);
+  static IconData get likeOn => _p(CupertinoIcons.heart_fill, Icons.favorite_rounded);
   static IconData get dislike => _p(CupertinoIcons.hand_thumbsdown, Icons.thumb_down_outlined);
   static IconData get dislikeOn => _p(CupertinoIcons.hand_thumbsdown_fill, Icons.thumb_down_rounded);
   static IconData get addToList => _p(CupertinoIcons.rectangle_stack_badge_plus, Icons.playlist_add_rounded);

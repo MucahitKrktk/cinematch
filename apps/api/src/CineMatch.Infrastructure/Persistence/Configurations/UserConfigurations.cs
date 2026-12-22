@@ -81,9 +81,8 @@ internal sealed class UserMediaInteractionConfiguration : IEntityTypeConfigurati
         builder.HasOne<User>().WithMany().HasForeignKey(i => i.UserId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne<Media>().WithMany().HasForeignKey(i => i.MediaId).OnDelete(DeleteBehavior.Cascade);
 
-        // Library views: "my watchlist / favorites / watched", newest first.
+        // Library views: "my watchlist / watched / liked", newest first.
         builder.HasIndex(i => new { i.UserId, i.WatchlistedAtUtc }).HasFilter("in_watchlist").IsDescending(false, true);
-        builder.HasIndex(i => new { i.UserId, i.FavoritedAtUtc }).HasFilter("is_favorite").IsDescending(false, true);
         builder.HasIndex(i => new { i.UserId, i.WatchedAtUtc }).HasFilter("is_watched").IsDescending(false, true);
         builder.HasIndex(i => new { i.UserId, i.ReactedAtUtc }).HasFilter("reaction = 'Like'").IsDescending(false, true);
         builder.HasIndex(i => i.MediaId);

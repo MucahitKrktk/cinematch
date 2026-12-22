@@ -5,7 +5,7 @@ namespace CineMatch.IntegrationTests;
 
 /// <summary>
 /// Phase 13C regression: the Home "Senin için önerilenler" row hides every title the user already evaluated
-/// (watched, disliked, liked, favorited; rated is covered by unit tests — the API has no rating action) and keeps the
+/// (watched, disliked, liked; rated is covered by unit tests — the API has no rating action) and keeps the
 /// watchlist. Discover, Library and the other surfaces are not recommendation rows and must be unaffected.
 /// </summary>
 [Collection(ApiCollection.Name)]
@@ -26,17 +26,17 @@ public sealed class HomeExclusionTests(ApiFactory factory)
         var token = session.AccessToken;
         var before = await HomeAsync(token);
         Assert.True(before.Count >= 6);
-        var (liked, favorite, watched, disliked, listed) = (before[0], before[1], before[2], before[3], before[4]);
+        var (liked, second, watched, disliked, listed) = (before[0], before[1], before[2], before[3], before[4]);
 
         await ActAsync(token, liked, "Like");
-        await ActAsync(token, favorite, "Favorite");
+        await ActAsync(token, second, "Like");
         await ActAsync(token, watched, "Watched");
         await ActAsync(token, disliked, "Dislike");
         await ActAsync(token, listed, "WatchlistAdd");
 
         var after = await HomeAsync(token);
         Assert.DoesNotContain(liked, after);
-        Assert.DoesNotContain(favorite, after);
+        Assert.DoesNotContain(second, after);
         Assert.DoesNotContain(watched, after);
         Assert.DoesNotContain(disliked, after);
         Assert.Contains(listed, after); // intent, not an evaluation
@@ -63,19 +63,19 @@ public sealed class HomeExclusionTests(ApiFactory factory)
         var (session, _) = await _client.RegisterSessionAsync();
         var token = session.AccessToken;
         var home = await HomeAsync(token);
-        var (liked, favorite, watched) = (home[0], home[1], home[2]);
+        var (liked, second, watched) = (home[0], home[1], home[2]);
         await ActAsync(token, liked, "Like");
-        await ActAsync(token, favorite, "Favorite");
+        await ActAsync(token, second, "Like");
         await ActAsync(token, watched, "Watched");
 
         var discover = await (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/catalog?sort=Match&pageSize=30", token)).ReadAsync<CatalogPageBody>();
         var discoverIds = discover.Items.Select(i => i.Media.Id).ToList();
         Assert.Contains(liked, discoverIds);
-        Assert.Contains(favorite, discoverIds);
+        Assert.Contains(second, discoverIds);
         Assert.Contains(watched, discoverIds);
 
-        var favorites = await (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/library?view=Favorites", token)).ReadAsync<LibraryPageBody>();
-        Assert.Contains(favorite, favorites.Items.Select(i => i.Media.Id));
+        var likes = await (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/library?view=Liked", token)).ReadAsync<LibraryPageBody>();
+        Assert.Contains(second, likes.Items.Select(i => i.Media.Id));
         var watchedView = await (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/library?view=Watched", token)).ReadAsync<LibraryPageBody>();
         Assert.Contains(watched, watchedView.Items.Select(i => i.Media.Id));
     }

@@ -20,10 +20,13 @@ public enum ReasonKind
     Exploration = 2,
     HighlyRated = 3,
     Popular = 4,
+    /// <summary>People who liked the member's liked titles also liked this one.</summary>
+    BecauseYouLiked = 5,
 }
 
 /// <summary>Language-neutral explanation; clients render the sentence.</summary>
-public sealed record RecommendationReason(ReasonKind Kind, IReadOnlyList<string> Genres, string? SimilarTitle);
+/// <param name="LikedTitles"><see cref="ReasonKind.BecauseYouLiked"/> only: the one or two liked titles behind it.</param>
+public sealed record RecommendationReason(ReasonKind Kind, IReadOnlyList<string> Genres, string? SimilarTitle, IReadOnlyList<string>? LikedTitles = null);
 
 /// <summary>Match percentage in [1, 99]; identical inputs always produce identical output.</summary>
 public sealed record ScoredRecommendation(

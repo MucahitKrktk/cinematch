@@ -145,7 +145,7 @@ class _Leader extends StatelessWidget {
                               '1',
                               textScaler: displayScaler(context),
 
-                              style: CmType.display(64, color: Cm.mediaFg, italic: true, weight: FontWeight.w600).copyWith(height: 0.8),
+                              style: CmType.display(48, color: Cm.mediaFg).copyWith(height: 0.8),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -153,7 +153,7 @@ class _Leader extends StatelessWidget {
                                 m.title,
                                 textScaler: displayScaler(context),
 
-                                style: CmType.display(32, color: Cm.mediaFg, weight: FontWeight.w600),
+                                style: CmType.display(28, color: Cm.mediaFg),
                                 maxLines: 2,
                               ),
                             ),
@@ -217,7 +217,7 @@ class _Runner extends StatelessWidget {
                           '${item.rank}',
                           textScaler: displayScaler(context),
 
-                          style: CmType.display(40, color: Cm.mediaFg, italic: true, weight: FontWeight.w600).copyWith(height: 0.85),
+                          style: CmType.display(32, color: Cm.mediaFg).copyWith(height: 0.85),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -293,7 +293,7 @@ class _Row extends StatelessWidget {
                 '${item.rank}',
                 textScaler: displayScaler(context),
 
-                style: CmType.display(30, color: c.fgMuted, italic: true, weight: FontWeight.w600),
+                style: CmType.display(28, color: c.fgMuted),
                 textAlign: TextAlign.center,
               ),
             ),

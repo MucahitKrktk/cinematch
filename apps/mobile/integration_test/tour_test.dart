@@ -117,7 +117,7 @@ void main() {
     await wait(t, 900);
     expect(pressableStarting('Son kararı geri al'), findsNothing);
     await t.drag(card.last, const Offset(0, -320));
-    await shot(t, '08-swipe-after-watchlist');
+    await shot(t, '08-swipe-after-watched');
     await t.tap(find.bySemanticsLabel('Diğer işlemler'));
     await shot(t, '08b-swipe-actions', ms: 900);
     await t.tapAt(const Offset(20, 80));

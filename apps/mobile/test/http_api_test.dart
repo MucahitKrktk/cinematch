@@ -366,7 +366,7 @@ void main() {
 
     test('an interaction carries its source and returns the server state', () async {
       server.routes['POST /interactions'] = (r) =>
-          json({'mediaId': 'm1', 'isWatched': false, 'inWatchlist': true, 'isFavorite': false, 'reaction': 'None', 'rating': null});
+          json({'mediaId': 'm1', 'isWatched': false, 'inWatchlist': true, 'reaction': 'None', 'rating': null});
       final s = await api.interact('m1', InteractionAction.watchlistAdd, source: InteractionSource.swipe);
       expect(jsonDecode(server.to('/interactions').single.body!), {'mediaId': 'm1', 'action': 'WatchlistAdd', 'source': 'Swipe'});
       expect(s.inWatchlist, isTrue);
@@ -392,7 +392,7 @@ void main() {
         'items': [
           {
             'media': media('m3', 'Severance', type: 'TvShow'),
-            'state': {'mediaId': 'm3', 'isWatched': false, 'inWatchlist': true, 'isFavorite': false, 'reaction': 'None', 'rating': null},
+            'state': {'mediaId': 'm3', 'isWatched': false, 'inWatchlist': true, 'reaction': 'None', 'rating': null},
             'addedAtUtc': null,
             'matchPercent': 90,
           },
@@ -401,7 +401,7 @@ void main() {
         'pageSize': 12,
         'totalCount': 1,
         'hasMore': false,
-        'counts': {'watchlist': 1, 'watched': 0, 'favorites': 0, 'liked': 0},
+        'counts': {'watchlist': 1, 'watched': 0, 'liked': 0},
       });
       final feed = await api.homeFeed();
       expect(server.to('/library').single.uri.queryParameters['view'], 'Watchlist');
@@ -531,6 +531,11 @@ void main() {
       final saved = await api.saveReview('m1', 'Çok iyi.', false);
       expect(jsonDecode(server.to('/media/m1/review').single.body!), {'body': 'Çok iyi.', 'containsSpoilers': false});
       expect(saved.isMine, isTrue);
+
+      server.routes['PUT /media/m1/review'] = (r) => json({...review(), 'spoilerSuspected': true});
+      expect((await api.saveReview('m1', 'Sonunda ölüyor.', false)).spoilerSuspected, isTrue);
+      await api.saveReview('m1', 'Sonunda ölüyor.', false, notSpoiler: true);
+      expect(jsonDecode(server.to('/media/m1/review').last.body!), containsPair('notSpoiler', true));
 
       server.routes['PUT /media/m1/review'] = (_) => json({
         'title': 'One or more validation errors occurred.',
@@ -703,7 +708,7 @@ void main() {
       Map<String, Object?> empty(int page) => {'items': [], 'page': page, 'pageSize': 1, 'totalCount': 0, 'hasMore': false};
       server.routes['GET /library'] = (r) => json({
         ...empty(2),
-        'counts': {'watchlist': 0, 'watched': 0, 'favorites': 0, 'liked': 0},
+        'counts': {'watchlist': 0, 'watched': 0, 'liked': 0},
       });
       server.routes['GET /users/me/reviews'] = (_) => json(empty(1));
       server.routes['GET /users'] = (_) => json(empty(3));

@@ -44,7 +44,7 @@ export function WatchlistToggle({ mediaId, title, inWatchlist, className, source
   const interactions = useMediaInteractions({
     mediaId,
     // Home only knows the watchlist bit; the other fields are irrelevant to this control.
-    serverState: session.status === 'authenticated' ? { isWatched: false, inWatchlist, isFavorite: false, reaction: 'None' } : null,
+    serverState: session.status === 'authenticated' ? { isWatched: false, inWatchlist, reaction: 'None' } : null,
     source,
     onServerState,
   })

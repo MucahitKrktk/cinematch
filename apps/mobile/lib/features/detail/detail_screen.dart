@@ -196,21 +196,18 @@ class _Hero extends StatelessWidget {
                   header: true,
                   child: DisplayHeading(
                     m.title,
-                    style: CmType.display(42, color: Cm.mediaFg, weight: FontWeight.w600),
+                    style: CmType.display(34, color: Cm.mediaFg),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 if (detail.originalTitle != null) ...[
                   const SizedBox(height: 2),
-                  Text(detail.originalTitle!, style: CmType.display(21, color: Cm.mediaEmphasis, italic: true)),
+                  Text(detail.originalTitle!, style: CmType.display(18, color: Cm.mediaEmphasis)),
                 ],
                 const SizedBox(height: 10),
                 Text(formatMeta(m), style: CmType.meta(Cm.mediaMuted, size: 14.5)),
-                if (m.genres.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Wrap(spacing: 7, runSpacing: 7, children: [for (final g in m.genres) GlassChip(g)]),
-                ],
+                if (m.genres.isNotEmpty) ...[const SizedBox(height: 6), GenreLine(m.genres)],
                 const SizedBox(height: 14),
                 Wrap(
                   spacing: 14,
@@ -316,16 +313,6 @@ class _Actions extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               RoundToggle(
-                icon: AppIcons.favorite,
-                activeIcon: AppIcons.favoriteOn,
-                label: s.isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
-                on: s.isFavorite,
-                onTap: () => s.isFavorite
-                    ? _run(context, InteractionAction.unfavorite, 'Favorilerinden çıkarıldı.', InteractionAction.favorite)
-                    : _run(context, InteractionAction.favorite, 'Favorilerine eklendi.', InteractionAction.unfavorite),
-              ),
-              const SizedBox(width: 6),
-              RoundToggle(
                 icon: AppIcons.like,
                 activeIcon: AppIcons.likeOn,
                 label: 'Beğendim',
@@ -344,7 +331,7 @@ class _Actions extends StatelessWidget {
                 tint: Cm.dislike,
                 onTap: () => s.reaction == Reaction.dislike
                     ? _run(context, InteractionAction.clearReaction, 'Tepki kaldırıldı.', InteractionAction.dislike)
-                    : _run(context, InteractionAction.dislike, 'Bunu daha az önereceğiz.', InteractionAction.clearReaction),
+                    : _run(context, InteractionAction.dislike, 'Bir daha önerilmeyecek.', InteractionAction.clearReaction),
               ),
               Container(width: 1, height: 28, margin: const EdgeInsets.symmetric(horizontal: 10), color: c.lineStrong),
               RoundToggle(icon: AppIcons.addToList, label: 'Listeye ekle', on: false, onTap: () => showAddToList(context, detail.summary)),
@@ -402,7 +389,7 @@ class _OverviewState extends State<_Overview> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (d.summary.tagline != null) ...[
-            Text('“${d.summary.tagline}”', style: CmType.display(23, color: c.emphasis, italic: true).copyWith(height: 1.2)),
+            Text('“${d.summary.tagline}”', style: CmType.display(18, color: c.emphasis).copyWith(height: 1.2)),
             const SizedBox(height: 12),
           ],
           Text(
@@ -452,10 +439,7 @@ class _MatchSection extends StatelessWidget {
         leading: Semantics(
           label: 'Yüzde ${m.percent} uygun',
           excludeSemantics: true,
-          child: DisplayHeading(
-            '%${m.percent}',
-            style: CmType.display(54, color: c.fg, weight: FontWeight.w600).copyWith(height: 0.95),
-          ),
+          child: DisplayHeading('%${m.percent}', style: CmType.display(42, color: c.fg).copyWith(height: 0.95)),
         ),
         content: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -536,7 +520,7 @@ class _Credits extends StatelessWidget {
                                 initials(p.name),
                                 textScaler: displayScaler(context),
 
-                                style: CmType.display(30, color: c.fgMuted, weight: FontWeight.w600),
+                                style: CmType.display(28, color: c.fgMuted),
                               ),
                             ),
                     ),

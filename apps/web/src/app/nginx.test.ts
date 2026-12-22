@@ -45,7 +45,7 @@ describe('what search engines may index (nginx)', () => {
     const paths = [
       routes.login, routes.register, routes.forgotPassword, routes.resetPassword, routes.onboarding, routes.settings,
       routes.profile, routes.swipe, routes.lists, routes.list('abc'), routes.following, routes.user('abc'), routes.watched,
-      routes.watchlist, routes.favorites, routes.notifications, routes.search, routes.searchFor('dune'),
+      routes.watchlist, routes.liked, routes.notifications, routes.search, routes.searchFor('dune'),
       routes.personTitles('287'), routes.discoverBy({ mood: 'cosy' }),
     ]
     for (const path of paths) expect(robotsTag(path), path).toBe('noindex, follow')

@@ -19,6 +19,7 @@ public sealed record ProviderRating(string Source, decimal Value, int? VoteCount
 /// True for detail payloads (runtime, tagline, credits…). Discovery listings are partial and never erase richer stored data.
 /// </param>
 /// <param name="CrossReferences">Ids of the same title in other providers (e.g. IMDb), used for matching and secondary sources.</param>
+/// <param name="SimilarExternalIds">The provider's "people also liked" list, closest first; null when the payload carries none (listings).</param>
 public sealed record ProviderMedia(
     string ExternalId,
     MediaMetadata Metadata,
@@ -26,7 +27,8 @@ public sealed record ProviderMedia(
     IReadOnlyList<ProviderGenre> Genres,
     IReadOnlyList<ProviderCredit> Credits,
     IReadOnlyList<ProviderRating> Ratings,
-    IReadOnlyList<ExternalMediaRef> CrossReferences);
+    IReadOnlyList<ExternalMediaRef> CrossReferences,
+    IReadOnlyList<string>? SimilarExternalIds = null);
 
 /// <summary>A named discovery listing (e.g. "movie-popular") and how many pages of it to import.</summary>
 public sealed record CatalogPool(string Name, int MaxPages);

@@ -17,12 +17,12 @@ public sealed class FilmDnaTests
     private static TasteInput Input(double weight, int year = 2015, int runtime = 120, MediaType type = MediaType.Movie, byte? rating = null, params GenreRef[] genres) =>
         new(Guid.NewGuid(), $"T{++_n}", type, year, runtime, genres, weight, rating, 7.5m, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMinutes(_n));
 
-    private static readonly double Like = 1, Favorite = 2, Dislike = -1.2, WatchedOnly = 0.25;
+    private static readonly double Like = 1, Strong = 2, Dislike = -1.2, WatchedOnly = 0.25;
 
     private static List<TasteInput> Mature() =>
     [
-        Input(Favorite, 2014, 169, genres: [SciFi, Drama]),
-        Input(Favorite, 2017, 164, genres: [SciFi, Thriller]),
+        Input(Strong, 2014, 169, genres: [SciFi, Drama]),
+        Input(Strong, 2017, 164, genres: [SciFi, Thriller]),
         Input(Like, 2016, 116, genres: [SciFi, Drama]),
         Input(Like, 2013, 153, genres: [Thriller, Drama]),
         Input(Like, 2019, 122, genres: [Thriller]),
@@ -53,12 +53,12 @@ public sealed class FilmDnaTests
     [Fact]
     public void Onboarding_only_profiles_are_still_starting_and_hide_distributions()
     {
-        var dna = FilmDna.Calculate([Input(Like, genres: [SciFi]), Input(Like, genres: [Drama]), Input(Favorite, genres: [SciFi])]);
+        var dna = FilmDna.Calculate([Input(Like, genres: [SciFi]), Input(Like, genres: [Drama]), Input(Strong, genres: [SciFi])]);
 
         Assert.Equal(TasteStage.Starting, dna.Stage);
         Assert.Equal(3, dna.SignalCount);
         Assert.Null(dna.Eras);
-        Assert.Equal(3, dna.Representative.Count); // liked/favorited titles are shown even this early
+        Assert.Equal(3, dna.Representative.Count); // liked titles are shown even this early
     }
 
     [Fact]

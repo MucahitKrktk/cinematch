@@ -18,13 +18,13 @@ import '../../core/theme/app_icons.dart';
 bool inView(InteractionState s, LibraryView v) => switch (v) {
   LibraryView.watchlist => s.inWatchlist,
   LibraryView.watched => s.isWatched,
-  LibraryView.favorites => s.isFavorite,
+  LibraryView.liked => s.reaction == Reaction.like,
 };
 
 String _addedLine(LibraryView v, DateTime at) => switch (v) {
   LibraryView.watchlist => '${relativeTime(at)} listene eklendi',
   LibraryView.watched => '${relativeTime(at)} izledin',
-  LibraryView.favorites => '${relativeTime(at)} favorilerine eklendi',
+  LibraryView.liked => '${relativeTime(at)} beğendin',
 };
 
 /// Library row (web `LibraryItemRow`): 2:3 poster, serif title, meta, rating, added line and round toggles.
@@ -56,7 +56,7 @@ class LibraryRow extends StatelessWidget {
         onUndo: () => _act(context, switch (view) {
           LibraryView.watchlist => InteractionAction.watchlistAdd,
           LibraryView.watched => InteractionAction.watched,
-          LibraryView.favorites => InteractionAction.favorite,
+          LibraryView.liked => InteractionAction.like,
         }),
       );
     }
@@ -88,7 +88,7 @@ class LibraryRow extends StatelessWidget {
               children: [
                 Text(
                   m.title,
-                  style: CmType.display(22, color: c.fg, weight: FontWeight.w600).copyWith(height: 1.1),
+                  style: CmType.display(18, color: c.fg).copyWith(height: 1.1),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -134,12 +134,13 @@ class LibraryRow extends StatelessWidget {
                       onTap: () => _act(context, s.inWatchlist ? InteractionAction.watchlistRemove : InteractionAction.watchlistAdd),
                     ),
                     RoundToggle(
-                      icon: AppIcons.favorite,
-                      activeIcon: AppIcons.favoriteOn,
-                      label: s.isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
-                      on: s.isFavorite,
+                      icon: AppIcons.like,
+                      activeIcon: AppIcons.likeOn,
+                      label: s.reaction == Reaction.like ? 'Beğeniyi kaldır' : 'Beğendim',
+                      on: s.reaction == Reaction.like,
+                      tint: Cm.like,
                       size: 36,
-                      onTap: () => _act(context, s.isFavorite ? InteractionAction.unfavorite : InteractionAction.favorite),
+                      onTap: () => _act(context, s.reaction == Reaction.like ? InteractionAction.clearReaction : InteractionAction.like),
                     ),
                     RoundToggle(
                       icon: AppIcons.addToList,
@@ -171,7 +172,7 @@ class _Departed extends StatelessWidget {
     final what = switch (view) {
       LibraryView.watchlist => 'izleme listenden çıkarıldı',
       LibraryView.watched => 'izlediklerinden çıkarıldı',
-      LibraryView.favorites => 'favorilerinden çıkarıldı',
+      LibraryView.liked => 'beğendiklerinden çıkarıldı',
     };
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.gutter, 8, Space.gutter, 8),

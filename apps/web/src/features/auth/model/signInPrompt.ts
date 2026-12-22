@@ -10,7 +10,7 @@ export interface SignInReason {
 export const signInReasons = {
   watchlist: { title: 'İzleme listen seni bekliyor', body: 'Yapımları izleme listene eklemek için ücretsiz bir hesap oluştur; listen her cihazında seninle gelir.' },
   watched: { title: 'İzlediklerini kaydet', body: 'İzlediklerini işaretlemek için bir hesap gerekli; önerilerin de izlediklerine göre şekillenir.' },
-  taste: { title: 'Zevkini tanıyalım', body: 'Beğenilerin ve favorilerin önerilerini kişiselleştirir. Kaydetmek için ücretsiz bir hesap oluştur.' },
+  taste: { title: 'Zevkini tanıyalım', body: 'Beğendiklerin önerilerini kişiselleştirir. Kaydetmek için ücretsiz bir hesap oluştur.' },
   list: { title: 'Kendi listelerini oluştur', body: 'Yapımları listelere eklemek ve paylaşmak için bir hesap gerekli.' },
   review: { title: 'Sen ne düşünüyorsun?', body: 'Puan vermek, yorum yazmak ve yorumları bildirmek için giriş yapmalısın.' },
   report: { title: 'Bize bildir', body: 'Kurallara aykırı bir içeriği bildirmek için giriş yapmalısın.' },

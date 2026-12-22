@@ -30,7 +30,7 @@ export function LoginPage() {
       eyebrow="Tekrar hoş geldin"
       title={
         <>
-          Kaldığın yerden <em className="font-medium text-emphasis">devam et.</em>
+          Kaldığın yerden <em className="text-emphasis">devam et.</em>
         </>
       }
       description="Önerilerin, listelerin ve zevk profilin seni bekliyor."

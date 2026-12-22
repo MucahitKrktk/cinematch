@@ -24,7 +24,7 @@ internal sealed class TmdbClient(HttpClient http, IOptions<TmdbOptions> options)
     public Task<TmdbDetails?> GetDetailsAsync(MediaType type, int id, string language, bool withAppendices, CancellationToken cancellationToken)
     {
         var kind = type == MediaType.Movie ? "movie" : "tv";
-        var append = withAppendices ? "&append_to_response=credits,external_ids" : "";
+        var append = withAppendices ? "&append_to_response=credits,external_ids,recommendations" : "";
         return GetAsync<TmdbDetails>($"{kind}/{id.ToString(CultureInfo.InvariantCulture)}?language={language}{append}", cancellationToken);
     }
 

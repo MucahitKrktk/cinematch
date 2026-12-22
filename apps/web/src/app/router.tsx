@@ -42,7 +42,7 @@ const placeholder = (path: string, title: string): RouteObject => ({
 })
 
 /* Modules planned after this phase resolve to a placeholder so no navigation target is broken. */
-const implemented: string[] = [routes.home, routes.swipe, routes.discover, routes.trends, routes.lists, routes.following, routes.watched, routes.watchlist, routes.favorites]
+const implemented: string[] = [routes.home, routes.swipe, routes.discover, routes.trends, routes.lists, routes.following, routes.watched, routes.watchlist, routes.liked]
 const navItems = [...primaryNav, ...libraryNav].filter((item) => !implemented.includes(item.to))
 
 const publicUpcoming: RouteObject[] = [
@@ -108,6 +108,8 @@ export const router = createBrowserRouter([
                     handle: { title: 'Film Swipe', quote: 'Her film seni biraz daha tanımlar.', hideFooter: true } satisfies RouteHandle,
                   },
                   { path: '/library', element: <Navigate to={routes.watchlist} replace /> },
+                  // Favorites were merged into likes; old links keep working.
+                  { path: '/library/favorites', element: <Navigate to={routes.liked} replace /> },
                   { path: '/library/:view', element: <LibraryPage />, handle: { title: 'Kütüphanem' } satisfies RouteHandle },
                   { path: routes.settings, element: <SettingsPage />, handle: { title: 'Ayarlar' } satisfies RouteHandle },
                   { path: routes.profile, element: <ProfilePage />, handle: { title: 'Profil' } satisfies RouteHandle },

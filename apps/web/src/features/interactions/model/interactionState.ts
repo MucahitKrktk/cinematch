@@ -1,8 +1,8 @@
 import type { InteractionAction, InteractionState } from '@/features/interactions/api/interactionsApi'
 
-export type UserState = Pick<InteractionState, 'isWatched' | 'inWatchlist' | 'isFavorite' | 'reaction'>
+export type UserState = Pick<InteractionState, 'isWatched' | 'inWatchlist' | 'reaction'>
 
-export type DetailControl = 'watched' | 'watchlist' | 'favorite' | 'like' | 'dislike'
+export type DetailControl = 'watched' | 'watchlist' | 'like' | 'dislike'
 
 export interface PendingPatch {
   id: number
@@ -22,8 +22,6 @@ export function actionFor(control: DetailControl, state: UserState): Interaction
       return state.isWatched ? 'Unwatched' : 'Watched'
     case 'watchlist':
       return state.inWatchlist ? 'WatchlistRemove' : 'WatchlistAdd'
-    case 'favorite':
-      return state.isFavorite ? 'Unfavorite' : 'Favorite'
     case 'like':
       return state.reaction === 'Like' ? 'ClearReaction' : 'Like'
     case 'dislike':
@@ -33,7 +31,7 @@ export function actionFor(control: DetailControl, state: UserState): Interaction
 
 /**
  * The field an action changes directly, applied optimistically. Derived effects (e.g. "watched removes
- * from watchlist", "favorite implies like") are left to the server's response, so domain rules are not duplicated.
+ * from watchlist") are left to the server's response, so domain rules are not duplicated.
  */
 export function optimisticPatch(action: InteractionAction): Partial<UserState> {
   switch (action) {
@@ -45,10 +43,6 @@ export function optimisticPatch(action: InteractionAction): Partial<UserState> {
       return { inWatchlist: true }
     case 'WatchlistRemove':
       return { inWatchlist: false }
-    case 'Favorite':
-      return { isFavorite: true }
-    case 'Unfavorite':
-      return { isFavorite: false }
     case 'Like':
       return { reaction: 'Like' }
     case 'Dislike':

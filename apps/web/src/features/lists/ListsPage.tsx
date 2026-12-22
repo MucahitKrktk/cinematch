@@ -28,7 +28,7 @@ export function ListsPage() {
         <div>
           <p className="text-eyebrow font-medium text-fg-muted uppercase">Listelerim</p>
           <h1 className="mt-4 font-display text-display font-semibold text-fg">
-            Kendi <em className="font-medium text-emphasis">koleksiyonların</em>
+            Kendi <em className="text-emphasis">koleksiyonların</em>
           </h1>
           <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Bir ruh hali, bir yönetmen, bir hafta sonu planı — izlemek istediklerini kendi listelerinde topla.</p>
         </div>
@@ -96,7 +96,7 @@ function FirstListInvite({ onCreate }: { onCreate: (name?: string) => void }) {
           />
         ))}
       </div>
-      <h2 id="first-list" className="mt-7 font-display text-[2rem] leading-tight font-semibold text-fg">İlk listeni oluştur</h2>
+      <h2 id="first-list" className="mt-7 font-display text-[1.6rem] leading-tight font-semibold text-fg">İlk listeni oluştur</h2>
       <p className="mx-auto mt-2 max-w-md text-[14.5px] text-fg-muted">Listeler yalnızca senin. Yapımları film sayfalarındaki “Listeye ekle” ile toplarsın; izleme listen ayrı kalır.</p>
       <div className="mt-7">
         <Button variant="primary" onClick={() => onCreate()}>

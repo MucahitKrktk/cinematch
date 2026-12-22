@@ -31,7 +31,7 @@ export function UserProfilePage() {
         <div className="mt-8">
           {isNotFound(query.error) ? (
             <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
-              <p className="font-display text-[1.8rem] leading-tight font-semibold text-fg">Bu üye bulunamadı.</p>
+              <p className="font-display text-[1.44rem] leading-tight font-semibold text-fg">Bu üye bulunamadı.</p>
               <Link to={routes.following} className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'mt-5' })}>Takip Ettiklerime dön</Link>
             </div>
           ) : (
@@ -41,7 +41,7 @@ export function UserProfilePage() {
       ) : query.data.isBlocked ? (
         <div className="mt-8 flex flex-col items-center gap-5 rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
           <div>
-            <p className="font-display text-[1.8rem] leading-tight font-semibold break-words text-fg">{query.data.displayName}</p>
+            <p className="font-display text-[1.44rem] leading-tight font-semibold break-words text-fg">{query.data.displayName}</p>
             <p className="mt-2 max-w-md text-[14.5px] text-fg-muted">Bu üyeyi engelledin. Birbirinizin yorumlarını ve listelerini göremezsiniz.</p>
           </div>
           <UnblockButton user={query.data} />
@@ -58,16 +58,16 @@ function Profile({ profile }: { profile: PublicProfile }) {
     <>
       <header className="mt-6 flex animate-rise-in flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-center gap-5 sm:gap-6">
-          <span aria-hidden className="grid size-20 shrink-0 place-items-center rounded-full border border-line-strong bg-surface-raised font-display text-[2rem] font-semibold text-fg shadow-lift sm:size-24 sm:text-[2.4rem]">
+          <span aria-hidden className="grid size-20 shrink-0 place-items-center rounded-full border border-line-strong bg-surface-raised font-display text-[1.6rem] font-semibold text-fg shadow-lift sm:size-24 sm:text-[1.92rem]">
             {initials(profile.displayName)}
           </span>
           <div className="min-w-0">
             <p className="text-eyebrow font-medium text-fg-muted uppercase">CineMatch üyesi</p>
             <h1 className="mt-2 font-display text-display font-semibold break-words text-fg">{profile.displayName}</h1>
             <p className="mt-2 text-[14px] text-fg-muted">
-              <span className="font-display text-[1.3rem] font-semibold text-fg tabular-nums">{profile.followerCount}</span> takipçi
+              <span className="text-[17px] font-semibold text-fg tabular-nums">{profile.followerCount}</span> takipçi
               <span aria-hidden> · </span>
-              <span className="font-display text-[1.3rem] font-semibold text-fg tabular-nums">{profile.followingCount}</span> takip
+              <span className="text-[17px] font-semibold text-fg tabular-nums">{profile.followingCount}</span> takip
             </p>
           </div>
         </div>
@@ -87,8 +87,8 @@ function Profile({ profile }: { profile: PublicProfile }) {
         <p className="text-eyebrow font-medium text-fg-muted uppercase">Zevk özeti</p>
         {profile.taste ? (
           <>
-            <h2 id="public-taste" className="mt-4 font-display text-[clamp(2rem,3.2vw,2.8rem)] leading-[1.02] font-semibold text-fg">
-              {publicStageCopy[profile.taste.stage].lead} <em className="font-medium text-emphasis">{publicStageCopy[profile.taste.stage].emphasis}</em>
+            <h2 id="public-taste" className="mt-4 font-display text-[clamp(1.6rem,2.56vw,2.24rem)] leading-[1.1] font-semibold text-fg">
+              {publicStageCopy[profile.taste.stage].lead} <em className="text-emphasis">{publicStageCopy[profile.taste.stage].emphasis}</em>
             </h2>
             {profile.taste.topGenres.length > 0 && (
               <div className="mt-8">

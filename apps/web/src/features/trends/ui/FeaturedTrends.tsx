@@ -75,7 +75,7 @@ function FeaturedCard({ item, lead, window, onWatchlistChange }: {
           <span
             aria-hidden
             className={cn(
-              'shrink-0 font-display leading-[0.78] font-medium tracking-tight text-media-fg/90 italic',
+              'shrink-0 font-display leading-[0.78] font-semibold tracking-tight text-media-fg/90',
               lead ? 'text-[clamp(4.6rem,9vw,8rem)]' : 'text-[clamp(3rem,6vw,4.6rem)]',
             )}
           >
@@ -99,7 +99,7 @@ function FeaturedCard({ item, lead, window, onWatchlistChange }: {
               {trendMeta(media)}
             </span>
             {lead && media.tagline && (
-              <span className="mt-2 hidden max-w-xl truncate font-display text-[1.15rem] text-media-emphasis italic md:block">{media.tagline}</span>
+              <span className="mt-2 hidden max-w-xl truncate font-display text-[0.92rem] text-media-emphasis md:block">{media.tagline}</span>
             )}
             <span className={cn('flex flex-wrap items-center gap-2.5', lead ? 'mt-3.5' : 'mt-2')}>
               {media.rating && <RatingBadge rating={media.rating} />}

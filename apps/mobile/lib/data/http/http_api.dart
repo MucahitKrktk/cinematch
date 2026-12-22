@@ -317,10 +317,12 @@ class HttpApi implements CineMatchApi {
       'TasteMatch' => ReasonKind.tasteMatch,
       'Exploration' => ReasonKind.exploration,
       'HighlyRated' => ReasonKind.highlyRated,
+      'BecauseYouLiked' => ReasonKind.becauseYouLiked,
       _ => ReasonKind.popular,
     },
     genres: (j['genres'] as List? ?? const []).cast<String>(),
     similarTitle: j['similarTitle'] as String?,
+    likedTitles: (j['likedTitles'] as List? ?? const []).cast<String>(),
   );
 
   static Match _fullMatch(int percent, Object? confidence, Object? reason) =>
@@ -331,7 +333,6 @@ class HttpApi implements CineMatchApi {
       : InteractionState(
           isWatched: j['isWatched'] as bool,
           inWatchlist: j['inWatchlist'] as bool,
-          isFavorite: j['isFavorite'] as bool,
           reaction: switch (j['reaction']) {
             'Like' => Reaction.like,
             'Dislike' => Reaction.dislike,
@@ -342,12 +343,8 @@ class HttpApi implements CineMatchApi {
 
   static DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v)?.toLocal() : null;
 
-  static LibraryCounts _counts(Map<String, dynamic> j) => LibraryCounts(
-    watchlist: j['watchlist'] as int,
-    watched: j['watched'] as int,
-    favorites: j['favorites'] as int,
-    liked: j['liked'] as int,
-  );
+  static LibraryCounts _counts(Map<String, dynamic> j) =>
+      LibraryCounts(watchlist: j['watchlist'] as int, watched: j['watched'] as int, liked: j['liked'] as int);
 
   static ListSummary _list(Map<String, dynamic> j) => ListSummary(
     id: j['id'] as String,
@@ -369,6 +366,7 @@ class HttpApi implements CineMatchApi {
       authorName: author?['displayName'] as String? ?? '',
       body: j['body'] as String,
       containsSpoilers: j['containsSpoilers'] as bool,
+      spoilerSuspected: j['spoilerSuspected'] as bool? ?? false,
       rating: j['rating'] as int?,
       createdAt: _date(j['createdAtUtc']) ?? DateTime.now(),
       isEdited: j['isEdited'] as bool? ?? false,
@@ -522,7 +520,6 @@ class HttpApi implements CineMatchApi {
               'preference': switch (e.value) {
                 OnboardingPreference.like => 'Like',
                 OnboardingPreference.dislike => 'Dislike',
-                OnboardingPreference.favorite => 'Favorite',
               },
             },
         ],
@@ -588,7 +585,7 @@ class HttpApi implements CineMatchApi {
       query: {
         if (q.type != null) 'type': q.type!.api,
         'genre': [for (final g in q.genres) slugs[g] ?? g],
-        if (q.decade != null) ...{'yearFrom': q.decade, 'yearTo': q.decade! + 9},
+        if (q.yearFrom != null) 'yearFrom': q.yearFrom,
         'rating': q.minRating,
         'runtimeMax': q.maxRuntime,
         'person': q.personId,
@@ -701,8 +698,6 @@ class HttpApi implements CineMatchApi {
           InteractionAction.watchlistRemove => 'WatchlistRemove',
           InteractionAction.watched => 'Watched',
           InteractionAction.unwatched => 'Unwatched',
-          InteractionAction.favorite => 'Favorite',
-          InteractionAction.unfavorite => 'Unfavorite',
         },
         'source': source.api,
       },
@@ -735,8 +730,12 @@ class HttpApi implements CineMatchApi {
   }
 
   @override
-  Future<Review> saveReview(String mediaId, String body, bool containsSpoilers) async => _review(
-    await _call('PUT', '/media/$mediaId/review', body: {'body': body, 'containsSpoilers': containsSpoilers}) as Map<String, dynamic>,
+  Future<Review> saveReview(String mediaId, String body, bool containsSpoilers, {bool notSpoiler = false}) async => _review(
+    await _call(
+      'PUT',
+      '/media/$mediaId/review',
+      body: {'body': body, 'containsSpoilers': containsSpoilers, if (notSpoiler) 'notSpoiler': true},
+    ) as Map<String, dynamic>,
   );
 
   @override
@@ -876,7 +875,7 @@ class HttpApi implements CineMatchApi {
   static String _view(LibraryView v) => switch (v) {
     LibraryView.watchlist => 'Watchlist',
     LibraryView.watched => 'Watched',
-    LibraryView.favorites => 'Favorites',
+    LibraryView.liked => 'Liked',
   };
 
   @override

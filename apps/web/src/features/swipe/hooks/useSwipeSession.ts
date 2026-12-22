@@ -15,20 +15,25 @@ import {
   mergeRecent,
   PREFETCH_AT,
   saveStoredSession,
+  SUMMARY_AT,
   type RecentEntry,
   type SwipeDecision,
 } from '../model/deck'
 import { createDecisionPipeline } from '../model/pipeline'
 import { cardsForType, DEFAULT_SWIPE_TYPE, type SwipeType } from '../model/type'
 
+const recentKind = { Liked: 'like', Disliked: 'dislike', Watched: 'watched', WatchlistAdded: 'watchlist' } as const
+
 /**
  * Owns a swipe session: candidate batches, optimistic decisions, persistence and prefetching.
- * Buttons, keyboard, gestures and "+" all end up in `decide` — there is one action pipeline (`model/pipeline`).
+ * Buttons, keyboard, gestures and "Listeme ekle" all end up in `decide` — there is one action pipeline (`model/pipeline`).
  */
 export function useSwipeSession() {
   const viewer = useViewerKey()
   const queryClient = useQueryClient()
   const [state, dispatch] = useReducer(deckReducer, undefined, () => initialDeckState(loadStoredSession()))
+  /** A tab reopened past the tenth decision has already had its summary. */
+  const [summarySeen, setSummarySeen] = useState(() => state.evaluated >= SUMMARY_AT)
   const [epoch, setEpoch] = useState(0)
   const [type, setType] = useState<SwipeType>(DEFAULT_SWIPE_TYPE)
   const watchlistInFlight = useRef(new Set<string>())
@@ -57,7 +62,7 @@ export function useSwipeSession() {
   const recent = useMemo(() => {
     const server: RecentEntry[] = (firstPage?.recent ?? []).map((r) => ({
       media: r.media,
-      kind: r.type === 'Liked' ? 'like' : r.type === 'Disliked' ? 'dislike' : 'watchlist',
+      kind: recentKind[r.type],
     }))
     return mergeRecent(state.recent, server)
   }, [firstPage, state.recent])
@@ -119,14 +124,24 @@ export function useSwipeSession() {
     },
     [type, state.exiting, pipeline],
   )
+  // Only for someone still being learned: a member we already know well is not told "I started to know you".
+  const summary = !summarySeen && state.evaluated >= SUMMARY_AT && !state.exiting && firstPage !== undefined && firstPage.profile.confidence !== 'High'
+  const closeSummary = useCallback(() => setSummarySeen(true), [])
+  const decidedIds = useMemo(() => Object.keys(state.decided), [state.decided])
   const dismissNotice = useCallback(() => dispatch({ type: 'dismissNotice' }), [])
 
   return {
     deck,
+    summary,
+    closeSummary,
+    sessionId: state.sessionId,
+    liked: state.liked,
+    decidedIds,
     exiting: state.exiting,
     evaluated: state.evaluated,
     watchlist: state.watchlist,
     notice: state.notice,
+    last: state.last,
     recent,
     confidence: lastPage?.profile.confidence ?? 'None',
     status: query.isPending ? 'loading' : query.isError && fetched.length === 0 ? 'error' : 'ready',

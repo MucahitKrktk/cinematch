@@ -38,7 +38,7 @@ export function ResultsGrid({ results, onReset, emptyTitle = 'Bu seçimle bir ş
     return (
       <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
         <SearchX aria-hidden className="size-7 text-fg-subtle" strokeWidth={1.5} />
-        <p className="mt-5 font-display text-[1.7rem] leading-tight font-semibold text-fg">{emptyTitle}</p>
+        <p className="mt-5 font-display text-[1.36rem] leading-tight font-semibold text-fg">{emptyTitle}</p>
         <p className="mt-2 max-w-sm text-[14px] text-fg-muted">Birkaç filtreyi kaldırmayı ya da farklı bir tür denemeyi düşünebilirsin.</p>
         {onReset && (
           <Button variant="ghost" size="sm" className="mt-5" onClick={onReset}>

@@ -39,10 +39,10 @@ export function AuthLayout({ eyebrow, title, description, children }: AuthLayout
         </Link>
 
         <div className="hidden lg:block">
-          <p className="font-display text-[clamp(2.25rem,3.2vw,3.25rem)] leading-[1.02] font-semibold text-media-fg">
+          <p className="font-display text-[clamp(1.8rem,2.56vw,2.6rem)] leading-[1.1] font-semibold text-media-fg">
             İyi filmler
             <br />
-            <em className="font-medium text-media-emphasis">doğru insanları bulur.</em>
+            <em className="text-media-emphasis">doğru insanları bulur.</em>
           </p>
           {featured && <p className="mt-4 text-[13px] text-media-muted">{featured.title}</p>}
         </div>
@@ -55,7 +55,7 @@ export function AuthLayout({ eyebrow, title, description, children }: AuthLayout
         />
         <div className="mx-auto w-full max-w-[25rem] animate-page-in">
           <p className="text-eyebrow font-medium text-fg-muted uppercase">{eyebrow}</p>
-          <h1 className="mt-4 font-display text-balance text-[clamp(2.25rem,3vw,2.9rem)] leading-[1.02] font-semibold text-fg">{title}</h1>
+          <h1 className="mt-4 font-display text-balance text-[clamp(1.8rem,2.4vw,2.32rem)] leading-[1.1] font-semibold text-fg">{title}</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">{description}</p>
           <div className="mt-9">{children}</div>
         </div>

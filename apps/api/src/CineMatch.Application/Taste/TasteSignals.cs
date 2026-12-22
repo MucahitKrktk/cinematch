@@ -66,5 +66,5 @@ public sealed class TasteSignalReader(IAppDbContext db) : ITasteSignalReader
     }
 
     private static DateTime LastActivity(UserMediaInteraction s) =>
-        new[] { s.FavoritedAtUtc, s.ReactedAtUtc, s.RatedAtUtc, s.WatchedAtUtc, s.WatchlistedAtUtc }.Max() ?? s.UpdatedAtUtc;
+        new[] { s.ReactedAtUtc, s.RatedAtUtc, s.WatchedAtUtc, s.WatchlistedAtUtc }.Max() ?? s.UpdatedAtUtc;
 }

@@ -5,7 +5,10 @@ export const reviewSchema = z.object({
   mediaId: z.string().uuid(),
   author: z.object({ id: z.string().uuid(), displayName: z.string() }),
   body: z.string(),
+  /** The author's own mark. */
   containsSpoilers: z.boolean(),
+  /** Not marked, but it reads like a spoiler: hidden the same way until the author overrules it. */
+  spoilerSuspected: z.boolean(),
   /** The author's own 1–10 rating of the title, when they gave one. */
   rating: z.number().int().nullable(),
   createdAtUtc: z.string(),

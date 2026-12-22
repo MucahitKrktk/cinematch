@@ -3,6 +3,7 @@ using CineMatch.Application.Abstractions.Persistence;
 using CineMatch.Application.Common.Exceptions;
 using CineMatch.Application.Moderation;
 using CineMatch.Application.Social;
+using CineMatch.Domain.Catalog;
 using CineMatch.Domain.Reviews;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
@@ -52,12 +53,17 @@ public sealed class ReviewService(
         await EnsureMediaAsync(mediaId, cancellationToken);
 
         var review = await db.Reviews.FirstOrDefaultAsync(r => r.UserId == userId && r.MediaId == mediaId, cancellationToken);
+        var previousBody = review?.Body;
         if (review is null)
         {
             review = Review.Write(userId, mediaId, request.Body, request.ContainsSpoilers);
             db.Reviews.Add(review);
         }
         else review.Edit(request.Body, request.ContainsSpoilers);
+
+        // Only new words are judged again, so a guess the author has overruled does not come back with the same text.
+        if (request.NotSpoiler || request.ContainsSpoilers) review.SuspectSpoiler(false);
+        else if (review.Body != previousBody) review.SuspectSpoiler(SpoilerDetector.Check(review.Body, await NamesAsync(mediaId, cancellationToken)).IsSuspected);
 
         // A concurrent first write for the same title hits the (user, media) unique index and surfaces as a 409.
         await db.SaveChangesAsync(cancellationToken);
@@ -156,6 +162,18 @@ public sealed class ReviewService(
         }
     }
 
+    /// <summary>Cast and character names of the title, for <see cref="SpoilerDetector"/>.</summary>
+    private async Task<IReadOnlyCollection<string>> NamesAsync(Guid mediaId, CancellationToken cancellationToken)
+    {
+        var credits = await db.Media.AsNoTracking()
+            .Where(m => m.Id == mediaId)
+            .SelectMany(m => m.Credits)
+            .Where(c => c.Role == CreditRole.Cast)
+            .Select(c => new { c.Person.Name, c.Character })
+            .ToListAsync(cancellationToken);
+        return credits.SelectMany(c => new[] { c.Name, c.Character }).OfType<string>().ToList();
+    }
+
     private async Task EnsureMediaAsync(Guid mediaId, CancellationToken cancellationToken)
     {
         if (!await db.Media.AnyAsync(m => m.Id == mediaId && !m.IsAdult, cancellationToken))
@@ -177,6 +195,7 @@ public sealed class ReviewService(
             AuthorName = u.DisplayName,
             Body = r.Body,
             ContainsSpoilers = r.ContainsSpoilers,
+            SpoilerSuspected = r.AutoSpoiler,
             Rating = (int?)i.Rating,
             CreatedAtUtc = r.CreatedAtUtc,
             UpdatedAtUtc = r.UpdatedAtUtc,
@@ -193,6 +212,7 @@ public sealed class ReviewService(
         public string AuthorName { get; init; } = "";
         public string Body { get; init; } = "";
         public bool ContainsSpoilers { get; init; }
+        public bool SpoilerSuspected { get; init; }
         public int? Rating { get; init; }
         public DateTime CreatedAtUtc { get; init; }
         public DateTime UpdatedAtUtc { get; init; }
@@ -205,6 +225,6 @@ public sealed class ReviewService(
 
         public ReviewDto ToDto() => new(
             Id, MediaId, new ReviewAuthorDto(AuthorId, AuthorName), Body, ContainsSpoilers, Rating,
-            CreatedAtUtc, UpdatedAtUtc, WasEdited(CreatedAtUtc, UpdatedAtUtc), IsMine, ViewerReported, IsHidden);
+            CreatedAtUtc, UpdatedAtUtc, WasEdited(CreatedAtUtc, UpdatedAtUtc), IsMine, ViewerReported, IsHidden, SpoilerSuspected);
     }
 }

@@ -75,6 +75,10 @@ String reasonText(RecommendationReason r, MatchConfidence c) {
           ? '${_capitalise(_joinGenres(r.genres))} yapımlarını seviyorsun ve ${r.similarTitle} gibi yapımları beğendin.'
           : '${_capitalise(_joinGenres(r.genres))} yapımlarını seviyorsun.',
     ReasonKind.tasteMatch => 'Beğendiğin yapımlara benziyor.',
+    // No case endings on titles: they would depend on how the title is pronounced.
+    ReasonKind.becauseYouLiked when r.likedTitles.isNotEmpty =>
+      '${r.likedTitles.length > 1 ? 'Bunları' : 'Bunu'} beğendiğin için: ${r.likedTitles.join(' ve ')}.',
+    ReasonKind.becauseYouLiked => 'Beğendiğin yapımlara benziyor.',
     ReasonKind.exploration =>
       r.genres.isNotEmpty
           ? 'Keşif önerisi: ${_lower(r.genres.first)} tarafında yeni bir şey dene.'

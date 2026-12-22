@@ -75,7 +75,7 @@ public static class Attribution
         var result = new List<StateShare>();
         foreach (var engine in engines)
         {
-            double fav = 0, like = 0, dislike = 0, watched = 0, watchlist = 0, skipped = 0;
+            double like = 0, dislike = 0, watched = 0, watchlist = 0, skipped = 0;
             var items = 0;
             foreach (var s in splits)
             {
@@ -86,8 +86,7 @@ public static class Attribution
                     items++;
                     if (states.TryGetValue(r.MediaId, out var st))
                     {
-                        if (st.IsFavorite) fav++;
-                        else if (st.Reaction == Reaction.Like) like++;
+                        if (st.Reaction == Reaction.Like) like++;
                         else if (st.Reaction == Reaction.Dislike) dislike++;
                         else if (st.IsWatched) watched++;
                         else if (st.InWatchlist) watchlist++;
@@ -96,7 +95,7 @@ public static class Attribution
                 }
             }
             double P(double x) => items == 0 ? 0 : x / items;
-            result.Add(new StateShare(engine.Name, items, P(fav), P(like), P(dislike), P(watched), P(watchlist), P(skipped), P(fav + like), P(fav + like + dislike + watched + watchlist)));
+            result.Add(new StateShare(engine.Name, items, 0, P(like), P(dislike), P(watched), P(watchlist), P(skipped), P(like), P(like + dislike + watched + watchlist)));
         }
         return result;
     }

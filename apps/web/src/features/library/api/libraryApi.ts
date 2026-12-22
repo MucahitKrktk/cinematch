@@ -6,7 +6,6 @@ import { apiRequest } from '@/shared/api/httpClient'
 export const libraryCountsSchema = z.object({
   watchlist: z.number().int(),
   watched: z.number().int(),
-  favorites: z.number().int(),
   liked: z.number().int(),
 })
 

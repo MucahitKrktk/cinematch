@@ -130,7 +130,7 @@ class ErrorState extends StatelessWidget {
               const SizedBox(height: 14),
               Text(
                 offline ? 'Çevrimdışısın' : (title ?? 'Yüklenemedi'),
-                style: CmType.display(26, color: c.fg),
+                style: CmType.display(22, color: c.fg),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
@@ -184,7 +184,7 @@ class EmptyState extends StatelessWidget {
               if (icon != null) ...[Icon(icon, size: 24, color: c.fgMuted), const SizedBox(height: 12)],
               Text(
                 title,
-                style: CmType.display(23, color: c.fg),
+                style: CmType.display(18, color: c.fg),
                 textAlign: TextAlign.center,
               ),
               if (body != null) ...[

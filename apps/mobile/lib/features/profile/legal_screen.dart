@@ -119,7 +119,7 @@ const _privacy = [
     'Hangi verileri işliyoruz?',
     [
       'Hesap bilgilerin: e-posta adresin, görünen adın ve şifren. Şifren yalnızca geri döndürülemez (hash’lenmiş) biçimde saklanır; kimse göremez.',
-      'Kullanım verilerin: beğendiğin, beğenmediğin, izlediğin, izleyeceklerine eklediğin ve favorilediğin yapımlar, verdiğin puanlar, yazdığın yorumlar, oluşturduğun listeler, takip ettiğin üyeler ve zevk profilin.',
+      'Kullanım verilerin: beğendiğin, beğenmediğin, izlediğin ve izleyeceklerine eklediğin yapımlar, verdiğin puanlar, yazdığın yorumlar, oluşturduğun listeler, takip ettiğin üyeler ve zevk profilin.',
       'Bildirimler ve engeller: bildirdiğin içerik, seçtiğin neden ve yazdığın not yalnızca inceleme için moderatörlerimizce görülür; engellediğin üyeler yalnızca sana görünür. Kimin bildirdiği ya da engellediği karşı tarafa söylenmez.',
       'Öneri kayıtları: sana hangi yapımların, hangi sırayla önerildiği. Bu kayıtlar 30 gün sonra otomatik silinir.',
       'Teknik veriler: güvenlik ve hata ayıklama için sunucu günlüklerinde IP adresin ve istek bilgileri tutulur.',

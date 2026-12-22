@@ -60,7 +60,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <NavList items={libraryNav} onNavigate={onNavigate} />
       </nav>
 
-      <p className="mx-2.5 mt-8 mb-8 max-w-[10rem] font-display text-[15px] leading-snug text-fg-muted italic">
+      <p className="mx-2.5 mt-8 mb-8 max-w-[10rem] font-display text-[15px] leading-snug text-fg-muted">
         “{quote}”
       </p>
 

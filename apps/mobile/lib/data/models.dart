@@ -83,13 +83,16 @@ class MediaSummary {
 
 enum MatchConfidence { none, low, medium, high }
 
-enum ReasonKind { tasteMatch, exploration, highlyRated, popular }
+enum ReasonKind { tasteMatch, exploration, highlyRated, popular, becauseYouLiked }
 
 class RecommendationReason {
-  const RecommendationReason(this.kind, {this.genres = const [], this.similarTitle});
+  const RecommendationReason(this.kind, {this.genres = const [], this.similarTitle, this.likedTitles = const []});
   final ReasonKind kind;
   final List<String> genres;
   final String? similarTitle;
+
+  /// [ReasonKind.becauseYouLiked] only: the one or two liked titles behind it.
+  final List<String> likedTitles;
 }
 
 class Match {
@@ -247,36 +250,27 @@ enum InteractionSource {
 }
 
 class InteractionState {
-  const InteractionState({
-    this.isWatched = false,
-    this.inWatchlist = false,
-    this.isFavorite = false,
-    this.reaction = Reaction.none,
-    this.rating,
-  });
+  const InteractionState({this.isWatched = false, this.inWatchlist = false, this.reaction = Reaction.none, this.rating});
 
   final bool isWatched;
   final bool inWatchlist;
-  final bool isFavorite;
   final Reaction reaction;
   final int? rating;
 
   static const empty = InteractionState();
 
-  bool get isEmpty => !isWatched && !inWatchlist && !isFavorite && reaction == Reaction.none && rating == null;
+  bool get isEmpty => !isWatched && !inWatchlist && reaction == Reaction.none && rating == null;
 
-  InteractionState copyWith({bool? isWatched, bool? inWatchlist, bool? isFavorite, Reaction? reaction, int? Function()? rating}) =>
-      InteractionState(
-        isWatched: isWatched ?? this.isWatched,
-        inWatchlist: inWatchlist ?? this.inWatchlist,
-        isFavorite: isFavorite ?? this.isFavorite,
-        reaction: reaction ?? this.reaction,
-        rating: rating == null ? this.rating : rating(),
-      );
+  InteractionState copyWith({bool? isWatched, bool? inWatchlist, Reaction? reaction, int? Function()? rating}) => InteractionState(
+    isWatched: isWatched ?? this.isWatched,
+    inWatchlist: inWatchlist ?? this.inWatchlist,
+    reaction: reaction ?? this.reaction,
+    rating: rating == null ? this.rating : rating(),
+  );
 }
 
 /// Mirrors the API's InteractionAction values.
-enum InteractionAction { like, dislike, clearReaction, skip, watchlistAdd, watchlistRemove, watched, unwatched, favorite, unfavorite }
+enum InteractionAction { like, dislike, clearReaction, skip, watchlistAdd, watchlistRemove, watched, unwatched }
 
 class Review {
   const Review({
@@ -286,6 +280,7 @@ class Review {
     required this.authorName,
     required this.body,
     required this.containsSpoilers,
+    this.spoilerSuspected = false,
     this.rating,
     required this.createdAt,
     this.isEdited = false,
@@ -300,6 +295,9 @@ class Review {
   final String authorName;
   final String body;
   final bool containsSpoilers;
+
+  /// Not marked by the author, but it reads like a spoiler: hidden the same way until the author overrules it.
+  final bool spoilerSuspected;
   final int? rating;
   final DateTime createdAt;
   final bool isEdited;
@@ -309,13 +307,21 @@ class Review {
   /// A moderator removed it: only its author still sees it.
   final bool isHidden;
 
-  Review copyWith({String? body, bool? containsSpoilers, int? Function()? rating, bool? isEdited, bool? viewerReported}) => Review(
+  Review copyWith({
+    String? body,
+    bool? containsSpoilers,
+    bool? spoilerSuspected,
+    int? Function()? rating,
+    bool? isEdited,
+    bool? viewerReported,
+  }) => Review(
     id: id,
     mediaId: mediaId,
     authorId: authorId,
     authorName: authorName,
     body: body ?? this.body,
     containsSpoilers: containsSpoilers ?? this.containsSpoilers,
+    spoilerSuspected: spoilerSuspected ?? this.spoilerSuspected,
     rating: rating == null ? this.rating : rating(),
     createdAt: createdAt,
     isEdited: isEdited ?? this.isEdited,
@@ -353,7 +359,13 @@ enum LibraryView {
     'Henüz izlediğin bir yapımı işaretlemedin.',
     'İzlediklerini işaretledikçe arşivin ve zevk profilin şekillenir.',
   ),
-  favorites('Favoriler', 'Kalbini', 'çalanlar', 'Henüz bir favorin yok.', 'Kalbini çalan yapımları favorilerine ekle.');
+  liked(
+    'Beğendiklerim',
+    'Beğendiğin',
+    'yapımlar',
+    'Henüz beğendiğin bir yapım yok.',
+    'Kaydır ekranında beğendiklerini sağa kaydır; hepsi burada birikir.',
+  );
 
   const LibraryView(this.label, this.title, this.accent, this.emptyTitle, this.emptyBody);
   final String label;
@@ -374,16 +386,15 @@ class LibraryItem {
 }
 
 class LibraryCounts {
-  const LibraryCounts({required this.watchlist, required this.watched, required this.favorites, required this.liked});
+  const LibraryCounts({required this.watchlist, required this.watched, required this.liked});
   final int watchlist;
   final int watched;
-  final int favorites;
   final int liked;
 
   int of(LibraryView v) => switch (v) {
     LibraryView.watchlist => watchlist,
     LibraryView.watched => watched,
-    LibraryView.favorites => favorites,
+    LibraryView.liked => liked,
   };
 }
 
@@ -543,7 +554,7 @@ class CatalogQuery {
   const CatalogQuery({
     this.type,
     this.genres = const {},
-    this.decade,
+    this.yearFrom,
     this.minRating,
     this.maxRuntime,
     this.personId,
@@ -554,7 +565,7 @@ class CatalogQuery {
 
   final MediaType? type;
   final Set<String> genres;
-  final int? decade;
+  final int? yearFrom;
   final double? minRating;
   final int? maxRuntime;
   final String? personId;
@@ -564,12 +575,12 @@ class CatalogQuery {
   /// A server-side Discover preset (GET /catalog?collection=…): top-rated, hidden-gems, new.
   final String? collection;
 
-  int get activeFilterCount => genres.length + (decade != null ? 1 : 0) + (minRating != null ? 1 : 0) + (maxRuntime != null ? 1 : 0);
+  int get activeFilterCount => genres.length + (yearFrom != null ? 1 : 0) + (minRating != null ? 1 : 0) + (maxRuntime != null ? 1 : 0);
 
   CatalogQuery copyWith({
     MediaType? Function()? type,
     Set<String>? genres,
-    int? Function()? decade,
+    int? Function()? yearFrom,
     double? Function()? minRating,
     int? Function()? maxRuntime,
     String? Function()? personId,
@@ -579,7 +590,7 @@ class CatalogQuery {
   }) => CatalogQuery(
     type: type == null ? this.type : type(),
     genres: genres ?? this.genres,
-    decade: decade == null ? this.decade : decade(),
+    yearFrom: yearFrom == null ? this.yearFrom : yearFrom(),
     minRating: minRating == null ? this.minRating : minRating(),
     maxRuntime: maxRuntime == null ? this.maxRuntime : maxRuntime(),
     personId: personId == null ? this.personId : personId(),
@@ -620,7 +631,8 @@ enum SwipeTypeFilter {
   final String label;
 }
 
-enum SwipeDecision { liked, disliked, watchlistAdded }
+/// Right, left and up; [watchlistAdded] has no direction, it is an action in the "…" menu.
+enum SwipeDecision { liked, disliked, watched, watchlistAdded }
 
 class SwipeBatch {
   const SwipeBatch(this.items, this.hasMore, this.signalCount, this.confidence);
@@ -673,7 +685,7 @@ class SessionUser {
   );
 }
 
-enum OnboardingPreference { like, dislike, favorite }
+enum OnboardingPreference { like, dislike }
 
 /// A title's trailer on YouTube (GET /media/{id}/trailer, when its status is Available).
 class Trailer {

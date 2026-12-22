@@ -15,7 +15,7 @@ public sealed record ExportAccountDto(
 
 public sealed record ExportLibraryItemDto(
     Guid MediaId, string Title, string MediaType, bool Watched, DateTime? WatchedAtUtc, bool InWatchlist, DateTime? WatchlistedAtUtc,
-    bool Favorite, DateTime? FavoritedAtUtc, string Reaction, DateTime? ReactedAtUtc, byte? Rating, DateTime? RatedAtUtc);
+    string Reaction, DateTime? ReactedAtUtc, byte? Rating, DateTime? RatedAtUtc);
 
 public sealed record ExportEventDto(Guid MediaId, string Title, string Type, string Source, byte? Rating, DateTime OccurredAtUtc);
 

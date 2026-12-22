@@ -126,7 +126,7 @@ function ComposerForm({ mediaId, review, onClose, bodyRef }: Pick<Props, 'mediaI
               Vazgeç
             </Button>
             <Button type="submit" variant="primary" disabled={busy}>
-              {save.isPending ? 'Kaydediliyor…' : review ? 'Güncelle' : 'Yayınla'}
+              {save.isPending ? 'Kaydediliyor…' : review ? 'Güncelle' : 'Yorumu gönder'}
             </Button>
           </div>
         </div>

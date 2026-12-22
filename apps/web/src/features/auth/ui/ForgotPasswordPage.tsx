@@ -21,7 +21,7 @@ export function ForgotPasswordPage() {
       eyebrow="Hesabına geri dön"
       title={
         <>
-          Şifreni <em className="font-medium text-emphasis">yenile.</em>
+          Şifreni <em className="text-emphasis">yenile.</em>
         </>
       }
       description="Hesabının e-posta adresini yaz; şifreni yenilemen için tek kullanımlık bir bağlantı gönderelim."

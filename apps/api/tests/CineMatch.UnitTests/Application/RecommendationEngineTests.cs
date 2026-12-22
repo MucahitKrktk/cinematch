@@ -88,6 +88,57 @@ public sealed class RecommendationEngineTests
         Assert.All(ranked, r => Assert.InRange(r.MatchPercent, 1, 99));
     }
 
+    private static readonly Guid Ezel = Guid.NewGuid(), Cukur = Guid.NewGuid();
+
+    private static TasteProfile LikesTurkishCrime(params LikedLink[] links) => TasteProfile.From(
+        [new TasteSignal(Ezel, "Ezel", ["Suç", "Dram"], 1), new TasteSignal(Cukur, "Çukur", ["Suç", "Aksiyon"], 1)]).WithLinks(links);
+
+    [Fact]
+    public void What_people_who_liked_the_same_titles_liked_beats_a_better_rated_title_of_the_genre()
+    {
+        var similar = Candidate(7.6m, 10, "Suç", "Dram");
+        var genreOnly = Candidate(8.6m, 100, "Suç", "Dram");
+        var taste = LikesTurkishCrime(new LikedLink(Ezel, similar.MediaId, 3), new LikedLink(Cukur, similar.MediaId, 1));
+
+        var ranked = _engine.Rank([genreOnly, similar], taste);
+
+        Assert.Equal(similar.MediaId, ranked[0].MediaId);
+        Assert.Equal(ReasonKind.BecauseYouLiked, ranked[0].Reason.Kind);
+        Assert.Equal(["Çukur", "Ezel"], ranked[0].Reason.LikedTitles); // the closer link first
+        Assert.Equal(ReasonKind.TasteMatch, ranked[1].Reason.Kind);
+    }
+
+    [Fact]
+    public void Similarity_does_not_carry_a_poorly_rated_title_of_a_foreign_genre()
+    {
+        var junk = Candidate(5.0m, 1, "Animasyon");
+        var good = Candidate(8.4m, 80, "Suç", "Dram");
+        var ranked = _engine.Rank([junk, good], LikesTurkishCrime(new LikedLink(Ezel, junk.MediaId, 15)));
+        Assert.Equal(good.MediaId, ranked[0].MediaId);
+    }
+
+    [Fact]
+    public void Ninety_percent_needs_strong_similarity()
+    {
+        var perfectGenre = Candidate(9.5m, 100, "Suç");
+        var close = Candidate(9.0m, 100, "Suç");
+        var loves = TasteProfile.From(Enumerable.Range(0, 14).Select(i => new TasteSignal(i == 0 ? Ezel : i == 1 ? Cukur : Guid.NewGuid(), $"Suç {i}", ["Suç"], 1)));
+        var taste = loves.WithLinks([new LikedLink(Ezel, close.MediaId, 1), new LikedLink(Cukur, close.MediaId, 1)]);
+
+        var ranked = _engine.Rank([perfectGenre, close], taste);
+
+        Assert.True(ranked.Single(r => r.MediaId == close.MediaId).MatchPercent >= 90);
+        Assert.True(ranked.Single(r => r.MediaId == perfectGenre.MediaId).MatchPercent < 85);
+    }
+
+    [Fact]
+    public void Only_likes_open_links()
+    {
+        var disliked = Guid.NewGuid();
+        var taste = TasteProfile.From([new TasteSignal(disliked, "Joker", ["Suç"], 0), new TasteSignal(Ezel, "Ezel", ["Suç"], 1)]);
+        Assert.Empty(taste.WithLinks([new LikedLink(disliked, Guid.NewGuid(), 1)]).Similar);
+    }
+
     [Fact]
     public void Empty_input_returns_empty() => Assert.Empty(_engine.Rank([], TasteProfile.Empty));
 

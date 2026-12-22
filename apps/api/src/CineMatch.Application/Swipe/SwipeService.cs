@@ -43,7 +43,7 @@ public sealed class SwipeService(
     public const int PermanentSkipCount = 3;
 
     private static readonly InteractionType[] RecentTypes =
-        [InteractionType.Liked, InteractionType.Disliked, InteractionType.WatchlistAdded];
+        [InteractionType.Liked, InteractionType.Disliked, InteractionType.Watched, InteractionType.WatchlistAdded];
 
     public async Task<SwipeBatchDto> GetBatchAsync(Guid userId, SwipeBatchRequest request, CancellationToken cancellationToken)
     {
@@ -68,7 +68,11 @@ public sealed class SwipeService(
             foreach (var row in pool) rows.Add(row.Id, row);
         }
 
+        // What people who liked the same titles also liked, however unknown it is.
         var taste = await tasteProfiles.BuildAsync(userId, cancellationToken);
+        foreach (var row in await db.SimilarRowsAsync(taste, id => !excluded.Contains(id) && !rows.ContainsKey(id), cancellationToken))
+            if (types.Contains(row.Type) && row.PosterPath is not null) rows.Add(row.Id, row);
+
         var ranked = recommendationEngine.Rank(
             rows.Values.Select(r => new RecommendationCandidate(r.Id, r.PrimaryRating?.Value, r.Popularity, r.Genres)).ToList(),
             taste,
@@ -109,7 +113,7 @@ public sealed class SwipeService(
     {
         var judged = await db.UserMediaInteractions
             .Where(i => i.UserId == userId
-                && (i.IsWatched || i.InWatchlist || i.IsFavorite || i.Reaction != Reaction.None || i.Rating != null))
+                && (i.IsWatched || i.InWatchlist || i.Reaction != Reaction.None || i.Rating != null))
             .Select(i => i.MediaId)
             .ToListAsync(cancellationToken);
 
@@ -130,6 +134,7 @@ public sealed class SwipeService(
             .AsNoTracking()
             .Where(e => e.UserId == userId && RecentTypes.Contains(e.Type)) // any surface: onboarding, swipe, home…
             .OrderByDescending(e => e.OccurredAtUtc)
+            .ThenBy(e => e.Type == InteractionType.Watched) // marked watched and judged in one step: the opinion is the news
             .Take(20)
             .Select(e => new { e.MediaId, e.Type, e.OccurredAtUtc })
             .ToListAsync(cancellationToken);

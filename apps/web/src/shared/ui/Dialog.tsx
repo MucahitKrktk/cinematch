@@ -60,7 +60,7 @@ export function Dialog({ open, onClose, title, description, children, initialFoc
       >
         <div className="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
           <div className="min-w-0">
-            <h2 id={titleId} className="font-display text-[1.65rem] leading-tight font-semibold text-fg">{title}</h2>
+            <h2 id={titleId} className="font-display text-[1.32rem] leading-tight font-semibold text-fg">{title}</h2>
             {description && <p id={descriptionId} className="mt-1 text-[13.5px] text-fg-muted">{description}</p>}
           </div>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Kapat" className="-mt-1 -mr-2 grid size-9 shrink-0 place-items-center rounded-full text-fg-muted hover:bg-overlay-hover hover:text-fg">

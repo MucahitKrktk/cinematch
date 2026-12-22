@@ -75,10 +75,7 @@ class _Header extends StatelessWidget {
         if (p.roles.isNotEmpty) ...[Eyebrow(p.roles.map((r) => r.label).join(' · ')), const SizedBox(height: 8)],
         Semantics(
           header: true,
-          child: DisplayHeading(
-            p.name,
-            style: CmType.display(36, color: c.fg, weight: FontWeight.w600),
-          ),
+          child: DisplayHeading(p.name, style: CmType.display(28, color: c.fg)),
         ),
         if (facts.isNotEmpty) ...[const SizedBox(height: 8), Text(facts, style: CmType.meta(c.fgMuted, size: 14))],
         const SizedBox(height: 16),

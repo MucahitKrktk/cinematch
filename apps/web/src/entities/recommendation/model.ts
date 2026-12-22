@@ -5,9 +5,11 @@ export const confidenceSchema = z.enum(['None', 'Low', 'Medium', 'High'])
 
 /** Structured, language-neutral explanation from the API's recommendation engine. */
 export const reasonSchema = z.object({
-  kind: z.enum(['TasteMatch', 'Exploration', 'HighlyRated', 'Popular']),
+  kind: z.enum(['TasteMatch', 'Exploration', 'HighlyRated', 'Popular', 'BecauseYouLiked']),
   genres: z.array(z.string()),
   similarTitle: z.string().nullable(),
+  /** BecauseYouLiked only: the one or two liked titles behind it. */
+  likedTitles: z.array(z.string()).nullish(),
 })
 
 export type MatchConfidence = z.infer<typeof confidenceSchema>

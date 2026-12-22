@@ -5,6 +5,7 @@ import type { DeckAction, SwipeDecision } from './deck'
 export const decisionAction: Record<SwipeDecision, InteractionAction> = {
   like: 'Like',
   dislike: 'Dislike',
+  watched: 'Watched',
   watchlist: 'WatchlistAdd',
 }
 
@@ -15,7 +16,7 @@ interface PipelineDeps {
 }
 
 /**
- * The one swipe action pipeline (buttons, keyboard, gestures, "+"): optimistic decide → card exits → the interaction
+ * The one swipe action pipeline (buttons, keyboard, gestures, "Listeme ekle"): optimistic decide → card exits → the interaction
  * is persisted, or the card comes back first and progress rolls back. The lock (the card animating out) rejects a
  * second commit until the exit finishes, so a double click can never skip two cards.
  */

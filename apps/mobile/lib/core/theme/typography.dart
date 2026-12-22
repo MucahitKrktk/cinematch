@@ -2,20 +2,21 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Editorial hierarchy from the web: Cormorant Garamond for display, Inter for UI.
+/// Shared hierarchy with the web: Plus Jakarta Sans for headlines, Inter for everything else.
 abstract final class CmType {
   static const sans = 'Inter';
-  static const serif = 'Cormorant';
+  static const headline = 'PlusJakartaSans';
   static const _tabular = [FontFeature.tabularFigures()];
 
-  /// Serif headline. Second line of a hero is the italic variant in `emphasis`.
-  static TextStyle display(double size, {Color? color, bool italic = false, FontWeight weight = FontWeight.w500}) => TextStyle(
-    fontFamily: serif,
+  /// Headline in Plus Jakarta Sans. Sizes in use: 34 (page title), 28 (title on a card or page), 22, 18; larger only
+  /// for a single number. The accent part of a hero differs by colour (`emphasis`), not by style.
+  static TextStyle display(double size, {Color? color, FontWeight weight = FontWeight.w700}) => TextStyle(
+    fontFamily: headline,
     fontSize: size,
-    height: 1.02,
-    letterSpacing: -0.01 * size,
+    height: 1.14,
+    letterSpacing: -0.016 * size,
+    wordSpacing: 0.06 * size,
     fontWeight: weight,
-    fontStyle: italic ? FontStyle.italic : FontStyle.normal,
     color: color,
   );
 

@@ -48,6 +48,9 @@ public sealed class Media : Entity, IAuditable
     /// <summary>Provider whose complete details were last applied; details from another provider are re-fetched.</summary>
     public string? DetailsProvider { get; private set; }
 
+    /// <summary>Last time the provider was asked for this title's "people also liked" list; null = details predate that data.</summary>
+    public DateTime? SimilarSyncedAtUtc { get; private set; }
+
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
 
@@ -105,6 +108,7 @@ public sealed class Media : Entity, IAuditable
         {
             DetailsSyncedAtUtc = syncedAtUtc;
             DetailsProvider = provider;
+            SimilarSyncedAtUtc = syncedAtUtc;
             EnrichmentRequestedAtUtc = null;
         }
 
@@ -120,6 +124,7 @@ public sealed class Media : Entity, IAuditable
     {
         DetailsSyncedAtUtc = nowUtc;
         DetailsProvider = provider;
+        SimilarSyncedAtUtc = nowUtc;
         EnrichmentRequestedAtUtc = null;
     }
 

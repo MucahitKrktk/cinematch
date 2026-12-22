@@ -99,12 +99,12 @@ class _FollowingScreenState extends State<FollowingScreen> {
                             children: [
                               TextSpan(
                                 text: '${page.followingCount}',
-                                style: CmType.display(22, color: c.fg, weight: FontWeight.w600),
+                                style: CmType.display(18, color: c.fg),
                               ),
                               TextSpan(text: ' takip ettiğin · ', style: CmType.body(c.fgMuted, size: 14)),
                               TextSpan(
                                 text: '${page.followerCount}',
-                                style: CmType.display(22, color: c.fg, weight: FontWeight.w600),
+                                style: CmType.display(18, color: c.fg),
                               ),
                               TextSpan(text: ' takipçin', style: CmType.body(c.fgMuted, size: 14)),
                             ],
@@ -169,7 +169,7 @@ class _MemberRow extends StatelessWidget {
                 children: [
                   Text(
                     u.displayName,
-                    style: CmType.display(20, color: c.fg, weight: FontWeight.w600),
+                    style: CmType.display(18, color: c.fg),
                     maxLines: isAccessibilityText(context) ? null : 1,
                     overflow: isAccessibilityText(context) ? null : TextOverflow.ellipsis,
                   ),

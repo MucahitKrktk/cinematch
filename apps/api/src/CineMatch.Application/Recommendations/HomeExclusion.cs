@@ -6,7 +6,7 @@ namespace CineMatch.Application.Recommendations;
 /// <summary>Which titles the Home "Senin için önerilenler" row never shows: the current policy or the pre-13C one (before/after measurement).</summary>
 public enum HomeExclusionMode
 {
-    /// <summary>Watched, disliked, liked (favorites are likes) or explicitly rated. Watchlist is intent, not an evaluation: it stays.</summary>
+    /// <summary>Watched, disliked, liked or explicitly rated. Watchlist is intent, not an evaluation: it stays.</summary>
     Current,
 
     /// <summary>Phase 13A/13B behaviour: watched or disliked only. Kept for the frozen before/after benchmark.</summary>
@@ -22,7 +22,7 @@ public static class HomeExclusion
 {
     /// <summary>The same rule as an EF-translatable predicate over the user's interaction rows.</summary>
     public static readonly Expression<Func<UserMediaInteraction, bool>> CurrentPredicate =
-        i => i.IsWatched || i.Reaction != Reaction.None || i.IsFavorite || i.Rating != null;
+        i => i.IsWatched || i.Reaction != Reaction.None || i.Rating != null;
 
     private static readonly Func<UserMediaInteraction, bool> CurrentCompiled = CurrentPredicate.Compile();
 

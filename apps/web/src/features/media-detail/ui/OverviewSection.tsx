@@ -17,7 +17,7 @@ export function OverviewSection({ detail }: { detail: MediaDetail }) {
         />
         <div className="max-w-[68ch]">
           {detail.tagline && (
-            <p className="font-display text-[clamp(1.4rem,2.2vw,1.85rem)] leading-snug text-emphasis italic">“{detail.tagline}”</p>
+            <p className="font-display text-[clamp(1.12rem,1.76vw,1.48rem)] leading-snug text-emphasis">“{detail.tagline}”</p>
           )}
           <p className="mt-4 text-[16.5px] leading-relaxed text-fg/90">
             {detail.overview ??

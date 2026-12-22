@@ -8,6 +8,8 @@ import { swipeTypeOptions } from './model/type'
 import type { SwipeCommand } from './model/keyboard'
 import { CardStack } from './ui/CardStack'
 import { DecisionNotice } from './ui/DecisionNotice'
+import { DecisionStatus } from './ui/DecisionStatus'
+import { FirstSummary } from './ui/FirstSummary'
 import { KeyboardHints } from './ui/KeyboardHints'
 import { RecentEvaluations } from './ui/RecentEvaluations'
 import { EvaluationCount, SessionProgress } from './ui/SessionProgress'
@@ -17,12 +19,12 @@ import { SwipeBackdrop } from './ui/SwipeBackdrop'
 import { SwipeGuide } from './ui/SwipeGuide'
 import { StackEmpty, StackError, StackSkeleton } from './ui/SwipeStates'
 
-const decisions: SwipeDecision[] = ['like', 'dislike', 'watchlist']
+const decisions: SwipeDecision[] = ['like', 'dislike', 'watched', 'watchlist']
 
 /* Layout variables: card width fits the viewport height; fan offsets tighten on touch screens. */
 const layoutVars =
-  '[--promote:0] [--card-w:min(calc(100vw-2*var(--gutter)),calc((100dvh-var(--topbar-h)-13rem)*2/3))] [--fan-x:-7%] [--fan-r:-3deg] [--rest-rot:0deg] ' +
-  'lg:[--card-w:min(27.5rem,calc((100dvh-var(--topbar-h)-15.5rem)*2/3))] lg:[--fan-x:-36%] lg:[--fan-r:-7deg] lg:[--rest-rot:-1.5deg]'
+  '[--promote:0] [--card-w:min(calc(100vw-2*var(--gutter)),calc((100dvh-var(--topbar-h)-17.5rem)*2/3))] [--fan-x:-7%] [--fan-r:-3deg] [--rest-rot:0deg] ' +
+  'lg:[--card-w:min(27.5rem,calc((100dvh-var(--topbar-h)-20rem)*2/3))] lg:[--fan-x:-36%] lg:[--fan-r:-7deg] lg:[--rest-rot:-1.5deg]'
 
 export function SwipePage() {
   const session = useSwipeSession()
@@ -36,7 +38,7 @@ export function SwipePage() {
   const setDragVars = useCallback((decision: SwipeDecision | null, strength: number) => {
     const node = rootRef.current
     if (!node) return
-    node.style.setProperty('--promote', String(decision === 'watchlist' ? strength * 0.6 : strength))
+    node.style.setProperty('--promote', String(decision === 'watchlist' || decision === 'watched' ? strength * 0.6 : strength))
     for (const d of decisions) node.style.setProperty(`--armed-${d}`, d === decision ? String(strength) : '0')
     node.dataset.dragging = strength > 0 ? 'true' : 'false'
   }, [])
@@ -48,20 +50,19 @@ export function SwipePage() {
   const commit = useCallback(
     (decision: SwipeDecision) => {
       if (!top) return
-      // "+" leaves the deck upwards (it is a button/key, never a gesture); like/dislike leave sideways.
       if (decide(top, decision)) topRef.current?.exit(decision)
       else topRef.current?.springBack()
     },
     [top, decide],
   )
 
-  // "+" adds and moves on through the shared pipeline; a card already in the watchlist keeps the remove toggle.
+  // "Listeme ekle" adds and moves on through the shared pipeline; a card already in the watchlist keeps the remove toggle.
   const onCommand = useCallback(
     (command: SwipeCommand) => (command === 'watchlist' && top && watchlist[top.media.id] ? toggleWatchlist(top) : commit(command)),
     [top, watchlist, toggleWatchlist, commit],
   )
 
-  const interactive = Boolean(top)
+  const interactive = Boolean(top) && !session.summary
   useSwipeKeyboard(onCommand, interactive)
 
   const backdropItems = useMemo(
@@ -73,6 +74,8 @@ export function SwipePage() {
     <StackSkeleton />
   ) : session.status === 'error' || session.fetchFailed ? (
     <StackError onRetry={session.retry} />
+  ) : session.summary ? (
+    <FirstSummary sessionId={session.sessionId} liked={session.liked} decidedIds={session.decidedIds} onContinue={session.closeSummary} />
   ) : session.exhausted ? (
     <StackEmpty />
   ) : (
@@ -102,13 +105,13 @@ export function SwipePage() {
         <aside aria-label="Swipe ilerlemesi" className="relative z-40 hidden flex-col justify-between gap-8 lg:flex">
           <div>
             <p className="text-eyebrow font-medium text-fg-muted uppercase">Film Swipe</p>
-            <h1 className="mt-4 font-display text-[clamp(2.4rem,3.2vw,3.2rem)] leading-[0.98] font-semibold text-fg">
+            <h1 className="mt-4 font-display text-[clamp(1.92rem,2.56vw,2.56rem)] leading-[1.1] font-semibold text-fg">
               İyi filmler
               <br />
-              <em className="font-medium whitespace-nowrap text-emphasis">doğru insanları bulur.</em>
+              <em className="whitespace-nowrap text-emphasis">doğru insanları bulur.</em>
             </h1>
             <p className="mt-5 max-w-[20rem] text-[16px] leading-snug text-fg-muted">
-              İlgini çekenleri seç, çekmeyenleri ele, keşfet. Zevkini öğrendikçe sana daha iyi öneriler sunuyoruz.
+              Beğendiklerini sağa, beğenmediklerini sola, izlediklerini yukarı kaydır. Zevkini öğrendikçe sana daha iyi öneriler sunuyoruz.
             </p>
             <SegmentedControl className="mt-6 w-fit" label="İçerik türü" value={session.type} options={swipeTypeOptions} onChange={session.changeType} />
             <div className="mt-6">
@@ -131,7 +134,8 @@ export function SwipePage() {
           {stack}
 
           {session.notice && <div className="relative z-40 flex w-full justify-center"><DecisionNotice notice={session.notice} onDismiss={session.dismissNotice} /></div>}
-          <div className="relative z-40">
+          <div className={`relative z-40 w-full flex-col items-center gap-3 ${session.summary ? 'hidden' : 'flex'}`}>
+            <DecisionStatus last={session.last} />
             <SwipeActions
               disabled={!interactive}
               inWatchlist={Boolean(top && session.watchlist[top.media.id])}

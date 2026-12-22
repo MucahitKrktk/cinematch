@@ -145,8 +145,20 @@ internal static class TmdbMapper
             TmdbGenres.Resolve(details.Genres?.Select(g => g.Id)),
             Credits(details, type),
             Ratings(details.VoteAverage, details.VoteCount, options),
-            string.IsNullOrWhiteSpace(imdb) ? [] : [new ExternalMediaRef("imdb", imdb)]);
+            string.IsNullOrWhiteSpace(imdb) ? [] : [new ExternalMediaRef("imdb", imdb)],
+            Similar(details, type));
     }
+
+    private static IReadOnlyList<string>? Similar(TmdbDetails details, MediaType type) =>
+        details.Recommendations?.Results?
+            .Select(r => r.MediaType switch
+            {
+                "movie" => ExternalId(MediaType.Movie, r.Id),
+                "tv" => ExternalId(MediaType.TvShow, r.Id),
+                _ => ExternalId(type, r.Id),
+            })
+            .Distinct()
+            .ToList();
 
     private static IReadOnlyList<ProviderCredit> Credits(TmdbDetails details, MediaType type)
     {

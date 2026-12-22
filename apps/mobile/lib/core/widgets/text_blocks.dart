@@ -1,7 +1,5 @@
 import '../../app/app_state.dart';
 
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
@@ -10,7 +8,6 @@ import '../util/text_size.dart';
 import '../util/format.dart';
 import 'pressable.dart';
 import '../theme/app_icons.dart';
-import 'glass.dart';
 
 /// "%96 eşleşme" — green tint. [onPage] uses the surface so light theme keeps a dark-green ink.
 class MatchBadge extends StatelessWidget {
@@ -68,26 +65,16 @@ class RatingBadge extends StatelessWidget {
   }
 }
 
-/// Glass chip for genres on artwork.
-class GlassChip extends StatelessWidget {
-  const GlassChip(this.label, {super.key});
-  final String label;
+/// Genres on artwork as plain text: they are information, not something to tap.
+class GenreLine extends StatelessWidget {
+  const GenreLine(this.genres, {super.key, this.size = 14.5});
+  final Iterable<String> genres;
+  final double size;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(Radii.pill),
-    child: Frosted(
-      filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-        decoration: BoxDecoration(
-          color: Cm.mediaGlass,
-          borderRadius: BorderRadius.circular(Radii.pill),
-          border: Border.all(color: Cm.mediaLine),
-        ),
-        child: Text(label, style: CmType.label(Cm.mediaFg, size: 12.5, weight: FontWeight.w500)),
-      ),
-    ),
+  Widget build(BuildContext context) => Text(
+    genres.join(' · '),
+    style: CmType.label(Cm.mediaFg, size: size, weight: FontWeight.w500),
   );
 }
 
@@ -102,7 +89,7 @@ class Eyebrow extends StatelessWidget {
       Text(trUpper(text), style: CmType.eyebrow(onArtwork ? Cm.mediaMuted : context.cm.fgMuted), maxLines: 2);
 }
 
-/// Editorial header: eyebrow, serif title with an italic accent, one sentence.
+/// Editorial header: eyebrow, title with a coloured accent, one sentence.
 class EditorialHeader extends StatelessWidget {
   const EditorialHeader({
     super.key,
@@ -110,7 +97,7 @@ class EditorialHeader extends StatelessWidget {
     required this.title,
     this.accent,
     this.lead,
-    this.size = 38,
+    this.size = 34,
     this.onArtwork = false,
     this.accentOnNewLine = false,
     this.inset = 40,
@@ -144,14 +131,14 @@ class EditorialHeader extends StatelessWidget {
                 if (accent != null)
                   TextSpan(
                     text: accentOnNewLine ? '\n$accent' : ' $accent',
-                    style: CmType.display(size, color: em, italic: true),
+                    style: CmType.display(size, color: em),
                   ),
               ],
             ),
             style: CmType.display(size, color: fg),
             textScaler: wordFitScaler(context, inset: inset, [
               (title, CmType.display(size, color: fg)),
-              if (accent != null) (accent!, CmType.display(size, color: em, italic: true)),
+              if (accent != null) (accent!, CmType.display(size, color: em)),
             ]),
           ),
         ),
@@ -233,7 +220,7 @@ class Avatar extends StatelessWidget {
         child: FittedBox(
           child: Text(
             initials(name),
-            style: CmType.display(size * 0.4, color: c.fg, weight: FontWeight.w600),
+            style: CmType.display(size * 0.4, color: c.fg),
             textScaler: TextScaler.noScaling,
           ),
         ),

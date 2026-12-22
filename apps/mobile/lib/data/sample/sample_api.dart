@@ -11,7 +11,7 @@ import 'sample_people.dart';
 ///
 /// The catalog is the API's 30-title development catalog (assets/sample/catalog.json, same JSON shape as
 /// GET /media/{id}). Everything the user does lives in memory on this device only. Matching, Tonight and Film DNA use
-/// simple, transparent heuristics in the spirit of the server (taste genres from likes/favorites) — not the real engine.
+/// simple, transparent heuristics in the spirit of the server (taste genres from likes) — not the real engine.
 class SampleApi implements CineMatchApi {
   SampleApi({this.latency = const Duration(milliseconds: 320), Future<String> Function()? loadCatalog})
     : _loadCatalog = loadCatalog ?? (() => rootBundle.loadString('assets/sample/catalog.json'));
@@ -80,7 +80,7 @@ class SampleApi implements CineMatchApi {
 
   bool _judged(String id) {
     final s = _stateOf(id);
-    return s.isWatched || s.inWatchlist || s.isFavorite || s.reaction != Reaction.none || s.rating != null;
+    return s.isWatched || s.inWatchlist || s.reaction != Reaction.none || s.rating != null;
   }
 
   // ---- taste & matching ------------------------------------------------------------------------------------------
@@ -90,12 +90,16 @@ class SampleApi implements CineMatchApi {
     _states.forEach((id, s) {
       final m = _media[id];
       if (m == null) return;
+      // As on the server: a dislike or a poor rating is about that title, never about its genres.
+      if (s.reaction == Reaction.dislike) return;
       var v = 0.0;
       if (s.reaction == Reaction.like) v += 1;
-      if (s.isFavorite) v += 1.5;
-      if (s.reaction == Reaction.dislike) v -= 1;
-      if (s.rating != null) v += (s.rating! - 5.5) / 4;
-      if (s.isWatched && v == 0) v += 0.3;
+      if (s.rating != null) {
+        v += (s.rating! - 5.5) / 4;
+      } else if (s.isWatched && v == 0) {
+        v += 0.3;
+      }
+      if (v <= 0) return;
       for (final g in m.genres) {
         w[g] = (w[g] ?? 0) + v;
       }
@@ -103,7 +107,7 @@ class SampleApi implements CineMatchApi {
     return w;
   }
 
-  int get _signalCount => _states.values.where((s) => s.reaction != Reaction.none || s.isFavorite || s.rating != null).length;
+  int get _signalCount => _states.values.where((s) => s.reaction != Reaction.none || s.rating != null).length;
 
   MatchConfidence get _confidence {
     final n = _signalCount;
@@ -135,7 +139,7 @@ class SampleApi implements CineMatchApi {
       for (final e in _states.entries) {
         final other = _media[e.key];
         if (other == null || other.id == m.id) continue;
-        if ((e.value.reaction == Reaction.like || e.value.isFavorite) && other.genres.any(m.genres.contains)) {
+        if (e.value.reaction == Reaction.like && other.genres.any(m.genres.contains)) {
           similar = other.title;
           break;
         }
@@ -232,7 +236,6 @@ class SampleApi implements CineMatchApi {
             'title': _media[e.key]?.title,
             'watched': e.value.isWatched,
             'watchlist': e.value.inWatchlist,
-            'favorite': e.value.isFavorite,
             'reaction': e.value.reaction.name,
             'rating': e.value.rating,
           },
@@ -275,13 +278,13 @@ class SampleApi implements CineMatchApi {
       final at = DateTime.now().subtract(Duration(days: daysAgo, hours: _hash(title) % 20));
       if (s.inWatchlist) _addedAt[(id, LibraryView.watchlist)] = at;
       if (s.isWatched) _addedAt[(id, LibraryView.watched)] = at;
-      if (s.isFavorite) _addedAt[(id, LibraryView.favorites)] = at;
+      if (s.reaction == Reaction.like) _addedAt[(id, LibraryView.liked)] = at;
       _judgedAt[id] = at;
     }
 
-    put('Interstellar', const InteractionState(isWatched: true, isFavorite: true, reaction: Reaction.like, rating: 9), daysAgo: 20);
+    put('Interstellar', const InteractionState(isWatched: true, reaction: Reaction.like, rating: 9), daysAgo: 20);
     put('Arrival', const InteractionState(isWatched: true, reaction: Reaction.like, rating: 8), daysAgo: 14);
-    put('Whiplash', const InteractionState(isWatched: true, isFavorite: true, reaction: Reaction.like, rating: 9), daysAgo: 9);
+    put('Whiplash', const InteractionState(isWatched: true, reaction: Reaction.like, rating: 9), daysAgo: 9);
     put('Prisoners', const InteractionState(isWatched: true, reaction: Reaction.like), daysAgo: 7);
     put('Joker', const InteractionState(isWatched: true, reaction: Reaction.dislike, rating: 5), daysAgo: 6);
     put('Past Lives', const InteractionState(inWatchlist: true), daysAgo: 2);
@@ -316,13 +319,9 @@ class SampleApi implements CineMatchApi {
   Future<void> completeOnboarding(Map<String, OnboardingPreference> selections) => _call(() {
     final now = DateTime.now();
     selections.forEach((id, pref) {
-      _states[id] = InteractionState(
-        isWatched: true,
-        isFavorite: pref == OnboardingPreference.favorite,
-        reaction: pref == OnboardingPreference.dislike ? Reaction.dislike : Reaction.like,
-      );
+      _states[id] = InteractionState(isWatched: true, reaction: pref == OnboardingPreference.dislike ? Reaction.dislike : Reaction.like);
       _addedAt[(id, LibraryView.watched)] = now;
-      if (pref == OnboardingPreference.favorite) _addedAt[(id, LibraryView.favorites)] = now;
+      if (pref != OnboardingPreference.dislike) _addedAt[(id, LibraryView.liked)] = now;
       _judgedAt[id] = now;
     });
     _user = _user?.copyWith(onboardingCompleted: true);
@@ -341,10 +340,10 @@ class SampleApi implements CineMatchApi {
 
   @override
   Future<HomeFeed> homeFeed() => _call(() {
-    // Home hides what the member already judged (watched, liked, disliked, favorite, rated); the watchlist stays.
+    // Home hides what the member already judged (watched, liked, disliked, rated); the watchlist stays.
     bool hidden(MediaSummary m) {
       final s = _stateOf(m.id);
-      return s.isWatched || s.isFavorite || s.reaction != Reaction.none || s.rating != null;
+      return s.isWatched || s.reaction != Reaction.none || s.rating != null;
     }
 
     final ranked = _ranked(_all.where((m) => !hidden(m)));
@@ -375,13 +374,13 @@ class SampleApi implements CineMatchApi {
     // The server presets, approximated on the sample catalogue.
     final q = switch (query.collection) {
       'top-rated' || 'hidden-gems' => query.copyWith(minRating: () => query.minRating ?? 7.5),
-      'new' => query.copyWith(decade: () => query.decade ?? 2020),
+      'new' => query.copyWith(yearFrom: () => query.yearFrom ?? 2020),
       _ => query,
     };
     Iterable<MediaSummary> items = _all;
     if (q.type != null) items = items.where((m) => m.type == q.type);
     if (q.genres.isNotEmpty) items = items.where((m) => m.genres.any(q.genres.contains));
-    if (q.decade != null) items = items.where((m) => m.year != null && m.year! >= q.decade! && m.year! < q.decade! + 10);
+    if (q.yearFrom != null) items = items.where((m) => m.year != null && m.year! >= q.yearFrom!);
     if (q.minRating != null) items = items.where((m) => (m.rating?.value ?? 0) >= q.minRating!);
     // As the API: every title with a known runtime at most the limit (series included).
     if (q.maxRuntime != null) items = items.where((m) => m.runtimeMinutes != null && m.runtimeMinutes! <= q.maxRuntime!);
@@ -568,7 +567,7 @@ class SampleApi implements CineMatchApi {
     final now = DateTime.now();
     if (!prev.inWatchlist && next.inWatchlist) _addedAt[(id, LibraryView.watchlist)] = now;
     if (!prev.isWatched && next.isWatched) _addedAt[(id, LibraryView.watched)] = now;
-    if (!prev.isFavorite && next.isFavorite) _addedAt[(id, LibraryView.favorites)] = now;
+    if (prev.reaction != Reaction.like && next.reaction == Reaction.like) _addedAt[(id, LibraryView.liked)] = now;
     _judgedAt[id] = now;
     if (next.isEmpty) {
       _states.remove(id);
@@ -580,15 +579,13 @@ class SampleApi implements CineMatchApi {
   /// Pure state transition shared by the optimistic UI and this sample backend (same rules as the API).
   static InteractionState applyAction(InteractionState s, InteractionAction a) => switch (a) {
     InteractionAction.like => s.copyWith(reaction: Reaction.like),
-    InteractionAction.dislike => s.copyWith(reaction: Reaction.dislike, isFavorite: false),
+    InteractionAction.dislike => s.copyWith(reaction: Reaction.dislike),
     InteractionAction.clearReaction => s.copyWith(reaction: Reaction.none),
     InteractionAction.skip => s,
     InteractionAction.watchlistAdd => s.copyWith(inWatchlist: true),
     InteractionAction.watchlistRemove => s.copyWith(inWatchlist: false),
-    InteractionAction.watched => s.copyWith(isWatched: true),
+    InteractionAction.watched => s.copyWith(isWatched: true, inWatchlist: false),
     InteractionAction.unwatched => s.copyWith(isWatched: false, rating: () => null),
-    InteractionAction.favorite => s.copyWith(isFavorite: true, reaction: s.reaction == Reaction.dislike ? Reaction.none : s.reaction),
-    InteractionAction.unfavorite => s.copyWith(isFavorite: false),
   };
 
   // ---- reviews ---------------------------------------------------------------------------------------------------
@@ -648,12 +645,18 @@ class SampleApi implements CineMatchApi {
   });
 
   @override
-  Future<Review> saveReview(String mediaId, String body, bool containsSpoilers) => _call(() {
+  Future<Review> saveReview(String mediaId, String body, bool containsSpoilers, {bool notSpoiler = false}) => _call(() {
     final list = _reviews.putIfAbsent(mediaId, () => []);
     final i = list.indexWhere((r) => r.isMine);
     final rating = _stateOf(mediaId).rating;
     if (i >= 0) {
-      return list[i] = list[i].copyWith(body: body.trim(), containsSpoilers: containsSpoilers, rating: () => rating, isEdited: true);
+      return list[i] = list[i].copyWith(
+        body: body.trim(),
+        containsSpoilers: containsSpoilers,
+        spoilerSuspected: false,
+        rating: () => rating,
+        isEdited: true,
+      );
     }
     final review = Review(
       id: _id('review'),
@@ -801,7 +804,7 @@ class SampleApi implements CineMatchApi {
     bool inView(InteractionState s) => switch (view) {
       LibraryView.watchlist => s.inWatchlist,
       LibraryView.watched => s.isWatched,
-      LibraryView.favorites => s.isFavorite,
+      LibraryView.liked => s.reaction == Reaction.like,
     };
     final w = _tasteWeights();
     final all = [
@@ -818,7 +821,6 @@ class SampleApi implements CineMatchApi {
   LibraryCounts _counts() => LibraryCounts(
     watchlist: _states.values.where((s) => s.inWatchlist).length,
     watched: _states.values.where((s) => s.isWatched).length,
-    favorites: _states.values.where((s) => s.isFavorite).length,
     liked: _states.values.where((s) => s.reaction == Reaction.like).length,
   );
 
@@ -965,7 +967,7 @@ class SampleApi implements CineMatchApi {
   @override
   Future<Profile> profile() => _call(() {
     final w = _tasteWeights();
-    final positive = _states.values.where((s) => s.reaction == Reaction.like || s.isFavorite || (s.rating ?? 0) >= 7).length;
+    final positive = _states.values.where((s) => s.reaction == Reaction.like || (s.rating ?? 0) >= 7).length;
     final top = (w.entries.where((e) => e.value > 0).toList()..sort((a, b) => b.value.compareTo(a.value))).take(6).toList();
     final maxW = top.isEmpty ? 1.0 : top.first.value;
     final less = (w.entries.where((e) => e.value < 0).toList()..sort((a, b) => a.value.compareTo(b.value)))
@@ -973,7 +975,7 @@ class SampleApi implements CineMatchApi {
         .take(3)
         .toList();
     final liked = _states.entries
-        .where((e) => e.value.reaction == Reaction.like || e.value.isFavorite)
+        .where((e) => e.value.reaction == Reaction.like)
         .map((e) => _media[e.key])
         .whereType<MediaSummary>()
         .toList();

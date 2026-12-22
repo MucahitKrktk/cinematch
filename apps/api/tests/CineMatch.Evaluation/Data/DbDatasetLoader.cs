@@ -55,17 +55,16 @@ public static class DbDatasetLoader
         var events = new Dictionary<Guid, List<EvalEvent>>();
         void Add(Guid user, EvalEvent e) => (events.TryGetValue(user, out var l) ? l : events[user] = []).Add(e);
         await foreach (var r in Rows(connection, transaction,
-            "SELECT user_id, media_id, is_watched, watched_at_utc, in_watchlist, watchlisted_at_utc, is_favorite, favorited_at_utc, reaction, reacted_at_utc, created_at_utc FROM user_media_interactions",
+            "SELECT user_id, media_id, is_watched, watched_at_utc, in_watchlist, watchlisted_at_utc, reaction, reacted_at_utc, created_at_utc FROM user_media_interactions",
             cancellationToken))
         {
-            var (user, media, created) = (r.GetGuid(0), r.GetGuid(1), r.GetDateTime(10));
+            var (user, media, created) = (r.GetGuid(0), r.GetGuid(1), r.GetDateTime(8));
             DateTime At(int i) => r.IsDBNull(i) ? created : r.GetDateTime(i);
             if (r.GetBoolean(2)) Add(user, new EvalEvent(media, EvalAction.Watched, At(3)));
             if (r.GetBoolean(4)) Add(user, new EvalEvent(media, EvalAction.Watchlist, At(5)));
-            var reaction = r.GetString(8);
-            if (reaction == "Like") Add(user, new EvalEvent(media, EvalAction.Like, At(9)));
-            if (reaction == "Dislike") Add(user, new EvalEvent(media, EvalAction.Dislike, At(9)));
-            if (r.GetBoolean(6)) Add(user, new EvalEvent(media, EvalAction.Favorite, At(7)));
+            var reaction = r.GetString(6);
+            if (reaction == "Like") Add(user, new EvalEvent(media, EvalAction.Like, At(7)));
+            if (reaction == "Dislike") Add(user, new EvalEvent(media, EvalAction.Dislike, At(7)));
         }
         await foreach (var r in Rows(connection, transaction, "SELECT user_id, media_id, occurred_at_utc FROM interaction_events WHERE type = 'Skipped'", cancellationToken))
             Add(r.GetGuid(0), new EvalEvent(r.GetGuid(1), EvalAction.Skip, r.GetDateTime(2)));

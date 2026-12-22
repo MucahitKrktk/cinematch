@@ -10,7 +10,7 @@ public sealed record TonightCandidate(
     Guid Id, MediaType Type, int? Year, int? RuntimeMinutes, double Popularity, decimal? Rating, IReadOnlyList<GenreRef> Genres, bool HasBackdrop);
 
 /// <summary>What the viewer already expressed; <see cref="None"/> for guests.</summary>
-/// <param name="Blocked">Never suggested: disliked, poorly rated, favorites, repeatedly skipped.</param>
+/// <param name="Blocked">Never suggested: disliked, poorly rated, repeatedly skipped.</param>
 /// <param name="Seen">Watched, liked or rated: suggested again only as a disclosed fallback.</param>
 public sealed record TonightHistory(
     IReadOnlySet<Guid> Blocked, IReadOnlySet<Guid> Seen, IReadOnlySet<Guid> RecentlySkipped, IReadOnlySet<Guid> Watchlist)

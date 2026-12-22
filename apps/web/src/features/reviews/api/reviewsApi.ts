@@ -54,6 +54,8 @@ export type ReportReason = 'Spam' | 'Abuse' | 'Spoiler' | 'Other'
 export interface ReviewInput {
   body: string
   containsSpoilers: boolean
+  /** The author overrules our spoiler guess for this text. */
+  notSpoiler?: boolean
 }
 
 export const REVIEW_PAGE_SIZE = 10

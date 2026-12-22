@@ -111,7 +111,7 @@ public sealed class TonightService(
     {
         var states = await db.UserMediaInteractions
             .Where(i => i.UserId == userId)
-            .Select(i => new { i.MediaId, i.IsWatched, i.InWatchlist, i.IsFavorite, i.Reaction, i.Rating })
+            .Select(i => new { i.MediaId, i.IsWatched, i.InWatchlist, i.Reaction, i.Rating })
             .ToListAsync(cancellationToken);
         var skips = await db.InteractionEvents
             .Where(e => e.UserId == userId && e.Type == InteractionType.Skipped)
@@ -121,7 +121,7 @@ public sealed class TonightService(
 
         var cooldownStart = timeProvider.GetUtcNow().UtcDateTime - SwipeService.SkipCooldown;
         var blocked = states
-            .Where(s => s.IsFavorite || s.Reaction == Reaction.Dislike || s.Rating <= PoorRating)
+            .Where(s => s.Reaction == Reaction.Dislike || s.Rating <= PoorRating)
             .Select(s => s.MediaId)
             .Concat(skips.Where(s => s.Count >= SwipeService.PermanentSkipCount).Select(s => s.MediaId))
             .ToHashSet();
@@ -150,9 +150,11 @@ public sealed class TonightService(
             var c = p.Candidate;
             var limit = TonightDecision.LimitFor(c.Type, constraints.Time);
             var inWatchlist = history.Watchlist.Contains(c.Id);
+            var personal = p.Match.Reason.Kind is ReasonKind.TasteMatch or ReasonKind.BecauseYouLiked;
             var reason = new TonightReasonDto(
-                p.Match.Reason.Kind,
-                p.Match.Reason.Kind == ReasonKind.TasteMatch ? p.Match.Reason.Genres : [],
+                // Tonight's sentence has its own wording for a liked title (SimilarTitle), so both kinds read as a taste match.
+                personal ? ReasonKind.TasteMatch : p.Match.Reason.Kind,
+                personal ? p.Match.Reason.Genres : [],
                 p.Match.Reason.SimilarTitle,
                 c.Genres.Where(g => moodSlugs.Contains(g.Slug)).Select(g => g.Name).Take(2).ToList(),
                 c.RuntimeMinutes,

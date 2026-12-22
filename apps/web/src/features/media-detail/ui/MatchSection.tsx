@@ -41,7 +41,7 @@ export function MatchSection({ detail }: { detail: MediaDetail }) {
     <DetailSection id="detail-match" title="Neden sana uygun?">
       <div className="flex flex-col gap-6 rounded-card border border-line bg-surface/50 p-6 backdrop-blur-md sm:flex-row sm:items-center sm:gap-8">
         <p className="flex shrink-0 items-baseline gap-3">
-          <span className="font-display text-[3.4rem] leading-none font-semibold text-fg tabular-nums">%{matchPercent}</span>
+          <span className="font-display text-[2.72rem] leading-none font-semibold text-fg tabular-nums">%{matchPercent}</span>
           <span className="text-[15px] text-fg-muted">Sana uygun</span>
         </p>
         <div className="min-w-0 flex-1 sm:border-l sm:border-line sm:pl-8">

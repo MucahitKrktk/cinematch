@@ -63,7 +63,7 @@ abstract interface class CineMatchApi {
   // reviews — GET /media/{id}/reviews|community, PUT/DELETE /media/{id}/review, POST /reviews/{id}/report, GET /users/me/reviews
   Future<PageOf<Review>> reviews(String mediaId, {int page = 1});
   Future<CommunitySummary> community(String mediaId);
-  Future<Review> saveReview(String mediaId, String body, bool containsSpoilers);
+  Future<Review> saveReview(String mediaId, String body, bool containsSpoilers, {bool notSpoiler = false});
   Future<void> deleteReview(String mediaId);
   Future<void> reportReview(String reviewId, String reason);
   Future<PageOf<(Review, MediaSummary)>> myReviews({int page = 1});

@@ -38,7 +38,7 @@ export function PersonPage() {
       </button>
       {missing ? (
         <div className="mt-8 flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
-          <p className="font-display text-[1.8rem] leading-tight font-semibold text-fg">Bu kişi bulunamadı.</p>
+          <p className="font-display text-[1.44rem] leading-tight font-semibold text-fg">Bu kişi bulunamadı.</p>
           <Link to={routes.discover} className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'mt-5' })}>Keşfet’e dön</Link>
         </div>
       ) : query.isPending ? (
@@ -60,7 +60,7 @@ function Portrait({ person }: { person: Person }) {
     <Artwork src={person.profileUrl} alt={person.name} loading="eager" className={`${frame} object-top`} />
   ) : (
     <div aria-hidden className={`${frame} grid place-items-center bg-[radial-gradient(120%_90%_at_30%_20%,var(--surface-raised),var(--surface))]`}>
-      <span className="font-display text-[3.4rem] font-semibold text-fg-subtle">{initials(person.name)}</span>
+      <span className="font-display text-[2.72rem] font-semibold text-fg-subtle">{initials(person.name)}</span>
     </div>
   )
 }

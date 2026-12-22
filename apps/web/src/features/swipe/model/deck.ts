@@ -2,18 +2,25 @@ import type { MediaSummary } from '@/entities/media/model'
 import type { SwipeCardData } from '../api/swipeApi'
 import type { Decision } from './gesture'
 
-/** A committed card: "ilgimi çekti" / "ilgimi çekmedi", or "+" (add to watchlist and move on; never counts as a like). */
+/** A committed card: one of the three directions, or "Listeme ekle" (add to watchlist and move on; never counts as a like). */
 export type SwipeDecision = Decision | 'watchlist'
 
 export const BATCH_SIZE = 10
 export const PREFETCH_AT = 3
+/** The first summary ("Seni tanımaya başladım") comes after this many decisions. */
+export const SUMMARY_AT = 10
 const MAX_EXCLUDE = 100
 const MAX_RECENT = 3
 
-export type RecentKind = 'like' | 'dislike' | 'watchlist'
+export type RecentKind = SwipeDecision
 export interface RecentEntry {
   media: MediaSummary
   kind: RecentKind
+}
+
+export interface LikedEntry {
+  media: MediaSummary
+  matchPercent: number
 }
 
 export type Notice = { kind: 'decision-failed' | 'watchlist-failed'; title: string }
@@ -29,8 +36,12 @@ export interface DeckState {
   /** Card animating out; also the double-action lock. */
   exiting: { card: SwipeCardData; decision: SwipeDecision } | null
   recent: RecentEntry[]
+  /** Liked in this tab, newest first: shown in the first summary. */
+  liked: LikedEntry[]
   watchlist: Record<string, boolean>
   notice: Notice | null
+  /** The latest decision, kept on screen in words until the next one. */
+  last: { title: string; decision: SwipeDecision } | null
 }
 
 export type DeckAction =
@@ -43,7 +54,7 @@ export type DeckAction =
   | { type: 'dismissNotice' }
 
 export function initialDeckState(session: { sessionId: string; evaluated: number }): DeckState {
-  return { ...session, decided: {}, restored: [], exiting: null, recent: [], watchlist: {}, notice: null }
+  return { ...session, decided: {}, restored: [], exiting: null, recent: [], liked: [], watchlist: {}, notice: null, last: null }
 }
 
 const withoutRecent = (recent: RecentEntry[], id: string, kind?: RecentKind) =>
@@ -62,7 +73,9 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
         restored: state.restored.filter((r) => r !== id),
         exiting: { card: action.card, decision: action.decision },
         recent,
+        liked: action.decision === 'like' ? [{ media: action.card.media, matchPercent: action.card.matchPercent }, ...state.liked] : state.liked,
         notice: null,
+        last: { title: action.card.media.title, decision: action.decision },
       }
     }
     case 'exited':
@@ -81,7 +94,9 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
         exiting: state.exiting?.card.media.id === id ? null : state.exiting,
         restored: [id, ...state.restored],
         recent: withoutRecent(state.recent, id, action.decision),
+        liked: state.liked.filter((l) => l.media.id !== id),
         notice: { kind: 'decision-failed', title: action.card.media.title },
+        last: null,
       }
     }
     case 'watchlist':
@@ -100,6 +115,11 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
     case 'dismissNotice':
       return { ...state, notice: null }
   }
+}
+
+/** The three closest matches of a batch; exploration cards are deliberately off-taste and stay out. */
+export function summaryPicks(items: readonly SwipeCardData[]): SwipeCardData[] {
+  return items.filter((i) => i.reason.kind !== 'Exploration').sort((a, b) => b.matchPercent - a.matchPercent).slice(0, 3)
 }
 
 /** Visible deck: restored (failed) cards first, then fetched cards not yet decided. */

@@ -16,7 +16,7 @@ export function SettingsPage() {
       <header className="animate-rise-in">
         <p className="text-eyebrow font-medium text-fg-muted uppercase">Ayarlar</p>
         <h1 className="mt-4 font-display text-display font-semibold text-fg">
-          Hesabın <em className="font-medium text-emphasis">sende.</em>
+          Hesabın <em className="text-emphasis">sende.</em>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Bilgilerini güncelle, şifreni değiştir, verilerini indir ya da hesabını kaldır.</p>
       </header>

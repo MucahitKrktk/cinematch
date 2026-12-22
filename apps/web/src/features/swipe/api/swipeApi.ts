@@ -19,7 +19,7 @@ const swipeBatchSchema = z.object({
   recent: z.array(
     z.object({
       media: mediaSummarySchema,
-      type: z.enum(['Liked', 'Disliked', 'WatchlistAdded']),
+      type: z.enum(['Liked', 'Disliked', 'Watched', 'WatchlistAdded']),
       occurredAtUtc: z.string(),
     }),
   ),

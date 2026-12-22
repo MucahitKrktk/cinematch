@@ -206,6 +206,10 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(1000)")
                         .HasColumnName("search_text");
 
+                    b.Property<DateTime?>("SimilarSyncedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("similar_synced_at_utc");
+
                     b.Property<string>("Status")
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)")
@@ -392,6 +396,32 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CineMatch.Domain.Catalog.MediaSimilar", b =>
+                {
+                    b.Property<Guid>("MediaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("media_id");
+
+                    b.Property<Guid>("SimilarId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("similar_id");
+
+                    b.Property<int>("Rank")
+                        .HasColumnType("integer")
+                        .HasColumnName("rank");
+
+                    b.HasKey("MediaId", "SimilarId")
+                        .HasName("pk_media_similar");
+
+                    b.HasIndex("SimilarId")
+                        .HasDatabaseName("ix_media_similar_similar_id");
+
+                    b.ToTable("media_similar", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_media_similar_rank", "rank >= 1");
+                        });
+                });
+
             modelBuilder.Entity("CineMatch.Domain.Catalog.MediaTrend", b =>
                 {
                     b.Property<string>("Window")
@@ -560,17 +590,9 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at_utc");
 
-                    b.Property<DateTime?>("FavoritedAtUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("favorited_at_utc");
-
                     b.Property<bool>("InWatchlist")
                         .HasColumnType("boolean")
                         .HasColumnName("in_watchlist");
-
-                    b.Property<bool>("IsFavorite")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_favorite");
 
                     b.Property<bool>("IsWatched")
                         .HasColumnType("boolean")
@@ -617,11 +639,6 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("MediaId")
                         .HasDatabaseName("ix_user_media_interactions_media_id");
-
-                    b.HasIndex("UserId", "FavoritedAtUtc")
-                        .IsDescending(false, true)
-                        .HasDatabaseName("ix_user_media_interactions_user_id_favorited_at_utc")
-                        .HasFilter("is_favorite");
 
                     b.HasIndex("UserId", "ReactedAtUtc")
                         .IsDescending(false, true)
@@ -1105,6 +1122,10 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<bool>("AutoSpoiler")
+                        .HasColumnType("boolean")
+                        .HasColumnName("auto_spoiler");
+
                     b.Property<string>("Body")
                         .IsRequired()
                         .HasMaxLength(5000)
@@ -1562,6 +1583,23 @@ namespace CineMatch.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_media_ratings_media_media_id");
+                });
+
+            modelBuilder.Entity("CineMatch.Domain.Catalog.MediaSimilar", b =>
+                {
+                    b.HasOne("CineMatch.Domain.Catalog.Media", null)
+                        .WithMany()
+                        .HasForeignKey("MediaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_media_similar_media_media_id");
+
+                    b.HasOne("CineMatch.Domain.Catalog.Media", null)
+                        .WithMany()
+                        .HasForeignKey("SimilarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_media_similar_media_similar_id");
                 });
 
             modelBuilder.Entity("CineMatch.Domain.Catalog.MediaTrend", b =>

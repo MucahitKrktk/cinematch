@@ -1,12 +1,12 @@
-export const libraryViews = ['watchlist', 'watched', 'favorites', 'liked'] as const
+export const libraryViews = ['watchlist', 'watched', 'liked'] as const
 export type LibraryView = (typeof libraryViews)[number]
 export type LibrarySort = 'recent' | 'rating' | 'year' | 'title' | 'match'
 
 export const decades = {
-  '2020': { label: '2020’ler', from: 2020, to: undefined },
-  '2010': { label: '2010’lar', from: 2010, to: 2019 },
-  '2000': { label: '2000’ler', from: 2000, to: 2009 },
-  '1990': { label: '1990’lar', from: 1990, to: 1999 },
+  '2020': { label: '2020+', from: 2020, to: undefined },
+  '2010': { label: '2010+', from: 2010, to: undefined },
+  '2000': { label: '2000+', from: 2000, to: undefined },
+  '1990': { label: '1990+', from: 1990, to: undefined },
   classic: { label: 'Klasikler', from: undefined, to: 1989 },
 } as const
 export type DecadeKey = keyof typeof decades
@@ -49,7 +49,7 @@ export function toLibrarySearchParams(filters: LibraryFilters): URLSearchParams 
   return params
 }
 
-const apiView: Record<LibraryView, string> = { watchlist: 'Watchlist', watched: 'Watched', favorites: 'Favorites', liked: 'Liked' }
+const apiView: Record<LibraryView, string> = { watchlist: 'Watchlist', watched: 'Watched', liked: 'Liked' }
 const apiSort: Record<LibrarySort, string> = { recent: 'Recent', rating: 'Rating', year: 'Year', title: 'Title', match: 'Match' }
 
 export function toLibraryApiQuery(view: LibraryView, filters: LibraryFilters, pageSize = 24): string {
@@ -67,14 +67,12 @@ export function toLibraryApiQuery(view: LibraryView, filters: LibraryFilters, pa
 }
 
 /** Whether an item still belongs to the view after a state change (e.g. removed from the watchlist). */
-export function belongsToView(view: LibraryView, state: { inWatchlist: boolean; isWatched: boolean; isFavorite: boolean; reaction: string }) {
+export function belongsToView(view: LibraryView, state: { inWatchlist: boolean; isWatched: boolean; reaction: string }) {
   switch (view) {
     case 'watchlist':
       return state.inWatchlist
     case 'watched':
       return state.isWatched
-    case 'favorites':
-      return state.isFavorite
     case 'liked':
       return state.reaction === 'Like'
   }
@@ -95,6 +93,5 @@ export function addedLabel(iso: string | null, now = new Date()): string | null 
 export const viewCopy: Record<LibraryView, { title: string; emphasis: string; added: string }> = {
   watchlist: { title: 'İzleme ', emphasis: 'listem', added: 'izleme listene eklendi' },
   watched: { title: 'İzle', emphasis: 'diklerim', added: 'izledin' },
-  favorites: { title: 'Favori', emphasis: 'lerim', added: 'favorilerine eklendi' },
   liked: { title: 'Beğen', emphasis: 'diklerim', added: 'beğendin' },
 }

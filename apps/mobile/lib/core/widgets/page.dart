@@ -152,7 +152,7 @@ Future<T?> showCmSheet<T>(
           padding: const EdgeInsets.only(top: 4),
           child: Semantics(
             header: true,
-            child: Text(title, style: CmType.display(28, color: c.fg)),
+            child: Text(title, style: CmType.display(22, color: c.fg)),
           ),
         ),
       );
@@ -216,7 +216,7 @@ Future<bool> confirm(
   final ok = await showAdaptiveDialog<bool>(
     context: context,
     builder: (context) => AlertDialog.adaptive(
-      title: Text(title, style: cupertino ? null : CmType.display(26, color: c.fg)),
+      title: Text(title, style: cupertino ? null : CmType.display(22, color: c.fg)),
       content: Text(body, style: cupertino ? null : CmType.body(c.fgMuted, size: 14.5)),
       actionsPadding: cupertino ? null : const EdgeInsets.fromLTRB(16, 0, 16, 16),
       actions: cupertino

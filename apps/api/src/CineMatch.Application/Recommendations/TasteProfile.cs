@@ -5,6 +5,13 @@ namespace CineMatch.Application.Recommendations;
 /// <summary>One title the user has expressed something about, with its signed signal weight.</summary>
 public sealed record TasteSignal(Guid MediaId, string Title, IReadOnlyList<string> Genres, double Weight);
 
+/// <summary>A liked title whose "people also liked" list names another one, at this rank (1 = closest).</summary>
+public sealed record LikedLink(Guid LikedId, Guid SimilarId, int Rank);
+
+/// <param name="Strength">In [0, 1): how strongly the lists of the liked titles point here; one top entry gives 0.5.</param>
+/// <param name="Titles">The liked titles behind it, strongest first.</param>
+public sealed record SimilarToLiked(double Strength, IReadOnlyList<string> Titles);
+
 /// <summary>
 /// Explainable taste model: per-genre affinity in [-1, 1] derived from the user's interaction state.
 /// No learning, no randomness — the same interactions always yield the same profile.
@@ -14,11 +21,14 @@ public sealed class TasteProfile
     /// <summary>Earlier genres describe a title better than later ones.</summary>
     private static readonly double[] GenrePositionWeights = [1.0, 0.7, 0.5];
     /// <summary>
-    /// Evidence threshold for confidence: opinions (like, dislike, favorite, rating) count; interest alone
+    /// Evidence threshold for confidence: opinions in favour (like, good rating) count; interest alone
     /// (watchlist 0.5, watched-only 0.25) still shapes genre affinity but never inflates confidence.
     /// </summary>
     private const double MeaningfulWeight = 0.75;
     private const double AffinitySoftness = 2.0;
+    /// <summary>Rank 1 counts fully, rank 11 half.</summary>
+    private const double RankDecay = 0.1;
+    private const double MaxLinkWeight = 2.0;
 
     public static readonly TasteProfile Empty = new([], new Dictionary<string, double>(), 0);
 
@@ -35,7 +45,10 @@ public sealed class TasteProfile
 
     public IReadOnlyDictionary<string, double> GenreAffinity { get; }
 
-    /// <summary>Liked or favorited titles (strongest first) — used to explain "similar to" matches.</summary>
+    /// <summary>Titles that people who liked the same things also liked. Only likes feed it: a dislike says nothing about other titles.</summary>
+    public IReadOnlyDictionary<Guid, SimilarToLiked> Similar { get; private init; } = new Dictionary<Guid, SimilarToLiked>();
+
+    /// <summary>Liked titles (strongest first) — used to explain "similar to" matches.</summary>
     public IReadOnlyList<TasteSignal> Positive { get; }
 
     /// <summary>Number of meaningful signals (|weight| ≥ 0.75, i.e. real opinions).</summary>
@@ -54,20 +67,20 @@ public sealed class TasteProfile
 
     /// <summary>
     /// The central signal weights (used by the engine and by Film DNA):
-    /// favorite +2 · like +1 · dislike −1.2 · explicit rating ±1 ((r − 5.5) / 4.5) · watched without opinion +0.25 ·
+    /// like +1 · explicit rating ±1 ((r − 5.5) / 4.5) · watched without opinion +0.25 ·
     /// watchlist +0.5 (interest, weaker than a like). Skips are events only and never reach this state, so they stay neutral.
+    /// Never negative: a dislike or a poor rating is a verdict on that title (which is no longer recommended), not on its
+    /// genres — someone who turns down one drama may love the next.
     /// </summary>
     public static double WeightOf(UserMediaInteraction state)
     {
-        var weight = state.IsFavorite ? 2.0
-            : state.Reaction == Reaction.Like ? 1.0
-            : state.Reaction == Reaction.Dislike ? -1.2
-            : 0;
+        if (state.Reaction == Reaction.Dislike) return 0;
 
+        var weight = state.Reaction == Reaction.Like ? 1.0 : 0;
         if (state.Rating is { } rating) weight += (rating - 5.5) / 4.5;
-        if (weight == 0 && state.IsWatched) weight = 0.25; // watched without opinion: mild interest
+        else if (weight == 0 && state.IsWatched) weight = 0.25; // watched without opinion: mild interest
         if (state.InWatchlist) weight += 0.5;
-        return weight;
+        return Math.Max(0, weight);
     }
 
     public static TasteProfile From(IEnumerable<TasteSignal> signals)
@@ -90,10 +103,27 @@ public sealed class TasteProfile
         return new TasteProfile(positive, affinity, list.Count(s => Math.Abs(s.Weight) >= MeaningfulWeight));
     }
 
+    /// <summary>The same taste with <see cref="Similar"/> built from the liked titles' lists.</summary>
+    public TasteProfile WithLinks(IEnumerable<LikedLink> links)
+    {
+        var liked = Positive.DistinctBy(p => p.MediaId).ToDictionary(p => p.MediaId);
+        var similar = links
+            .Where(l => liked.ContainsKey(l.LikedId))
+            .Select(l => (l.SimilarId, liked[l.LikedId].Title, Pull: Math.Min(liked[l.LikedId].Weight, MaxLinkWeight) / (1 + RankDecay * (l.Rank - 1))))
+            .GroupBy(l => l.SimilarId)
+            .ToDictionary(g => g.Key, g =>
+            {
+                var pull = g.Sum(l => l.Pull);
+                return new SimilarToLiked(pull / (1 + pull),
+                    g.OrderByDescending(l => l.Pull).ThenBy(l => l.Title, StringComparer.Ordinal).Select(l => l.Title).Distinct().Take(2).ToList());
+            });
+        return new TasteProfile(Positive, GenreAffinity, SignalCount) { Similar = similar };
+    }
+
     public double AffinityFor(string genre) => GenreAffinity.GetValueOrDefault(genre);
 
     /// <summary>
-    /// Title of the liked/favorited signal sharing the most genres (at least <paramref name="minOverlap"/>) with
+    /// Title of the liked signal sharing the most genres (at least <paramref name="minOverlap"/>) with
     /// <paramref name="genres"/>; on ties the stronger one (earlier in <see cref="Positive"/>). Stops at a full overlap.
     /// </summary>
     public string? MostSimilarPositive(Guid mediaId, IReadOnlyList<string> genres, int minOverlap)

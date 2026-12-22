@@ -133,7 +133,7 @@ class CmButton extends StatelessWidget {
   }
 }
 
-/// Round toggle (favorite / like / dislike / watchlist): tinted when on, `aria-pressed` semantics, 44px target.
+/// Round toggle (like / dislike / watchlist): tinted when on, `aria-pressed` semantics, 44px target.
 class RoundToggle extends StatelessWidget {
   const RoundToggle({
     super.key,

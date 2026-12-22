@@ -9,7 +9,7 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 ## Users can (target product)
 - Discover movies and TV shows; get personalised recommendations with a match %.
 - Decide fast: "Bana bir şey seç", mood chips, Film Swipe.
-- Build a library: watched, watchlist, favorites; rate and review.
+- Build a library: watched, watchlist, liked; rate and review.
 - Gradually build a Taste Profile from every interaction.
 
 ## Modules
@@ -18,7 +18,7 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 | App shell (sidebar, top bar + search input, routing, theme) | ✅ Phase 1 |
 | Home | ✅ Phase 1 |
 | Auth (register/login/logout, session restore, httpOnly refresh cookie, protected routes) | ✅ Phase 2 |
-| Taste onboarding (watched → like/dislike/favorite → app) | ✅ Phase 2 |
+| Taste onboarding (watched → like/dislike → app) | ✅ Phase 2 |
 | Production catalog: TMDB provider, background discovery + enrichment, health diagnostics | ✅ Phase 4 |
 | Movie Detail (`/film/{slug}-{id}`, `/dizi/{slug}-{id}`; old `/movie/:id` redirects: hero, actions, match, cast, details, availability & reviews placeholders, similar) | ✅ Phase 5 |
 | Discover (`/discover`) + Search (`/search`, ⌘K palette) | ✅ Phase 6 |

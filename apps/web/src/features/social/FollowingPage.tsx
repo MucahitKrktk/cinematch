@@ -33,14 +33,14 @@ export function FollowingPage() {
       <header className="animate-rise-in">
         <p className="text-eyebrow font-medium text-fg-muted uppercase">Takip Ettiklerim</p>
         <h1 className="mt-4 font-display text-display font-semibold text-fg">
-          Zevkine <em className="font-medium text-emphasis">yakın insanlar</em>
+          Zevkine <em className="text-emphasis">yakın insanlar</em>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Zevkine güvendiğin üyeleri takip et; profillerindeki tür özetleri yeni bir akşam için fikir versin.</p>
         {first && (
           <p className="mt-5 text-[14px] text-fg-muted">
-            <span className="font-display text-[1.3rem] font-semibold text-fg tabular-nums">{first.followingCount}</span> takip ettiğin
+            <span className="font-display text-[1.04rem] font-semibold text-fg tabular-nums">{first.followingCount}</span> takip ettiğin
             <span aria-hidden> · </span>
-            <span className="font-display text-[1.3rem] font-semibold text-fg tabular-nums">{first.followerCount}</span> takipçin
+            <span className="font-display text-[1.04rem] font-semibold text-fg tabular-nums">{first.followerCount}</span> takipçin
           </p>
         )}
       </header>
@@ -119,7 +119,7 @@ function FollowedList({ query }: { query: ReturnType<typeof useFollowing> }) {
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
             <UsersRound aria-hidden className="size-7 text-fg-subtle" strokeWidth={1.5} />
-            <p className="mt-5 font-display text-[1.8rem] leading-tight font-semibold text-fg">Henüz kimseyi takip etmiyorsun.</p>
+            <p className="mt-5 font-display text-[1.44rem] leading-tight font-semibold text-fg">Henüz kimseyi takip etmiyorsun.</p>
             <p className="mt-2 max-w-md text-[14.5px] text-fg-muted">Yukarıdan isimle ara; zevkine yakın bulduğun üyeleri takip et, profillerinden yeni fikirler edin.</p>
           </div>
         ) : (

@@ -8,13 +8,12 @@ public enum LibraryView
 {
     Watchlist = 1,
     Watched = 2,
-    Favorites = 3,
     Liked = 4,
 }
 
 public enum LibrarySort
 {
-    /// <summary>Most recently added to this view (watchlisted / watched / favorited / liked at).</summary>
+    /// <summary>Most recently added to this view (watchlisted / watched / liked at).</summary>
     Recent = 0,
     Rating = 1,
     Year = 2,
@@ -34,7 +33,7 @@ public sealed record LibraryQuery(
     int Page = 1,
     int PageSize = 24);
 
-public sealed record LibraryCountsDto(int Watchlist, int Watched, int Favorites, int Liked);
+public sealed record LibraryCountsDto(int Watchlist, int Watched, int Liked);
 
 /// <param name="AddedAtUtc">When the title entered this view.</param>
 public sealed record LibraryItemDto(MediaSummaryDto Media, InteractionStateDto State, DateTime? AddedAtUtc, int? MatchPercent);

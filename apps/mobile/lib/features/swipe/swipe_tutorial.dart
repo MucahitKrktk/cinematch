@@ -13,29 +13,29 @@ typedef _Step = ({String title, String body, IconData icon, Color color, Offset 
 
 List<_Step> _guideSteps() => [
   (
-    title: 'Sağa kaydır: ilgimi çekti',
-    body: 'Kartı sağa kaydır; önerilerin bu yapıma benzeyenlere doğru şekillenir.',
-    icon: AppIcons.favoriteOn,
+    title: 'Sağa kaydır: beğendim',
+    body: 'Kütüphane’deki Beğenilen sekmesine eklenir; benzerleri önerilerinde öne çıkar.',
+    icon: AppIcons.likeOn,
     color: Cm.like,
     direction: const Offset(1, 0),
   ),
   (
-    title: 'Sola kaydır: ilgimi çekmedi',
-    body: 'Sola kaydırdığın yapımlar ve benzerleri daha az karşına çıkar.',
-    icon: AppIcons.remove,
+    title: 'Sola kaydır: beğenmedim',
+    body: 'Bu yapım sana bir daha önerilmez. Aynı türdeki diğer yapımlar önerilmeye devam eder.',
+    icon: AppIcons.dislikeOn,
     color: Cm.dislike,
     direction: const Offset(-1, 0),
   ),
   (
-    title: 'Yukarı kaydır: izleme listesine ekle',
-    body: 'Sonra izlemek istediklerini yukarı kaydırarak Kütüphane’deki izleme listene ekle.',
-    icon: AppIcons.add,
-    color: Cm.watchlist,
+    title: 'Yukarı kaydır: izledim',
+    body: 'Daha önce izlediğin yapımlar Kütüphane’deki İzlenen sekmesine eklenir.',
+    icon: AppIcons.watched,
+    color: Cm.star,
     direction: const Offset(0, -1),
   ),
   (
     title: 'Yanlış mı kaydırdın? Geri al',
-    body: 'Üstteki “Geri al” son kararı kartıyla birlikte geri getirir. Tüm işlemler “…” menüsünde de var.',
+    body: 'Üstteki “Geri al” son kararı kartıyla birlikte geri getirir. Kaydırmak istemezsen kartın altındaki yönlere dokunabilirsin.',
     icon: AppIcons.undo,
     color: Cm.watchlist,
     direction: Offset.zero,
@@ -109,10 +109,7 @@ class _SwipeTutorialState extends State<SwipeTutorial> {
                     Semantics(
                       header: true,
                       liveRegion: true,
-                      child: Text(
-                        step.title,
-                        style: CmType.display(26, color: c.fg, weight: FontWeight.w600),
-                      ),
+                      child: Text(step.title, style: CmType.display(22, color: c.fg)),
                     ),
                     const SizedBox(height: 8),
                     Text(step.body, style: CmType.body(c.fgMuted, size: 15)),

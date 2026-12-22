@@ -1,13 +1,15 @@
-import { ChevronRight, Heart, Plus, RefreshCw, WandSparkles, X, type LucideIcon } from 'lucide-react'
+import { ChevronRight, RefreshCw, WandSparkles } from 'lucide-react'
 import { Link } from 'react-router'
 import { useHomeFeed } from '@/features/home/api/useHomeFeed'
 import { routes } from '@/shared/config/routes'
 import { cn } from '@/shared/lib/cn'
+import type { Decision } from '../model/gesture'
+import { decisionLook } from '../model/look'
 
-const legend: { Icon: LucideIcon; hint: string; label: string; tone: string }[] = [
-  { Icon: Heart, hint: '→ Sağa kaydır', label: 'İlgimi çekti', tone: 'border-like/60 text-like [&_svg]:fill-current' },
-  { Icon: X, hint: '← Sola kaydır', label: 'İlgimi çekmedi', tone: 'border-dislike/60 text-dislike' },
-  { Icon: Plus, hint: '↑ Tuşu', label: 'İzleme listesine ekle', tone: 'border-line-strong text-fg' },
+const legend: { decision: Decision; hint: string; detail: string; tone: string }[] = [
+  { decision: 'like', hint: '→ Sağa kaydır', detail: 'Beğendiklerine eklenir', tone: 'border-like/60 text-like' },
+  { decision: 'dislike', hint: '← Sola kaydır', detail: 'Bu yapım bir daha önerilmez', tone: 'border-dislike/60 text-dislike' },
+  { decision: 'watched', hint: '↑ Yukarı kaydır', detail: 'İzlediklerine eklenir', tone: 'border-star/60 text-star' },
 ]
 
 /** Right rail of the reference: editorial quote, gesture legend, refresh and today's pick. */
@@ -17,24 +19,28 @@ export function SwipeGuide({ onRefresh, refreshing }: { onRefresh: () => void; r
   return (
     <aside className="relative z-40 hidden h-full flex-col justify-between gap-8 xl:flex" aria-label="Swipe rehberi">
       <div>
-        <blockquote className="max-w-[15rem] font-display text-[1.4rem] leading-[1.3] text-fg-muted italic">
+        <blockquote className="max-w-[15rem] font-display text-[1.12rem] leading-[1.3] text-fg-muted">
           “Bazen doğru film, doğru zamanda hayatını değiştirir.”
         </blockquote>
         <span aria-hidden className="mt-6 block h-px w-9 bg-line-strong" />
       </div>
 
       <ul className="flex flex-col gap-5">
-        {legend.map(({ Icon, hint, label, tone }) => (
-          <li key={label} className="flex items-center gap-4">
-            <span className={cn('grid size-11 shrink-0 place-items-center rounded-full border bg-surface/40 backdrop-blur-md', tone)}>
-              <Icon aria-hidden className="size-5" strokeWidth={2.25} />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-[13px] text-fg-muted">{hint}</span>
-              <span className="mt-1 block text-[15px] text-fg">{label}</span>
-            </span>
-          </li>
-        ))}
+        {legend.map(({ decision, hint, detail, tone }) => {
+          const { Icon, label } = decisionLook[decision]
+          return (
+            <li key={decision} className="flex items-center gap-4">
+              <span className={cn('grid size-11 shrink-0 place-items-center rounded-full border bg-surface/40 backdrop-blur-md', tone)}>
+                <Icon aria-hidden className="size-5" />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[13px] text-fg-muted">{hint}</span>
+                <span className="mt-1 block text-[15px] text-fg">{label}</span>
+                <span className="mt-0.5 block text-[12.5px] text-fg-muted">{detail}</span>
+              </span>
+            </li>
+          )
+        })}
       </ul>
 
       <div className="flex flex-col items-start gap-4">

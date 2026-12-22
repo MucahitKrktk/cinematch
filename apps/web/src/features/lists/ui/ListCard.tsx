@@ -38,7 +38,7 @@ export function ListCard({ list }: { list: ListSummary }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h2 className="line-clamp-2 font-display text-[1.45rem] leading-tight font-semibold text-fg group-hover:text-emphasis">{list.name}</h2>
+        <h2 className="line-clamp-2 font-display text-[1.16rem] leading-tight font-semibold text-fg group-hover:text-emphasis">{list.name}</h2>
         {list.description && <p className="mt-1.5 line-clamp-2 text-[13.5px] text-fg-muted">{list.description}</p>}
         <p className="mt-auto pt-3 text-[12.5px] text-fg-subtle">{listMeta(list.itemCount, list.updatedAtUtc)}</p>
       </div>

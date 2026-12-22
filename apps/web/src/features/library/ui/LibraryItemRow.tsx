@@ -1,5 +1,5 @@
 import { useQueryClient, type InfiniteData } from '@tanstack/react-query'
-import { Bookmark, BookmarkCheck, Eye, EyeOff, Heart, ThumbsDown, ThumbsUp, type LucideIcon } from 'lucide-react'
+import { Bookmark, BookmarkCheck, Eye, EyeOff, Heart, ThumbsDown, type LucideIcon } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link } from 'react-router'
 import { formatGenres } from '@/entities/media/format'
@@ -58,8 +58,7 @@ export function LibraryItemRow({ item, view, queryKey }: LibraryItemRowProps) {
   const controls: { control: DetailControl; on: boolean; label: [string, string]; Icon: LucideIcon; OnIcon?: LucideIcon; tone: string }[] = [
     { control: 'watched', on: state.isWatched, label: ['İzledim', 'İzlemedim olarak işaretle'], Icon: Eye, OnIcon: EyeOff, tone: 'border-like/50 bg-like/15 text-[#86e3b4] light:border-[#1f7a4d]/40 light:bg-[#e3f4ea] light:text-[#1f7a4d]' },
     { control: 'watchlist', on: state.inWatchlist, label: ['İzleme listesine ekle', 'İzleme listesinden çıkar'], Icon: Bookmark, OnIcon: BookmarkCheck, tone: 'border-cream/55 bg-cream/12 text-cream light:border-emphasis/50 light:bg-emphasis/10 light:text-emphasis' },
-    { control: 'favorite', on: state.isFavorite, label: ['Favorilere ekle', 'Favorilerden çıkar'], Icon: Heart, tone: 'border-cream/55 bg-cream/12 text-cream light:border-emphasis/50 light:bg-emphasis/10 light:text-emphasis [&_svg]:fill-current' },
-    { control: 'like', on: state.reaction === 'Like', label: ['Beğendim', 'Beğeniyi kaldır'], Icon: ThumbsUp, tone: 'border-like/50 bg-like/15 text-[#86e3b4] light:border-[#1f7a4d]/40 light:bg-[#e3f4ea] light:text-[#1f7a4d] [&_svg]:fill-current' },
+    { control: 'like', on: state.reaction === 'Like', label: ['Beğendim', 'Beğeniyi kaldır'], Icon: Heart, tone: 'border-like/50 bg-like/15 text-[#86e3b4] light:border-[#1f7a4d]/40 light:bg-[#e3f4ea] light:text-[#1f7a4d] [&_svg]:fill-current' },
     { control: 'dislike', on: state.reaction === 'Dislike', label: ['Beğenmedim', 'Beğenmemeyi kaldır'], Icon: ThumbsDown, tone: 'border-dislike/50 bg-dislike/15 text-[#f4a3a6] light:border-[#b42328]/40 light:bg-[#fbe7e7] light:text-[#b42328]' },
   ]
 
@@ -71,7 +70,7 @@ export function LibraryItemRow({ item, view, queryKey }: LibraryItemRowProps) {
       </Link>
       <div className="flex min-w-0 flex-col">
         <div className="flex items-start justify-between gap-3">
-          <Link to={routes.media(media)} className="min-w-0 rounded font-display text-[1.3rem] leading-tight font-semibold text-fg hover:text-emphasis sm:text-[1.4rem]">
+          <Link to={routes.media(media)} className="min-w-0 rounded font-display text-[1.04rem] leading-tight font-semibold text-fg hover:text-emphasis sm:text-[1.12rem]">
             <span className="line-clamp-2">{media.title}</span>
           </Link>
           {item.matchPercent != null && <span className="hidden shrink-0 pt-1 sm:block"><MatchBadge percent={item.matchPercent} surface /></span>}
@@ -118,7 +117,7 @@ export function LibraryItemRow({ item, view, queryKey }: LibraryItemRowProps) {
 }
 
 function UndoButton({ view, act, watchedMovedIt }: { view: LibraryView; act: (control: DetailControl) => void; watchedMovedIt: boolean }) {
-  const control: DetailControl = watchedMovedIt ? 'watched' : view === 'watchlist' ? 'watchlist' : view === 'watched' ? 'watched' : view === 'favorites' ? 'favorite' : 'like'
+  const control: DetailControl = watchedMovedIt ? 'watched' : view === 'watchlist' ? 'watchlist' : view === 'watched' ? 'watched' : 'like'
   // "Watched" removed it from the watchlist: undoing restores both (unwatch, then re-add).
   const undo = () => {
     act(control)

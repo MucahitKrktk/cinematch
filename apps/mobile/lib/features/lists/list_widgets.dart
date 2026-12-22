@@ -70,7 +70,7 @@ class ListCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             list.name,
-            style: CmType.display(23, color: c.fg, weight: FontWeight.w600),
+            style: CmType.display(18, color: c.fg),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -161,7 +161,7 @@ class _EmptyLists extends StatelessWidget {
               const SizedBox(height: 14),
               Text(
                 'İlk listeni oluştur',
-                style: CmType.display(26, color: c.fg),
+                style: CmType.display(22, color: c.fg),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 6),

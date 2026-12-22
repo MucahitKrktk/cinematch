@@ -103,7 +103,7 @@ class _Community extends StatelessWidget {
                     summary.average == null ? '—' : formatRating(summary.average!),
                     textScaler: displayScaler(context),
 
-                    style: CmType.display(40, color: c.fg, weight: FontWeight.w600),
+                    style: CmType.display(32, color: c.fg),
                   ),
                   Text('${summary.ratingCount} oy · ${summary.reviewCount} yorum', style: CmType.meta(c.fgMuted, size: 12)),
                 ],
@@ -234,10 +234,7 @@ Future<void> showRatingSheet(BuildContext context, MediaSummary media) {
                       borderRadius: BorderRadius.circular(Radii.control),
                       border: Border.all(color: current == i ? Cm.star : c.lineStrong),
                     ),
-                    child: Text(
-                      '$i',
-                      style: CmType.display(26, color: c.fg, weight: FontWeight.w600),
-                    ),
+                    child: Text('$i', style: CmType.display(22, color: c.fg)),
                   ),
                 ),
             ],
@@ -297,7 +294,7 @@ class _ReviewFormState extends State<_ReviewForm> {
       await AppScope.read(context).mutate((api) => api.saveReview(widget.media.id, text, _spoilers));
       if (!mounted) return;
       Navigator.pop(context);
-      if (widget.host.mounted) showMessage(widget.host, widget.existing == null ? 'Yorumun yayımlandı.' : 'Yorumun güncellendi.');
+      if (widget.host.mounted) showMessage(widget.host, widget.existing == null ? 'Yorumun gönderildi.' : 'Yorumun güncellendi.');
     } catch (e) {
       setState(() {
         _busy = false;
@@ -355,7 +352,7 @@ class _ReviewFormState extends State<_ReviewForm> {
           ),
         ),
         const SizedBox(height: 20),
-        CmButton(label: 'Yayımla', expand: true, busy: _busy, onPressed: _save),
+        CmButton(label: widget.existing == null ? 'Yorumu gönder' : 'Güncelle', expand: true, busy: _busy, onPressed: _save),
         if (widget.existing != null) ...[
           const SizedBox(height: 8),
           CmButton(label: 'Yorumu sil', variant: ButtonVariant.ghost, tint: Cm.alert, expand: true, onPressed: _delete),
@@ -375,7 +372,20 @@ class _ReviewTile extends StatefulWidget {
 }
 
 class _ReviewTileState extends State<_ReviewTile> {
-  late bool _revealed = !widget.review.containsSpoilers || widget.review.isMine;
+  late bool _revealed = !(widget.review.containsSpoilers || widget.review.spoilerSuspected) || widget.review.isMine;
+  bool _clearing = false;
+
+  /// The author says it is not a spoiler: it counts for this review only.
+  Future<void> _clearSuspicion() async {
+    setState(() => _clearing = true);
+    try {
+      await AppScope.read(context).mutate((api) => api.saveReview(widget.media.id, widget.review.body, false, notSpoiler: true));
+    } catch (e) {
+      if (mounted) showMessage(context, errorMessage(e));
+    } finally {
+      if (mounted) setState(() => _clearing = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -442,7 +452,7 @@ class _ReviewTileState extends State<_ReviewTile> {
           else
             Pressable(
               onTap: () => setState(() => _revealed = true),
-              semanticLabel: 'Spoiler içeriyor. Göstermek için dokun.',
+              semanticLabel: '${r.containsSpoilers ? 'Spoiler içeriyor' : 'Spoiler içerebilir'}. Göstermek için dokun.',
               excludeChildSemantics: true,
               child: Container(
                 width: double.infinity,
@@ -452,11 +462,21 @@ class _ReviewTileState extends State<_ReviewTile> {
                   children: [
                     Icon(AppIcons.hidden, size: 16, color: c.fgMuted),
                     const SizedBox(width: 8),
-                    Expanded(child: Text('Spoiler içeriyor — göstermek için dokun', style: CmType.label(c.fgMuted, size: 14))),
+                    Expanded(
+                      child: Text(
+                        '${r.containsSpoilers ? 'Spoiler içeriyor' : 'Spoiler içerebilir'} — göstermek için dokun',
+                        style: CmType.label(c.fgMuted, size: 14),
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
+          if (r.isMine && r.spoilerSuspected) ...[
+            const SizedBox(height: 8),
+            Text('Spoiler içerebileceği için diğer üyelere gizli gösteriliyor.', style: CmType.meta(c.fgMuted, size: 12.5)),
+            CmButton(label: 'Spoiler yok, gizlemeyi kaldır', variant: ButtonVariant.ghost, busy: _clearing, onPressed: _clearSuspicion),
+          ],
           if (r.isHidden) ...[
             const SizedBox(height: 8),
             Text(

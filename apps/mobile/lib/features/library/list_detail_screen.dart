@@ -85,10 +85,7 @@ class ListDetailScreen extends StatelessWidget {
                         const SizedBox(height: 10),
                         Semantics(
                           header: true,
-                          child: DisplayHeading(
-                            l.name,
-                            style: CmType.display(36, color: c.fg, weight: FontWeight.w600),
-                          ),
+                          child: DisplayHeading(l.name, style: CmType.display(28, color: c.fg)),
                         ),
                         if (l.description != null) ...[
                           const SizedBox(height: 8),
@@ -167,11 +164,7 @@ class ListDetailScreen extends StatelessWidget {
                             content: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  item.media.title,
-                                  style: CmType.display(21, color: c.fg, weight: FontWeight.w600).copyWith(height: 1.1),
-                                  maxLines: 2,
-                                ),
+                                Text(item.media.title, style: CmType.display(18, color: c.fg).copyWith(height: 1.1), maxLines: 2),
                                 const SizedBox(height: 4),
                                 Text(formatMeta(item.media), style: CmType.meta(c.fgMuted, size: 12.5)),
                                 const SizedBox(height: 6),

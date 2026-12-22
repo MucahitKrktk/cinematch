@@ -25,7 +25,7 @@ export function RegisterPage() {
       eyebrow="CineMatch'e katıl"
       title={
         <>
-          Zevkine göre <em className="font-medium text-emphasis">filmler.</em>
+          Zevkine göre <em className="text-emphasis">filmler.</em>
         </>
       }
       description="Birkaç filmle başla; ne izleyeceğine karar vermek her seferinde biraz daha kolaylaşsın."

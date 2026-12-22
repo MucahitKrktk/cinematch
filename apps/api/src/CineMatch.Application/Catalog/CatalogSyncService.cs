@@ -172,7 +172,9 @@ public sealed class CatalogSyncService(
         var candidates = await WithDbAsync(db => db.Media
             .Where(m => m.ExternalIds.Any(e => e.Provider == name))
             // Details applied by another provider (e.g. the development catalog before TMDB was configured) are not current.
-            .Where(m => m.EnrichmentRequestedAtUtc != null || m.DetailsSyncedAtUtc == null || m.DetailsSyncedAtUtc < staleBefore || m.DetailsProvider != name)
+            .Where(m => m.EnrichmentRequestedAtUtc != null || m.DetailsSyncedAtUtc == null || m.DetailsSyncedAtUtc < staleBefore || m.DetailsProvider != name
+                // Complete, but fetched before "people also liked" was stored: filled in after everything more urgent.
+                || m.SimilarSyncedAtUtc == null)
             .OrderBy(m => m.EnrichmentRequestedAtUtc == null)
             .ThenBy(m => m.DetailsSyncedAtUtc != null)
             .ThenByDescending(m => m.Popularity)

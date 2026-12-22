@@ -78,7 +78,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             child: Text(
               'CineMatch',
               textScaler: TextScaler.noScaling,
-              style: CmType.display(28, color: Cm.mediaFg, weight: FontWeight.w600),
+              style: CmType.display(22, color: Cm.mediaFg),
             ),
           ),
         ),
@@ -99,7 +99,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 title: 'İyi filmler',
                 accent: 'doğru insanları bulur.',
                 accentOnNewLine: true,
-                size: 46,
+                size: 28,
                 onArtwork: true,
                 lead: 'Zevkini tanıyan öneriler; bu akşam ne izleyeceğine dakikalar içinde karar ver.',
               ),

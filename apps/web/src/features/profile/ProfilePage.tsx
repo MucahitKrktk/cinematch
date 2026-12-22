@@ -41,7 +41,7 @@ function ProfileView({ profile }: { profile: Profile }) {
   const stats = [
     { n: counts.watched, label: 'izlenen', to: routes.watched },
     { n: counts.watchlist, label: 'izleme listesinde', to: routes.watchlist },
-    { n: counts.favorites, label: 'favori', to: routes.favorites },
+    { n: counts.liked, label: 'beğenilen', to: routes.liked },
   ]
 
   return (
@@ -52,7 +52,7 @@ function ProfileView({ profile }: { profile: Profile }) {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--canvas)_10%,transparent_75%),linear-gradient(0deg,var(--canvas),transparent_60%)]" />
         </div>
         <div className="flex animate-rise-in flex-col gap-6 sm:flex-row sm:items-end">
-          <span className="grid size-24 shrink-0 place-items-center rounded-full border border-line-strong bg-surface-raised font-display text-[2.4rem] font-semibold text-fg shadow-lift">
+          <span className="grid size-24 shrink-0 place-items-center rounded-full border border-line-strong bg-surface-raised font-display text-[1.92rem] font-semibold text-fg shadow-lift">
             {initials(profile.displayName)}
           </span>
           <div className="min-w-0">
@@ -62,7 +62,7 @@ function ProfileView({ profile }: { profile: Profile }) {
             <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-fg-muted">
               {stats.map((s) => (
                 <Link key={s.label} to={s.to} className="hover:text-fg">
-                  <span className="font-display text-[1.4rem] font-semibold text-fg tabular-nums">{number.format(s.n)}</span> {s.label}
+                  <span className="text-[17px] font-semibold text-fg tabular-nums">{number.format(s.n)}</span> {s.label}
                 </Link>
               ))}
             </p>
@@ -85,15 +85,15 @@ function FilmDna({ profile }: { profile: Profile }) {
     <section aria-labelledby="film-dna" className="space-y-14 px-(--gutter) pt-4 pb-20">
       <header className="max-w-3xl animate-rise-in">
         <p className="text-eyebrow font-medium text-fg-muted uppercase">Film DNA</p>
-        <h2 id="film-dna" className="mt-4 font-display text-[clamp(2.2rem,3.6vw,3.2rem)] leading-[1] font-semibold text-fg">
-          {copy.lead} <em className="font-medium text-emphasis">{copy.emphasis}</em>
+        <h2 id="film-dna" className="mt-4 font-display text-[clamp(1.76rem,2.88vw,2.56rem)] leading-[1.1] font-semibold text-fg">
+          {copy.lead} <em className="text-emphasis">{copy.emphasis}</em>
         </h2>
         <p className="mt-3 text-[14.5px] text-fg-muted">
           {taste.signalCount > 0
             ? `${number.format(taste.signalCount)} film tercihini anlamamıza yardımcı oldu.`
             : 'Henüz hiçbir tercih kaydetmedin.'}
         </p>
-        <p className="mt-6 font-display text-[clamp(1.35rem,2vw,1.7rem)] leading-snug text-fg/90 italic">
+        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-fg/90">
           {summary ?? 'Biraz daha film değerlendirdikçe zevk profilin burada şekillenecek.'}
         </p>
         {taste.stage === 'Starting' && (
@@ -107,7 +107,7 @@ function FilmDna({ profile }: { profile: Profile }) {
       {taste.stage !== 'Starting' && (
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           {taste.topGenres.length > 0 && (
-            <Dimension title="Öne çıkan türler" note="Beğenilerin güçlendirir, beğenmediklerin zayıflatır.">
+            <Dimension title="Öne çıkan türler" note="Beğendikçe güçlenir; beğenmediğin yapım türünü etkilemez.">
               <ShareBars label="Tür dağılımı" rows={taste.topGenres.map((g) => ({ key: g.slug, label: g.name, share: g.share, href: `/discover?genre=${g.slug}` }))} />
               {taste.lessPreferred.length > 0 && (
                 <p className="mt-5 text-[13px] text-fg-subtle">

@@ -4,6 +4,7 @@ import { useAmbientColor } from '@/shared/lib/useAmbientColor'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { useHomeFeed } from './api/useHomeFeed'
 import { useRotatingIndex } from './hooks/useRotatingIndex'
+import { GuestPromise } from './ui/GuestPromise'
 import { HomeHero } from './ui/HomeHero'
 import {
   DiscoverSection,
@@ -35,6 +36,7 @@ export function HomePage() {
       <HomeHero featured={featured} rotation={rotation} personal={personal} />
 
       <div className="space-y-10 px-(--gutter) pt-2 pb-16">
+        {!personal && <GuestPromise />}
         {isPending ? (
           <HomeSectionsSkeleton />
         ) : isError ? (

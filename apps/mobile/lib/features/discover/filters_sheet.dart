@@ -72,9 +72,9 @@ class _FiltersState extends State<_Filters> {
                 _group('Dönem', [
                   for (final d in const [2020, 2010, 2000, 1990])
                     PillChip(
-                      label: '$d’ler',
-                      selected: _q.decade == d,
-                      onTap: () => setState(() => _q = _q.copyWith(decade: () => _q.decade == d ? null : d)),
+                      label: '$d+',
+                      selected: _q.yearFrom == d,
+                      onTap: () => setState(() => _q = _q.copyWith(yearFrom: () => _q.yearFrom == d ? null : d)),
                     ),
                 ]),
                 _group('Puan', [

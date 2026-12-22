@@ -37,7 +37,7 @@ export const sortLabels: Record<SortKey, string> = {
 
 export function yearLabel(f: Pick<CatalogFilters, 'yearFrom' | 'yearTo'>) {
   if (f.yearFrom !== undefined && f.yearTo !== undefined) return f.yearFrom === f.yearTo ? `${f.yearFrom}` : `${f.yearFrom}–${f.yearTo}`
-  if (f.yearFrom !== undefined) return `${f.yearFrom} ve sonrası`
+  if (f.yearFrom !== undefined) return `${f.yearFrom}+`
   if (f.yearTo !== undefined) return `${f.yearTo} ve öncesi`
   return null
 }

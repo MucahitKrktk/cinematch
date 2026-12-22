@@ -4,8 +4,8 @@
     "Check": "no-personal-claim",
     "Expectation": "Sinyal yokken ki\u015Fisel e\u015Fle\u015Fme iddia edilmez: top-10 match% \u2264 70",
     "Passed": false,
-    "Value": 95,
-    "Detail": "match 92\u201395"
+    "Value": 79,
+    "Detail": "match 77\u201379"
   },
   {
     "Persona": "cold-start",
@@ -59,25 +59,25 @@
     "Persona": "negative-only",
     "Check": "keeps-quality",
     "Expectation": "Olumsuz sinyal \u00F6nerilerin kalitesini d\u00FC\u015F\u00FCrmez (ortalama puan \u2265 so\u011Fuk ba\u015Flang\u0131\u00E7 \u2212 0.3)",
-    "Passed": false,
-    "Value": -0.51,
-    "Detail": "mean rating 8.17 vs cold 8.68"
+    "Passed": true,
+    "Value": 0,
+    "Detail": "mean rating 8.68 vs cold 8.68"
   },
   {
     "Persona": "negative-only",
     "Check": "match-scale",
     "Expectation": "Yaln\u0131zca olumsuz sinyalde en iyi \u00F6nerinin match%\u0027i so\u011Fuk ba\u015Flang\u0131\u00E7takinden d\u00FC\u015F\u00FCk de\u011Fildir",
-    "Passed": false,
-    "Value": -14,
-    "Detail": "max match 81 vs cold 95"
+    "Passed": true,
+    "Value": 0,
+    "Detail": "max match 79 vs cold 79"
   },
   {
     "Persona": "five-drama-dislikes",
     "Check": "drama-not-wiped",
     "Expectation": "5 dram be\u011Fenmemesi dram\u0131 silmez: top-20\u0027de en az 2 dram i\u00E7eren yap\u0131m",
-    "Passed": false,
-    "Value": 1,
-    "Detail": "1/20 contain Dram (pool share 46 %)"
+    "Passed": true,
+    "Value": 8,
+    "Detail": "8/20 contain Dram (pool share 46 %)"
   },
   {
     "Persona": "heavy-user",

@@ -26,13 +26,13 @@ public sealed class OnboardingTests(ApiFactory factory)
         var (session, refreshToken) = await _client.RegisterSessionAsync();
         var catalog = await GetCatalogAsync(session.AccessToken);
         Assert.All(catalog, m => Assert.NotNull(m.PosterUrl));
-        var (liked, disliked, favorite, watched) = (catalog[0].Id, catalog[1].Id, catalog[2].Id, catalog[3].Id);
+        var (liked, disliked, second, watched) = (catalog[0].Id, catalog[1].Id, catalog[2].Id, catalog[3].Id);
 
         var response = await CompleteAsync(session.AccessToken, new[]
         {
             new { mediaId = liked, preference = "Like" },
             new { mediaId = disliked, preference = "Dislike" },
-            new { mediaId = favorite, preference = "Favorite" },
+            new { mediaId = second, preference = "Like" },
             new { mediaId = watched, preference = "None" },
         });
 
@@ -45,8 +45,7 @@ public sealed class OnboardingTests(ApiFactory factory)
         Assert.All(states.Values, s => Assert.True(s.IsWatched));
         Assert.Equal(Reaction.Like, states[liked].Reaction);
         Assert.Equal(Reaction.Dislike, states[disliked].Reaction);
-        Assert.True(states[favorite].IsFavorite);
-        Assert.Equal(Reaction.Like, states[favorite].Reaction);
+        Assert.Equal(Reaction.Like, states[second].Reaction);
         Assert.Equal(Reaction.None, states[watched].Reaction);
 
         var events = await factory.WithDbAsync(db => db.InteractionEvents.Where(e => e.UserId == userId).ToListAsync());
@@ -54,7 +53,6 @@ public sealed class OnboardingTests(ApiFactory factory)
         Assert.Equal(4, events.Count(e => e.Type == InteractionType.Watched));
         Assert.Equal(2, events.Count(e => e.Type == InteractionType.Liked));
         Assert.Single(events, e => e.Type == InteractionType.Disliked);
-        Assert.Single(events, e => e.Type == InteractionType.Favorited);
 
         // Returning user: login/refresh report onboarding as done.
         var refreshed = await (await _client.RefreshAsync(refreshToken)).ReadAsync<AuthBody>();

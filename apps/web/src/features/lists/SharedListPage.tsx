@@ -59,7 +59,7 @@ export function SharedListPage() {
       <div className="px-(--gutter) pt-10 pb-20">
         {isNotFound(query.error) ? (
           <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
-            <p className="font-display text-[1.8rem] leading-tight font-semibold text-fg">Bu liste görüntülenemiyor.</p>
+            <p className="font-display text-[1.44rem] leading-tight font-semibold text-fg">Bu liste görüntülenemiyor.</p>
             <p className="mt-2 max-w-md text-[14.5px] text-fg-muted">Silinmiş ya da sahibi paylaşımı kapatmış olabilir.</p>
             <Link to={routes.discover} className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'mt-5' })}>Keşfet’e git</Link>
           </div>

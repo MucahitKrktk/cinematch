@@ -91,21 +91,21 @@ function ChoiceFlow({ step, choices, onChange }: { step: TonightStep; choices: T
   const content: { title: ReactNode; label: string; intro?: string; options: ChoiceOption[] } =
     step === 'mood'
       ? {
-          title: <>Bu akşam nasıl bir <em className="font-medium text-media-emphasis">ruh halindesin?</em></>,
+          title: <>Bu akşam nasıl bir <em className="text-media-emphasis">ruh halindesin?</em></>,
           label: 'Ruh hali',
           intro: 'Üç kısa seçim, tek bir güçlü öneri.',
           options: moods.map((m) => ({ value: m.key, label: m.label, Icon: moodIcons[m.key] })),
         }
       : step === 'type'
         ? {
-            title: <>Film mi, <em className="font-medium text-media-emphasis">dizi mi?</em></>,
+            title: <>Film mi, <em className="text-media-emphasis">dizi mi?</em></>,
             label: 'Film veya dizi',
             options: typeOptions.map((o) => ({ ...o, Icon: typeIcons[o.value] })),
           }
         : {
             title: choices.type === 'tv'
-              ? <>Bölümler ne kadar <em className="font-medium text-media-emphasis">uzun olsun?</em></>
-              : <>Ne kadar <em className="font-medium text-media-emphasis">vaktin var?</em></>,
+              ? <>Bölümler ne kadar <em className="text-media-emphasis">uzun olsun?</em></>
+              : <>Ne kadar <em className="text-media-emphasis">vaktin var?</em></>,
             label: 'Süre',
             options: timeOptions(choices.type ?? 'any').map((o) => ({ ...o, Icon: timeIcons[o.value] })),
           }

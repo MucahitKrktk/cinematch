@@ -73,7 +73,7 @@ function FeedRow({ item }: { item: FeedItem }) {
           <span className="text-fg-subtle">{timeAgo(item.createdAtUtc)}</span>
         </p>
         <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5">
-          <Link to={mediaTo} className="font-display text-[1.3rem] leading-tight font-semibold text-fg hover:underline">{item.media.title}</Link>
+          <Link to={mediaTo} className="font-display text-[1.04rem] leading-tight font-semibold text-fg hover:underline">{item.media.title}</Link>
           {item.media.year !== null && <span className="text-[13px] text-fg-muted">{item.media.year}</span>}
           {item.rating !== null && (
             <span className="inline-flex items-center gap-1 text-[13px] font-medium text-fg" aria-label={`${item.rating} puan verdi`}>

@@ -32,23 +32,19 @@ export function DetailHero({ detail, interactions }: { detail: MediaDetail; inte
             {typeLabel(detail.type)}
             {detail.year && <> · {detail.year}</>}
           </p>
-          <h1 id="detail-title" className="mt-4 font-display text-[clamp(2.6rem,5.2vw,4.9rem)] leading-[0.95] font-semibold text-balance text-media-fg">
+          <h1 id="detail-title" className="mt-4 font-display text-[clamp(2.08rem,4.16vw,3.92rem)] leading-[1.1] font-semibold text-balance text-media-fg">
             {detail.title}
           </h1>
           {detail.originalTitle && (
-            <p className="mt-2 font-display text-[1.3rem] text-media-emphasis italic" lang={detail.originalLanguage ?? undefined}>
+            <p className="mt-2 font-display text-[1.04rem] text-media-emphasis" lang={detail.originalLanguage ?? undefined}>
               {detail.originalTitle}
             </p>
           )}
 
           {meta.length > 0 && <p className="mt-5 text-[15px] text-media-muted">{meta.join(' · ')}</p>}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            {detail.genres.map((genre) => (
-              <span key={genre} className="rounded-full border border-white/12 bg-white/[0.07] px-3.5 py-1.5 text-[13px] text-media-fg backdrop-blur-md">
-                {genre}
-              </span>
-            ))}
+          <div className="mt-1.5">
+            {detail.genres.length > 0 && <p className="text-[15px] font-medium text-media-fg">{detail.genres.join(' · ')}</p>}
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">

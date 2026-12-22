@@ -19,6 +19,12 @@ export function reasonText(reason: RecommendationReason, confidence: MatchConfid
         const liked = capitalise(`${joinGenres(reason.genres)} yapımlarını seviyorsun`)
         return reason.similarTitle ? `${liked} ve ${reason.similarTitle} gibi yapımları beğendin.` : `${liked}.`
       }
+      case 'BecauseYouLiked': {
+        // No case endings on titles: they would need the reader's pronunciation (“Inception’ı”).
+        const titles = reason.likedTitles ?? []
+        if (titles.length === 0) return 'Beğendiğin yapımlara benziyor.'
+        return titles.length > 1 ? `Bunları beğendiğin için: ${titles.join(' ve ')}.` : `Bunu beğendiğin için: ${titles[0]}.`
+      }
       case 'Exploration':
         return reason.genres[0]
           ? `Keşif önerisi: ${lower(reason.genres[0])} tarafında yeni bir şey dene.`

@@ -1,4 +1,4 @@
-import { Heart, ThumbsDown, ThumbsUp, type LucideIcon } from 'lucide-react'
+import { Heart, ThumbsDown, type LucideIcon } from 'lucide-react'
 import { formatMediaMeta } from '@/entities/media/format'
 import type { MediaSummary } from '@/entities/media/model'
 import { cn } from '@/shared/lib/cn'
@@ -8,9 +8,8 @@ import type { Preference } from '../model/selection'
 type Choice = Exclude<Preference, 'None'>
 
 const choices: { value: Choice; label: string; Icon: LucideIcon; active: string }[] = [
-  { value: 'Like', label: 'Beğendim', Icon: ThumbsUp, active: 'border-like/50 bg-like/15 text-[#86e3b4] light:text-like' },
+  { value: 'Like', label: 'Beğendim', Icon: Heart, active: 'border-like/50 bg-like/15 text-[#86e3b4] light:text-like' },
   { value: 'Dislike', label: 'Beğenmedim', Icon: ThumbsDown, active: 'border-dislike/50 bg-dislike/15 text-[#f4a3a6] light:text-[#b42328]' },
-  { value: 'Favorite', label: 'Favorim', Icon: Heart, active: 'border-cream/60 bg-cream/15 text-cream light:text-cream-fg' },
 ]
 
 interface PreferenceRowProps {

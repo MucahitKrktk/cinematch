@@ -302,7 +302,7 @@ public sealed partial class AccountTests(ApiFactory factory)
         var whiplash = await MediaIdAsync("Whiplash");
 
         await ActAsync(member.Body.AccessToken, joker, "Watched");
-        await ActAsync(member.Body.AccessToken, whiplash, "Favorite");
+        await ActAsync(member.Body.AccessToken, whiplash, "Like");
         var list = await (await _client.SendAuthorizedAsync(HttpMethod.Post, "/api/v1/lists", member.Body.AccessToken, new { name = "Listem", description = "x" })).Content.ReadFromJsonAsync<JsonElement>();
         await _client.SendAuthorizedAsync(HttpMethod.Put, $"/api/v1/lists/{list.GetProperty("id").GetGuid()}/items/{joker}", member.Body.AccessToken);
         await _client.SendAuthorizedAsync(HttpMethod.Put, $"/api/v1/users/{friend.User.Id}/follow", member.Body.AccessToken); // member follows friend
@@ -390,7 +390,7 @@ public sealed partial class AccountTests(ApiFactory factory)
     {
         var m = await PopulatedMemberAsync();
         var stranger = await MemberAsync("Yabancı");
-        await ActAsync(stranger.Body.AccessToken, await MediaIdAsync("Parasite"), "Favorite");
+        await ActAsync(stranger.Body.AccessToken, await MediaIdAsync("Parasite"), "Like");
         await factory.WithDbAsync(async db =>
         {
             db.Reviews.Add(Review.Write(stranger.Body.User.Id, await db.Media.Where(x => x.Title == "Parasite").Select(x => x.Id).SingleAsync(), "Yabancının yorumu", false));

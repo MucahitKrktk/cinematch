@@ -25,7 +25,7 @@ export function TonightWatchlistButton({ pick, className }: { pick: TonightPick;
   const interactions = useMediaInteractions({
     mediaId: pick.media.id,
     serverState:
-      session.status === 'authenticated' ? { isWatched: false, inWatchlist: pick.inWatchlist, isFavorite: false, reaction: 'None' } : null,
+      session.status === 'authenticated' ? { isWatched: false, inWatchlist: pick.inWatchlist, reaction: 'None' } : null,
     source: 'Tonight',
     onServerState,
   })

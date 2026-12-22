@@ -1,5 +1,5 @@
 /** Mirrors the API's OnboardingPreference. "None" = watched, no opinion. */
-export type Preference = 'None' | 'Like' | 'Dislike' | 'Favorite'
+export type Preference = 'None' | 'Like' | 'Dislike'
 
 /** Selected media ids (in pick order) mapped to the optional preference. */
 export type Selection = ReadonlyMap<string, Preference>

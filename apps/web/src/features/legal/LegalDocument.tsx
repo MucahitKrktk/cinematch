@@ -19,7 +19,7 @@ export function LegalDocument({ eyebrow, title, updated, intro, sections }: { ey
       <div className="mt-10 flex max-w-2xl flex-col gap-9">
         {sections.map((section, i) => (
           <section key={section.heading} aria-labelledby={`legal-${i}`}>
-            <h2 id={`legal-${i}`} className="font-display text-[1.5rem] leading-tight font-semibold text-fg">
+            <h2 id={`legal-${i}`} className="font-display text-[1.2rem] leading-tight font-semibold text-fg">
               {section.heading}
             </h2>
             <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-fg-muted [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-medium [&_strong]:text-fg">{section.body}</div>

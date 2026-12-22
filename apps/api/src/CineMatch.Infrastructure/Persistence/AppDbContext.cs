@@ -28,6 +28,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<ReviewReport> ReviewReports => Set<ReviewReport>();
     public DbSet<CatalogSyncRun> CatalogSyncRuns => Set<CatalogSyncRun>();
     public DbSet<MediaTrend> MediaTrends => Set<MediaTrend>();
+    public DbSet<MediaSimilar> MediaSimilars => Set<MediaSimilar>();
     public DbSet<UserList> UserLists => Set<UserList>();
     public DbSet<UserListItem> UserListItems => Set<UserListItem>();
     public DbSet<UserFollow> UserFollows => Set<UserFollow>();

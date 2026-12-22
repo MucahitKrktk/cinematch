@@ -101,9 +101,6 @@ public sealed class OnboardingService(
             case OnboardingPreference.Dislike:
                 interaction.React(Reaction.Dislike, source, now);
                 break;
-            case OnboardingPreference.Favorite:
-                interaction.SetFavorite(true, source, now);
-                break;
         }
     }
 }

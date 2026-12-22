@@ -41,7 +41,7 @@ export function ModerationPage() {
       <header className="animate-rise-in">
         <p className="text-eyebrow font-medium text-fg-muted uppercase">Moderasyon</p>
         <h1 className="mt-4 font-display text-display font-semibold text-fg">
-          Bekleyen <em className="font-medium text-emphasis">şikâyetler</em>
+          Bekleyen <em className="text-emphasis">şikâyetler</em>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Şikâyetler 24 saat içinde sonuçlandırılmalı. Kaldırdığın her şeyi geri alabilirsin.</p>
       </header>
@@ -59,7 +59,7 @@ export function ModerationPage() {
             ) : query.data.items.length === 0 ? (
               <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
                 <ShieldCheck aria-hidden className="size-7 text-fg-subtle" strokeWidth={1.5} />
-                <p className="mt-5 font-display text-[1.8rem] leading-tight font-semibold text-fg">
+                <p className="mt-5 font-display text-[1.44rem] leading-tight font-semibold text-fg">
                   {view === 'Open' ? 'Bekleyen şikâyet yok.' : 'Kaldırılmış bir şey yok.'}
                 </p>
               </div>

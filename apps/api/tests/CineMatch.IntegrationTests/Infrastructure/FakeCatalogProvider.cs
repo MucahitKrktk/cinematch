@@ -65,7 +65,8 @@ public sealed class FakeCatalogProvider : IMovieMetadataProvider
     public static ProviderMedia Item(
         int n, MediaType type = MediaType.Movie, string? title = null, double? popularity = null,
         bool complete = false, bool adult = false, string? tagline = null, int? runtime = null,
-        IReadOnlyList<ExternalMediaRef>? crossReferences = null, IReadOnlyList<ProviderCredit>? credits = null)
+        IReadOnlyList<ExternalMediaRef>? crossReferences = null, IReadOnlyList<ProviderCredit>? credits = null,
+        IReadOnlyList<string>? similar = null)
     {
         var (primarySlug, primaryName) = Genres[n % Genres.Length];
         var (secondSlug, secondName) = Genres[(n / Genres.Length + 3) % Genres.Length];
@@ -82,6 +83,7 @@ public sealed class FakeCatalogProvider : IMovieMetadataProvider
             genres,
             credits ?? [],
             [new ProviderRating("TMDB", 5.5m + n % 40 / 10m, 500 + n)],
-            crossReferences ?? []);
+            crossReferences ?? [],
+            similar);
     }
 }

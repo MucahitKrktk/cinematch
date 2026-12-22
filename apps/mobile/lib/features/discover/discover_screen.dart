@@ -158,7 +158,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         reloadKey: (
           _query.type,
           _query.genres.join(','),
-          _query.decade,
+          _query.yearFrom,
           _query.minRating,
           _query.maxRuntime,
           _query.personId,
@@ -390,7 +390,7 @@ class _ActiveFilters extends StatelessWidget {
     final chips = <(String, CatalogQuery)>[
       if (query.personName != null) ('Kişi: ${query.personName}', query.copyWith(personId: () => null, personName: () => null)),
       for (final g in query.genres) (g, query.copyWith(genres: {...query.genres}..remove(g))),
-      if (query.decade != null) ('${query.decade}’ler', query.copyWith(decade: () => null)),
+      if (query.yearFrom != null) ('${query.yearFrom}+', query.copyWith(yearFrom: () => null)),
       if (query.minRating != null)
         ('${query.minRating!.toStringAsFixed(query.minRating! % 1 == 0 ? 0 : 1)}+ puan', query.copyWith(minRating: () => null)),
       if (query.maxRuntime != null) ('≤ ${query.maxRuntime} dk', query.copyWith(maxRuntime: () => null)),

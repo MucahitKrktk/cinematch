@@ -77,7 +77,7 @@ public sealed class MediaDetailService(
             var interaction = await db.UserMediaInteractions.AsNoTracking()
                 .FirstOrDefaultAsync(i => i.UserId == id && i.MediaId == mediaId, cancellationToken);
             state = interaction is null
-                ? new InteractionStateDto(mediaId, false, false, false, Reaction.None, null)
+                ? new InteractionStateDto(mediaId, false, false, Reaction.None, null)
                 : InteractionStateDto.From(interaction);
         }
 

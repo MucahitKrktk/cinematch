@@ -39,7 +39,7 @@ export function ResetPasswordPage() {
       eyebrow="Yeni şifre"
       title={
         <>
-          Yeni bir <em className="font-medium text-emphasis">başlangıç.</em>
+          Yeni bir <em className="text-emphasis">başlangıç.</em>
         </>
       }
       description="Hesabın için yeni bir şifre belirle. Kaydettiğinde tüm cihazlardaki oturumların kapanır."

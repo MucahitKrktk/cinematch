@@ -61,12 +61,11 @@ export function MoodField({ filters, facets, update }: { filters: CatalogFilters
   )
 }
 
-const decades = [
-  { label: '2020’ler', from: 2020, to: undefined },
-  { label: '2010’lar', from: 2010, to: 2019 },
-  { label: '2000’ler', from: 2000, to: 2009 },
-  { label: '1990’lar', from: 1990, to: 1999 },
-  { label: 'Klasikler', from: undefined, to: 1989 },
+const since = [
+  { label: '2020+', from: 2020, to: undefined },
+  { label: '2010+', from: 2010, to: undefined },
+  { label: '2000+', from: 2000, to: undefined },
+  { label: '1990+', from: 1990, to: undefined },
 ] as const
 
 export function YearField({ filters, update }: { filters: CatalogFilters; update: Update }) {
@@ -75,7 +74,7 @@ export function YearField({ filters, update }: { filters: CatalogFilters; update
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        {decades.map((d) => {
+        {since.map((d) => {
           const selected = filters.yearFrom === d.from && filters.yearTo === d.to
           return (
             <Choice key={d.label} selected={selected} onClick={() => update(selected ? { yearFrom: undefined, yearTo: undefined } : { yearFrom: d.from, yearTo: d.to })}>

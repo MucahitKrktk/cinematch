@@ -44,7 +44,7 @@ export function DecisionEmpty({ choices, exhausted, className }: { choices: Comp
       <h1 id="tonight-title" className="mt-4 font-display text-display font-semibold text-balance text-media-fg">
         {exhausted ? 'Uygun seçenekleri' : 'Bu seçimlere uyan bir şey'}
         <br />
-        <em className="font-medium text-media-emphasis">{exhausted ? 'birlikte gezdik.' : 'bulamadık.'}</em>
+        <em className="text-media-emphasis">{exhausted ? 'birlikte gezdik.' : 'bulamadık.'}</em>
       </h1>
       <p className="mt-4 max-w-md text-[16px] leading-snug text-media-muted">
         Seçimlerini değiştirebilir, Film Swipe ile zevkini keskinleştirebilir ya da Keşfet’te kendin göz atabilirsin.

@@ -2,7 +2,7 @@ import type { SwipeDecision } from './deck'
 
 export type SwipeCommand = SwipeDecision
 
-/** ← ilgimi çekmedi · → ilgimi çekti · ↑ watchlist (the same command as the on-screen "+" button). There is no skip key and no "+" shortcut. */
+/** The same directions as the gestures: ← beğenmedim · → beğendim · ↑ izledim. There is no skip key and no watchlist shortcut. */
 export function keyToCommand(key: string): SwipeCommand | null {
   switch (key) {
     case 'ArrowLeft':
@@ -10,7 +10,7 @@ export function keyToCommand(key: string): SwipeCommand | null {
     case 'ArrowRight':
       return 'like'
     case 'ArrowUp':
-      return 'watchlist'
+      return 'watched'
     default:
       return null
   }

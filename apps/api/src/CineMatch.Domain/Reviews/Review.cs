@@ -12,6 +12,8 @@ public sealed class Review : Entity, IAuditable
     public Guid MediaId { get; private set; }
     public string Body { get; private set; } = null!;
     public bool ContainsSpoilers { get; private set; }
+    /// <summary>Our own guess that an unmarked review gives the plot away; kept apart from the author's mark, who may overrule it.</summary>
+    public bool AutoSpoiler { get; private set; }
     /// <summary>Set when a moderator removed it: only its author still sees it. Editing does not bring it back.</summary>
     public DateTime? HiddenAtUtc { get; private set; }
     public DateTime CreatedAtUtc { get; set; }
@@ -32,6 +34,8 @@ public sealed class Review : Entity, IAuditable
         Body = trimmed;
         ContainsSpoilers = containsSpoilers;
     }
+
+    public void SuspectSpoiler(bool suspected) => AutoSpoiler = suspected && !ContainsSpoilers;
 
     public void Hide(DateTime nowUtc) => HiddenAtUtc ??= nowUtc;
 

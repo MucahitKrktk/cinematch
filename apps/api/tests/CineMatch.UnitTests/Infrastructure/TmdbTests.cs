@@ -95,7 +95,7 @@ public sealed class TmdbTests
 
         Assert.NotNull(details);
         Assert.True(details.IsComplete);
-        Assert.Contains("append_to_response=credits,external_ids", handler.Requests[0].RequestUri!.Query);
+        Assert.Contains("append_to_response=credits,external_ids,recommendations", handler.Requests[0].RequestUri!.Query);
         Assert.Equal(169, details.Metadata.RuntimeMinutes);
         Assert.Equal("Zamanın ötesinde bir yolculuk.", details.Metadata.Tagline);
         Assert.Equal("The adventures of a group of explorers…", details.Metadata.Overview);
@@ -105,6 +105,16 @@ public sealed class TmdbTests
         Assert.Equal(
             ["Director:Christopher Nolan", "Writer:Christopher Nolan", "Writer:Jonathan Nolan", "Cast:Matthew McConaughey", "Cast:Anne Hathaway"],
             details.Credits.Select(c => $"{c.Role}:{c.Person.Name}"));
+    }
+
+    [Fact]
+    public async Task Details_carry_what_people_who_liked_the_title_also_liked()
+    {
+        const string body = """{"id":1,"name":"Ezel","original_name":"Ezel","original_language":"tr","overview":"Özet.","recommendations":{"results":[{"id":7,"media_type":"tv"},{"id":8,"media_type":"movie"},{"id":7,"media_type":"tv"},{"id":9}]}}""";
+
+        var details = await Provider(new StubHandler(_ => Json(body))).GetDetailsAsync("tv:1", CancellationToken.None);
+
+        Assert.Equal(["tv:7", "movie:8", "tv:9"], details!.SimilarExternalIds);
     }
 
     [Fact]

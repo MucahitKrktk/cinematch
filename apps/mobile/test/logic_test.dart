@@ -40,6 +40,8 @@ void main() {
 
     test('reason sentences', () {
       const r = RecommendationReason(ReasonKind.tasteMatch, genres: ['Dram', 'Bilim Kurgu'], similarTitle: 'Arrival');
+      const because = RecommendationReason(ReasonKind.becauseYouLiked, likedTitles: ['Ezel', 'Çukur']);
+      expect(reasonText(because, MatchConfidence.high), 'Bunları beğendiğin için: Ezel ve Çukur.');
       expect(reasonText(r, MatchConfidence.high), 'Dram ve bilim kurgu yapımlarını seviyorsun ve Arrival gibi yapımları beğendin.');
       expect(
         reasonText(const RecommendationReason(ReasonKind.popular), MatchConfidence.low),
@@ -171,12 +173,21 @@ void main() {
       expect(app.stateOf(first.media.id).reaction, Reaction.none);
       expect(deck.history, isEmpty);
 
+      await deck.decide(SwipeDecision.watched);
+      expect(app.stateOf(first.media.id).isWatched, isTrue);
+      await deck.undo();
+      expect(app.stateOf(first.media.id).isWatched, isFalse);
       await deck.decide(SwipeDecision.watchlistAdded);
       expect(app.stateOf(first.media.id).inWatchlist, isTrue);
       await deck.decide(SwipeDecision.disliked);
       await deck.decide(SwipeDecision.liked);
       expect(deck.showSummary, isTrue);
       expect(deck.count(SwipeDecision.liked), 1);
+      expect(deck.bestLikes.single.media.id, deck.history.last.item.media.id);
+      final judged = deck.history.map((h) => h.item.media.id).toSet();
+      final next = await deck.suggestions();
+      expect(next, hasLength(3));
+      expect(next.map((i) => i.media.id).toSet().intersection(judged), isEmpty);
       deck.continueAfterSummary();
       expect(deck.showSummary, isFalse);
     });

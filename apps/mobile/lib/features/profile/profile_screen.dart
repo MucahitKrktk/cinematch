@@ -82,10 +82,7 @@ class _Hero extends StatelessWidget {
         child: Text.rich(
           TextSpan(
             children: [
-              TextSpan(
-                text: '$n',
-                style: CmType.display(24, color: c.fg, weight: FontWeight.w600),
-              ),
+              TextSpan(text: '$n', style: CmType.number(c.fg, size: 17)),
               TextSpan(text: ' $label', style: CmType.body(c.fgMuted, size: 14.5)),
             ],
           ),
@@ -138,10 +135,7 @@ class _Hero extends StatelessWidget {
               const SizedBox(height: 8),
               Semantics(
                 header: true,
-                child: DisplayHeading(
-                  profile.displayName,
-                  style: CmType.display(38, color: c.fg, weight: FontWeight.w600),
-                ),
+                child: DisplayHeading(profile.displayName, style: CmType.display(34, color: c.fg)),
               ),
               const SizedBox(height: 4),
               Text('${monthYear(profile.memberSince)} tarihinden beri CineMatch’te', style: CmType.meta(c.fgMuted, size: 13.5)),
@@ -151,7 +145,7 @@ class _Hero extends StatelessWidget {
                 children: [
                   count(counts.watched, 'izlenen', 'watched'),
                   count(counts.watchlist, 'izleme listesinde', 'watchlist'),
-                  count(counts.favorites, 'favori', 'favorites'),
+                  count(counts.liked, 'beğenilen', 'liked'),
                 ],
               ),
             ],
@@ -184,7 +178,7 @@ class _FilmDna extends StatelessWidget {
               eyebrow: 'Film DNA',
               title: title,
               accent: accent,
-              size: 34,
+              size: 28,
               lead: taste.stage == TasteStage.starting
                   ? 'Birkaç yapım değerlendirdiğinde zevkinin haritası burada belirir.'
                   : '${taste.positiveCount} yapım tercihin zevkini anlamamıza yardımcı oldu.',
@@ -209,11 +203,9 @@ class _FilmDna extends StatelessWidget {
             ),
           ] else ...[
             const SizedBox(height: 18),
-            Gutter(
-              child: Text(tasteSummary(taste), style: CmType.display(22, color: c.fg, italic: true).copyWith(height: 1.35)),
-            ),
+            Gutter(child: Text(tasteSummary(taste), style: CmType.body(c.fg, size: 16))),
             const SizedBox(height: 28),
-            const SectionHeader('Öne çıkan türler', subtitle: 'Beğenilerin güçlendirir, beğenmediklerin zayıflatır.'),
+            const SectionHeader('Öne çıkan türler', subtitle: 'Beğendiklerin ve yüksek puanların belirler.'),
             const SizedBox(height: 10),
             Gutter(
               child: Column(

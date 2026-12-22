@@ -16,7 +16,7 @@ import '../lists/list_widgets.dart';
 import 'library_row.dart';
 import '../../core/theme/app_icons.dart';
 
-enum LibraryTab { watchlist, watched, favorites, lists }
+enum LibraryTab { watchlist, liked, watched, lists }
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key, this.initialTab});
@@ -43,7 +43,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   LibraryView? get _view => switch (_tab) {
     LibraryTab.watchlist => LibraryView.watchlist,
     LibraryTab.watched => LibraryView.watched,
-    LibraryTab.favorites => LibraryView.favorites,
+    LibraryTab.liked => LibraryView.liked,
     LibraryTab.lists => null,
   };
 
@@ -121,8 +121,8 @@ class _Tabs extends StatelessWidget {
     final c = context.cm;
     final items = [
       (LibraryTab.watchlist, 'İzlenecek', counts.watchlist),
+      (LibraryTab.liked, 'Beğenilen', counts.liked),
       (LibraryTab.watched, 'İzlenen', counts.watched),
-      (LibraryTab.favorites, 'Favoriler', counts.favorites),
       (LibraryTab.lists, 'Listeler', lists),
     ];
     // Accessibility sizes: the tabs keep their full-size labels and scroll sideways instead of shrinking.
@@ -153,14 +153,14 @@ class _Tabs extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.line)),
       ),
-      height: 50,
+      height: 56,
       padding: const EdgeInsets.symmetric(horizontal: Space.gutter - 4),
-      // Four equal tabs on one line on every phone; a label shrinks a little rather than scrolling out of view.
+      // Four equal tabs on every phone, the count under the name; a label shrinks a little rather than scrolling out of view.
       child: Row(
         children: [
           for (final (t, label, n) in items)
             Expanded(
-              child: _tab(context, t, label, n, FittedBox(fit: BoxFit.scaleDown, child: _label(c, t, label, n))),
+              child: _tab(context, t, label, n, FittedBox(fit: BoxFit.scaleDown, child: _label(c, t, label, n, stacked: true))),
             ),
         ],
       ),
@@ -185,11 +185,12 @@ class _Tabs extends StatelessWidget {
     ),
   );
 
-  Widget _label(CmColors c, LibraryTab t, String label, int n) => Row(
+  Widget _label(CmColors c, LibraryTab t, String label, int n, {bool stacked = false}) => Flex(
+    direction: stacked ? Axis.vertical : Axis.horizontal,
     mainAxisSize: MainAxisSize.min,
     children: [
       Text(label, style: CmType.label(t == tab ? c.fg : c.fgMuted, size: 14, weight: t == tab ? FontWeight.w600 : FontWeight.w500)),
-      const SizedBox(width: 5),
+      SizedBox(width: stacked ? 0 : 5, height: stacked ? 1 : 0),
       Text('$n', style: CmType.number(c.fgSubtle, size: 12.5, weight: FontWeight.w500)),
     ],
   );
@@ -205,6 +206,7 @@ class _ViewList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.read(context);
+    final swipes = view == LibraryView.liked || view == LibraryView.watched; // filled from the Kaydır tab
     // Type filtering happens on the server (GET /library?type=…), so every page holds only matching titles.
     return PagedSection<LibraryItem>(
       reloadKey: type,
@@ -222,15 +224,15 @@ class _ViewList extends StatelessWidget {
           icon: switch (view) {
             LibraryView.watchlist => AppIcons.watchlist,
             LibraryView.watched => AppIcons.watched,
-            LibraryView.favorites => AppIcons.favorite,
+            LibraryView.liked => AppIcons.like,
           },
           title: type == null ? view.emptyTitle : 'Bu türde yapım yok.',
           body: type == null ? view.emptyBody : 'Türü “Tümü” yaparak hepsini görebilirsin.',
           action: type == null
               ? CmButton(
-                  label: view == LibraryView.watchlist ? 'Kaydırarak keşfet' : 'Keşfet’e git',
-                  icon: view == LibraryView.watchlist ? AppIcons.swipe() : AppIcons.discover(),
-                  onPressed: () => context.go(view == LibraryView.watchlist ? '/swipe' : '/discover'),
+                  label: swipes ? 'Kaydırarak keşfet' : 'Keşfet’e git',
+                  icon: swipes ? AppIcons.swipe() : AppIcons.discover(),
+                  onPressed: () => context.go(swipes ? '/swipe' : '/discover'),
                 )
               : null,
         ),

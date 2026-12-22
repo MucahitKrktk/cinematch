@@ -7,13 +7,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMatch.IntegrationTests;
 
-public sealed record RatedStateBody(Guid MediaId, bool IsWatched, bool InWatchlist, bool IsFavorite, string Reaction, int? Rating);
+public sealed record RatedStateBody(Guid MediaId, bool IsWatched, bool InWatchlist, string Reaction, int? Rating);
 
 public sealed record ReviewAuthorBody(Guid Id, string DisplayName);
 
 public sealed record ReviewBody(
     Guid Id, Guid MediaId, ReviewAuthorBody Author, string Body, bool ContainsSpoilers, int? Rating, DateTime CreatedAtUtc, DateTime UpdatedAtUtc,
-    bool IsEdited, bool IsMine, bool ViewerReported);
+    bool IsEdited, bool IsMine, bool ViewerReported, bool SpoilerSuspected);
 
 public sealed record ReviewPageBody(IReadOnlyList<ReviewBody> Items, int Page, int PageSize, int TotalCount, bool HasMore);
 
@@ -167,6 +167,23 @@ public sealed class ReviewsTests(ApiFactory factory)
     }
 
     // ---- reviews -----------------------------------------------------------------------------------------
+
+    [Fact]
+    public async Task An_unmarked_spoiler_is_hidden_until_its_author_overrules_the_guess()
+    {
+        var (token, _) = await MemberAsync("Spoiler Yazan");
+        var media = await MediaAsync("Arrival");
+        const string body = "Sonunda başrol ölüyor.";
+
+        var saved = await ReadAsync<ReviewBody>(await ReviewAsync(token, media, body, spoilers: false));
+        Assert.True(saved.SpoilerSuspected);
+        Assert.False(saved.ContainsSpoilers); // the author's own mark stays theirs
+
+        var overruled = await ReadAsync<ReviewBody>(await SendAsync(HttpMethod.Put, $"/api/v1/media/{media}/review", token, new { body, containsSpoilers = false, notSpoiler = true }));
+        Assert.False(overruled.SpoilerSuspected);
+        Assert.False((await ReadAsync<ReviewBody>(await ReviewAsync(token, media, body, spoilers: false))).SpoilerSuspected); // same text: not judged again
+        Assert.True((await ReadAsync<ReviewBody>(await ReviewAsync(token, media, body + " Finalde ihanet ediyor.", spoilers: false))).SpoilerSuspected);
+    }
 
     [Fact]
     public async Task A_review_is_created_then_edited_in_place_one_per_member_and_title()

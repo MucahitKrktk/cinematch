@@ -36,8 +36,7 @@ public static class InteractionReplay
             case InteractionType.Unwatched: s.MarkUnwatched(e.Source, e.AtUtc); break;
             case InteractionType.WatchlistAdded: s.AddToWatchlist(e.Source, e.AtUtc); break;
             case InteractionType.WatchlistRemoved: s.RemoveFromWatchlist(e.Source, e.AtUtc); break;
-            case InteractionType.Favorited: s.SetFavorite(true, e.Source, e.AtUtc); break;
-            case InteractionType.Unfavorited: s.SetFavorite(false, e.Source, e.AtUtc); break;
+            case InteractionType.Favorited: s.React(Reaction.Like, e.Source, e.AtUtc); break; // history: a favorite was a like
             case InteractionType.Liked: s.React(Reaction.Like, e.Source, e.AtUtc); break;
             case InteractionType.Disliked: s.React(Reaction.Dislike, e.Source, e.AtUtc); break;
             case InteractionType.ReactionCleared: s.React(Reaction.None, e.Source, e.AtUtc); break;

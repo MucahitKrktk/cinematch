@@ -97,21 +97,18 @@ public sealed class MediaDetailTests(ApiFactory factory)
         async Task<StateBody> Act(string action) =>
             await (await _client.SendAuthorizedAsync(HttpMethod.Post, "/api/v1/interactions", token, new { mediaId = id, action, source = "Detail" })).ReadAsync<StateBody>();
 
-        Assert.Equal(new StateBody(id, false, false, false, "None"), (await DetailAsync(id, token)).UserState);
+        Assert.Equal(new StateBody(id, false, false, "None"), (await DetailAsync(id, token)).UserState);
 
         Assert.True((await Act("WatchlistAdd")).InWatchlist);
-        var favorite = await Act("Favorite");
-        Assert.True(favorite.IsFavorite);
-        Assert.Equal("Like", favorite.Reaction); // favorite implies like
+        Assert.Equal("Like", (await Act("Like")).Reaction);
         var watched = await Act("Watched");
         Assert.True(watched.IsWatched);
         Assert.False(watched.InWatchlist); // watching fulfils the watchlist
         Assert.Equal("Dislike", (await Act("Dislike")).Reaction);
         Assert.False((await Act("Unwatched")).IsWatched);
-        Assert.False((await Act("Unfavorite")).IsFavorite);
 
         var state = (await DetailAsync(id, token)).UserState!;
-        Assert.Equal((false, false, false, "Dislike"), (state.IsWatched, state.InWatchlist, state.IsFavorite, state.Reaction));
+        Assert.Equal((false, false, "Dislike"), (state.IsWatched, state.InWatchlist, state.Reaction));
     }
 
     [Fact]

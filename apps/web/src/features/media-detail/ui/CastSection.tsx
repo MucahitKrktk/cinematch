@@ -14,7 +14,7 @@ function Portrait({ credit }: { credit: Credit }) {
     <Artwork src={credit.profileUrl} alt="" className="aspect-[2/3] w-full rounded-card border border-line object-top" />
   ) : (
     <div aria-hidden className="grid aspect-[2/3] w-full place-items-center rounded-card border border-line bg-[radial-gradient(120%_90%_at_30%_20%,var(--surface-raised),var(--surface))]">
-      <span className="font-display text-[2rem] font-semibold text-fg-subtle">{initials(credit.name)}</span>
+      <span className="font-display text-[1.6rem] font-semibold text-fg-subtle">{initials(credit.name)}</span>
     </div>
   )
 }

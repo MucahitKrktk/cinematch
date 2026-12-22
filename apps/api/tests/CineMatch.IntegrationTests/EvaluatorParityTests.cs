@@ -26,7 +26,7 @@ public sealed class EvaluatorParityTests(ApiFactory factory)
         async Task Act(Guid mediaId, string action) =>
             Assert.Equal(HttpStatusCode.OK, (await _client.SendAuthorizedAsync(HttpMethod.Post, "/api/v1/interactions", token, new { mediaId, action, source = "Swipe" })).StatusCode);
         foreach (var id in titles.Take(4)) await Act(id, "Like");
-        await Act(titles[4], "Favorite");
+        await Act(titles[4], "Like");
         await Act(titles[5], "Dislike");
         await Act(titles[6], "WatchlistAdd");
         await Act(titles[7], "Watched");
@@ -68,7 +68,7 @@ public sealed class EvaluatorParityTests(ApiFactory factory)
         async Task Act(Guid mediaId, string action) =>
             Assert.Equal(HttpStatusCode.OK, (await _client.SendAuthorizedAsync(HttpMethod.Post, "/api/v1/interactions", token, new { mediaId, action, source = "Swipe" })).StatusCode);
         foreach (var id in titles.Skip(10).Take(4)) await Act(id, "Like");
-        await Act(titles[14], "Favorite");
+        await Act(titles[14], "Like");
         await Act(titles[15], "Dislike");
         await Act(titles[16], "WatchlistAdd");
         await Act(titles[17], "Watched");
