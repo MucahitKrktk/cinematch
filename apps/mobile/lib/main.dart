@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'core/artwork_store.dart';
 import 'core/widgets/states.dart';
 import 'features/auth/guest.dart';
 
@@ -42,6 +45,7 @@ void main() {
   runApp(
     LaunchGate(
       prepare: () => _prepare(api),
+      brief: () async => !await (await DevicePreferences.load()).takeFirstOpenOfDay(DateTime.now()),
       builder: (ready, link) => CineMatchApp(state: ready.$1, initialLocation: link ?? _start, materials: ready.$2),
     ),
   );
@@ -57,6 +61,7 @@ Future<(AppState, MaterialPreferences)> _prepare(CineMatchApi api) async {
   final materials = MaterialPreferences();
   await materials.start();
   await GlassLens.load();
+  Timer(const Duration(seconds: 20), () => unawaited(ArtworkStore.shared.trim()));
   if (AppConfig.demo) {
     await app.login('deniz.kaya@ornek.com', 'ornek-sifre-1');
   } else {

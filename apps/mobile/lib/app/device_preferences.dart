@@ -8,6 +8,7 @@ class DevicePreferences {
 
   static const _swipeTutorialSeen = 'swipe_tutorial_seen';
   static const _installed = 'installed';
+  static const _openedOn = 'opened_on';
   static const _guest = 'browse_as_guest';
 
   static Future<DevicePreferences> load() async => DevicePreferences._(await SharedPreferences.getInstance());
@@ -20,6 +21,14 @@ class DevicePreferences {
   bool get browseAsGuest => _prefs.getBool(_guest) ?? false;
 
   Future<void> setBrowseAsGuest(bool value) => _prefs.setBool(_guest, value);
+
+  /// True for the first launch of a calendar day, once.
+  Future<bool> takeFirstOpenOfDay(DateTime now) async {
+    final day = '${now.year}-${now.month}-${now.day}';
+    if (_prefs.getString(_openedOn) == day) return false;
+    await _prefs.setString(_openedOn, day);
+    return true;
+  }
 
   /// True on the first launch after an install. Preferences go with the app; the iOS Keychain does not, so a
   /// reinstall would otherwise silently restore the previous install's session.

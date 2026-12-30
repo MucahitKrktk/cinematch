@@ -149,7 +149,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       hintText: 'Film, dizi, oyuncu, yönetmen',
                       hintStyle: CmType.body(c.fgSubtle, size: 16, height: 1.3),
                       filled: true,
-                      fillColor: c.surface.withValues(alpha: c.isDark ? 0.7 : 1),
+                      fillColor: c.panel,
                       contentPadding: const EdgeInsets.symmetric(vertical: 14),
                       prefixIcon: Icon(AppIcons.search, size: 18, color: c.fgMuted),
                       suffixIcon: _controller.text.isEmpty

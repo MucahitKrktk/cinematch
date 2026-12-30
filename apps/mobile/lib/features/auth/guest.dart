@@ -123,7 +123,7 @@ class GuestGate extends StatelessWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: c.surface,
+                  color: c.panel,
                   border: Border.all(color: c.lineStrong),
                 ),
                 child: Icon(kind.icon, size: 22, color: c.fgMuted),

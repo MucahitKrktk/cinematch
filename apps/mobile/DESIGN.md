@@ -10,6 +10,10 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
 - **Afiş üstündeki metin** her zaman `media-scrim #08090b` geçişi üstünde ve beyazdır.
 - **Tipografi:** Apple cihazlarda sistem yazısı (SF Pro), Android'de Inter. Sıralamayı boyut ve kalınlık kurar: ekran başına tek
   büyük başlık (43–58), 700; büyük harfli etiket ve geniş harf aralığı yok. Puan `8.5`, süre `2s 49dk`, ayırıcı ` · `.
+- **Kutular:** sayfanın üstündeki kart, çip, alan ve yükleniyor kutuları yarı saydamdır (`panel`, seçili parça `panelOn`); filmin ışığını geçirir.
+  Düz `surface` yalnızca görsellerin arkasında ve kendi zemini olan pencerelerde kullanılır.
+- **Kare hizası:** dik ekranda yatay karenin yalnızca dörtte biri görünür; `Still` konuyu ortaya alır. Önce cihazın kendi yüz algılaması
+  (iOS Vision, Android `FaceDetector`), yüz yoksa ayrıntının yoğun olduğu bölge, belirgin değilse orta (`core/still_focus.dart`).
 - **Biçim:** sahne kartı 22, cüzdan kartı 32, kaydırma kartı 34 px yarıçap; düğme/çip/arama tamamen yuvarlak. Kartların kenarı ince iç ışık.
 - **Hareket:** yavaş başlayıp yumuşak biten, kısa; zıplama yok. 90 / 160 / 240 / 420 ms; basınca 0.98 ölçek.
   Azaltılmış hareket tercihinde süreler sıfıra iner.
@@ -42,7 +46,8 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
   başlıklar ve gövde metni tam ölçeklenir; düğmeler iki satıra geçebilir. Yalnızca sabit boyutlu görsel kutulardaki
   sayı/başlıklar (trend sırası, kaydırma kartı başlığı, avatar harfleri, topluluk puanı) en fazla 1,4× büyür — bu bizim
   tasarım kararımız, Apple kuralı değil. Büyük yazıda üst çubuk başlığı çubukta gösterilmez; sayfa içindeki tam boyutlu
-  başlık kalır. Kapat düğmesinin iOS'ta solda olması yalnızca tek görünümlü sheet'ler içindir (HIG, Sheets).
+  başlık kalır. Sheet'lerde kapat düğmesi iki platformda da sağdadır ve başlığın ilk satırıyla aynı hizada durur: başlık, metin
+  ve düğmeler tek bir sol kenarı paylaşır.
 
 ## Hesapsız kullanım
 Karşılama ekranındaki "Hesapsız göz at" uygulamayı misafir olarak açar (cihazda hatırlanır; çıkış yapınca karşılama ekranına dönülür). Ana Sayfa, Keşfet, arama, trendler, detay, kişi ve "Bu akşam" açıktır. Kaydır, Filmlerim ve Profil sekmeleri yerinde kalır ama ne işe yaradıklarını anlatan bir kapı gösterir (`GuestGate`). Kaydetme, puan, yorum, liste ve takip gibi işlemler ekranda bir giriş sayfası açar (`showSignInSheet`); hiçbir şey değişmiş gibi görünmez. Misafire eşleşme yüzdesi gösterilmez; Ana Sayfa'da ilk sıranın adı "Çok sevilenler" olur ve tek bir davet kartı çıkar.
@@ -80,6 +85,9 @@ projektördür: lamba titreyip yanar, halka bir tur döner, boşluktan kaçan ı
 geçerken yanar; tur bitince duvarın tamamı aydınlanır ve mercek açılıp uygulamayı gösterir (yaklaşık 2,4 sn, hafif titreşim). Afişler
 kodla çizilen uydurma filmlerdir: ağ ve telif gerektirmez. Uygulama hazır değilse halka dönmeye devam eder; dokununca atlanır; derin
 bağlantı ve Hareketi Azalt kısa bir geçişle açılır.
+
+Tam hâli günün ilk açılışında oynar; aynı gün sonraki açılışlar dönüşü atlar ve bir saniyeden kısa sürer. İndirilen görseller
+cihazda saklanır (`core/artwork_store.dart`, en çok 200 MB), sonraki açılışta yeniden indirilmez.
 
 Kaydır sekmesinin simgesi iki platformda da kendi çizimimizdir (`CineIcons.ttf`, üreten: `tool/make_icon_font.py`).
 

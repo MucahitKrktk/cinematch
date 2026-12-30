@@ -68,7 +68,7 @@ void main() {
     expect(taps, isEmpty);
   });
 
-  testWidgets('iOS sheets put Close on the leading edge, before the title; Android keeps it at the end', (tester) async {
+  testWidgets('sheets: title and text share one left edge; Close sits at the end, level with the title', (tester) async {
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
       debugDefaultTargetPlatformOverride = platform;
       await tester.pumpWidget(
@@ -78,7 +78,8 @@ void main() {
             builder: (context) => Scaffold(
               body: Center(
                 child: TextButton(
-                  onPressed: () => showCmSheet<void>(context, title: 'Filtreler', builder: (_) => const SizedBox(height: 200)),
+                  onPressed: () =>
+                      showCmSheet<void>(context, title: 'Filtreler', subtitle: 'Açıklama', builder: (_) => const SizedBox(height: 200)),
                   child: const Text('aç'),
                 ),
               ),
@@ -90,7 +91,9 @@ void main() {
       await tester.pumpAndSettle();
       final close = tester.getCenter(find.bySemanticsLabel('Kapat'));
       final title = tester.getCenter(find.text('Filtreler'));
-      expect(close.dx < title.dx, platform == TargetPlatform.iOS, reason: '$platform');
+      expect(close.dy, moreOrLessEquals(title.dy, epsilon: 1), reason: '$platform');
+      expect(close.dx, greaterThan(title.dx), reason: '$platform');
+      expect(tester.getTopLeft(find.text('Filtreler')).dx, tester.getTopLeft(find.text('Açıklama')).dx, reason: '$platform');
       Navigator.of(tester.element(find.text('Filtreler'))).pop();
       await tester.pumpAndSettle();
     }

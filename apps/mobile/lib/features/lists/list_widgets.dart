@@ -107,7 +107,7 @@ class ListCover extends StatelessWidget {
     final c = context.cm;
     return Container(
       decoration: BoxDecoration(
-        color: c.surface,
+        color: c.panel,
         borderRadius: BorderRadius.circular(Radii.card),
         border: Border.all(color: c.line),
       ),
@@ -122,7 +122,7 @@ class ListCover extends StatelessWidget {
                       decoration: BoxDecoration(
                         border: i == 0 ? null : Border(left: BorderSide(color: c.canvas, width: 2)),
                       ),
-                      child: i < posters.length ? Artwork(posters[i], cacheWidth: 220) : ColoredBox(color: c.surfaceRaised),
+                      child: i < posters.length ? Artwork(posters[i], cacheWidth: 220) : ColoredBox(color: c.panel),
                     ),
                   ),
               ],

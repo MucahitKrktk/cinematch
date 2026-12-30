@@ -699,7 +699,7 @@ class _AlternativeRow extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: c.surface,
+          color: c.panel,
           borderRadius: BorderRadius.circular(Radii.card),
           border: Border.all(color: c.line),
         ),

@@ -153,7 +153,7 @@ class ListDetailScreen extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: c.surface.withValues(alpha: 0.6),
+                            color: c.panel,
                             borderRadius: BorderRadius.circular(Radii.card),
                             border: Border.all(color: c.line),
                           ),

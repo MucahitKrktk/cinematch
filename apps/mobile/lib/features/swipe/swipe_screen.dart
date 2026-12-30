@@ -724,7 +724,7 @@ class _SessionSummaryState extends State<_SessionSummary> {
     return Container(
       padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
       decoration: BoxDecoration(
-        color: c.surface.withValues(alpha: 0.85),
+        color: c.panel,
         borderRadius: BorderRadius.circular(Radii.poster),
         border: Border.all(color: c.line),
       ),

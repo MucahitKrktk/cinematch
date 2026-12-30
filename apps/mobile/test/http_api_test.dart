@@ -373,6 +373,12 @@ void main() {
       expect(await api.state('m1'), isA<InteractionState>().having((x) => x.inWatchlist, 'inWatchlist', isTrue));
     });
 
+    test('home without a connection says so, whichever request failed', () async {
+      server.routes['GET /home'] = (_) => throw const SocketException('No route to host');
+      server.routes['GET /library'] = (_) => throw const SocketException('No route to host');
+      await expectLater(api.homeFeed(), throwsA(isA<ApiException>().having((e) => e.kind, 'kind', ApiErrorKind.offline)));
+    });
+
     test('home combines GET /home with the first watchlist page and keeps only known collections', () async {
       server.routes['GET /home'] = (_) => json({
         'today': [media('m5', 'Heat')],

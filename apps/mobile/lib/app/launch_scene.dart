@@ -84,14 +84,7 @@ class LaunchScenePainter extends CustomPainter {
         ..blendMode = BlendMode.dstIn
         ..shader = ui.Gradient.sweep(
           center,
-          [
-            glow(0),
-            glow(0),
-            glow(0.42 * light),
-            glow(light),
-            glow(light),
-            glow(0),
-          ],
+          [glow(0), glow(0), glow(0.42 * light), glow(light), glow(light), glow(0)],
           [
             0,
             ((tail - lit) / (2 * math.pi)).clamp(0.0, 0.7),

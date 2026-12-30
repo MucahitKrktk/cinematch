@@ -64,7 +64,7 @@ class _Header extends StatelessWidget {
           width: 132,
           height: 198,
           decoration: BoxDecoration(
-            color: c.surface,
+            color: c.panel,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: c.lineStrong),
           ),

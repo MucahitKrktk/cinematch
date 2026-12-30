@@ -8,14 +8,18 @@ import '../core/theme/typography.dart';
 import 'launch_scene.dart';
 
 /// Continues the native launch screen (same canvas, same mark, same place): the mark lights up like a projector, its
-/// beam sweeps a wall of posters once, then the lens opens onto the app. The stored session is restored and the app's
+/// beam sweeps a wall of posters once, then the lens opens onto the app ([brief] launches skip the sweep). The stored session is restored and the app's
 /// first frames are built meanwhile; when that takes longer, the projector simply keeps turning, so a slow or
 /// unreachable server never leaves a blank window. A tap skips it; a deep link or reduced motion gets a short fade.
 class LaunchGate<T> extends StatefulWidget {
-  const LaunchGate({super.key, required this.prepare, required this.builder});
+  const LaunchGate({super.key, required this.prepare, required this.builder, this.brief});
 
   /// Runs once, after the first frame is scheduled.
   final Future<T> Function() prepare;
+
+  /// Whether to leave out the turn: the lamp catches and the lens opens at once. The whole scene is a welcome, not a
+  /// toll for every launch.
+  final Future<bool> Function()? brief;
 
   /// [link] is the location of a deep link that arrived while preparing: no router was listening yet, so it becomes
   /// the app's start location.
@@ -63,6 +67,12 @@ class _LaunchGateState<T> extends State<LaunchGate<T>> with WidgetsBindingObserv
     final features = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures;
     _fade = features.disableAnimations || features.reduceMotion;
     if (!_fade) {
+      final brief = await widget.brief?.call() ?? false;
+      if (!mounted) return;
+      if (brief) {
+        _lamp.duration = const Duration(milliseconds: 200);
+        _open.duration = const Duration(milliseconds: 460);
+      }
       final patience = Completer<void>();
       _patienceTimer = Timer(_patience, patience.complete);
       await _until(
@@ -73,7 +83,7 @@ class _LaunchGateState<T> extends State<LaunchGate<T>> with WidgetsBindingObserv
       );
       if (!mounted) return;
       if (_link == null) {
-        await _until(_turn.animateTo(1, duration: const Duration(milliseconds: 1350), curve: Curves.easeInOutSine).orCancel);
+        if (!brief) await _until(_turn.animateTo(1, duration: const Duration(milliseconds: 1350), curve: Curves.easeInOutSine).orCancel);
         while (mounted && !_built.isCompleted) {
           final next = _turn.value.floorToDouble() + 1;
           await _until(_turn.animateTo(next, duration: const Duration(milliseconds: 1600)).orCancel);

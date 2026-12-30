@@ -92,7 +92,7 @@ class _CmTextFieldState extends State<CmTextField> {
             hintText: widget.hint,
             hintStyle: CmType.body(c.fgSubtle, size: 16, height: 1.35),
             filled: true,
-            fillColor: c.surface.withValues(alpha: c.isDark ? 0.7 : 1),
+            fillColor: c.panel,
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             enabledBorder: border,
             border: border,

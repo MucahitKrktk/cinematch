@@ -318,7 +318,7 @@ class SegmentedControl<T> extends StatelessWidget {
         // Vertical room belongs to each segment's touch area (38 visible + 2×4 = 46 pt).
         padding: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
-          color: c.surface.withValues(alpha: c.isDark ? 0.7 : 1),
+          color: c.panel,
           borderRadius: BorderRadius.circular(Radii.pill),
           border: Border.all(color: c.lineStrong),
         ),
@@ -376,7 +376,7 @@ class SegmentedControl<T> extends StatelessWidget {
         width: expand ? double.infinity : null,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: c.surface.withValues(alpha: c.isDark ? 0.7 : 1),
+          color: c.panel,
           borderRadius: BorderRadius.circular(Radii.control),
           border: Border.all(color: c.lineStrong),
         ),
@@ -410,7 +410,7 @@ class SegmentedControl<T> extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: on ? c.surfaceRaised : Colors.transparent,
+          color: on ? c.panelOn : Colors.transparent,
           borderRadius: BorderRadius.circular(Radii.pill),
           border: Border.all(color: on ? c.lineStrong : Colors.transparent),
         ),

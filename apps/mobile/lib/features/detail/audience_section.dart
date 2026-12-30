@@ -81,7 +81,7 @@ class _Community extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: c.surface,
+        color: c.panel,
         borderRadius: BorderRadius.circular(Radii.card),
         border: Border.all(color: c.line),
       ),
@@ -395,7 +395,7 @@ class _ReviewTileState extends State<_ReviewTile> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: c.surface.withValues(alpha: r.isMine ? 1 : 0.6),
+        color: c.panel,
         borderRadius: BorderRadius.circular(Radii.card),
         border: Border.all(color: r.isMine ? c.lineStrong : c.line),
       ),
@@ -457,7 +457,7 @@ class _ReviewTileState extends State<_ReviewTile> {
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: c.surfaceRaised, borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(color: c.panelOn, borderRadius: BorderRadius.circular(8)),
                 child: Row(
                   children: [
                     Icon(AppIcons.hidden, size: 16, color: c.fgMuted),

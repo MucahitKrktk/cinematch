@@ -314,7 +314,7 @@ class _Following extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: c.surface,
+            color: c.panel,
             borderRadius: BorderRadius.circular(Radii.card),
             border: Border.all(color: c.line),
           ),
@@ -379,7 +379,7 @@ class _MyReviews extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: c.surface.withValues(alpha: 0.6),
+                      color: c.panel,
                       borderRadius: BorderRadius.circular(Radii.card),
                       border: Border.all(color: c.line),
                     ),

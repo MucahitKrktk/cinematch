@@ -192,7 +192,7 @@ class StillCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Artwork(media.backdropSmallUrl ?? media.posterSmallUrl, cacheHeight: 600),
+            Still(media, sharp: false),
             const Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.3, 0.62], strength: 0.7),
             Positioned(
               left: 15,

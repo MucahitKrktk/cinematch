@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../social/activity_widgets.dart';
+import '../../core/artwork_store.dart';
+import '../../core/still_focus.dart';
 import '../../app/app_state.dart';
 import '../../app/shell.dart';
 import '../../core/theme/tokens.dart';
@@ -176,6 +180,18 @@ class _HeroState extends State<_Hero> {
   int get _count => _items.length;
   int get _index => _count == 0 ? 0 : (_page - _base) % _count;
   MediaSummary? get _current => _count == 0 ? null : _items[_index];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The other titles are a swipe away: their pictures are there before the finger is.
+    for (final m in _items) {
+      if (Still.smallUrl(m) case final url?) {
+        unawaited(precacheImage(ArtworkImage(url), context, onError: (_, _) {}));
+        unawaited(StillFocus.of(url));
+      }
+    }
+  }
 
   @override
   void didUpdateWidget(covariant _Hero old) {
@@ -765,7 +781,7 @@ class _GuestInvite extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: c.surface,
+          color: c.panel,
           borderRadius: BorderRadius.circular(Radii.card),
           border: Border.all(color: c.lineStrong),
         ),

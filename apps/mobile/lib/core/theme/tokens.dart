@@ -17,6 +17,8 @@ class CmColors extends ThemeExtension<CmColors> {
     required this.emphasis,
     required this.solid,
     required this.onSolid,
+    required this.panel,
+    required this.panelOn,
     required this.overlayHover,
     required this.overlayActive,
     required this.glass,
@@ -37,6 +39,12 @@ class CmColors extends ThemeExtension<CmColors> {
   /// The one filled control of a view and what is written on it: white on dark, black on light.
   final Color solid;
   final Color onSolid;
+
+  /// Cards, chips and fields that lie on a page: they let the film's light through instead of punching a dark hole in it.
+  final Color panel;
+
+  /// The chosen part of a [panel] (a segment).
+  final Color panelOn;
   final Color overlayHover;
   final Color overlayActive;
   final Color glass;
@@ -55,6 +63,8 @@ class CmColors extends ThemeExtension<CmColors> {
     emphasis: Color(0xFFC9C9CF),
     solid: Color(0xFFFFFFFF),
     onSolid: Color(0xFF111113),
+    panel: Color(0x12FFFFFF), // white 7%
+    panelOn: Color(0x24FFFFFF),
     overlayHover: Color(0x0BFFFFFF),
     overlayActive: Color(0x13FFFFFF),
     glass: Color(0x9E121317), // #121317 @ 62%
@@ -74,6 +84,8 @@ class CmColors extends ThemeExtension<CmColors> {
     emphasis: Color(0xFF4A4A50),
     solid: Color(0xFF1C1C1E),
     onSolid: Color(0xFFFFFFFF),
+    panel: Color(0xB3FFFFFF), // white 70%
+    panelOn: Color(0xFFFFFFFF),
     overlayHover: Color(0x0A111113),
     overlayActive: Color(0x12111113),
     glass: Color(0xB3FFFFFF),

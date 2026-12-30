@@ -66,7 +66,7 @@ class _FeedRowState extends State<_FeedRow> {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: c.surface.withValues(alpha: 0.5),
+          color: c.panel,
           borderRadius: BorderRadius.circular(Radii.card),
           border: Border.all(color: c.line),
         ),
@@ -247,7 +247,7 @@ class _NotificationRow extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: n.isUnread ? c.surface : c.surface.withValues(alpha: 0.5),
+            color: n.isUnread ? c.panelOn : c.panel,
             borderRadius: BorderRadius.circular(Radii.card),
             border: Border.all(color: n.isUnread ? c.lineStrong : c.line),
           ),

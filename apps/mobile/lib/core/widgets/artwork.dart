@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/models.dart';
+import '../artwork_store.dart';
+import '../still_focus.dart';
 import '../theme/tokens.dart';
 
 /// Poster/backdrop that fades in once decoded and degrades to a quiet placeholder (web `shared/ui/Artwork`).
@@ -35,14 +37,12 @@ class Artwork extends StatelessWidget {
     final src = url;
     if (src == null || src.isEmpty) return placeholder;
     final fade = Motion.of(context, Motion.slow);
-    return Image.network(
-      src,
+    return Image(
+      image: ResizeImage.resizeIfNeeded(cacheWidth, cacheHeight, ArtworkImage(src)),
       fit: fit,
       alignment: alignment,
       width: double.infinity,
       height: double.infinity,
-      cacheWidth: cacheWidth,
-      cacheHeight: cacheHeight,
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
       gaplessPlayback: true,
@@ -61,35 +61,74 @@ class Artwork extends StatelessWidget {
   }
 }
 
-/// A title's still filling a tall area: the small picture at once, the full-resolution one over it when it arrives.
-/// Falls back to the poster.
-class Still extends StatelessWidget {
-  const Still(this.media, {super.key, this.alignment = Alignment.center});
+/// A title's still filling a tall area, moved sideways so its subject stands in the middle: the small picture first, the
+/// full-resolution one over it when it arrives. Falls back to the poster. A small card needs only the small one ([sharp]
+/// off).
+class Still extends StatefulWidget {
+  const Still(this.media, {super.key, this.sharp = true});
   final MediaSummary media;
-  final Alignment alignment;
+  final bool sharp;
+
+  static String? smallUrl(MediaSummary m) => m.backdropSmallUrl ?? m.posterSmallUrl;
+
+  @override
+  State<Still> createState() => _StillState();
+}
+
+class _StillState extends State<Still> {
+  /// Null until it is known where to look; the picture waits for it, so it never shifts once it shows.
+  StillFocus? _focus;
+
+  @override
+  void initState() {
+    super.initState();
+    _look();
+  }
+
+  @override
+  void didUpdateWidget(covariant Still old) {
+    super.didUpdateWidget(old);
+    if (Still.smallUrl(old.media) != Still.smallUrl(widget.media)) _look();
+  }
+
+  void _look() {
+    final url = Still.smallUrl(widget.media);
+    _focus = url == null ? StillFocus.middle : StillFocus.known(url);
+    if (_focus != null) return;
+    StillFocus.of(url!).then((f) {
+      if (mounted && Still.smallUrl(widget.media) == url) setState(() => _focus = f);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final url = media.stillUrl;
+    final focus = _focus;
+    if (focus == null) return const Artwork(null);
+    final url = widget.sharp ? widget.media.stillUrl : null;
     final fade = Motion.of(context, Motion.slow);
     // Sharp on a tall screen without decoding a 4K frame (a full one takes about 33 MB).
     final height = math.min(MediaQuery.sizeOf(context).height * MediaQuery.devicePixelRatioOf(context), 1700).round();
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Artwork(media.backdropSmallUrl ?? media.posterSmallUrl, alignment: alignment),
-        if (url != null)
-          Image(
-            image: ResizeImage(NetworkImage(url), height: height, policy: ResizeImagePolicy.fit),
-            fit: BoxFit.cover,
-            alignment: alignment,
-            excludeFromSemantics: true,
-            gaplessPlayback: true,
-            frameBuilder: (_, child, frame, sync) =>
-                sync ? child : AnimatedOpacity(opacity: frame == null ? 0 : 1, duration: fade, curve: Motion.standard, child: child),
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
-          ),
-      ],
+    return LayoutBuilder(
+      builder: (context, box) {
+        final alignment = focus.alignmentIn(box.maxWidth / box.maxHeight);
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Artwork(Still.smallUrl(widget.media), alignment: alignment),
+            if (url != null)
+              Image(
+                image: ResizeImage(ArtworkImage(url), height: height, policy: ResizeImagePolicy.fit),
+                fit: BoxFit.cover,
+                alignment: alignment,
+                excludeFromSemantics: true,
+                gaplessPlayback: true,
+                frameBuilder: (_, child, frame, sync) =>
+                    sync ? child : AnimatedOpacity(opacity: frame == null ? 0 : 1, duration: fade, curve: Motion.standard, child: child),
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+          ],
+        );
+      },
     );
   }
 }

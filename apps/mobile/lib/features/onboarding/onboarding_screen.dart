@@ -279,7 +279,7 @@ class _PreferenceStep extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: c.surface.withValues(alpha: 0.6),
+              color: c.panel,
               borderRadius: BorderRadius.circular(Radii.card),
               border: Border.all(color: c.line),
             ),

@@ -519,7 +519,7 @@ class _Credits extends StatelessWidget {
                     aspectRatio: 2 / 3,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: c.surface,
+                        color: c.panel,
                         borderRadius: BorderRadius.circular(Radii.card),
                         border: Border.all(color: c.line),
                       ),

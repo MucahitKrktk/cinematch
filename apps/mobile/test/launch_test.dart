@@ -27,6 +27,15 @@ void main() {
     expect(find.text('ready no link').hitTestable(), findsOneWidget);
   });
 
+  testWidgets('a later launch of the day opens at once, without the turn', (tester) async {
+    await tester.pumpWidget(LaunchGate<String>(prepare: () async => 'ready', brief: () async => true, builder: app));
+    for (var i = 0; i < 9; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(opening(), findsNothing);
+    expect(find.text('ready no link').hitTestable(), findsOneWidget);
+  });
+
   testWidgets('it keeps turning until the app is ready', (tester) async {
     final ready = Completer<String>();
     await tester.pumpWidget(LaunchGate<String>(prepare: () => ready.future, builder: app));

@@ -85,7 +85,7 @@ class _ServiceChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
       decoration: BoxDecoration(
-        color: c.surface,
+        color: c.panel,
         borderRadius: BorderRadius.circular(Radii.pill),
         border: Border.all(color: c.line),
       ),
@@ -96,7 +96,7 @@ class _ServiceChip extends StatelessWidget {
             width: 28,
             height: 28,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: c.surfaceRaised, borderRadius: BorderRadius.circular(8)),
+            decoration: BoxDecoration(color: c.panelOn, borderRadius: BorderRadius.circular(8)),
             child: Text(name.characters.first, style: CmType.label(c.fg, size: 13, weight: FontWeight.w600)),
           ),
           const SizedBox(width: 9),
@@ -120,7 +120,7 @@ class _Quiet extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: c.surface,
+        color: c.panel,
         borderRadius: BorderRadius.circular(Radii.card),
         border: Border.all(color: c.line),
       ),

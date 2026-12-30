@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/cupertino.dart' show CupertinoDialogAction;
@@ -130,7 +131,7 @@ class Gutter extends StatelessWidget {
   Widget build(BuildContext context) => Padding(padding: EdgeInsets.fromLTRB(Space.gutter, top, Space.gutter, bottom), child: child);
 }
 
-/// Bottom sheet with a serif title; scrolls and lifts above the keyboard.
+/// Bottom sheet with a title; scrolls and lifts above the keyboard.
 /// With [selfScrolling] the builder lays out its own scrolling body (e.g. to keep an action row pinned at the bottom on
 /// small screens) and must pad for the bottom safe area itself.
 Future<T?> showCmSheet<T>(
@@ -148,22 +149,27 @@ Future<T?> showCmSheet<T>(
     builder: (context) {
       final c = context.cm;
       final close = GlassIconButton(icon: AppIcons.close, label: 'Kapat', onArtwork: false, onTap: () => Navigator.of(context).maybePop());
-      final heading = Expanded(
-        child: Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Semantics(
-            header: true,
-            child: Text(title, style: CmType.display(22, color: c.fg)),
-          ),
-        ),
-      );
       final header = [
+        // Title, text and buttons share one left edge; the close button sits at the end, level with the title's first line.
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          // Sheets only: this helper presents a single-view sheet, whose dismiss control sits on the leading edge on
-          // iOS (HIG, Sheets). Pages in a navigation stack keep "back" (CmPage), multi-step modals keep their own
-          // back/close pair (Tonight). Android keeps the close action at the end.
-          children: isCupertino(context) ? [close, const SizedBox(width: 8), heading] : [heading, close],
+          children: [
+            Expanded(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  heightFactor: 1,
+                  child: Semantics(
+                    header: true,
+                    child: Text(title, style: CmType.display(24, color: c.fg)),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            close,
+          ],
         ),
         if (subtitle != null) ...[const SizedBox(height: 6), Text(subtitle, style: CmType.body(c.fgMuted, size: 14.5))],
         const SizedBox(height: 18),
@@ -192,7 +198,7 @@ Future<T?> showCmSheet<T>(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.88),
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, MediaQuery.paddingOf(context).bottom + 20),
+            padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, math.max(20, MediaQuery.paddingOf(context).bottom + 6)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,

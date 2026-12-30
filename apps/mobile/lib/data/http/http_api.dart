@@ -547,7 +547,7 @@ class HttpApi implements CineMatchApi {
       guest
           ? Future<dynamic>.value(const <String, dynamic>{'items': <dynamic>[]})
           : _call('GET', '/library', query: {'view': 'Watchlist', 'page': 1, 'pageSize': 12}),
-    ).wait;
+    ).both;
     final j = home as Map<String, dynamic>;
     return HomeFeed(
       today: [for (final m in j['today'] as List? ?? const []) _media(m)],
@@ -1081,4 +1081,16 @@ class HttpApi implements CineMatchApi {
   @override
   Future<void> reportMember(String userId, String reason) async =>
       _call('POST', '/users/$userId/report', body: {'reason': _reportReasons[reason] ?? 'Other'});
+}
+
+extension<A, B> on (Future<A>, Future<B>) {
+  /// Both at once. Unlike `wait`, the first failure comes as itself, so the screens can tell "offline" from the rest.
+  Future<(A, B)> get both async {
+    try {
+      return await wait;
+    } on ParallelWaitError<(A?, B?), (AsyncError?, AsyncError?)> catch (e) {
+      final first = (e.errors.$1 ?? e.errors.$2)!;
+      Error.throwWithStackTrace(first.error, first.stackTrace);
+    }
+  }
 }
