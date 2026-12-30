@@ -153,7 +153,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 ],
                               ),
                             ),
-                            Switch.adaptive(value: app.offlineSimulated, activeTrackColor: Cm.cream, onChanged: app.setOfflineSimulated),
+                            Switch.adaptive(value: app.offlineSimulated, activeTrackColor: Cm.like, onChanged: app.setOfflineSimulated),
                           ],
                         ),
                       ),

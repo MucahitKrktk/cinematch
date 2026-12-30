@@ -61,6 +61,9 @@ class MediaSummary {
   final String? posterSmallUrl;
   final String? backdropUrl;
   final String? backdropSmallUrl;
+
+  /// The still for a full screen: a 1280 px backdrop cropped to a tall phone would be enlarged about 3.5 times.
+  String? get stillUrl => backdropUrl?.replaceFirst('/w1280/', '/original/') ?? posterUrl;
   final String? tagline;
   final List<String> genres;
   final Rating? rating;
@@ -126,19 +129,39 @@ class DiscoveryCollection {
   final String? imageUrl;
 }
 
+/// Why a title is tonight's pick: it waits on the list, it was called "bana göre", or the engine suggests it.
+enum HomePickSource { watchlist, taste, recommendation }
+
+class HomePick {
+  const HomePick(this.media, this.match, this.source);
+  final MediaSummary media;
+  final Match match;
+  final HomePickSource source;
+}
+
 class HomeFeed {
   const HomeFeed({
+    this.today = const [],
     required this.featured,
     required this.recommendations,
     required this.trending,
     required this.collections,
     required this.watchlist,
+    this.listed = const {},
   });
-  final List<Recommended> featured;
+
+  /// What everyone is watching today: a handful of films and series.
+  final List<MediaSummary> today;
+
+  /// Tonight's picks, best first: the list, then liked but unseen titles, then recommendations.
+  final List<HomePick> featured;
   final List<Recommended> recommendations;
   final List<RankedMedia> trending;
   final List<DiscoveryCollection> collections;
   final List<MediaSummary> watchlist;
+
+  /// Ids of the titles above that are on the member's list.
+  final Set<String> listed;
 }
 
 enum CreditRole {
@@ -344,33 +367,23 @@ class CommunitySummary {
   final int reviewCount;
 }
 
+/// "Listem" holds what will be watched, "Kütüphanem" what has been; a title is never in both.
 enum LibraryView {
   watchlist(
-    'İzlenecekler',
-    'İzleme',
-    'listen',
-    'İzleme listen henüz boş.',
-    'Merak ettiğin yapımları + ile ekle; hepsi burada seni bekler.',
+    'Listem',
+    'Listen henüz boş.',
+    'Kaydır ekranında yukarı kaydırdığın ya da “Listeme ekle” dediğin her yapım burada seni bekler.',
   ),
-  watched(
-    'İzlediklerim',
-    'İzlediğin',
-    'yapımlar',
-    'Henüz izlediğin bir yapımı işaretlemedin.',
-    'İzlediklerini işaretledikçe arşivin ve zevk profilin şekillenir.',
-  ),
-  liked(
-    'Beğendiklerim',
-    'Beğendiğin',
-    'yapımlar',
-    'Henüz beğendiğin bir yapım yok.',
-    'Kaydır ekranında beğendiklerini sağa kaydır; hepsi burada birikir.',
-  );
+  watched('Kütüphanem', 'Kütüphanen henüz boş.', 'Daha önce izlediklerini ekledikçe burası senin arşivin olur.'),
 
-  const LibraryView(this.label, this.title, this.accent, this.emptyTitle, this.emptyBody);
+  /// Watched and loved: the hearts of the library.
+  loved('Sevdiklerim', 'Henüz sevdiğin bir yapım işaretlemedin.', 'Kütüphanendeki bir yapımın kalbine dokun; burada birikir.'),
+
+  /// Liked without having been watched ("Bana göre"): it teaches the taste, it is not a library entry.
+  taste('Zevkini oluşturanlar', 'Henüz sağa kaydırdığın bir yapım yok.', 'Sağa kaydırdıkça zevkin burada şekillenir.');
+
+  const LibraryView(this.label, this.emptyTitle, this.emptyBody);
   final String label;
-  final String title;
-  final String accent;
   final String emptyTitle;
   final String emptyBody;
 }
@@ -386,15 +399,21 @@ class LibraryItem {
 }
 
 class LibraryCounts {
-  const LibraryCounts({required this.watchlist, required this.watched, required this.liked});
+  const LibraryCounts({required this.watchlist, required this.watched, required this.liked, required this.loved});
   final int watchlist;
   final int watched;
+
+  /// Every like, seen or not.
   final int liked;
+
+  /// Watched and liked.
+  final int loved;
 
   int of(LibraryView v) => switch (v) {
     LibraryView.watchlist => watchlist,
     LibraryView.watched => watched,
-    LibraryView.liked => liked,
+    LibraryView.loved => loved,
+    LibraryView.taste => liked - loved,
   };
 }
 

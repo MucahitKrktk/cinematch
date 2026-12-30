@@ -172,6 +172,46 @@ class BackdropCard extends StatelessWidget {
   }
 }
 
+/// A still with rounded corners and its title at the top, like the cards of "Filmlerim".
+class StillCard extends StatelessWidget {
+  const StillCard({super.key, required this.media, this.percent, this.width = 170});
+  final MediaSummary media;
+  final int? percent;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: () => openMedia(context, media.id),
+    semanticLabel: [media.title, formatMeta(media), if (percent != null && AppScope.of(context).signedIn) formatMatch(percent!)].join(', '),
+    excludeChildSemantics: true,
+    borderRadius: BorderRadius.circular(Radii.poster),
+    child: SizedBox(
+      width: width,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(Radii.poster),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Artwork(media.backdropSmallUrl ?? media.posterSmallUrl, cacheHeight: 600),
+            const Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.3, 0.62], strength: 0.7),
+            Positioned(
+              left: 15,
+              right: 15,
+              top: 13,
+              child: Text(
+                media.title,
+                style: CmType.label(Cm.mediaFg, size: 15, weight: FontWeight.w600),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 /// Glass "+" that toggles the watchlist from a card (it sits outside the card's link, as on the web).
 class WatchlistPlus extends StatelessWidget {
   const WatchlistPlus({super.key, required this.media, this.source = InteractionSource.home});
@@ -189,7 +229,7 @@ class WatchlistPlus extends StatelessWidget {
           if (context.mounted) {
             showMessage(
               context,
-              on ? '${media.title} izleme listenden çıkarıldı.' : '${media.title} izleme listene eklendi.',
+              on ? '${media.title} listenden çıkarıldı.' : '${media.title} listene eklendi.',
               onAction: () =>
                   app.interact(media.id, on ? InteractionAction.watchlistAdd : InteractionAction.watchlistRemove, source: source),
             );
@@ -198,7 +238,7 @@ class WatchlistPlus extends StatelessWidget {
           if (context.mounted) showError(context, e);
         }
       },
-      semanticLabel: on ? '${media.title}: izleme listesinden çıkar' : '${media.title}: izleme listesine ekle',
+      semanticLabel: on ? '${media.title}: listemden çıkar' : '${media.title}: listeme ekle',
       toggled: on,
       excludeChildSemantics: true,
       haptic: true,
@@ -212,10 +252,10 @@ class WatchlistPlus extends StatelessWidget {
             height: 34,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: on ? Cm.cream : Cm.mediaScrim.withValues(alpha: 0.45),
-              border: Border.all(color: on ? Cm.cream : Cm.mediaFg.withValues(alpha: 0.7)),
+              color: on ? Cm.white : Cm.mediaScrim.withValues(alpha: 0.45),
+              border: Border.all(color: on ? Cm.white : Cm.mediaFg.withValues(alpha: 0.7)),
             ),
-            child: Icon(on ? AppIcons.check : AppIcons.add, size: 17, color: on ? Cm.creamFg : Cm.mediaFg),
+            child: Icon(on ? AppIcons.check : AppIcons.add, size: 17, color: on ? Cm.ink : Cm.mediaFg),
           ),
         ),
       ),

@@ -40,7 +40,7 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
       title="İzleyenler ne düşünüyor?"
       action={
         signedIn ? (
-          <Button variant="secondary" size="sm" className="border-line-strong bg-surface text-fg" onClick={() => setComposer(true)}>
+          <Button variant="quiet" size="sm" onClick={() => setComposer(true)}>
             <PenLine aria-hidden /> {community.data?.mine ? 'Yorumunu düzenle' : 'Yorum yaz'}
           </Button>
         ) : (
@@ -84,7 +84,7 @@ export function AudienceSection({ detail }: { detail: MediaDetail }) {
               </ul>
               {reviews.hasNextPage && (
                 <div className="mt-6 flex justify-center">
-                  <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={reviews.isFetchingNextPage} onClick={() => void reviews.fetchNextPage()}>
+                  <Button variant="quiet" disabled={reviews.isFetchingNextPage} onClick={() => void reviews.fetchNextPage()}>
                     {reviews.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla yorum'}
                   </Button>
                 </div>
@@ -109,7 +109,7 @@ function CommunityRating({ community }: { community: ReturnType<typeof useCommun
   if (average === null) {
     return (
       <div>
-        <p className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Topluluk puanı</p>
+        <p className="text-[12px] font-semibold text-fg-subtle">Topluluk puanı</p>
         <p className="mt-2 text-[14px] leading-relaxed text-fg-muted">Henüz puan verilmedi. İlk puanı sen ver.</p>
         {reviewCount > 0 && <p className="mt-2 text-[13px] text-fg-subtle">{number.format(reviewCount)} yorum</p>}
       </div>
@@ -118,7 +118,7 @@ function CommunityRating({ community }: { community: ReturnType<typeof useCommun
 
   return (
     <div>
-      <p className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Topluluk puanı</p>
+      <p className="text-[12px] font-semibold text-fg-subtle">Topluluk puanı</p>
       <p className="mt-2 flex items-baseline gap-2">
         <Star aria-hidden className="size-5 self-center fill-star text-star" />
         <span className="font-display text-[2.08rem] leading-none font-semibold text-fg">{average.toFixed(1)}</span>
@@ -131,7 +131,7 @@ function CommunityRating({ community }: { community: ReturnType<typeof useCommun
           <li key={row.rating} className="flex items-center gap-2 text-[12px] text-fg-subtle">
             <span className="w-4 text-right tabular-nums">{row.rating}</span>
             <span aria-hidden className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
-              <span className="block h-full rounded-full bg-star/80" style={{ width: `${row.share * 100}%` }} />
+              <span className="block h-full rounded-full bg-fg" style={{ width: `${row.share * 100}%` }} />
             </span>
             <span className="w-6 tabular-nums">{row.count}</span>
           </li>
@@ -147,7 +147,7 @@ function YourRating({ detail }: { detail: MediaDetail }) {
 
   return (
     <div>
-      <p className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Senin puanın</p>
+      <p className="text-[12px] font-semibold text-fg-subtle">Senin puanın</p>
       <div className="mt-2 -ml-1">
         <RatingControl value={value} busy={rating.isPending} onChange={(next) => rating.mutate(next)} />
       </div>
@@ -176,7 +176,7 @@ function AudienceEmpty({ signedIn, onWrite }: { signedIn: boolean; onWrite: () =
         </p>
       </div>
       {signedIn && (
-        <Button variant="secondary" className="border-line-strong bg-surface text-fg" onClick={onWrite}>
+        <Button variant="quiet" onClick={onWrite}>
           <PenLine aria-hidden /> Yorum yaz
         </Button>
       )}

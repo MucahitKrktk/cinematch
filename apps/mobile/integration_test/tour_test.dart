@@ -99,7 +99,7 @@ void main() {
     await t.tap(find.text('Başla'));
     await shot(t, '06-swipe', ms: 1500);
     final card = find.byWidgetPredicate((w) => w is Semantics && (w.properties.label ?? '').contains('Sağa kaydır'));
-    // One continuous gesture: photographed mid-drag (edge tint), then released past the threshold.
+    // One continuous gesture: photographed mid-drag (the glass drop), then released past the threshold.
     final gesture = await t.startGesture(t.getTopLeft(card.first) + const Offset(60, 120));
     for (var i = 0; i < 9; i++) {
       await gesture.moveBy(const Offset(10, 0));
@@ -117,16 +117,16 @@ void main() {
     await wait(t, 900);
     expect(pressableStarting('Son kararı geri al'), findsNothing);
     await t.drag(card.last, const Offset(0, -320));
-    await shot(t, '08-swipe-after-watched');
+    await shot(t, '08-swipe-after-up');
     await t.tap(find.bySemanticsLabel('Diğer işlemler'));
     await shot(t, '08b-swipe-actions', ms: 900);
     await t.tapAt(const Offset(20, 80));
     await wait(t, 800);
 
     // ---- detail from the swipe card
-    await t.tap(find.text('Detaylar').first);
+    await t.tap(card.last);
     await shot(t, '09-detail', ms: 3000);
-    await t.tap(find.text('İzleme Listesine Ekle'));
+    await t.tap(find.text('Listeme ekle'));
     await shot(t, '10-detail-added', ms: 900);
     await scroll(t, 600);
     await shot(t, '11-detail-overview');
@@ -134,7 +134,9 @@ void main() {
     await shot(t, '12-detail-cast');
     await scroll(t, 700);
     await shot(t, '13-detail-audience');
-    await t.tap(pressable('Listeye ekle').first);
+    await t.tap(pressable('Diğer işlemler').last);
+    await wait(t, 800);
+    await t.tap(find.text('Bir listeme koy'));
     await shot(t, '14-add-to-list');
     await t.tap(pressableStarting('Sessiz akşamlar'));
     await wait(t, 800);
@@ -146,6 +148,8 @@ void main() {
     await t.pump(const Duration(milliseconds: 110));
     await t.runAsync(() => capture('14b-tab-sliding'));
     await shot(t, '15-discover', ms: 2500);
+    go(t, '/discover?browse=all');
+    await shot(t, '15b-catalogue', ms: 2500);
     await t.tap(pressableStarting('Filtreler'));
     await shot(t, '16-filters');
     await t.tap(pressable('Gerilim'));
@@ -173,13 +177,16 @@ void main() {
     // ---- library: undo line, lists, list detail
     go(t, '/library?view=watchlist');
     await shot(t, '23-library', ms: 2500);
-    await t.ensureVisible(pressable('İzleme listesinden çıkar').first);
+    final more = find.byWidgetPredicate((w) => w is Pressable && (w.semanticLabel ?? '').endsWith(': diğer işlemler'));
+    await t.ensureVisible(more.first);
     await wait(t, 400);
-    await t.tap(pressable('İzleme listesinden çıkar').first);
+    await t.tap(more.first);
+    await wait(t, 800);
+    await t.tap(find.text('Listemden çıkar'));
     await shot(t, '24-library-undo', ms: 900);
     await t.tap(find.text('Geri al').first);
     await wait(t, 900);
-    go(t, '/library?view=lists');
+    go(t, '/library?view=watchlist');
     await shot(t, '25-lists', ms: 2000);
     await t.tap(pressableStarting('Hafta sonu maratonu'));
     await shot(t, '26-list-detail', ms: 2500);
@@ -268,7 +275,7 @@ void main() {
     final firstId = (await app.api.catalog(const CatalogQuery(), pageSize: 1)).items.first.media.id;
     go(t, '/home/m/$firstId');
     await shot(t, '46-guest-detail', ms: 3000);
-    await t.tap(find.text('İzleme Listesine Ekle'));
+    await t.tap(find.text('Listeme ekle'));
     await shot(t, '47-guest-sign-in-sheet', ms: 1200);
     expect(app.stateOf(firstId).inWatchlist, isFalse);
   });

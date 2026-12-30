@@ -1,8 +1,7 @@
-import { ChevronDown, LogOut, Settings, ShieldCheck, UserRound } from 'lucide-react'
+import { LogOut, Settings, ShieldCheck, UserRound, UsersRound } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { routes } from '@/shared/config/routes'
-import { cn } from '@/shared/lib/cn'
 import type { User } from '../api/authApi'
 import { initials } from '../model/initials'
 import { useSignOut } from '../model/useSignOut'
@@ -45,19 +44,12 @@ export function AccountMenu({ user }: { user: User }) {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-3 rounded-full py-1 pr-1 pl-1 text-left transition-colors duration-(--motion-fast) hover:bg-overlay-hover sm:pr-2"
+        aria-label={`Hesap: ${user.displayName}`}
+        className="block rounded-full transition-opacity duration-(--motion-fast) hover:opacity-85"
       >
         <span className="grid size-11 place-items-center rounded-full border border-line-strong bg-surface-raised text-[14px] font-semibold text-fg">
           {initials(user.displayName)}
         </span>
-        <span className="hidden flex-col leading-tight sm:flex">
-          <span className="text-[12px] text-fg-muted">Merhaba</span>
-          <span className="max-w-[9rem] truncate text-[15px] font-semibold text-fg">{user.displayName}</span>
-        </span>
-        <ChevronDown
-          aria-hidden
-          className={cn('hidden size-4 text-fg-muted transition-transform duration-(--motion-fast) sm:block', open && 'rotate-180')}
-        />
       </button>
 
       {open && (
@@ -74,6 +66,9 @@ export function AccountMenu({ user }: { user: User }) {
           <div className="my-1 h-px bg-line" />
           <Link role="menuitem" to={routes.profile} onClick={() => setOpen(false)} className={itemClass}>
             <UserRound aria-hidden className="size-4 text-fg-muted" /> Profil
+          </Link>
+          <Link role="menuitem" to={routes.following} onClick={() => setOpen(false)} className={itemClass}>
+            <UsersRound aria-hidden className="size-4 text-fg-muted" /> Takip ettiklerin
           </Link>
           <Link role="menuitem" to={routes.settings} onClick={() => setOpen(false)} className={itemClass}>
             <Settings aria-hidden className="size-4 text-fg-muted" /> Ayarlar

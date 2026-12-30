@@ -39,7 +39,7 @@ test.describe('account lifecycle', () => {
     // A guest stays in the app: the page explains itself instead of throwing them at a login form.
     await expect(page).toHaveURL('/library/watched')
     const gate = page.getByTestId('member-gate')
-    await expect(gate.getByRole('heading', { level: 1 })).toContainText('İzlediklerin')
+    await expect(gate.getByRole('heading', { level: 1 })).toContainText('İzlediklerin ve')
     await gate.getByRole('link', { name: 'Giriş yap' }).click()
     await expect(page).toHaveURL(/\/login\?returnTo=%2Flibrary%2Fwatched/)
 

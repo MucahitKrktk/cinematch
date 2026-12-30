@@ -1,5 +1,8 @@
-export const libraryViews = ['watchlist', 'watched', 'liked'] as const
+/** Listem = will watch, Kütüphanem = has watched, loved = the hearts among the watched. */
+export const libraryViews = ['watchlist', 'watched', 'loved'] as const
 export type LibraryView = (typeof libraryViews)[number]
+/** `taste`: "Bana göre" titles not seen yet; shown on the profile, not in Filmlerim. */
+export type TitleView = LibraryView | 'taste'
 export type LibrarySort = 'recent' | 'rating' | 'year' | 'title' | 'match'
 
 export const decades = {
@@ -49,10 +52,10 @@ export function toLibrarySearchParams(filters: LibraryFilters): URLSearchParams 
   return params
 }
 
-const apiView: Record<LibraryView, string> = { watchlist: 'Watchlist', watched: 'Watched', liked: 'Liked' }
+const apiView: Record<TitleView, string> = { watchlist: 'Watchlist', watched: 'Watched', loved: 'Loved', taste: 'Taste' }
 const apiSort: Record<LibrarySort, string> = { recent: 'Recent', rating: 'Rating', year: 'Year', title: 'Title', match: 'Match' }
 
-export function toLibraryApiQuery(view: LibraryView, filters: LibraryFilters, pageSize = 24): string {
+export function toLibraryApiQuery(view: TitleView, filters: LibraryFilters, pageSize = 24): string {
   const params = new URLSearchParams({ view: apiView[view], pageSize: String(pageSize) })
   if (filters.type) params.set('type', filters.type === 'movie' ? 'Movie' : 'TvShow')
   if (filters.genre) params.append('genre', filters.genre)
@@ -67,31 +70,27 @@ export function toLibraryApiQuery(view: LibraryView, filters: LibraryFilters, pa
 }
 
 /** Whether an item still belongs to the view after a state change (e.g. removed from the watchlist). */
-export function belongsToView(view: LibraryView, state: { inWatchlist: boolean; isWatched: boolean; reaction: string }) {
+export function belongsToView(view: TitleView, state: { inWatchlist: boolean; isWatched: boolean; reaction: string }) {
   switch (view) {
     case 'watchlist':
       return state.inWatchlist
     case 'watched':
       return state.isWatched
-    case 'liked':
-      return state.reaction === 'Like'
+    case 'loved':
+      return state.isWatched && state.reaction === 'Like'
+    case 'taste':
+      return !state.isWatched && state.reaction === 'Like'
   }
 }
 
 const rtf = new Intl.RelativeTimeFormat('tr', { numeric: 'auto' })
 const dateFormat = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 
-/** "bugün", "3 gün önce", or a date after a month — used as "… izleme listene eklendi". */
+/** "bugün", "3 gün önce", or a date after a month — used as "… eklendi". */
 export function addedLabel(iso: string | null, now = new Date()): string | null {
   if (!iso) return null
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return null
   const days = Math.floor((now.getTime() - date.getTime()) / 86_400_000)
   return days < 30 ? rtf.format(-Math.max(0, days), 'day') : dateFormat.format(date)
-}
-
-export const viewCopy: Record<LibraryView, { title: string; emphasis: string; added: string }> = {
-  watchlist: { title: 'İzleme ', emphasis: 'listem', added: 'izleme listene eklendi' },
-  watched: { title: 'İzle', emphasis: 'diklerim', added: 'izledin' },
-  liked: { title: 'Beğen', emphasis: 'diklerim', added: 'beğendin' },
 }

@@ -17,7 +17,7 @@ export function PosterToggle({ media, selected, onToggle }: PosterToggleProps) {
           'relative block aspect-[2/3] overflow-hidden rounded-card border bg-surface',
           'transition-[border-color,box-shadow,transform] duration-(--motion-base) ease-standard group-active:scale-[0.98]',
           selected
-            ? 'border-cream shadow-[0_0_0_1px_var(--color-cream),var(--shadow-lift)]'
+            ? 'border-fg shadow-[0_0_0_1px_var(--color-solid),var(--shadow-lift)]'
             : 'border-line shadow-card group-hover:border-line-strong',
         )}
       >
@@ -39,7 +39,7 @@ export function PosterToggle({ media, selected, onToggle }: PosterToggleProps) {
             'absolute top-2.5 right-2.5 grid size-7 place-items-center rounded-full border backdrop-blur-md',
             'transition-[background-color,border-color,color,transform] duration-(--motion-fast) ease-standard',
             selected
-              ? 'scale-100 border-cream bg-cream text-cream-fg'
+              ? 'scale-100 border-transparent bg-solid text-on-solid'
               : 'scale-90 border-white/60 bg-media-scrim/40 text-transparent group-hover:scale-100',
           )}
         >

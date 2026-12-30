@@ -18,25 +18,25 @@ const gates: readonly (GateCopy & { match: (path: string) => boolean })[] = [
   {
     match: (p) => p.startsWith(routes.swipe),
     icon: Flame,
-    eyebrow: 'Film Swipe',
+    eyebrow: 'Kaydır',
     title: 'Kaydırdıkça',
     accent: 'seni tanıyoruz.',
-    body: 'Film Swipe her kararını zevk profiline işler; bu yüzden bir hesapla çalışır. Kaydırdıkların kaybolmaz, önerilerin her kartta biraz daha sana benzer.',
-    points: ['Sağa kaydır: beğendim', 'Sola kaydır: beğenmedim', 'Yukarı kaydır: izledim'],
+    body: 'Kaydırma her cevabını zevk profiline işler; bu yüzden bir hesapla çalışır. Kaydırdıkların kaybolmaz, önerilerin her kartta biraz daha sana benzer.',
+    points: ['Sağa: bana göre', 'Sola: bana göre değil', 'Yukarı: sonra izle'],
   },
   {
     match: (p) => p.startsWith('/library'),
     icon: Bookmark,
-    eyebrow: 'Kütüphanem',
+    eyebrow: 'Filmlerim',
     title: 'İzlediklerin ve',
     accent: 'izleyeceklerin tek yerde.',
-    body: 'Kütüphanen sana özeldir: izleme listen, izlediklerin ve beğendiklerin bir hesapla saklanır ve her cihazında seninle gelir.',
-    points: ['İzleme listesi', 'İzlediklerim ve puanlarım', 'Beğendiklerim'],
+    body: 'Listene eklediklerin ve izlediklerin sana özeldir: bir hesapla saklanır ve her cihazında seninle gelir.',
+    points: ['Listem: izleyeceklerin', 'Kütüphanem: izlediklerin', 'Sevdiklerine kalp'],
   },
   {
     match: (p) => p.startsWith(routes.lists),
     icon: ListVideo,
-    eyebrow: 'Listelerim',
+    eyebrow: 'Listelerin',
     title: 'Kendi',
     accent: 'koleksiyonların.',
     body: 'Bir ruh hali, bir yönetmen, bir hafta sonu planı için listeler oluştur; istersen bağlantıyla paylaş.',
@@ -55,10 +55,10 @@ const gates: readonly (GateCopy & { match: (path: string) => boolean })[] = [
     match: (p) => p.startsWith(routes.profile) || p.startsWith(routes.settings),
     icon: UserRound,
     eyebrow: 'Profil',
-    title: 'Film DNA’n',
+    title: 'Zevkin',
     accent: 'burada şekillenir.',
     body: 'Beğendiklerin ve izlediklerinden çıkan zevk profilin, puanların ve yorumların bir hesapla oluşur.',
-    points: ['Film DNA', 'Yorumlarım', 'Hesap ayarları'],
+    points: ['Zevk profilin', 'Yorumlarım', 'Hesap ayarları'],
   },
 ]
 
@@ -72,7 +72,7 @@ const fallback: GateCopy = {
 }
 
 /**
- * A members-only page seen by a guest: the page's place in the app stays (sidebar, address), and it explains what the
+ * A members-only page seen by a guest: the page's place in the app stays (bar, address), and it explains what the
  * area does with one primary action. Browsing without an account remains one click away.
  */
 export function MemberGate() {
@@ -86,15 +86,15 @@ export function MemberGate() {
         <span aria-hidden className="grid size-12 place-items-center rounded-full border border-line-strong bg-surface text-fg-muted">
           <Icon className="size-5" strokeWidth={1.75} />
         </span>
-        <p className="mt-7 text-eyebrow font-medium text-fg-muted uppercase">{eyebrow}</p>
-        <h1 className="mt-4 font-display text-display font-semibold text-fg">
+        <p className="mt-7 text-eyebrow font-semibold text-fg-muted">{eyebrow}</p>
+        <h1 className="mt-4 text-display font-bold text-fg">
           {title} <em className="text-emphasis">{accent}</em>
         </h1>
         <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-fg-muted">{body}</p>
         {points.length > 0 && (
-          <ul className="mt-6 flex flex-wrap gap-2">
+          <ul className="mt-6 space-y-1.5 text-[16px] font-medium text-fg">
             {points.map((point) => (
-              <li key={point} className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-fg-muted">{point}</li>
+              <li key={point}>{point}</li>
             ))}
           </ul>
         )}
@@ -102,7 +102,7 @@ export function MemberGate() {
           <Link to={`${routes.register}?returnTo=${encodeURIComponent(here)}`} className={buttonVariants({ variant: 'primary' })}>
             Ücretsiz hesap oluştur
           </Link>
-          <Link to={loginPathFor(here)} className={buttonVariants({ variant: 'secondary', className: 'border-line-strong bg-surface text-fg' })}>
+          <Link to={loginPathFor(here)} className={buttonVariants({ variant: 'quiet' })}>
             Giriş yap
           </Link>
           <Link to={routes.discover} className={buttonVariants({ variant: 'ghost' })}>Hesapsız göz at</Link>

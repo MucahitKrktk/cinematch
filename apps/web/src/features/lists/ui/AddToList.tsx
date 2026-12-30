@@ -1,8 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Check, ListPlus, Plus } from 'lucide-react'
+import { Check, Plus } from 'lucide-react'
 import { useReducer, useRef, useState, type FormEvent } from 'react'
-import { promptSignIn, signInReasons } from '@/features/auth/model/signInPrompt'
-import { useSession, useViewerKey } from '@/features/auth/model/useSession'
+import { useViewerKey } from '@/features/auth/model/useSession'
 import { ApiError } from '@/shared/api/httpClient'
 import { cn } from '@/shared/lib/cn'
 import { Artwork } from '@/shared/ui/Artwork'
@@ -15,46 +14,9 @@ import { addToList, LIST_LIMITS, listKeys, removeFromList, type ListPage, type L
 import { useListMutations, useMembership } from '../hooks/useLists'
 import { applyChangeToPage, countLabel, initialOptimistic, optimisticReducer, shownValue, validateListInput } from '../model/lists'
 
-interface AddToListButtonProps {
-  mediaId: string
-  title: string
-  /** `hero`: glass disc on the detail artwork; `row`: small outline button in list rows. */
-  variant: 'hero' | 'row'
-}
-
-/** "Listeye ekle": opens the picker (guests are asked to sign in first). Separate from the watchlist "+", which it never touches. */
-export function AddToListButton({ mediaId, title, variant }: AddToListButtonProps) {
-  const session = useSession()
-  const [open, setOpen] = useState(false)
-
-  const openPicker = () =>
-    session.status === 'authenticated' ? setOpen(true) : promptSignIn(signInReasons.list)
-
-  return (
-    <>
-      <button
-        type="button"
-        onClick={openPicker}
-        aria-haspopup="dialog"
-        aria-label={`${title} için listeye ekle`}
-        title="Listeye ekle"
-        className={cn(
-          'grid place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-(--motion-fast) ease-standard active:scale-95',
-          variant === 'hero'
-            ? 'size-11 border-white/15 bg-media-scrim/55 text-media-fg backdrop-blur-md hover:border-white/30 hover:bg-media-scrim/75'
-            : 'size-9 border-line text-fg-muted hover:border-line-strong hover:text-fg',
-        )}
-      >
-        <ListPlus aria-hidden className={variant === 'hero' ? 'size-[18px]' : 'size-4'} />
-      </button>
-      <AddToListDialog open={open} onClose={() => setOpen(false)} mediaId={mediaId} title={title} />
-    </>
-  )
-}
-
 export function AddToListDialog({ open, onClose, mediaId, title }: { open: boolean; onClose: () => void; mediaId: string; title: string }) {
   return (
-    <Dialog open={open} onClose={onClose} title="Listeye ekle" description={<>“{title}” hangi listelerinde olsun?</>}>
+    <Dialog open={open} onClose={onClose} title="Bir listeme koy" description={<>“{title}” hangi listelerinde olsun?</>}>
       {open && <Picker mediaId={mediaId} onClose={onClose} />}
     </Dialog>
   )
@@ -116,7 +78,7 @@ function Picker({ mediaId, onClose }: { mediaId: string; onClose: () => void }) 
                   onClick={() => toggle(list)}
                   className={cn(
                     'flex w-full items-center gap-3.5 rounded-card border p-2.5 text-left transition-[background-color,border-color] duration-(--motion-fast) ease-standard',
-                    inList ? 'border-cream/45 bg-cream/[0.07]' : 'border-line bg-surface/50 hover:border-line-strong hover:bg-surface',
+                    inList ? 'border-fg/40 bg-overlay-active' : 'border-line bg-surface/50 hover:border-line-strong hover:bg-surface',
                   )}
                 >
                   <Artwork src={list.previewPosters[0]} alt="" className="aspect-[2/3] w-10 shrink-0 rounded-[6px] border border-line" />
@@ -128,7 +90,7 @@ function Picker({ mediaId, onClose }: { mediaId: string; onClose: () => void }) 
                     aria-hidden
                     className={cn(
                       'grid size-7 shrink-0 place-items-center rounded-full border transition-colors duration-(--motion-fast)',
-                      inList ? 'border-cream bg-cream text-cream-fg' : 'border-line-strong text-transparent',
+                      inList ? 'border-transparent bg-solid text-on-solid' : 'border-line-strong text-transparent',
                     )}
                   >
                     <Check className="size-4" strokeWidth={2.4} />
@@ -220,7 +182,7 @@ function CreateAndAdd({ mediaId, startOpen, atLimit }: { mediaId: string; startO
           aria-describedby={error ? 'new-list-error' : undefined}
           className="h-11 min-w-0 flex-1 rounded-control border border-line bg-surface/70 px-4 text-[15px] text-fg placeholder:text-fg-subtle hover:border-line-strong focus:border-fg-muted focus:bg-surface focus:outline-none"
         />
-        <Button type="submit" variant="secondary" className="h-11 border-line-strong bg-surface text-fg" disabled={busy} aria-busy={busy || undefined}>
+        <Button type="submit" variant="quiet" className="h-11" disabled={busy} aria-busy={busy || undefined}>
           {busy ? 'Ekleniyor…' : 'Oluştur ve ekle'}
         </Button>
       </div>

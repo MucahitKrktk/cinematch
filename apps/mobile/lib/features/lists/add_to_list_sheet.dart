@@ -14,7 +14,7 @@ import '../../core/widgets/states.dart';
 import '../../data/models.dart';
 import '../../core/theme/app_icons.dart';
 
-/// "Listeye ekle": every list with a round check (cream when the title is in it) and a quick "Yeni liste".
+/// "Bir listeme koy": every list with a round check (filled when the title is in it) and a quick "Yeni liste".
 Future<void> showAddToList(BuildContext context, MediaSummary media) async {
   if (!ensureMember(context, SignInReason.list)) return;
   await _showPicker(context, media);
@@ -22,7 +22,7 @@ Future<void> showAddToList(BuildContext context, MediaSummary media) async {
 
 Future<void> _showPicker(BuildContext context, MediaSummary media) => showCmSheet(
   context,
-  title: 'Listeye ekle',
+  title: 'Bir listeme koy',
   subtitle: media.title,
   builder: (_) => _Picker(media: media, host: context),
 );
@@ -219,15 +219,15 @@ class _Check extends StatelessWidget {
       height: 28,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: on ? Cm.cream : Colors.transparent,
-        border: Border.all(color: on ? Cm.cream : c.lineStrong, width: 1.5),
+        color: on ? c.solid : Colors.transparent,
+        border: Border.all(color: on ? c.solid : c.lineStrong, width: 1.5),
       ),
       child: busy
           ? Padding(
               padding: const EdgeInsets.all(6),
-              child: CircularProgressIndicator.adaptive(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(on ? Cm.creamFg : c.fg)),
+              child: CircularProgressIndicator.adaptive(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(on ? c.onSolid : c.fg)),
             )
-          : (on ? Icon(AppIcons.check, size: 16, color: Cm.creamFg) : null),
+          : (on ? Icon(AppIcons.check, size: 16, color: c.onSolid) : null),
     );
   }
 }

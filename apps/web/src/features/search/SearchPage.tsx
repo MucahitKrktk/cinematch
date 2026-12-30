@@ -34,7 +34,7 @@ export function SearchPage() {
 
   return (
     <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
-      <h1 className="text-eyebrow font-medium text-fg-muted uppercase">Arama</h1>
+      <h1 className="text-eyebrow font-semibold text-fg-muted">Arama</h1>
       <label className="relative mt-5 block max-w-2xl">
         <span className="sr-only">Film, dizi, oyuncu veya yönetmen ara</span>
         <Search aria-hidden className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-fg-subtle" />

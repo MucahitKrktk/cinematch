@@ -81,15 +81,19 @@ class _DetailViewState extends State<_DetailView> {
     final top = MediaQuery.paddingOf(context).top;
     return Stack(
       children: [
+        // The page is lit by its own picture, all the way down.
+        Positioned.fill(child: Ambient(d.summary.backdropSmallUrl ?? d.summary.posterSmallUrl)),
         CustomScrollView(
           controller: _scroll,
           slivers: [
-            SliverToBoxAdapter(child: _Hero(detail: d)),
+            SliverToBoxAdapter(
+              child: OverStill(child: _Hero(detail: d)),
+            ),
             SliverToBoxAdapter(child: _Actions(detail: d)),
-            const SliverToBoxAdapter(child: SizedBox(height: 44)),
-            SliverToBoxAdapter(child: _Overview(detail: d)),
+            const SliverToBoxAdapter(child: SizedBox(height: 40)),
             // Without an account the percentage says nothing about the viewer, so the section is left out.
             if (AppScope.of(context).signedIn) SliverToBoxAdapter(child: _MatchSection(detail: d)),
+            SliverToBoxAdapter(child: _Overview(detail: d)),
             if (d.credits.isNotEmpty) SliverToBoxAdapter(child: _Credits(credits: d.credits)),
             SliverToBoxAdapter(child: _Facts(detail: d)),
             SliverToBoxAdapter(child: AvailabilitySection(mediaId: d.id)),
@@ -134,10 +138,10 @@ class _DetailViewState extends State<_DetailView> {
                       ),
                     ),
                     GlassIconButton(
-                      icon: AppIcons.addToList,
-                      label: 'Listeye ekle',
+                      icon: AppIcons.more,
+                      label: 'Diğer işlemler',
                       onArtwork: !_scrolled,
-                      onTap: () => showAddToList(context, d.summary),
+                      onTap: () => _showMore(context, d.summary),
                     ),
                   ],
                 ),
@@ -157,91 +161,81 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = detail.summary;
+    final c = context.cm;
     final size = MediaQuery.sizeOf(context);
-    // At least ~2/3 of the screen; grows with large text so the copy never runs under the top bar.
+    // Two thirds of the screen is picture; it grows with large text so the copy never runs under the top bar.
     return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: (size.height * 0.66).clamp(470.0, 620.0)),
+      constraints: BoxConstraints(minHeight: size.height * 0.68),
       child: Stack(
         alignment: AlignmentDirectional.bottomStart,
         children: [
-          Positioned.fill(child: Artwork(m.backdropUrl ?? m.posterUrl, alignment: const Alignment(0, -0.44))),
-          const Positioned.fill(child: Scrim(stops: [0, 0.55, 1], strength: 1)),
-          const Positioned.fill(
-            child: Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.18, 0.32], strength: 0.6),
-          ),
-          // Fades into the page so the hero has no seam.
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 40,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [context.cm.canvas, context.cm.canvas.withValues(alpha: 0)],
-                ),
+          // The still dissolves into its own light instead of ending at an edge.
+          Positioned.fill(
+            child: ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (rect) => const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: [0, 0.5, 1],
+                colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+              ).createShader(rect),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Still(m),
+                  const Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.16, 0.3], strength: 0.5),
+                ],
               ),
             ),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(Space.gutter, MediaQuery.paddingOf(context).top + 72, Space.gutter, 18),
+            padding: EdgeInsets.fromLTRB(Space.gutter, MediaQuery.paddingOf(context).top + 72, Space.gutter, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Eyebrow([m.type.label, if (m.year != null) '${m.year}'].join(' · '), onArtwork: true),
-                const SizedBox(height: 10),
                 Semantics(
                   header: true,
                   child: DisplayHeading(
                     m.title,
-                    style: CmType.display(34, color: Cm.mediaFg),
-                    maxLines: 3,
+                    style: CmType.display(heroSize(m.title), color: c.fg),
+                    maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 if (detail.originalTitle != null) ...[
-                  const SizedBox(height: 2),
-                  Text(detail.originalTitle!, style: CmType.display(18, color: Cm.mediaEmphasis)),
+                  const SizedBox(height: 4),
+                  Text(detail.originalTitle!, style: CmType.label(c.fgMuted, size: 16)),
                 ],
-                const SizedBox(height: 10),
-                Text(formatMeta(m), style: CmType.meta(Cm.mediaMuted, size: 14.5)),
-                if (m.genres.isNotEmpty) ...[const SizedBox(height: 6), GenreLine(m.genres)],
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 14,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (m.rating != null)
-                      Semantics(
-                        label:
-                            '${m.rating!.source} puanı ${formatRating(m.rating!.value)}${detail.voteCount != null ? ', ${detail.voteCount} oy' : ''}',
-                        excludeSemantics: true,
-                        // Wraps so the source and vote count move under the score at large text sizes.
-                        child: Wrap(
-                          spacing: 6,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(AppIcons.starOn, color: Cm.star, size: 22),
-                                const SizedBox(width: 4),
-                                Text(formatRating(m.rating!.value), style: CmType.number(Cm.mediaFg, size: 20)),
-                              ],
-                            ),
-                            Text(
-                              [m.rating!.source, if (detail.voteCount != null) '${formatCount(detail.voteCount!)} oy'].join(' · '),
-                              style: CmType.meta(Cm.mediaMuted),
-                            ),
-                          ],
-                        ),
-                      ),
-                    MatchBadge(detail.match.percent),
-                  ],
+                const SizedBox(height: 12),
+                Text(
+                  {m.type.label, ...formatMeta(m).split(' · ')}.where((x) => x.isNotEmpty).join(' · '),
+                  style: CmType.label(c.fg, size: 15.5),
                 ),
+                if (m.genres.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(m.genres.join(', '), style: CmType.label(c.fgMuted, size: 15)),
+                ],
+                if (m.rating != null) ...[
+                  const SizedBox(height: 10),
+                  Semantics(
+                    label:
+                        '${m.rating!.source} puanı ${formatRating(m.rating!.value)}${detail.voteCount != null ? ', ${detail.voteCount} oy' : ''}',
+                    excludeSemantics: true,
+                    // Wraps so the source and vote count move under the score at large text sizes.
+                    child: Wrap(
+                      spacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Icon(AppIcons.starOn, color: c.fg, size: 16),
+                        Text(formatRating(m.rating!.value), style: CmType.number(c.fg, size: 16)),
+                        Text(
+                          [m.rating!.source, if (detail.voteCount != null) '${formatCount(detail.voteCount!)} oy'].join(' · '),
+                          style: CmType.label(c.fgMuted, size: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -251,92 +245,103 @@ class _Hero extends StatelessWidget {
   }
 }
 
+Future<void> _interact(BuildContext context, String id, InteractionAction action, String done, List<InteractionAction> undo) async {
+  final app = AppScope.read(context);
+  try {
+    await app.interact(id, action, source: InteractionSource.detail);
+    if (context.mounted) {
+      showMessage(
+        context,
+        done,
+        onAction: () async {
+          for (final a in undo) {
+            await app.interact(id, a, source: InteractionSource.detail);
+          }
+        },
+      );
+    }
+  } catch (e) {
+    if (context.mounted) showError(context, e);
+  }
+}
+
+/// What is said rarely: the taste signals of the swipe screen, for this one title, and the member's own lists.
+Future<void> _showMore(BuildContext page, MediaSummary media) => showCmSheet<void>(
+  page,
+  title: media.title,
+  builder: (sheet) {
+    final s = AppScope.of(sheet).stateOf(media.id);
+    final liked = s.reaction == Reaction.like, disliked = s.reaction == Reaction.dislike;
+    void run(InteractionAction action, String done, InteractionAction undo) {
+      Navigator.pop(sheet);
+      _interact(page, media.id, action, done, [undo]);
+    }
+
+    return Column(
+      children: [
+        // A watched title is judged with the heart instead ("Sevdin mi?", in the bar).
+        if (!s.isWatched)
+          SheetRow(
+            icon: AppIcons.forMe,
+            label: 'Bana göre',
+            hint: liked ? 'Zevkine işlendi. Kaldırmak için dokun.' : 'Benzerleri öne çıkar',
+            selected: liked,
+            onTap: () => liked
+                ? run(InteractionAction.clearReaction, 'Zevkinden çıkarıldı.', InteractionAction.like)
+                : run(InteractionAction.like, 'Zevkine işlendi.', InteractionAction.clearReaction),
+          ),
+        SheetRow(
+          icon: AppIcons.notForMe,
+          label: 'Bana göre değil',
+          hint: disliked ? 'Önerilmiyor. Yeniden önermek için dokun.' : 'Bir daha önerilmez, türü önerilir',
+          selected: disliked,
+          onTap: () => disliked
+              ? run(InteractionAction.clearReaction, 'Yeniden önerilebilir.', InteractionAction.dislike)
+              : run(InteractionAction.dislike, 'Bir daha önerilmeyecek.', InteractionAction.clearReaction),
+        ),
+        SheetRow(
+          icon: AppIcons.addToList,
+          label: 'Bir listeme koy',
+          hint: 'Kendi oluşturduğun listeler',
+          onTap: () {
+            Navigator.pop(sheet);
+            showAddToList(page, media);
+          },
+        ),
+      ],
+    );
+  },
+);
+
+/// "Kütüphaneme ekle" and the trailer. "Listeme ekle" is in the bar at the bottom of the screen, always in reach.
 class _Actions extends StatelessWidget {
   const _Actions({required this.detail});
   final MediaDetail detail;
 
-  Future<void> _run(BuildContext context, InteractionAction action, String done, InteractionAction undo) async {
-    final app = AppScope.read(context);
-    try {
-      await app.interact(detail.id, action, source: InteractionSource.detail);
-      if (context.mounted) showMessage(context, done, onAction: () => app.interact(detail.id, undo, source: InteractionSource.detail));
-    } catch (e) {
-      if (context.mounted) showError(context, e);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
-    final s = app.stateOf(detail.id);
-    final c = context.cm;
-    final title = detail.summary.title;
+    final state = AppScope.of(context).stateOf(detail.id);
+    final watched = state.isWatched;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.gutter, 8, Space.gutter, 0),
+      padding: const EdgeInsets.fromLTRB(Space.gutter, 22, Space.gutter, 0),
       child: Column(
         children: [
-          if (!s.inWatchlist)
-            CmButton(
-              label: 'İzleme Listesine Ekle',
-              icon: AppIcons.add,
-              expand: true,
-              size: ButtonSize.lg,
-              onPressed: () =>
-                  _run(context, InteractionAction.watchlistAdd, '$title izleme listene eklendi.', InteractionAction.watchlistRemove),
-            )
-          else
-            CmButton(
-              label: 'İzleme Listemde',
-              icon: AppIcons.check,
-              variant: ButtonVariant.secondary,
-              expand: true,
-              size: ButtonSize.lg,
-              semanticLabel: 'İzleme listemde. Çıkarmak için dokun.',
-              onPressed: () =>
-                  _run(context, InteractionAction.watchlistRemove, '$title izleme listenden çıkarıldı.', InteractionAction.watchlistAdd),
-            ),
-          const SizedBox(height: 10),
           CmButton(
-            label: s.isWatched ? 'İzledim' : 'İzledim olarak işaretle',
-            icon: s.isWatched ? AppIcons.check : AppIcons.watched,
+            label: watched ? 'Kütüphanende' : 'Kütüphaneme ekle',
+            icon: watched ? AppIcons.check : AppIcons.watched,
             variant: ButtonVariant.secondary,
-            tint: s.isWatched ? Cm.like : null,
+            size: ButtonSize.lg,
             expand: true,
-            semanticLabel: s.isWatched ? 'İzledim, işaretli. Kaldırmak için dokun.' : 'İzledim olarak işaretle',
-            onPressed: () => s.isWatched
-                ? _run(context, InteractionAction.unwatched, 'İzlediklerinden çıkarıldı.', InteractionAction.watched)
-                : _run(context, InteractionAction.watched, 'İzlediklerine eklendi.', InteractionAction.unwatched),
+            semanticLabel: watched ? 'İzledin, kütüphanende. Çıkarmak için dokun.' : 'İzledim, kütüphaneme ekle',
+            onPressed: () => watched
+                ? _interact(context, detail.id, InteractionAction.unwatched, 'Kütüphanenden çıkarıldı.', const [InteractionAction.watched])
+                : _interact(context, detail.id, InteractionAction.watched, 'Kütüphanene eklendi.', [
+                    InteractionAction.unwatched,
+                    // Watching took it off the list; undoing puts it back.
+                    if (state.inWatchlist) InteractionAction.watchlistAdd,
+                  ]),
           ),
-          _TrailerButton(mediaId: detail.id, title: title),
-          const SizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              RoundToggle(
-                icon: AppIcons.like,
-                activeIcon: AppIcons.likeOn,
-                label: 'Beğendim',
-                on: s.reaction == Reaction.like,
-                tint: Cm.like,
-                onTap: () => s.reaction == Reaction.like
-                    ? _run(context, InteractionAction.clearReaction, 'Beğeni kaldırıldı.', InteractionAction.like)
-                    : _run(context, InteractionAction.like, 'Beğendiklerine eklendi.', InteractionAction.clearReaction),
-              ),
-              const SizedBox(width: 6),
-              RoundToggle(
-                icon: AppIcons.dislike,
-                activeIcon: AppIcons.dislikeOn,
-                label: 'Beğenmedim',
-                on: s.reaction == Reaction.dislike,
-                tint: Cm.dislike,
-                onTap: () => s.reaction == Reaction.dislike
-                    ? _run(context, InteractionAction.clearReaction, 'Tepki kaldırıldı.', InteractionAction.dislike)
-                    : _run(context, InteractionAction.dislike, 'Bir daha önerilmeyecek.', InteractionAction.clearReaction),
-              ),
-              Container(width: 1, height: 28, margin: const EdgeInsets.symmetric(horizontal: 10), color: c.lineStrong),
-              RoundToggle(icon: AppIcons.addToList, label: 'Listeye ekle', on: false, onTap: () => showAddToList(context, detail.summary)),
-            ],
-          ),
+          _TrailerButton(mediaId: detail.id, title: detail.summary.title),
         ],
       ),
     );
@@ -358,8 +363,7 @@ class DetailSection extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeader(title, subtitle: subtitle, trailing: trailing),
-        const SizedBox(height: Space.headerGap),
+        if (title.isNotEmpty) ...[SectionHeader(title, subtitle: subtitle, trailing: trailing), const SizedBox(height: Space.headerGap)],
         padded ? Gutter(child: child) : child,
       ],
     ),
@@ -389,7 +393,7 @@ class _OverviewState extends State<_Overview> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (d.summary.tagline != null) ...[
-            Text('“${d.summary.tagline}”', style: CmType.display(18, color: c.emphasis).copyWith(height: 1.2)),
+            Text(d.summary.tagline!, style: CmType.display(20, color: c.fg).copyWith(height: 1.25)),
             const SizedBox(height: 12),
           ],
           Text(
@@ -432,19 +436,26 @@ class _MatchSection extends StatelessWidget {
     };
     final levelLabel = ['Henüz düşük', 'Orta', 'Yüksek'][level - 1];
     return DetailSection(
-      title: 'Neden sana uygun?',
+      title: '',
       child: AdaptiveRow(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 18,
         leading: Semantics(
           label: 'Yüzde ${m.percent} uygun',
           excludeSemantics: true,
-          child: DisplayHeading('%${m.percent}', style: CmType.display(42, color: c.fg).copyWith(height: 0.95)),
+          // Beside the sentence the number keeps its size, so large text leaves the sentence its room.
+          child: isAccessibilityText(context)
+              ? DisplayHeading('%${m.percent}', style: CmType.display(62, color: c.fg).copyWith(height: 0.95))
+              : Text(
+                  '%${m.percent}',
+                  textScaler: TextScaler.noScaling,
+                  style: CmType.display(62, color: c.fg).copyWith(height: 0.95),
+                ),
         ),
         content: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (m.reason != null) Text(reasonText(m.reason!, m.confidence), style: CmType.body(c.fg, size: 15)),
+            if (m.reason != null) Text(reasonText(m.reason!, m.confidence), style: CmType.body(c.fg, size: 16.5)),
             const SizedBox(height: 12),
             Semantics(
               label: 'Tahmin güveni: $levelLabel',
@@ -463,7 +474,7 @@ class _MatchSection extends StatelessWidget {
                           width: 22,
                           height: 4,
                           margin: EdgeInsets.only(right: i < 3 ? 4 : 0),
-                          decoration: BoxDecoration(color: i <= level ? Cm.match : c.lineStrong, borderRadius: BorderRadius.circular(2)),
+                          decoration: BoxDecoration(color: i <= level ? c.fg : c.lineStrong, borderRadius: BorderRadius.circular(2)),
                         ),
                     ],
                   ),
@@ -486,7 +497,7 @@ class _Credits extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cm;
     return DetailSection(
-      title: 'Oyuncular ve Ekip',
+      title: 'Oyuncular ve ekip',
       padded: false,
       child: ScrollRow(
         height: posterRowHeight(context, 104),
@@ -573,10 +584,7 @@ class _Facts extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: 104,
-                    child: Text(trUpper(k), style: CmType.eyebrow(c.fgMuted).copyWith(fontSize: 11, letterSpacing: 1.6)),
-                  ),
+                  SizedBox(width: 104, child: Text(k, style: CmType.label(c.fgMuted, size: 14.5))),
                   Expanded(child: Text(v, style: CmType.body(c.fg, size: 14.5, height: 1.4))),
                 ],
               ),
@@ -601,7 +609,7 @@ class _Similar extends StatelessWidget {
       builder: (context, items, _) => items.isEmpty
           ? const SizedBox.shrink()
           : DetailSection(
-              title: 'Sana Benzer Öneriler',
+              title: 'Sana benzer öneriler',
               padded: false,
               child: ScrollRow(
                 height: posterRowHeight(context, 132),
@@ -626,7 +634,7 @@ class _DetailSkeleton extends StatelessWidget {
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
       children: [
-        Skeleton(height: (size.height * 0.66).clamp(470.0, 620.0), radius: 0),
+        Skeleton(height: size.height * 0.68, radius: 0),
         const Padding(
           padding: EdgeInsets.all(Space.gutter),
           child: Column(children: [Skeleton(height: 52, radius: 26), SizedBox(height: 10), Skeleton(height: 46, radius: 23)]),

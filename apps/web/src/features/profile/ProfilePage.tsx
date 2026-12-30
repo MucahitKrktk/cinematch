@@ -1,17 +1,22 @@
 import { useQuery } from '@tanstack/react-query'
-import { Compass, Flame } from 'lucide-react'
+import { Compass } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PosterCard } from '@/entities/media/ui/PosterCard'
-import { initials } from '@/features/auth/model/initials'
+import { StillCard } from '@/entities/media/ui/StillCard'
 import { useViewerKey } from '@/features/auth/model/useSession'
+import { useLibrary } from '@/features/library/hooks/useLibrary'
 import { routes } from '@/shared/config/routes'
-import { Artwork } from '@/shared/ui/Artwork'
+import { SwipeIcon } from '@/shared/ui/SwipeIcon'
+import { Ambient } from '@/shared/ui/Ambient'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
 import { ErrorState } from '@/shared/ui/ErrorState'
+import { ScrollRow } from '@/shared/ui/ScrollRow'
+import { SectionHeader } from '@/shared/ui/SectionHeader'
 import { Skeleton } from '@/shared/ui/Skeleton'
-import { fetchProfile, profileKeys, type Profile } from './api/profileApi'
-import { eraHref, eraLabels, runtimeHref, runtimeLabels, stageCopy, tasteSummary } from './model/taste'
+import { fetchProfile, profileKeys, type Profile, type Taste } from './api/profileApi'
+import { eraHref, eraLabels, runtimeHref, runtimeLabels, tasteSummary } from './model/taste'
+import { GenreSpheres } from './ui/GenreSpheres'
 import { MyReviews } from './ui/MyReviews'
 import { ShareBars } from './ui/ShareBars'
 
@@ -25,7 +30,7 @@ export function ProfilePage() {
   if (query.isPending) {
     return (
       <div className="space-y-6 px-(--gutter) pt-10" aria-busy="true">
-        <Skeleton className="size-24 rounded-full" />
+        <Skeleton className="size-44 rounded-full" />
         <Skeleton className="h-14 w-72" />
         <Skeleton className="h-40 w-full max-w-3xl" />
       </div>
@@ -37,88 +42,79 @@ export function ProfilePage() {
 
 function ProfileView({ profile }: { profile: Profile }) {
   const { taste, counts } = profile
-  const backdrop = taste.representative.find((m) => m.backdropSmallUrl)?.backdropSmallUrl
+  const summary = tasteSummary(taste)
+  const portrait = taste.stage !== 'Starting' && taste.topGenres.length > 0
   const stats = [
-    { n: counts.watched, label: 'izlenen', to: routes.watched },
-    { n: counts.watchlist, label: 'izleme listesinde', to: routes.watchlist },
-    { n: counts.liked, label: 'beğenilen', to: routes.liked },
+    { n: counts.watchlist, label: 'listende', to: routes.watchlist },
+    { n: counts.watched, label: 'izledin', to: routes.watched },
+    { n: counts.loved, label: 'sevdin', to: routes.loved },
   ]
 
   return (
-    <div>
-      <section aria-labelledby="profile-name" className="relative isolate -mt-(--topbar-h) overflow-hidden px-(--gutter) pt-[calc(var(--topbar-h)+3rem)] pb-12">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          {backdrop && <Artwork src={backdrop} alt="" className="size-full scale-105 object-[center_30%] opacity-30 blur-sm light:opacity-15" />}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--canvas)_10%,transparent_75%),linear-gradient(0deg,var(--canvas),transparent_60%)]" />
-        </div>
-        <div className="flex animate-rise-in flex-col gap-6 sm:flex-row sm:items-end">
-          <span className="grid size-24 shrink-0 place-items-center rounded-full border border-line-strong bg-surface-raised font-display text-[1.92rem] font-semibold text-fg shadow-lift">
-            {initials(profile.displayName)}
-          </span>
-          <div className="min-w-0">
-            <p className="text-eyebrow font-medium text-fg-muted uppercase">Profil</p>
-            <h1 id="profile-name" className="mt-3 font-display text-display font-semibold text-balance text-fg">{profile.displayName}</h1>
-            <p className="mt-2 text-[14.5px] text-fg-muted">{memberSince.format(new Date(profile.memberSinceUtc))} tarihinden beri CineMatch’te</p>
-            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-fg-muted">
-              {stats.map((s) => (
-                <Link key={s.label} to={s.to} className="hover:text-fg">
-                  <span className="text-[17px] font-semibold text-fg tabular-nums">{number.format(s.n)}</span> {s.label}
-                </Link>
-              ))}
-            </p>
+    <div className="relative isolate">
+      <Ambient src={taste.representative.find((m) => m.backdropSmallUrl)?.backdropSmallUrl} className="top-[calc(-1*var(--topbar-h))]" />
+      <section aria-labelledby="profile-name" className="grid animate-rise-in items-center gap-x-16 gap-y-8 px-(--gutter) pt-4 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:pt-10">
+        {portrait && (
+          <div className="mx-auto w-full max-w-[30rem] lg:order-2 lg:max-w-none">
+            <GenreSpheres genres={taste.topGenres} stills={taste.representative} />
           </div>
+        )}
+        <div className="min-w-0">
+          <h1 id="profile-name" className="text-display font-bold break-words text-fg">{profile.displayName}</h1>
+          <p className="mt-4 max-w-xl text-[18px] leading-snug text-fg sm:text-[20px]">
+            {summary ?? 'Birkaç yapım kaydır; zevkinin portresi burada belirsin.'}
+          </p>
+          <p className="mt-3 text-[14.5px] text-fg-muted">{memberSince.format(new Date(profile.memberSinceUtc))} tarihinden beri CineMatch’te</p>
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[16px] text-fg-muted">
+            {stats.map((s) => (
+              <Link key={s.label} to={s.to} className="py-1 hover:text-fg">
+                <span className="text-[19px] font-bold text-fg tabular-nums">{number.format(s.n)}</span> {s.label}
+              </Link>
+            ))}
+          </p>
+          {taste.stage === 'Starting' && (
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <Link to={routes.swipe} className={buttonVariants({ variant: 'primary' })}><SwipeIcon aria-hidden /> Kaydırmaya başla</Link>
+              <Link to={routes.discover} className={buttonVariants({ variant: 'quiet' })}><Compass aria-hidden /> Keşfet</Link>
+            </div>
+          )}
+          {taste.lessPreferred.length > 0 && (
+            <p className="mt-5 text-[14.5px] text-fg-muted">
+              Daha az yöneldiklerin: {taste.lessPreferred.map((g) => g.name.toLocaleLowerCase('tr')).join(', ')}.
+            </p>
+          )}
         </div>
       </section>
 
-      <FilmDna profile={profile} />
+      <TasteTitlesRow />
+      <TasteDetails taste={taste} />
       <MyReviews />
     </div>
   )
 }
 
-function FilmDna({ profile }: { profile: Profile }) {
-  const { taste } = profile
-  const copy = stageCopy[taste.stage]
-  const summary = tasteSummary(taste)
-
+/** "Zevkini oluşturanlar": what was swiped right and not seen yet; the page behind the title lets each one be taken back. */
+function TasteTitlesRow() {
+  const { query, items } = useLibrary('taste', {})
+  const total = query.data?.pages[0]?.totalCount ?? 0
+  if (items.length === 0) return null
   return (
-    <section aria-labelledby="film-dna" className="space-y-14 px-(--gutter) pt-4 pb-20">
-      <header className="max-w-3xl animate-rise-in">
-        <p className="text-eyebrow font-medium text-fg-muted uppercase">Film DNA</p>
-        <h2 id="film-dna" className="mt-4 font-display text-[clamp(1.76rem,2.88vw,2.56rem)] leading-[1.1] font-semibold text-fg">
-          {copy.lead} <em className="text-emphasis">{copy.emphasis}</em>
-        </h2>
-        <p className="mt-3 text-[14.5px] text-fg-muted">
-          {taste.signalCount > 0
-            ? `${number.format(taste.signalCount)} film tercihini anlamamıza yardımcı oldu.`
-            : 'Henüz hiçbir tercih kaydetmedin.'}
-        </p>
-        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-fg/90">
-          {summary ?? 'Biraz daha film değerlendirdikçe zevk profilin burada şekillenecek.'}
-        </p>
-        {taste.stage === 'Starting' && (
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <Link to={routes.swipe} className={buttonVariants({ variant: 'primary' })}><Flame aria-hidden /> Film Swipe ile başla</Link>
-            <Link to={routes.discover} className={buttonVariants({ variant: 'secondary', className: 'border-line-strong bg-surface text-fg' })}><Compass aria-hidden /> Keşfet</Link>
-          </div>
-        )}
-      </header>
+    <section aria-labelledby="taste-titles" className="animate-rise-in px-(--gutter) pb-14">
+      <SectionHeader id="taste-titles" title="Zevkini oluşturanlar" to={routes.taste} />
+      <p className="-mt-3 mb-4 text-[15px] text-fg-muted">“Bana göre” dediğin {number.format(total)} yapım.</p>
+      <ScrollRow label="Zevkini oluşturanlar" className="auto-cols-[62%] sm:auto-cols-[calc((100%-1.75rem)/3)] lg:auto-cols-[calc((100%-3.5rem)/5)]">
+        {items.slice(0, 12).map(({ media }) => <StillCard key={media.id} media={media} />)}
+      </ScrollRow>
+    </section>
+  )
+}
 
+function TasteDetails({ taste }: { taste: Taste }) {
+  if (taste.stage === 'Starting' && taste.representative.length === 0) return null
+  return (
+    <section aria-label="Zevkinin ayrıntıları" className="space-y-14 px-(--gutter) pb-16">
       {taste.stage !== 'Starting' && (
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
-          {taste.topGenres.length > 0 && (
-            <Dimension title="Öne çıkan türler" note="Beğendikçe güçlenir; beğenmediğin yapım türünü etkilemez.">
-              <ShareBars label="Tür dağılımı" rows={taste.topGenres.map((g) => ({ key: g.slug, label: g.name, share: g.share, href: `/discover?genre=${g.slug}` }))} />
-              {taste.lessPreferred.length > 0 && (
-                <p className="mt-5 text-[13px] text-fg-subtle">
-                  Daha az yöneldiklerin:{' '}
-                  {taste.lessPreferred.map((g, i) => (
-                    <span key={g.slug}>{i > 0 && ', '}<span className="text-fg-muted">{g.name}</span></span>
-                  ))}
-                </p>
-              )}
-            </Dimension>
-          )}
           {taste.eras && (
             <Dimension title="Dönemler">
               <ShareBars label="Dönem tercihi" rows={taste.eras.map((b) => ({ key: b.key, label: eraLabels[b.key] ?? b.key, share: b.share, href: eraHref(b) }))} />
@@ -127,7 +123,7 @@ function FilmDna({ profile }: { profile: Profile }) {
           {taste.types && (
             <Dimension title="Film mi, dizi mi?">
               <div className="flex h-2 overflow-hidden rounded-full bg-line" role="img" aria-label={`Film %${Math.round(taste.types.movie * 100)}, dizi %${Math.round(taste.types.tvShow * 100)}`}>
-                <span className="bg-cream" style={{ width: `${taste.types.movie * 100}%` }} />
+                <span className="bg-solid" style={{ width: `${taste.types.movie * 100}%` }} />
                 <span className="bg-emphasis/50" style={{ width: `${taste.types.tvShow * 100}%` }} />
               </div>
               <p className="mt-3 flex justify-between text-[14px]">

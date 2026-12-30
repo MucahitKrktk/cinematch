@@ -281,8 +281,12 @@ class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin
   }
 }
 
-void showMessage(BuildContext context, String message, {String? actionLabel, VoidCallback? onAction}) {
-  final messenger = ScaffoldMessenger.of(context);
+void showMessage(BuildContext context, String message, {String? actionLabel, VoidCallback? onAction}) =>
+    showMessageOn(ScaffoldMessenger.of(context), message, actionLabel: actionLabel, onAction: onAction);
+
+/// For a widget that may be gone by the time there is something to say (a card that leaves its list): take the
+/// messenger first, then act.
+void showMessageOn(ScaffoldMessengerState messenger, String message, {String? actionLabel, VoidCallback? onAction}) {
   messenger.hideCurrentSnackBar();
   messenger.showSnackBar(
     SnackBar(

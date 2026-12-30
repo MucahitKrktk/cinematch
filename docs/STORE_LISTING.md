@@ -10,12 +10,12 @@ Uygulama adı henüz kesinleşmedi; ad değişirse yalnızca başlık değişir.
 
 10 film kaydır, seni tanısın. Sonra ne izleyeceğini sen aramazsın.
 
-Beğendiğini sağa, beğenmediğini sola, izlediğini yukarı kaydır. CineMatch, sevdiğin yapımları seven insanların başka neler sevdiğine bakar ve sana en yakın film ve dizileri öne çıkarır.
+Sana göre olanı sağa, olmayanı sola, sonra izlemek istediğini yukarı kaydır. CineMatch, sevdiğin yapımları seven insanların başka neler sevdiğine bakar ve sana en yakın film ve dizileri öne çıkarır.
 
 - **Neden önerildiğini görürsün.** Her öneri, beğendiğin hangi yapımdan geldiğini söyler.
-- **Bir kez beğenmediğin, bir daha önüne gelmez.** O türden vazgeçmeden.
+- **Sana göre olmayan, bir daha önüne gelmez.** O türden vazgeçmeden.
 - **Bu akşam için tek karar.** Ruh halini ve vaktini söyle, sana tek bir yapım seçsin.
-- **Her şey tek yerde.** İzleyeceklerin, izlediklerin, beğendiklerin ve kendi listelerin.
+- **Her şey tek yerde.** Listende izleyeceklerin, kütüphanende izlediklerin ve sevdiklerin, bir de kendi listelerin.
 - **Spoiler yemezsin.** Spoiler içeren ya da içerebilecek yorumlar sen isteyene kadar gizli kalır.
 - **Türkiye'de nerede izlenir?** Yapımın hangi platformda olduğunu gör.
 

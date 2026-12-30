@@ -81,6 +81,60 @@ public sealed class HomeExclusionTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Tonight_comes_from_the_list_first_then_from_unseen_likes_then_from_the_engine()
+    {
+        var (session, _) = await _client.RegisterSessionAsync();
+        var token = session.AccessToken;
+        async Task<IReadOnlyList<PickBody>> PicksAsync() =>
+            (await (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/home", token)).ReadAsync<PicksBody>()).Featured;
+
+        var start = await PicksAsync();
+        Assert.Equal(8, start.Count);
+        Assert.All(start, p => Assert.Equal("Recommendation", p.Source));
+        var (liked, listed, seen) = (start[0].Media.Id, start[1].Media.Id, start[2].Media.Id);
+
+        await ActAsync(token, liked, "Like");
+        await ActAsync(token, listed, "WatchlistAdd");
+        await ActAsync(token, seen, "Like");
+        await ActAsync(token, seen, "Watched");
+
+        var after = await PicksAsync();
+        Assert.Equal((listed, "Watchlist"), (after[0].Media.Id, after[0].Source));
+        Assert.Equal((liked, "Taste"), (after[1].Media.Id, after[1].Source));
+        Assert.DoesNotContain(seen, after.Select(p => p.Media.Id));
+        Assert.Equal(8, after.Select(p => p.Media.Id).Distinct().Count());
+        Assert.All(after.Skip(2), p => Assert.Equal("Recommendation", p.Source));
+    }
+
+    [Fact]
+    public async Task Todays_highlights_are_six_different_titles_of_both_types_without_the_ones_already_judged()
+    {
+        async Task<IReadOnlyList<TodayItem>> TodayAsync(string? token) =>
+            (await (token is null ? await _client.GetAsync("/api/v1/home") : await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/home", token)).ReadAsync<TodayBody>()).Today;
+
+        var guest = await TodayAsync(null);
+        Assert.Equal(6, guest.Select(t => t.Id).Distinct().Count());
+        Assert.All(guest, t => Assert.NotNull(t.BackdropUrl));
+        Assert.InRange(guest.Count(t => t.Type == "Movie"), 2, 4); // films and series share the row
+
+        var (session, _) = await _client.RegisterSessionAsync();
+        await ActAsync(session.AccessToken, guest[0].Id, "Watched");
+        await ActAsync(session.AccessToken, guest[1].Id, "Dislike");
+        await ActAsync(session.AccessToken, guest[2].Id, "WatchlistAdd");
+        var member = await TodayAsync(session.AccessToken);
+        Assert.Equal(6, member.Count);
+        Assert.DoesNotContain(guest[0].Id, member.Select(t => t.Id));
+        Assert.DoesNotContain(guest[1].Id, member.Select(t => t.Id));
+        Assert.Contains(guest[2].Id, member.Select(t => t.Id)); // planned, not seen
+    }
+
+    private sealed record TodayBody(IReadOnlyList<TodayItem> Today);
+    private sealed record TodayItem(Guid Id, string Type, string? BackdropUrl);
+    private sealed record PicksBody(IReadOnlyList<PickBody> Featured);
+    private sealed record PickBody(MediaIdBody Media, int MatchPercent, string Source);
+    private sealed record MediaIdBody(Guid Id);
+
+    [Fact]
     public async Task Guests_get_the_cold_start_row_unchanged()
     {
         var home = await (await _client.GetAsync("/api/v1/home")).ReadAsync<HomeBody>();

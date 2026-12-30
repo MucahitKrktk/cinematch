@@ -61,8 +61,7 @@ export function FollowButton({ user, variant = 'row' }: FollowButtonProps) {
         aria-busy={Boolean(state.pending[user.id]) || undefined}
         aria-label={following ? `${user.displayName} takibini bırak` : `${user.displayName} takip et`}
         className={cn(
-          buttonVariants({ variant: following ? 'secondary' : variant === 'lead' ? 'primary' : 'secondary', size: variant === 'lead' ? 'md' : 'sm' }),
-          variant === 'row' && !following && 'border-line-strong bg-surface text-fg hover:bg-surface-raised',
+          buttonVariants({ variant: following || variant !== 'lead' ? 'quiet' : 'primary', size: variant === 'lead' ? 'md' : 'sm' }),
           following && 'border-line-strong bg-surface-raised text-fg-muted hover:text-fg',
         )}
       >

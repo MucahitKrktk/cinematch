@@ -36,11 +36,11 @@ export function TrendsPage() {
 
       <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
         <header className="animate-rise-in">
-          <p className="text-eyebrow font-medium text-fg-muted uppercase">
+          <p className="text-eyebrow font-semibold text-fg-muted">
             {trends.source ? `${sourceLabel(trends.source)} verisi` : 'Trendler'}
             {trends.capturedAtUtc && <span className="normal-case tracking-normal"> · {updatedAgo(trends.capturedAtUtc)} güncellendi</span>}
           </p>
-          <h1 className="mt-4 font-display text-display font-semibold text-fg">
+          <h1 className="mt-4 text-display font-bold text-fg">
             Trendler
             <em className="block text-emphasis">{headline(choices.window)}</em>
           </h1>
@@ -105,7 +105,7 @@ function TrendsContent({ trends, choices, featured, rest }: {
 
       <div className="mt-10 flex justify-center">
         {query.hasNextPage ? (
-          <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+          <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
             {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
           </Button>
         ) : (

@@ -26,10 +26,10 @@ describe('resolveGesture', () => {
     expect(resolveGesture({ dx: 90, dy: 0, vx: 0.2, vy: 0 })).toBeNull()
   })
 
-  it('dragging or flicking up means "izledim"; down, or a short lift, springs back', () => {
-    expect(resolveGesture({ dx: 0, dy: -130, vx: 0, vy: 0 })).toBe('watched')
-    expect(resolveGesture({ dx: 0, dy: -40, vx: 0, vy: -0.8 })).toBe('watched')
-    expect(resolveGesture({ dx: 50, dy: -300, vx: 1, vy: -2 })).toBe('watched') // mostly upward, even with a sideways flick
+  it('dragging or flicking up means "sonra izle"; down, or a short lift, springs back', () => {
+    expect(resolveGesture({ dx: 0, dy: -130, vx: 0, vy: 0 })).toBe('watchlist')
+    expect(resolveGesture({ dx: 0, dy: -40, vx: 0, vy: -0.8 })).toBe('watchlist')
+    expect(resolveGesture({ dx: 50, dy: -300, vx: 1, vy: -2 })).toBe('watchlist') // mostly upward, even with a sideways flick
     expect(resolveGesture({ dx: 15, dy: -90, vx: 0, vy: 0 })).toBeNull()
     expect(resolveGesture({ dx: 0, dy: 200, vx: 0, vy: 1 })).toBeNull()
   })
@@ -41,7 +41,7 @@ describe('resolveGesture', () => {
 
   it('reports intent strength and caps rotation', () => {
     expect(dragIntent({ dx: 60, dy: 0 })).toEqual({ decision: 'like', strength: 0.5 })
-    expect(dragIntent({ dx: 0, dy: -60 })).toEqual({ decision: 'watched', strength: 0.5 })
+    expect(dragIntent({ dx: 0, dy: -60 })).toEqual({ decision: 'watchlist', strength: 0.5 })
     expect(dragIntent({ dx: 0, dy: 220 })).toEqual({ decision: null, strength: 0 })
     expect(dragRotation(10_000)).toBe(8)
     expect(dragRotation(-60)).toBe(-2)
@@ -79,7 +79,7 @@ describe('deckReducer', () => {
     expect(state.evaluated).toBe(0)
     expect(state.recent).toEqual([])
     expect(state.liked).toEqual([])
-    expect(state.notice).toEqual({ kind: 'decision-failed', title: 'Joker' })
+    expect(state.notice).toEqual({ title: 'Joker' })
   })
 
   it('brings a card back immediately when persistence fails mid-exit', () => {
@@ -90,15 +90,15 @@ describe('deckReducer', () => {
     expect(buildDeck(cards, state).map((c) => c.media.id)).toEqual(['a', 'b']) // no duplicate slot
   })
 
-  it('keeps watchlist independent from decisions and reverts it on failure', () => {
-    const media = card('a').media
-    let state = deckReducer(fresh(), { type: 'watchlist', media, value: true })
-    expect(state.watchlist.a).toBe(true)
-    expect(state.evaluated).toBe(0)
-    state = deckReducer(state, { type: 'watchlistFailed', media, value: false })
-    expect(state.watchlist.a).toBe(false)
-    expect(state.recent).toEqual([])
-    expect(state.liked).toEqual([])
+  it('keeps a heart only on the title just marked as watched', () => {
+    let state = deckReducer(fresh(), { type: 'decide', card: card('a'), decision: 'watched' })
+    state = deckReducer(state, { type: 'loved', id: 'a', value: true })
+    expect(state.last?.loved).toBe(true)
+    expect(state.liked).toEqual([]) // loved is about a seen film; "bana göre" is its own answer
+
+    state = deckReducer(deckReducer(state, { type: 'exited', id: 'a' }), { type: 'decide', card: card('b'), decision: 'watchlist' })
+    expect(deckReducer(state, { type: 'loved', id: 'b', value: true })).toBe(state)
+    expect(deckReducer(state, { type: 'loved', id: 'a', value: true })).toBe(state)
   })
 
   it('has no session limit: decisions keep counting far past 20', () => {
@@ -145,7 +145,7 @@ describe('deckReducer', () => {
     const joker = card('a', 'Joker')
     expect(fresh().last).toBeNull()
     let state = deckReducer(fresh(), { type: 'decide', card: joker, decision: 'watched' })
-    expect(state.last).toEqual({ title: 'Joker', decision: 'watched' })
+    expect(state.last).toEqual({ id: 'a', title: 'Joker', decision: 'watched', loved: false })
     state = deckReducer(state, { type: 'persistFailed', card: joker, decision: 'watched' })
     expect(state.last).toBeNull()
   })
@@ -162,7 +162,7 @@ describe('deckReducer', () => {
 
 describe('keyboard', () => {
   it('maps the arrows to the same directions as the gestures', () => {
-    expect(['ArrowLeft', 'ArrowUp', 'ArrowRight'].map(keyToCommand)).toEqual(['dislike', 'watched', 'like'])
+    expect(['ArrowLeft', 'ArrowUp', 'ArrowRight'].map(keyToCommand)).toEqual(['dislike', 'watchlist', 'like'])
   })
 
   it('has no "+" shortcut and no other keys: +, =, Add, ArrowDown and unrelated keys do nothing', () => {
@@ -193,7 +193,7 @@ describe('reasonText', () => {
   it('adapts progress copy to confidence', () => expect(progressCopy('High').title).toBe('Seni iyi tanıyoruz'))
 })
 
-describe('decision pipeline — "+" (add to watchlist and move on)', () => {
+describe('decision pipeline', () => {
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
   const [a, b] = [card('a'), card('b')]
   const deck3 = [a, b, card('c')]
@@ -216,7 +216,7 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
     return { pipeline, calls, onPersisted, state: () => state }
   }
 
-  it('maps every decision to its own signal: right → Like, left → Dislike, up → Watched, "Listeme ekle" → WatchlistAdd only (never a Skip)', () => {
+  it('maps every decision to its own signal: right → Like, left → Dislike, up → WatchlistAdd only, "Zaten izledim" → Watched (never a Skip)', () => {
     const t = setup(() => Promise.resolve())
     for (const [id, decision] of [['a', 'like'], ['b', 'dislike'], ['c', 'watchlist'], ['d', 'watched']] as const) {
       expect(t.pipeline.decide(card(id), decision)).toBe(true)
@@ -225,7 +225,7 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
 
     expect(t.calls).toEqual([['a', 'Like'], ['b', 'Dislike'], ['c', 'WatchlistAdd'], ['d', 'Watched']])
     expect(t.calls.map(([, action]) => action)).not.toContain('Skip')
-    expect(t.state().recent.map((r) => r.kind)).toEqual(['watched', 'watchlist', 'dislike', 'like']) // "Son değerlendirdiklerin" keeps every kind
+    expect(t.state().recent.map((r) => r.kind)).toEqual(['watched', 'watchlist', 'dislike', 'like']) // "Son kaydırdıkların" keeps every kind
   })
 
   it('saves WatchlistAdd, exits the card, shows the next one and counts progress', async () => {
@@ -257,11 +257,11 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
     expect(t.state().exiting).toBeNull()
     expect(buildDeck(deck3, t.state())[0]?.media.id).toBe('a')
     expect(t.state().recent).toEqual([])
-    expect(t.state().notice).toEqual({ kind: 'decision-failed', title: 'a' })
+    expect(t.state().notice).toEqual({ title: 'a' })
     expect(t.pipeline.decide(a, 'watchlist')).toBe(true) // the restored card can be added again
   })
 
-  it('a fast double click (button or "+" key) commits one card only', () => {
+  it('a fast double click (button or arrow key) commits one card only', () => {
     const t = setup(() => new Promise(() => undefined))
 
     expect(t.pipeline.decide(a, 'watchlist')).toBe(true)
@@ -273,6 +273,25 @@ describe('decision pipeline — "+" (add to watchlist and move on)', () => {
     t.pipeline.exited('a')
     expect(t.pipeline.decide(b, 'like')).toBe(true)
     expect(t.calls.map(([id, action]) => `${id}:${action}`)).toEqual(['a:WatchlistAdd', 'b:Like'])
+  })
+
+  it('"Sevdin mi?" sends the heart after the watched it belongs to, and takes it back when that fails', async () => {
+    let answer: (() => void) | undefined
+    const t = setup(() => (t.calls.length === 1 ? new Promise<void>((resolve) => (answer = resolve)) : t.calls.length === 2 ? Promise.resolve() : Promise.reject(new Error('500'))))
+    t.pipeline.decide(a, 'watched')
+    t.pipeline.love('a', true)
+    await settle()
+    expect(t.calls).toEqual([['a', 'Watched']]) // still waiting for the first answer
+    expect(t.state().last?.loved).toBe(true)
+
+    answer?.()
+    await settle()
+    expect(t.calls).toEqual([['a', 'Watched'], ['a', 'Like']])
+
+    t.pipeline.love('a', false)
+    await settle()
+    expect(t.calls.at(-1)).toEqual(['a', 'ClearReaction'])
+    expect(t.state().last?.loved).toBe(true) // the server still has it
   })
 
   it('keeps accepting decisions long past the old 20-card limit', () => {

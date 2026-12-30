@@ -44,7 +44,7 @@ export function FeedSection() {
           </ul>
           {query.hasNextPage && (
             <div className="mt-6 flex justify-center">
-              <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+              <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
                 {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
               </Button>
             </div>

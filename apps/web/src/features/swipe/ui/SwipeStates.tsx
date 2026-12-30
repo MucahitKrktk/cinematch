@@ -8,10 +8,10 @@ import { Skeleton } from '@/shared/ui/Skeleton'
 
 export function StackSkeleton() {
   return (
-    <div className="relative aspect-[2/3] w-(--card-w)" aria-busy="true" aria-label="Filmler hazırlanıyor">
-      <Skeleton className="absolute inset-0 rounded-[18px] opacity-50" style={{ transform: 'translateX(var(--fan-x)) translateY(6%) rotate(var(--fan-r)) scale(0.78)' }} />
-      <Skeleton className="absolute inset-0 rounded-[18px] opacity-40" style={{ transform: 'translateX(calc(-0.95 * var(--fan-x))) translateY(4%) rotate(calc(-1.15 * var(--fan-r))) scale(0.82)' }} />
-      <Skeleton className="absolute inset-0 rounded-[18px]" style={{ transform: 'rotate(var(--rest-rot))' }} />
+    <div className="relative aspect-(--card-ar) w-(--card-w)" aria-busy="true" aria-label="Filmler hazırlanıyor">
+      <Skeleton className="absolute inset-0 rounded-[30px] opacity-50" style={{ transform: 'translateX(var(--fan-x)) translateY(6%) rotate(var(--fan-r)) scale(0.78)' }} />
+      <Skeleton className="absolute inset-0 rounded-[30px] opacity-40" style={{ transform: 'translateX(calc(-0.95 * var(--fan-x))) translateY(4%) rotate(calc(-1.15 * var(--fan-r))) scale(0.82)' }} />
+      <Skeleton className="absolute inset-0 rounded-[30px]" style={{ transform: 'rotate(var(--rest-rot))' }} />
     </div>
   )
 }
@@ -19,7 +19,7 @@ export function StackSkeleton() {
 /** Card-shaped surface for non-card states, so the layout never jumps. */
 function StackPanel({ children }: { children: ReactNode }) {
   return (
-    <div className="grid aspect-[2/3] w-(--card-w) animate-fade-in place-items-center rounded-[18px] border border-line bg-surface/60 p-8 text-center backdrop-blur-md">
+    <div className="grid aspect-(--card-ar) w-(--card-w) animate-fade-in place-items-center rounded-[30px] bg-surface/60 p-8 shadow-[inset_0_0_0_1px_var(--glass-edge)] text-center backdrop-blur-md">
       <div className="flex flex-col items-center">{children}</div>
     </div>
   )
@@ -32,7 +32,7 @@ export function StackError({ onRetry }: { onRetry: () => void }) {
         Filmler şu an <em className="text-emphasis">yüklenemedi.</em>
       </p>
       <p className="mt-3 text-[14px] text-fg-muted">Bağlantını kontrol edip tekrar dene.</p>
-      <Button variant="secondary" size="sm" className="mt-6 border-line-strong bg-surface text-fg" onClick={onRetry}>
+      <Button variant="quiet" size="sm" className="mt-6" onClick={onRetry}>
         <RotateCw aria-hidden /> Tekrar dene
       </Button>
     </StackPanel>

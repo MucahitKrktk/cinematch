@@ -48,7 +48,7 @@ export function Popover({ label, active, open, onOpenChange, children, align = '
         className={cn(
           'inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-[13.5px] backdrop-blur-md',
           'transition-[background-color,border-color,color] duration-(--motion-fast) ease-standard',
-          active ? 'border-cream/50 bg-cream/12 text-fg' : 'border-line bg-surface/60 text-fg-muted hover:border-line-strong hover:text-fg',
+          active ? 'border-fg/50 bg-overlay-active text-fg' : 'border-line bg-overlay-active text-fg-muted hover:border-line-strong hover:text-fg',
         )}
       >
         {label}

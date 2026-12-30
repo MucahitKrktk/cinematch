@@ -71,7 +71,7 @@ function ReportForm({ target, onClose, firstRef }: Omit<Props, 'open'> & { first
               value={r.value}
               checked={reason === r.value}
               onChange={() => setReason(r.value)}
-              className="size-4 accent-[var(--color-cream)]"
+              className="size-4 accent-[var(--color-solid)]"
             />
             {r.label}
           </label>

@@ -138,7 +138,7 @@ const _privacy = [
     'Diğer üyeler neyi görür?',
     [
       'Görünen adın, yazdığın yorumlar ve o yapıma verdiğin puan herkese açıktır; seni takip edenler yeni yorumlarını akışlarında ve bildirimlerinde görür. Birini takip ettiğinde o kişi bunu bildirim olarak görür.',
-      'İzlediklerin, beğenilerin, izleme listen ve listelerin gizlidir. Bir listeyi yalnızca sen “Bağlantıyla paylaş”ı açarsan bağlantıyı bilen herkes görebilir; paylaşımı istediğin an kapatabilirsin.',
+      'İzlediklerin, beğenilerin, izleyeceklerin ve listelerin gizlidir. Bir listeyi yalnızca sen “Bağlantıyla paylaş”ı açarsan bağlantıyı bilen herkes görebilir; paylaşımı istediğin an kapatabilirsin.',
     ],
   ),
   (

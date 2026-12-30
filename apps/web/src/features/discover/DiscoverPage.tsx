@@ -1,29 +1,35 @@
 import { useQuery } from '@tanstack/react-query'
-import { SlidersHorizontal, X } from 'lucide-react'
+import { ChevronLeft, SlidersHorizontal, X } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { moods } from '@/entities/mood/moods'
 import { catalogKeys, fetchFacets } from '@/features/catalog/api/catalogApi'
 import { useCatalogResults } from '@/features/catalog/hooks/useCatalogResults'
 import { activeFilterCount, emptyFilters, parseFilters, patchedSearchParams, sortKeyFromApi, toSearchParams, type CatalogFilters, type FilterPatch, type SortKey, type TypeFilter } from '@/features/catalog/model/filters'
 import { ResultsGrid } from '@/features/catalog/ui/ResultsGrid'
+import { routes } from '@/shared/config/routes'
 import { liveSearchParams } from '@/shared/lib/liveSearchParams'
 import { Popover } from '@/shared/ui/Popover'
 import { SegmentedControl } from '@/shared/ui/SegmentedControl'
 import { Select } from '@/shared/ui/Select'
 import { countryLabel, languageLabel, runtimeLabel, sortLabels, yearLabel } from './model/labels'
+import { catalogueParams, feelingOf } from './model/feelings'
 import { DiscoverShortcuts } from './ui/DiscoverShortcuts'
+import { FeelingsPage } from './ui/FeelingsPage'
 import { GenreField, MoodField, MoreFields, RatingField, RuntimeField, YearField } from './ui/FilterFields'
 import { BottomSheet, SheetSection } from '@/shared/ui/BottomSheet'
 
 type PanelKey = 'genre' | 'mood' | 'year' | 'rating' | 'runtime' | 'more'
 const panelKeys: PanelKey[] = ['genre', 'mood', 'year', 'rating', 'runtime', 'more']
 
-/**
- * "Ne izlemek istiyorsun?" — editorial discovery. The URL is the only filter state:
- * refresh/share/back-forward all work, and invalid values are dropped by the parser.
- */
+/** Keşfet: a bare address asks "Canın ne çekiyor?"; with any parameter it is the catalogue. */
 export function DiscoverPage() {
+  const [params] = useSearchParams()
+  return params.size === 0 ? <FeelingsPage /> : <CataloguePage />
+}
+
+/** The URL is the only filter state: refresh/share/back-forward all work, and invalid values are dropped by the parser. */
+function CataloguePage() {
   const [params, setParams] = useSearchParams()
   const filters = useMemo(() => parseFilters(params), [params])
   const results = useCatalogResults(filters)
@@ -32,16 +38,18 @@ export function DiscoverPage() {
   const [panel, setPanel] = useState<PanelKey | null>(initialPanel ?? null)
   const [sheetOpen, setSheetOpen] = useState(false)
 
-  const update = useCallback((patch: FilterPatch) => setParams(patchedSearchParams(patch), { preventScrollReset: true }), [setParams])
+  const update = useCallback((patch: FilterPatch) => setParams(catalogueParams(patchedSearchParams(patch), liveSearchParams()), { preventScrollReset: true }), [setParams])
   const reset = () => {
     const { q } = parseFilters(liveSearchParams())
-    setParams(toSearchParams({ ...emptyFilters, ...(q ? { q } : {}) }))
+    setParams(catalogueParams(toSearchParams({ ...emptyFilters, ...(q ? { q } : {}) }), liveSearchParams()))
   }
   const toggle = (key: PanelKey) => (open: boolean) => setPanel(open ? key : null)
   const closeSheet = useCallback(() => setSheetOpen(false), [])
 
   const genreName = (slug: string) => facets.data?.genres.find((g) => g.value === slug)?.label ?? slug
-  const chips = activeChips(filters, genreName, results.person?.name, update)
+  const feeling = feelingOf(params)
+  // The title already says what a feeling's genres are.
+  const chips = activeChips(feeling ? { ...filters, genres: [] } : filters, genreName, results.person?.name, update)
   const sortOptions = (['popular', 'rating', 'newest'] as SortKey[])
     .concat(filters.q ? ['relevance'] : [])
     .concat(results.signedIn ? ['match'] : [])
@@ -59,13 +67,12 @@ export function DiscoverPage() {
   }
 
   return (
-    <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
+    <div className="px-(--gutter) pt-2 pb-20 sm:pt-6">
       <header className="animate-rise-in">
-        <p className="text-eyebrow font-medium text-fg-muted uppercase">Keşfet</p>
-        <h1 className="mt-4 font-display text-display font-semibold text-fg">
-          Ne izlemek <em className="text-emphasis">istiyorsun?</em>
-        </h1>
-        <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Tür, dönem ya da ruh hali seç; gerisini katalogdan getirelim.</p>
+        <Link to={routes.discover} className="-ml-1.5 inline-flex h-10 items-center gap-1 rounded-full pr-3 text-[15px] font-semibold text-fg-muted hover:text-fg">
+          <ChevronLeft aria-hidden className="size-5" /> Keşfet’e dön
+        </Link>
+        <h1 className="mt-1 text-display font-bold text-fg">{feeling?.name ?? 'Katalog'}</h1>
       </header>
 
       <div className="mt-8">
@@ -106,7 +113,7 @@ export function DiscoverPage() {
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface/60 px-4 text-[13.5px] text-fg lg:hidden"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-overlay-active px-4 text-[13.5px] text-fg lg:hidden"
         >
           <SlidersHorizontal aria-hidden className="size-4" />
           Filtreler{activeFilterCount(filters) > 0 && ` · ${activeFilterCount(filters)}`}
@@ -117,7 +124,7 @@ export function DiscoverPage() {
           <Select
             value={effectiveSort}
             onChange={(e) => update({ sort: e.target.value as SortKey })}
-            className="h-10 rounded-full border border-line bg-surface/60 px-3.5 text-[13.5px] text-fg focus:border-fg-muted focus:outline-none"
+            className="h-10 rounded-full border border-line bg-overlay-active px-3.5 text-[13.5px] text-fg focus:border-fg-muted focus:outline-none"
           >
             {sortOptions.map((s) => (
               <option key={s} value={s}>{sortLabels[s]}</option>

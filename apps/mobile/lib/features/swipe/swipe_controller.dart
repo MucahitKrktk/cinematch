@@ -4,9 +4,12 @@ import '../../app/app_state.dart';
 import '../../data/models.dart';
 
 class SwipeRecord {
-  const SwipeRecord(this.item, this.decision);
+  const SwipeRecord(this.item, this.decision, {this.loved = false});
   final Recommended item;
   final SwipeDecision decision;
+
+  /// "Zaten izledim", then "Sevdin mi?": yes.
+  final bool loved;
 }
 
 /// Deck logic for Film Kaydır, independent of widgets so it can be tested:
@@ -137,6 +140,29 @@ class SwipeController extends ChangeNotifier {
     }
   }
 
+  /// The answer to "Sevdin mi?" after a title was marked as already watched; asking again takes it back.
+  Future<void> toggleLoved() async {
+    final record = last;
+    if (record == null || record.decision != SwipeDecision.watched) return;
+    void set(bool loved) {
+      final i = history.indexWhere((h) => identical(h.item, record.item));
+      if (i >= 0) history[i] = SwipeRecord(record.item, record.decision, loved: loved);
+      notifyListeners();
+    }
+
+    set(!record.loved);
+    try {
+      await app.interact(
+        record.item.media.id,
+        record.loved ? InteractionAction.clearReaction : InteractionAction.like,
+        source: InteractionSource.swipe,
+      );
+    } catch (_) {
+      set(record.loved);
+      rethrow;
+    }
+  }
+
   /// Puts the last card back on top and reverts what it did.
   Future<void> undo() async {
     final record = last;
@@ -146,6 +172,7 @@ class SwipeController extends ChangeNotifier {
     deck.insert(0, record.item);
     if (sinceSummary > 0) sinceSummary--;
     notifyListeners();
+    if (record.loved) await app.interact(record.item.media.id, InteractionAction.clearReaction, source: InteractionSource.swipe);
     await app.interact(record.item.media.id, switch (record.decision) {
       SwipeDecision.liked || SwipeDecision.disliked => InteractionAction.clearReaction,
       SwipeDecision.watched => InteractionAction.unwatched,

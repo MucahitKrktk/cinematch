@@ -32,7 +32,7 @@ export function PasswordSection() {
           {...register('newPassword')}
         />
         <PasswordField label="Yeni şifre (tekrar)" autoComplete="new-password" error={fieldError('confirm')} {...register('confirm')} />
-        <Button type="submit" variant="secondary" className="self-start border-line-strong bg-surface text-fg" disabled={mutation.isPending}>
+        <Button type="submit" variant="quiet" className="self-start" disabled={mutation.isPending}>
           {mutation.isPending ? 'Değiştiriliyor…' : 'Şifreyi değiştir'}
         </Button>
       </form>

@@ -8,7 +8,7 @@ A movie and TV platform for people who cannot decide what to watch. It learns yo
 
 - **Personal recommendations** based on a taste profile built from likes and ratings
 - **Swipe discovery** for quick decisions
-- **Library**: watchlist, favorites, ratings and shareable lists
+- **Library**: titles to watch, watched titles with hearts, ratings and shareable lists
 - **Community**: reviews with spoiler flags, and following other members
 - **Catalog** kept up to date from TMDB by a background worker
 

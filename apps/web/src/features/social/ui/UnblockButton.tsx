@@ -8,9 +8,8 @@ export function UnblockButton({ user }: { user: { id: string; displayName: strin
   return (
     <span className="inline-flex flex-col items-end gap-1">
       <Button
-        variant="secondary"
+        variant="quiet"
         size="sm"
-        className="border-line-strong bg-surface text-fg"
         disabled={unblock.isPending}
         aria-label={`${user.displayName} engelini kaldır`}
         onClick={() => unblock.mutate()}

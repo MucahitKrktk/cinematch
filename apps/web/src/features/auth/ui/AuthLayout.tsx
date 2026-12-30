@@ -54,7 +54,7 @@ export function AuthLayout({ eyebrow, title, description, children }: AuthLayout
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_20%_10%,color-mix(in_oklab,var(--ambient)_45%,transparent),transparent_70%)] opacity-60 light:opacity-25"
         />
         <div className="mx-auto w-full max-w-[25rem] animate-page-in">
-          <p className="text-eyebrow font-medium text-fg-muted uppercase">{eyebrow}</p>
+          <p className="text-eyebrow font-semibold text-fg-muted">{eyebrow}</p>
           <h1 className="mt-4 font-display text-balance text-[clamp(1.8rem,2.4vw,2.32rem)] leading-[1.1] font-semibold text-fg">{title}</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">{description}</p>
           <div className="mt-9">{children}</div>

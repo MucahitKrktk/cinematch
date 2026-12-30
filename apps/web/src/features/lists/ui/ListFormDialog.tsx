@@ -118,7 +118,7 @@ function ListForm({ list, initialName, onClose, onSaved, nameRef }: Omit<ListFor
           onChange={(e) => setIsPublic(e.target.checked)}
           className="peer sr-only"
         />
-        <span aria-hidden className="relative mt-0.5 h-6 w-10 shrink-0 rounded-full bg-line-strong transition-colors duration-(--motion-fast) peer-checked:bg-cream peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-fg after:transition-transform after:duration-(--motion-fast) peer-checked:after:translate-x-4 peer-checked:after:bg-cream-fg" />
+        <span aria-hidden className="relative mt-0.5 h-6 w-10 shrink-0 rounded-full bg-line-strong transition-colors duration-(--motion-fast) peer-checked:bg-solid peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-fg after:transition-transform after:duration-(--motion-fast) peer-checked:after:translate-x-4 peer-checked:after:bg-on-solid" />
         <span className="min-w-0">
           <span className="block text-[14.5px] font-medium text-fg">Bağlantıyla paylaş</span>
           <span className="mt-0.5 block text-[12.5px] leading-snug text-fg-muted">

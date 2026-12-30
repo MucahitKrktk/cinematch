@@ -7,6 +7,7 @@ export const libraryCountsSchema = z.object({
   watchlist: z.number().int(),
   watched: z.number().int(),
   liked: z.number().int(),
+  loved: z.number().int(),
 })
 
 export const libraryItemSchema = z.object({

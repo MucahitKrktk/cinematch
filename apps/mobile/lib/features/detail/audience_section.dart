@@ -135,7 +135,7 @@ class _Community extends StatelessWidget {
                                       height: 5,
                                       width: box.maxWidth * (n / (maxCount * 2)).clamp(0.02, 1),
                                       decoration: BoxDecoration(
-                                        color: c.isDark ? Cm.cream.withValues(alpha: 0.75) : c.emphasis,
+                                        color: c.solid.withValues(alpha: 0.75),
                                         borderRadius: BorderRadius.circular(3),
                                       ),
                                     ),
@@ -347,7 +347,7 @@ class _ReviewFormState extends State<_ReviewForm> {
                   ],
                 ),
               ),
-              Switch.adaptive(value: _spoilers, activeTrackColor: Cm.cream, onChanged: (v) => setState(() => _spoilers = v)),
+              Switch.adaptive(value: _spoilers, activeTrackColor: Cm.like, onChanged: (v) => setState(() => _spoilers = v)),
             ],
           ),
         ),

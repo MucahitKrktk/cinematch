@@ -156,7 +156,7 @@ function DecisionView({ choices, decision, onChange }: {
             <ErrorState title="Karar şu an verilemedi." description="Bağlantını kontrol edip tekrar deneyebilirsin." onRetry={() => void refetch()} />
           ) : (
             <div role="status" className="space-y-4">
-              <p id="tonight-title" className="text-eyebrow font-medium text-media-muted uppercase">Senin için seçiyoruz…</p>
+              <p id="tonight-title" className="text-eyebrow font-semibold text-media-muted">Senin için seçiyoruz…</p>
               <Skeleton className="h-16 w-4/5 max-w-lg bg-white/[0.06]" />
               <Skeleton className="h-4 w-2/3 max-w-sm bg-white/[0.06]" />
               <Skeleton className="h-12 w-full max-w-md rounded-full bg-white/[0.06]" />

@@ -8,6 +8,7 @@ import '../theme/tokens.dart';
 import '../theme/typography.dart';
 import 'buttons.dart';
 import '../util/text_size.dart';
+import 'pressable.dart';
 import '../theme/app_icons.dart';
 import 'glass.dart';
 
@@ -241,6 +242,51 @@ Future<bool> confirm(
     ),
   );
   return ok ?? false;
+}
+
+/// One row of an actions sheet: icon, label and what it does; [selected] adds a check.
+class SheetRow extends StatelessWidget {
+  const SheetRow({super.key, required this.icon, required this.label, required this.onTap, this.hint, this.selected = false});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final String? hint;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cm;
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: hint == null ? label : '$label. $hint',
+      selected: selected ? true : null,
+      excludeChildSemantics: true,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 58),
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: selected ? c.solid : c.overlayActive),
+              child: Icon(icon, size: 19, color: selected ? c.onSolid : c.fg),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: CmType.label(c.fg, size: 16, weight: FontWeight.w600)),
+                  if (hint != null) Text(hint!, style: CmType.meta(c.fgMuted)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// iOS / macOS conventions (title placement, cancel buttons, alert style).

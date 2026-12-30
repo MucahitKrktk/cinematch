@@ -56,6 +56,7 @@ Future<(AppState, MaterialPreferences)> _prepare(CineMatchApi api) async {
   final app = AppState(api, device: device);
   final materials = MaterialPreferences();
   await materials.start();
+  await GlassLens.load();
   if (AppConfig.demo) {
     await app.login('deniz.kaya@ornek.com', 'ornek-sifre-1');
   } else {
@@ -144,6 +145,11 @@ class _CineMatchAppState extends State<CineMatchApp> {
           supportedLocales: const [Locale('tr', 'TR')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           routerConfig: _router,
+          // The status bar follows the theme unless something on top asks otherwise (`OverStill`).
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: context.cm.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+            child: child!,
+          ),
         ),
       ),
     ),

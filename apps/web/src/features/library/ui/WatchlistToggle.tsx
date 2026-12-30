@@ -55,14 +55,14 @@ export function WatchlistToggle({ mediaId, title, inWatchlist, className, source
     <button
       type="button"
       aria-pressed={interactions.state ? added : undefined}
-      aria-label={added ? `${title} izleme listesinden çıkar` : `${title} izleme listesine ekle`}
+      aria-label={added ? `${title} listemden çıkar` : `${title} listeme ekle`}
       title={interactions.failed ? 'Kaydedilemedi, tekrar dene' : undefined}
       onClick={() => interactions.act('watchlist')}
       className={cn(
-        'grid size-8 place-items-center rounded-full border backdrop-blur-md',
+        'grid size-9 place-items-center rounded-full border backdrop-blur-md',
         'transition-[background-color,border-color,transform] duration-(--motion-fast) ease-standard active:scale-90',
         added
-          ? 'border-cream bg-cream text-cream-fg'
+          ? 'border-white bg-white text-[#111113]'
           : 'border-white/55 bg-media-scrim/35 text-media-fg hover:border-white hover:bg-media-scrim/60',
         interactions.failed && 'border-dislike',
         className,

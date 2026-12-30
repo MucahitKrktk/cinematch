@@ -10,8 +10,8 @@ ThemeData buildTheme(CmColors c) {
   final brightness = c.isDark ? Brightness.dark : Brightness.light;
   final scheme = ColorScheme(
     brightness: brightness,
-    primary: Cm.cream,
-    onPrimary: Cm.creamFg,
+    primary: c.solid,
+    onPrimary: c.onSolid,
     secondary: c.emphasis,
     onSecondary: c.canvas,
     error: Cm.alert,
@@ -26,7 +26,7 @@ ThemeData buildTheme(CmColors c) {
   return base.copyWith(
     cupertinoOverrideTheme: CupertinoThemeData(
       brightness: brightness,
-      primaryColor: c.isDark ? Cm.cream : c.emphasis,
+      primaryColor: c.fg,
       scaffoldBackgroundColor: c.canvas,
       barBackgroundColor: c.canvas,
     ),
@@ -70,7 +70,7 @@ ThemeData buildTheme(CmColors c) {
     snackBarTheme: SnackBarThemeData(
       backgroundColor: c.surfaceRaised,
       contentTextStyle: CmType.body(c.fg, size: 14),
-      actionTextColor: Cm.cream,
+      actionTextColor: c.fg,
       behavior: SnackBarBehavior.floating,
       elevation: 0,
       shape: RoundedRectangleBorder(

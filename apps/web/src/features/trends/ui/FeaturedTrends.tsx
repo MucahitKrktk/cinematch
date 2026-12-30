@@ -83,7 +83,7 @@ function FeaturedCard({ item, lead, window, onWatchlistChange }: {
           </span>
           <span className="min-w-0 pb-0.5">
             {lead && (
-              <span className="block text-eyebrow font-medium text-media-muted uppercase">
+              <span className="block text-eyebrow font-semibold text-media-muted">
                 {window === 'day' ? 'Günün' : 'Haftanın'} bir numarası
               </span>
             )}

@@ -17,7 +17,7 @@ export function Choice({ selected, onClick, children }: { selected: boolean; onC
       onClick={onClick}
       className={cn(
         'rounded-full border px-3.5 py-1.5 text-[13px] transition-[background-color,border-color,color] duration-(--motion-fast) ease-standard',
-        selected ? 'border-cream/60 bg-cream/15 text-fg' : 'border-line text-fg-muted hover:border-line-strong hover:text-fg',
+        selected ? 'border-transparent bg-solid text-on-solid' : 'border-line text-fg-muted hover:border-line-strong hover:text-fg',
       )}
     >
       {children}
@@ -145,7 +145,7 @@ export function MoreFields({ filters, facets, update }: { filters: CatalogFilter
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="block">
-        <span className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Orijinal dil</span>
+        <span className="text-[12px] font-semibold text-fg-subtle">Orijinal dil</span>
         <Select wrapperClassName="mt-2 flex w-full" className={select} value={filters.lang ?? ''} onChange={(e) => update({ lang: e.target.value || undefined })}>
           <option value="">Tümü</option>
           {(facets?.languages ?? []).map((l) => (
@@ -154,7 +154,7 @@ export function MoreFields({ filters, facets, update }: { filters: CatalogFilter
         </Select>
       </label>
       <label className="block">
-        <span className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Ülke</span>
+        <span className="text-[12px] font-semibold text-fg-subtle">Ülke</span>
         <Select wrapperClassName="mt-2 flex w-full" className={select} value={filters.country ?? ''} onChange={(e) => update({ country: e.target.value || undefined })}>
           <option value="">Tümü</option>
           {(facets?.countries ?? []).map((c) => (

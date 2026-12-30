@@ -44,7 +44,7 @@ export function DecisionHero({ pick, mood, header, next, busy, onAccept }: Decis
 
       <div key={media.id} className="mt-auto flex items-end gap-10 pt-12 xl:gap-14">
         <div className="min-w-0 max-w-3xl flex-1">
-          <p className="animate-rise-in text-eyebrow font-medium text-media-muted uppercase">Bu akşam için seçimimiz</p>
+          <p className="animate-rise-in text-eyebrow font-semibold text-media-muted">Bu akşam için seçimimiz</p>
           <h1
             id="tonight-title"
             style={stagger(1)}
@@ -72,8 +72,8 @@ export function DecisionHero({ pick, mood, header, next, busy, onAccept }: Decis
             {media.genres.length > 0 && <p className="text-[15px] font-medium text-media-fg">{media.genres.join(' · ')}</p>}
           </div>
 
-          <div style={stagger(3)} className="mt-6 max-w-xl animate-rise-in border-l-2 border-cream/60 pl-4">
-            <p className="text-[11.5px] font-medium tracking-[0.18em] text-media-muted uppercase">Neden bu?</p>
+          <div style={stagger(3)} className="mt-6 max-w-xl animate-rise-in border-l-2 border-white/50 pl-4">
+            <p className="text-[11.5px] font-semibold text-media-muted">Neden bu?</p>
             <p className="mt-1.5 text-[15.5px] leading-relaxed text-media-fg sm:text-[16.5px]">{pickReason(pick.reason, mood, media.type)}</p>
             {notice && (
               <p className="mt-2.5 flex items-start gap-2 text-[13px] leading-snug text-media-muted">

@@ -135,42 +135,44 @@ class _TonightScreenState extends State<TonightScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) step == null ? context.pop() : _back();
       },
-      child: Scaffold(
-        backgroundColor: Cm.mediaScrim,
-        body: AnimatedSwitcher(
-          duration: Motion.of(context, Motion.page),
-          switchInCurve: Motion.emphasized,
-          child: step != null
-              ? _ChoiceStep(
-                  key: ValueKey(step),
-                  step: step,
-                  choices: _choices,
-                  backdrop: _backdrop,
-                  onAnswer: _answer,
-                  onClose: () => context.pop(),
-                  onBack: step == _Step.mood ? null : _back,
-                )
-              : _loading && _decision == null
-              ? const Center(
-                  child: SizedBox.square(
-                    dimension: 22,
-                    child: CircularProgressIndicator.adaptive(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(Cm.mediaFg)),
+      child: OverStill(
+        child: Scaffold(
+          backgroundColor: Cm.mediaScrim,
+          body: AnimatedSwitcher(
+            duration: Motion.of(context, Motion.page),
+            switchInCurve: Motion.emphasized,
+            child: step != null
+                ? _ChoiceStep(
+                    key: ValueKey(step),
+                    step: step,
+                    choices: _choices,
+                    backdrop: _backdrop,
+                    onAnswer: _answer,
+                    onClose: () => context.pop(),
+                    onBack: step == _Step.mood ? null : _back,
+                  )
+                : _loading && _decision == null
+                ? const Center(
+                    child: SizedBox.square(
+                      dimension: 22,
+                      child: CircularProgressIndicator.adaptive(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(Cm.mediaFg)),
+                    ),
+                  )
+                : _error != null
+                ? Theme(
+                    data: Theme.of(context),
+                    child: ErrorState(error: _error!, onRetry: _decide),
+                  )
+                : _DecisionView(
+                    key: ValueKey(_decision!.pick?.media.id ?? 'none'),
+                    decision: _decision!,
+                    choices: _choices,
+                    loading: _loading,
+                    onReroll: _reroll,
+                    onReopen: _reopen,
+                    onClose: () => context.pop(),
                   ),
-                )
-              : _error != null
-              ? Theme(
-                  data: Theme.of(context),
-                  child: ErrorState(error: _error!, onRetry: _decide),
-                )
-              : _DecisionView(
-                  key: ValueKey(_decision!.pick?.media.id ?? 'none'),
-                  decision: _decision!,
-                  choices: _choices,
-                  loading: _loading,
-                  onReroll: _reroll,
-                  onReopen: _reopen,
-                  onClose: () => context.pop(),
-                ),
+          ),
         ),
       ),
     );
@@ -282,7 +284,7 @@ class _ChoiceStep extends StatelessWidget {
                       height: 3,
                       margin: const EdgeInsets.symmetric(horizontal: 2),
                       decoration: BoxDecoration(
-                        color: i <= index ? Cm.cream : Cm.mediaFg.withValues(alpha: 0.25),
+                        color: i <= index ? Cm.white : Cm.mediaFg.withValues(alpha: 0.25),
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -374,8 +376,8 @@ class _OptionTile extends StatelessWidget {
               Container(
                 width: 36,
                 height: 36,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: Cm.cream.withValues(alpha: 0.12)),
-                child: Icon(option.icon, size: 18, color: Cm.cream),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: Cm.white.withValues(alpha: 0.12)),
+                child: Icon(option.icon, size: 18, color: Cm.white),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -471,7 +473,7 @@ class _DecisionView extends StatelessWidget {
                 lead: 'Ruh halini ya da süreyi değiştirip yeniden deneyebilirsin.',
               ),
               const SizedBox(height: 22),
-              CmButton(label: 'Seçimleri değiştir', expand: true, onPressed: () => onReopen(_Step.mood)),
+              CmButton(label: 'Seçimleri değiştir', variant: ButtonVariant.onArtwork, expand: true, onPressed: () => onReopen(_Step.mood)),
               const SizedBox(height: 10),
               CmButton(label: 'Kapat', variant: ButtonVariant.media, expand: true, onPressed: onClose),
             ],
@@ -548,6 +550,7 @@ class _DecisionView extends StatelessWidget {
                               const SizedBox(height: 18),
                               CmButton(
                                 label: 'Bunu İzle',
+                                variant: ButtonVariant.onArtwork,
                                 icon: AppIcons.play,
                                 expand: true,
                                 size: ButtonSize.lg,
@@ -569,7 +572,7 @@ class _DecisionView extends StatelessWidget {
                                   RoundToggle(
                                     icon: AppIcons.add,
                                     activeIcon: AppIcons.check,
-                                    label: inWatchlist ? 'İzleme listemde' : 'İzleme listesine ekle',
+                                    label: inWatchlist ? 'Listende' : 'Listeme ekle',
                                     on: inWatchlist,
                                     onArtwork: true,
                                     onTap: () async {
@@ -645,7 +648,7 @@ class _WhyThis extends StatelessWidget {
         Container(
           padding: const EdgeInsets.only(left: 12),
           decoration: const BoxDecoration(
-            border: Border(left: BorderSide(color: Cm.cream, width: 2)),
+            border: Border(left: BorderSide(color: Cm.white, width: 2)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

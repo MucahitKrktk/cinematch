@@ -26,17 +26,17 @@ test.describe('title page: rating, reviews, where to watch', () => {
     // Rating: 8 stars, persists across a reload, implies "watched", and can be removed.
     await audience.getByRole('button', { name: '8 puan ver' }).click()
     await expect(audience.getByText('8/10', { exact: true })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'İzledim' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Kütüphanende' })).toHaveAttribute('aria-pressed', 'true')
     await page.reload()
     await expect(audience.getByText('8/10', { exact: true })).toBeVisible()
 
     // Review: write → shown as mine → edit → delete.
     await audience.getByRole('button', { name: 'Yorum yaz' }).first().click()
     const dialog = page.getByRole('dialog', { name: 'Yorum yaz' })
-    await dialog.getByRole('button', { name: 'Yayınla' }).click()
+    await dialog.getByRole('button', { name: 'Yorumu gönder' }).click()
     await expect(dialog.getByText('Yorumunu yaz.')).toBeVisible() // empty is refused
     await dialog.getByLabel('Yorumun').fill(`Görsel olarak muazzam. ${run}`)
-    await dialog.getByRole('button', { name: 'Yayınla' }).click()
+    await dialog.getByRole('button', { name: 'Yorumu gönder' }).click()
     await expect(dialog).toBeHidden()
     await expect(audience.getByText(`Görsel olarak muazzam. ${run}`)).toBeVisible()
     await expect(audience.getByText('Senin yorumun')).toBeVisible()
@@ -64,7 +64,7 @@ test.describe('title page: rating, reviews, where to watch', () => {
 
     await audience.getByRole('button', { name: '8 puanını kaldır' }).click()
     await expect(audience.getByText('Henüz puanlamadın')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'İzledim' })).toHaveAttribute('aria-pressed', 'true') // removing keeps it watched
+    await expect(page.getByRole('button', { name: 'Kütüphanende' })).toHaveAttribute('aria-pressed', 'true') // removing keeps it watched
   })
 
   test('guests see reviews and the community rating, and are asked to sign in to act', async ({ page, request }) => {

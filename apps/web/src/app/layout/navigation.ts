@@ -1,38 +1,28 @@
-import {
-  CircleCheck,
-  Compass,
-  Flame,
-  Heart,
-  House,
-  ListVideo,
-  SquarePlay,
-  TrendingUp,
-  UserRoundCheck,
-  type LucideIcon,
-} from 'lucide-react'
+import type { ComponentType, SVGProps } from 'react'
+import { Bookmark, Compass, House, UserRound } from 'lucide-react'
 import { routes } from '@/shared/config/routes'
+import { SwipeIcon } from '@/shared/ui/SwipeIcon'
 
 export interface NavItem {
   label: string
   to: string
-  icon: LucideIcon
-  /** Solid icon when active (only for glyphs that read well filled). */
-  fillWhenActive?: boolean
-  /** Personal pages: guests are sent to login. */
+  icon: ComponentType<SVGProps<SVGSVGElement>>
+  /** Path prefixes that belong to this place; the bar marks it while any of them is open. */
+  covers: readonly string[]
+  /** Personal pages: a guest sees what they are for. */
   requiresAuth?: boolean
 }
 
-export const primaryNav: readonly NavItem[] = [
-  { label: 'Ana Sayfa', to: routes.home, icon: House, fillWhenActive: true },
-  { label: 'Keşfet', to: routes.discover, icon: Compass },
-  { label: 'Film Swipe', to: routes.swipe, icon: Flame, fillWhenActive: true, requiresAuth: true },
-  { label: 'Trendler', to: routes.trends, icon: TrendingUp },
-  { label: 'Listelerim', to: routes.lists, icon: ListVideo, requiresAuth: true },
-  { label: 'Takip Ettiklerim', to: routes.following, icon: UserRoundCheck, requiresAuth: true },
+/** The four places of the bar. Keşfet is the fifth: a word on wide screens, the round search button on phones. */
+export const tabs: readonly NavItem[] = [
+  { label: 'Ana Sayfa', to: routes.home, icon: House, covers: ['/tonight'] },
+  { label: 'Kaydır', to: routes.swipe, icon: SwipeIcon, covers: ['/swipe'], requiresAuth: true },
+  { label: 'Filmlerim', to: routes.watchlist, icon: Bookmark, covers: ['/library', '/lists'], requiresAuth: true },
+  { label: 'Profil', to: routes.profile, icon: UserRound, covers: ['/profile', '/settings', '/following', '/users', '/notifications'], requiresAuth: true },
 ]
 
-export const libraryNav: readonly NavItem[] = [
-  { label: 'Beğendiklerim', to: routes.liked, icon: Heart, fillWhenActive: true, requiresAuth: true },
-  { label: 'İzlediklerim', to: routes.watched, icon: CircleCheck, requiresAuth: true },
-  { label: 'İzleme Listem', to: routes.watchlist, icon: SquarePlay, requiresAuth: true },
-]
+export const discoverTab: NavItem = { label: 'Keşfet', to: routes.discover, icon: Compass, covers: ['/discover', '/search', '/trends', '/kisi'] }
+
+export function isActive({ to, covers }: NavItem, pathname: string): boolean {
+  return pathname === to || covers.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+}

@@ -38,7 +38,7 @@ export function pickReason(reason: TonightReason, mood: MoodKey, type: MediaType
 
   const time = timePart(reason, type)
   if (time) parts.push(time)
-  if (reason.inWatchlist) parts.push('zaten izleme listendeydi')
+  if (reason.inWatchlist) parts.push('zaten listendeydi')
   if (reason.kind === 'TasteMatch' && reason.similarTitle) parts.push(`${reason.similarTitle} gibi yapımları daha önce beğendin`)
 
   // Short on purpose: at most three facts.

@@ -30,8 +30,8 @@ export function DetailSkeleton() {
 export function DetailNotFound() {
   return (
     <section className="px-(--gutter) pt-10 pb-24 sm:pt-16">
-      <p className="text-eyebrow font-medium text-fg-muted uppercase">404</p>
-      <h1 className="mt-4 font-display text-display font-semibold">
+      <p className="text-eyebrow font-semibold text-fg-muted">404</p>
+      <h1 className="mt-4 text-display font-bold">
         Bu yapımı <em className="text-emphasis">bulamadık.</em>
       </h1>
       <p className="mt-5 max-w-md text-[16px] text-fg-muted">Bağlantı eski olabilir ya da yapım katalogdan kaldırılmış olabilir.</p>

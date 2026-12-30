@@ -39,8 +39,8 @@ export function ModerationPage() {
   return (
     <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
       <header className="animate-rise-in">
-        <p className="text-eyebrow font-medium text-fg-muted uppercase">Moderasyon</p>
-        <h1 className="mt-4 font-display text-display font-semibold text-fg">
+        <p className="text-eyebrow font-semibold text-fg-muted">Moderasyon</p>
+        <h1 className="mt-4 text-display font-bold text-fg">
           Bekleyen <em className="text-emphasis">şikâyetler</em>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Şikâyetler 24 saat içinde sonuçlandırılmalı. Kaldırdığın her şeyi geri alabilirsin.</p>
@@ -87,7 +87,6 @@ function QueueItem({ item }: { item: ModerationItem }) {
     },
   })
   const run = (action: ModerationAction) => act.mutate({ target: item.target, id: item.id, action })
-  const secondary = 'border-line-strong bg-surface text-fg'
 
   return (
     <li className="rounded-card border border-line bg-surface/50 p-5" data-testid="moderation-item">
@@ -115,12 +114,12 @@ function QueueItem({ item }: { item: ModerationItem }) {
 
       <div className="mt-5 flex flex-wrap gap-2.5">
         {item.isRemoved ? (
-          <Button size="sm" variant="secondary" className={secondary} disabled={act.isPending} onClick={() => run('Restore')}>Geri al</Button>
+          <Button size="sm" variant="quiet" disabled={act.isPending} onClick={() => run('Restore')}>Geri al</Button>
         ) : (
           <>
             {item.target === 'Review' && <Button size="sm" variant="primary" disabled={act.isPending} onClick={() => run('Remove')}>Yorumu kaldır</Button>}
             {!item.memberSuspended && (
-              <Button size="sm" variant={item.target === 'Member' ? 'primary' : 'secondary'} className={item.target === 'Member' ? undefined : secondary} disabled={act.isPending} onClick={() => setSuspending(true)}>
+              <Button size="sm" variant={item.target === 'Member' ? 'primary' : 'quiet'} disabled={act.isPending} onClick={() => setSuspending(true)}>
                 Üyeyi askıya al
               </Button>
             )}

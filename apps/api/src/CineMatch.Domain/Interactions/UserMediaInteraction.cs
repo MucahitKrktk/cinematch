@@ -60,7 +60,8 @@ public sealed class UserMediaInteraction : IAuditable
 
     public void AddToWatchlist(InteractionSource source, DateTime nowUtc)
     {
-        if (InWatchlist) return;
+        // The watchlist is what is still to be seen; a watched title lives in the library.
+        if (InWatchlist || IsWatched) return;
         InWatchlist = true;
         WatchlistedAtUtc = nowUtc;
         Emit(InteractionType.WatchlistAdded, source, nowUtc);

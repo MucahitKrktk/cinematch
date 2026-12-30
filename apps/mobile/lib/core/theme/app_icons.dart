@@ -38,7 +38,7 @@ abstract final class AppIcons {
   static IconData get refresh => _p(CupertinoIcons.arrow_clockwise, Icons.refresh_rounded);
   static IconData get undo => _p(CupertinoIcons.arrow_uturn_left, Icons.undo_rounded);
   static IconData get help => _p(CupertinoIcons.question_circle, Icons.help_outline_rounded);
-  static IconData get more => _p(CupertinoIcons.ellipsis_circle, Icons.more_horiz_rounded);
+  static IconData get more => _p(CupertinoIcons.ellipsis, Icons.more_horiz_rounded);
   static IconData get history => _p(CupertinoIcons.clock, Icons.history_rounded);
 
   // ---- tabs (outline when idle, filled when selected) -----------------------------------------------------------
@@ -46,15 +46,16 @@ abstract final class AppIcons {
       selected ? _p(CupertinoIcons.house_fill, Icons.home_rounded) : _p(CupertinoIcons.house, Icons.home_outlined);
   static IconData discover({bool selected = false}) =>
       selected ? _p(CupertinoIcons.compass_fill, Icons.explore_rounded) : _p(CupertinoIcons.compass, Icons.explore_outlined);
-  static IconData swipe({bool selected = false}) => selected
-      ? _p(CupertinoIcons.flame_fill, Icons.local_fire_department_rounded)
-      : _p(CupertinoIcons.flame, Icons.local_fire_department_outlined);
-  static IconData library({bool selected = false}) => selected
-      ? _p(CupertinoIcons.book_fill, Icons.collections_bookmark_rounded)
-      : _p(CupertinoIcons.book, Icons.collections_bookmark_outlined);
-  static IconData profile({bool selected = false}) => selected
-      ? _p(CupertinoIcons.person_crop_circle_fill, Icons.account_circle_rounded)
-      : _p(CupertinoIcons.person_crop_circle, Icons.account_circle_outlined);
+
+  /// The app's own glyph on both platforms: a film card being pushed aside from the one behind it
+  /// (`tool/make_icon_font.py`).
+  static IconData swipe({bool selected = false}) => selected ? _swipeFill : _swipe;
+  static const _swipe = IconData(0xE900, fontFamily: 'CineIcons');
+  static const _swipeFill = IconData(0xE901, fontFamily: 'CineIcons');
+  static IconData library({bool selected = false}) =>
+      selected ? _p(CupertinoIcons.bookmark_fill, Icons.bookmark_rounded) : _p(CupertinoIcons.bookmark, Icons.bookmark_border_rounded);
+  static IconData profile({bool selected = false}) =>
+      selected ? _p(CupertinoIcons.person_fill, Icons.person_rounded) : _p(CupertinoIcons.person, Icons.person_outline_rounded);
 
   // ---- actions & states -------------------------------------------------------------------------------------------
   static IconData get check => _p(CupertinoIcons.checkmark, Icons.check_rounded);
@@ -79,6 +80,8 @@ abstract final class AppIcons {
   static IconData get hidden => _p(CupertinoIcons.eye_slash, Icons.visibility_off_outlined);
   static IconData get like => _p(CupertinoIcons.heart, Icons.favorite_border_rounded);
   static IconData get likeOn => _p(CupertinoIcons.heart_fill, Icons.favorite_rounded);
+  static IconData get forMe => _p(CupertinoIcons.hand_thumbsup_fill, Icons.thumb_up_rounded);
+  static IconData get notForMe => _p(CupertinoIcons.xmark, Icons.close_rounded);
   static IconData get dislike => _p(CupertinoIcons.hand_thumbsdown, Icons.thumb_down_outlined);
   static IconData get dislikeOn => _p(CupertinoIcons.hand_thumbsdown_fill, Icons.thumb_down_rounded);
   static IconData get addToList => _p(CupertinoIcons.rectangle_stack_badge_plus, Icons.playlist_add_rounded);

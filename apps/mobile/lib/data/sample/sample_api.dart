@@ -32,6 +32,7 @@ class SampleApi implements CineMatchApi {
   SessionUser? _user;
   final Map<String, InteractionState> _states = {};
   final Map<(String, LibraryView), DateTime> _addedAt = {};
+  final Map<String, DateTime> _likedAt = {};
   final Map<String, DateTime> _judgedAt = {};
   final List<_SampleList> _lists = [];
   final Map<String, List<Review>> _reviews = {};
@@ -258,6 +259,7 @@ class SampleApi implements CineMatchApi {
   void _resetUserData() {
     _states.clear();
     _addedAt.clear();
+    _likedAt.clear();
     _judgedAt.clear();
     _lists.clear();
     _following.clear();
@@ -278,7 +280,7 @@ class SampleApi implements CineMatchApi {
       final at = DateTime.now().subtract(Duration(days: daysAgo, hours: _hash(title) % 20));
       if (s.inWatchlist) _addedAt[(id, LibraryView.watchlist)] = at;
       if (s.isWatched) _addedAt[(id, LibraryView.watched)] = at;
-      if (s.reaction == Reaction.like) _addedAt[(id, LibraryView.liked)] = at;
+      if (s.reaction == Reaction.like) _likedAt[id] = at;
       _judgedAt[id] = at;
     }
 
@@ -287,6 +289,8 @@ class SampleApi implements CineMatchApi {
     put('Whiplash', const InteractionState(isWatched: true, reaction: Reaction.like, rating: 9), daysAgo: 9);
     put('Prisoners', const InteractionState(isWatched: true, reaction: Reaction.like), daysAgo: 7);
     put('Joker', const InteractionState(isWatched: true, reaction: Reaction.dislike, rating: 5), daysAgo: 6);
+    put('Dune', const InteractionState(reaction: Reaction.like), daysAgo: 3);
+    put('Blade Runner 2049', const InteractionState(reaction: Reaction.like), daysAgo: 5);
     put('Past Lives', const InteractionState(inWatchlist: true), daysAgo: 2);
     put('Severance', const InteractionState(inWatchlist: true), daysAgo: 1);
     put('Perfect Days', const InteractionState(inWatchlist: true), daysAgo: 4);
@@ -321,7 +325,7 @@ class SampleApi implements CineMatchApi {
     selections.forEach((id, pref) {
       _states[id] = InteractionState(isWatched: true, reaction: pref == OnboardingPreference.dislike ? Reaction.dislike : Reaction.like);
       _addedAt[(id, LibraryView.watched)] = now;
-      if (pref != OnboardingPreference.dislike) _addedAt[(id, LibraryView.liked)] = now;
+      if (pref != OnboardingPreference.dislike) _likedAt[id] = now;
       _judgedAt[id] = now;
     });
     _user = _user?.copyWith(onboardingCompleted: true);
@@ -330,12 +334,12 @@ class SampleApi implements CineMatchApi {
   // ---- home ------------------------------------------------------------------------------------------------------
 
   static const _collections = [
-    ('top-rated', 'En İyi Filmler', 'Interstellar'),
-    ('hidden-gems', 'Gizli Cevherler', 'Coherence'),
-    ('genres', 'Türe Göre', 'Parasite'),
+    ('top-rated', 'En iyi filmler', 'Interstellar'),
+    ('hidden-gems', 'Gizli cevherler', 'Coherence'),
+    ('genres', 'Türe göre', 'Parasite'),
     ('moods', 'Ruh Haline Göre', 'Shōgun'),
     ('runtime', 'Süreye Göre', 'Severance'),
-    ('new', 'Yeni Çıkanlar', 'Dune: Part Two'),
+    ('new', 'Yeni çıkanlar', 'Dune: Part Two'),
   ];
 
   @override
@@ -347,20 +351,45 @@ class SampleApi implements CineMatchApi {
     }
 
     final ranked = _ranked(_all.where((m) => !hidden(m)));
-    final featured = ranked.where((r) => r.media.backdropUrl != null).take(5).toList();
     final trending = (_all..sort((a, b) => (_popularity[b.id] ?? 0).compareTo(_popularity[a.id] ?? 0))).take(10).toList();
     final watchlist = _all.where((m) => _stateOf(m.id).inWatchlist).toList()
       ..sort(
         (a, b) =>
             (_addedAt[(b.id, LibraryView.watchlist)] ?? DateTime(0)).compareTo(_addedAt[(a.id, LibraryView.watchlist)] ?? DateTime(0)),
       );
+    // Tonight: the list first, then "bana göre" titles not seen yet, then the engine's own ranking (as on the server).
+    List<HomePick> own(HomePickSource source, bool Function(InteractionState) test) => [
+      for (final r in _ranked(_all.where((m) => m.backdropUrl != null && !_stateOf(m.id).isWatched && test(_stateOf(m.id)))))
+        HomePick(r.media, r.match, source),
+    ];
+    final mine = [
+      ...own(HomePickSource.watchlist, (s) => s.inWatchlist),
+      ...own(HomePickSource.taste, (s) => !s.inWatchlist && s.reaction == Reaction.like),
+    ];
+    final featured = [
+      ...mine,
+      for (final r in ranked)
+        if (r.media.backdropUrl != null && !mine.any((p) => p.media.id == r.media.id))
+          HomePick(r.media, r.match, HomePickSource.recommendation),
+    ].take(8).toList();
     final byTitle = {for (final m in _all) m.title: m};
+    // As on the server: the day's most watched, at most four of one type, without what was already judged.
+    final today = <MediaSummary>[];
+    for (final m in _all..sort((a, b) => (_popularity[b.id] ?? 0).compareTo(_popularity[a.id] ?? 0))) {
+      if (today.length == 6) break;
+      if (m.backdropUrl != null && !hidden(m) && today.where((t) => t.type == m.type).length < 4) today.add(m);
+    }
     return HomeFeed(
+      today: today,
       featured: featured,
-      recommendations: ranked.where((r) => !featured.contains(r)).take(10).toList(),
+      recommendations: ranked
+          .where((r) => !featured.any((f) => f.media.id == r.media.id) && !today.any((t) => t.id == r.media.id))
+          .take(10)
+          .toList(),
       trending: [for (var i = 0; i < trending.length; i++) RankedMedia(trending[i], i + 1)],
       collections: [for (final c in _collections) DiscoveryCollection(c.$1, c.$2, byTitle[c.$3]?.backdropSmallUrl)],
       watchlist: watchlist,
+      listed: {for (final m in watchlist) m.id},
     );
   });
 
@@ -567,7 +596,7 @@ class SampleApi implements CineMatchApi {
     final now = DateTime.now();
     if (!prev.inWatchlist && next.inWatchlist) _addedAt[(id, LibraryView.watchlist)] = now;
     if (!prev.isWatched && next.isWatched) _addedAt[(id, LibraryView.watched)] = now;
-    if (prev.reaction != Reaction.like && next.reaction == Reaction.like) _addedAt[(id, LibraryView.liked)] = now;
+    if (prev.reaction != Reaction.like && next.reaction == Reaction.like) _likedAt[id] = now;
     _judgedAt[id] = now;
     if (next.isEmpty) {
       _states.remove(id);
@@ -582,7 +611,7 @@ class SampleApi implements CineMatchApi {
     InteractionAction.dislike => s.copyWith(reaction: Reaction.dislike),
     InteractionAction.clearReaction => s.copyWith(reaction: Reaction.none),
     InteractionAction.skip => s,
-    InteractionAction.watchlistAdd => s.copyWith(inWatchlist: true),
+    InteractionAction.watchlistAdd => s.copyWith(inWatchlist: !s.isWatched),
     InteractionAction.watchlistRemove => s.copyWith(inWatchlist: false),
     InteractionAction.watched => s.copyWith(isWatched: true, inWatchlist: false),
     InteractionAction.unwatched => s.copyWith(isWatched: false, rating: () => null),
@@ -804,13 +833,19 @@ class SampleApi implements CineMatchApi {
     bool inView(InteractionState s) => switch (view) {
       LibraryView.watchlist => s.inWatchlist,
       LibraryView.watched => s.isWatched,
-      LibraryView.liked => s.reaction == Reaction.like,
+      LibraryView.loved => s.isWatched && s.reaction == Reaction.like,
+      LibraryView.taste => !s.isWatched && s.reaction == Reaction.like,
     };
     final w = _tasteWeights();
     final all = [
       for (final e in _states.entries)
         if (inView(e.value) && _media[e.key] != null && (type == null || _media[e.key]!.type == type))
-          LibraryItem(_media[e.key]!, e.value, _addedAt[(e.key, view)] ?? DateTime.now(), _match(_media[e.key]!, w).percent),
+          LibraryItem(
+            _media[e.key]!,
+            e.value,
+            _addedAt[(e.key, view)] ?? _likedAt[e.key] ?? DateTime.now(),
+            _match(_media[e.key]!, w).percent,
+          ),
     ]..sort((a, b) => b.addedAt!.compareTo(a.addedAt!));
     return PageOf.slice(all, page, PageSizes.library);
   });
@@ -822,6 +857,7 @@ class SampleApi implements CineMatchApi {
     watchlist: _states.values.where((s) => s.inWatchlist).length,
     watched: _states.values.where((s) => s.isWatched).length,
     liked: _states.values.where((s) => s.reaction == Reaction.like).length,
+    loved: _states.values.where((s) => s.isWatched && s.reaction == Reaction.like).length,
   );
 
   // ---- lists -----------------------------------------------------------------------------------------------------

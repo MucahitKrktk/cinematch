@@ -344,7 +344,7 @@ class HttpApi implements CineMatchApi {
   static DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v)?.toLocal() : null;
 
   static LibraryCounts _counts(Map<String, dynamic> j) =>
-      LibraryCounts(watchlist: j['watchlist'] as int, watched: j['watched'] as int, liked: j['liked'] as int);
+      LibraryCounts(watchlist: j['watchlist'] as int, watched: j['watched'] as int, liked: j['liked'] as int, loved: j['loved'] as int);
 
   static ListSummary _list(Map<String, dynamic> j) => ListSummary(
     id: j['id'] as String,
@@ -406,12 +406,12 @@ class HttpApi implements CineMatchApi {
   }
 
   static const _collectionKeys = {
-    'top-rated': ('top-rated', 'En İyi Filmler'),
-    'hidden-gems': ('hidden-gems', 'Gizli Cevherler'),
-    'by-genre': ('genres', 'Türe Göre'),
+    'top-rated': ('top-rated', 'En iyi filmler'),
+    'hidden-gems': ('hidden-gems', 'Gizli cevherler'),
+    'by-genre': ('genres', 'Türe göre'),
     'by-mood': ('moods', 'Ruh Haline Göre'),
     'by-runtime': ('runtime', 'Süreye Göre'),
-    'new': ('new', 'Yeni Çıkanlar'),
+    'new': ('new', 'Yeni çıkanlar'),
   };
 
   // ---- auth & account ------------------------------------------------------------------------------------------
@@ -528,6 +528,15 @@ class HttpApi implements CineMatchApi {
     _user = _sessionUser(j as Map<String, dynamic>);
   }
 
+  static HomePick _homePick(Map<String, dynamic> j) {
+    final r = _recommended(j);
+    return HomePick(r.media, r.match, switch (j['source']) {
+      'Watchlist' => HomePickSource.watchlist,
+      'Taste' => HomePickSource.taste,
+      _ => HomePickSource.recommendation,
+    });
+  }
+
   /// GET /home has no watchlist row (only the ids of feed titles already in it), so the row comes from
   /// GET /library?view=Watchlist, first page.
   @override
@@ -541,7 +550,8 @@ class HttpApi implements CineMatchApi {
     ).wait;
     final j = home as Map<String, dynamic>;
     return HomeFeed(
-      featured: [for (final r in j['featured'] as List) _recommended(r as Map<String, dynamic>)],
+      today: [for (final m in j['today'] as List? ?? const []) _media(m)],
+      featured: [for (final r in j['featured'] as List) _homePick(r as Map<String, dynamic>)],
       recommendations: [for (final r in j['recommendations'] as List) _recommended(r as Map<String, dynamic>)],
       trending: [for (final r in j['trending'] as List) RankedMedia(_media((r as Map<String, dynamic>)['media']), r['rank'] as int)],
       collections: [
@@ -549,6 +559,7 @@ class HttpApi implements CineMatchApi {
           if (_collectionKeys[c['key']] case (final key, final label)) DiscoveryCollection(key, label, c['imageUrl'] as String?),
       ],
       watchlist: [for (final i in (watchlist as Map<String, dynamic>)['items'] as List) _media((i as Map<String, dynamic>)['media'])],
+      listed: {for (final id in j['inWatchlist'] as List? ?? const []) id as String},
     );
   }
 
@@ -875,7 +886,8 @@ class HttpApi implements CineMatchApi {
   static String _view(LibraryView v) => switch (v) {
     LibraryView.watchlist => 'Watchlist',
     LibraryView.watched => 'Watched',
-    LibraryView.liked => 'Liked',
+    LibraryView.loved => 'Loved',
+    LibraryView.taste => 'Taste',
   };
 
   @override

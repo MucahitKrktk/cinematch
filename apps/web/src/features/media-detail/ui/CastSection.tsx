@@ -23,14 +23,14 @@ export function CastSection({ detail }: { detail: MediaDetail }) {
   const credits = detail.credits.slice(0, MAX_RENDERED)
   if (credits.length === 0) {
     return detail.detailsComplete ? null : (
-      <DetailSection id="detail-cast" title="Oyuncular ve Ekip">
+      <DetailSection id="detail-cast" title="Oyuncular ve ekip">
         <p className="text-[14.5px] text-fg-muted">Oyuncu ve ekip bilgileri hazırlanıyor.</p>
       </DetailSection>
     )
   }
 
   return (
-    <DetailSection id="detail-cast" title="Oyuncular ve Ekip">
+    <DetailSection id="detail-cast" title="Oyuncular ve ekip">
       <ScrollRow focusable label="Oyuncular ve ekip" className="auto-cols-[7.75rem] sm:auto-cols-[8.75rem]">
         {credits.map((credit) => (
           <div role="listitem" key={`${credit.personId}-${credit.role}`} className="snap-start">

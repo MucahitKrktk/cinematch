@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
@@ -11,8 +9,11 @@ import '../theme/app_icons.dart';
 import 'glass.dart';
 
 enum ButtonVariant {
-  /// Cream, one per view.
+  /// Filled, one per view.
   primary,
+
+  /// The filled button over artwork: white in both themes.
+  onArtwork,
 
   /// Dark glass / surface with a hairline.
   secondary,
@@ -65,15 +66,12 @@ class CmButton extends StatelessWidget {
       ButtonSize.lg => 52.0,
     };
     final (Color bg, Color fg, Color? border) = switch (variant) {
-      ButtonVariant.primary => (Cm.cream, Cm.creamFg, null),
-      ButtonVariant.secondary => (
-        tint?.withValues(alpha: 0.16) ?? c.surfaceRaised,
-        tint ?? c.fg,
-        tint?.withValues(alpha: 0.5) ?? c.lineStrong,
-      ),
+      ButtonVariant.primary => (c.solid, c.onSolid, null),
+      ButtonVariant.onArtwork => (Cm.white, Cm.ink, null),
+      ButtonVariant.secondary => (c.overlayActive, tint ?? c.fg, tint?.withValues(alpha: 0.5) ?? c.lineStrong),
       ButtonVariant.outline => (Colors.transparent, tint ?? c.fg, tint?.withValues(alpha: 0.5) ?? c.lineStrong),
       ButtonVariant.ghost => (Colors.transparent, tint ?? c.fgMuted, null),
-      ButtonVariant.media => (Cm.mediaGlass, Cm.mediaFg, Cm.mediaLine),
+      ButtonVariant.media => (Colors.transparent, Cm.mediaFg, null),
     };
     final disabled = onPressed == null && !busy;
     final textStyle = CmType.label(fg, size: size == ButtonSize.sm ? 13.5 : 15, weight: FontWeight.w600);
@@ -114,7 +112,7 @@ class CmButton extends StatelessWidget {
     if (variant == ButtonVariant.media) {
       content = ClipRRect(
         borderRadius: BorderRadius.circular(Radii.pill),
-        child: Frosted(filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12), child: content),
+        child: GlassSurface(borderRadius: BorderRadius.circular(Radii.pill), overArtwork: true, child: content),
       );
     }
     return Opacity(
@@ -159,7 +157,7 @@ class RoundToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.cm;
-    final accent = tint ?? Cm.cream;
+    final accent = tint ?? (onArtwork ? Cm.white : c.fg);
     final idleBg = onArtwork ? Cm.mediaGlass : Colors.transparent;
     final idleFg = onArtwork ? Cm.mediaFg : c.fg;
     final idleBorder = onArtwork ? Cm.mediaLine : c.lineStrong;
@@ -197,11 +195,23 @@ class RoundToggle extends StatelessWidget {
 
 /// Small glass icon button over artwork or the canvas (back, close, more).
 class GlassIconButton extends StatelessWidget {
-  const GlassIconButton({super.key, required this.icon, required this.label, required this.onTap, this.onArtwork = true});
+  const GlassIconButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.onArtwork = true,
+    this.size = 44,
+    this.refract = false,
+  });
   final IconData icon;
   final String label;
   final VoidCallback onTap;
   final bool onArtwork;
+  final double size;
+
+  /// See [GlassSurface.refract]: only where the button stays put on the screen.
+  final bool refract;
 
   @override
   Widget build(BuildContext context) {
@@ -210,17 +220,15 @@ class GlassIconButton extends StatelessWidget {
       onTap: onTap,
       semanticLabel: label,
       excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(size / 2),
       child: SizedBox.square(
-        dimension: 44,
-        child: Center(
-          child: SizedBox.square(
-            dimension: 40,
-            child: GlassSurface(
-              borderRadius: BorderRadius.circular(20),
-              overArtwork: onArtwork,
-              child: Center(child: Icon(icon, size: 20, color: onArtwork ? Cm.mediaFg : c.fg)),
-            ),
+        dimension: size,
+        child: GlassSurface(
+          borderRadius: BorderRadius.circular(size / 2),
+          overArtwork: onArtwork,
+          refract: refract,
+          child: Center(
+            child: Icon(icon, size: size > 48 ? 23 : 21, color: onArtwork ? Cm.mediaFg : c.fg),
           ),
         ),
       ),
@@ -228,7 +236,7 @@ class GlassIconButton extends StatelessWidget {
   }
 }
 
-/// Selectable pill (filters, moods, shortcuts). Selected = cream tint + check, so it never relies on colour alone.
+/// Selectable pill (filters, moods, shortcuts). Selected = filled + check, so it never relies on colour alone.
 class PillChip extends StatelessWidget {
   const PillChip({
     super.key,
@@ -253,11 +261,9 @@ class PillChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.cm;
-    final fg = selected ? (c.isDark || onArtwork ? Cm.cream : Cm.creamFg) : (onArtwork ? Cm.mediaFg : c.fg);
-    final bg = selected
-        ? (c.isDark || onArtwork ? Cm.cream.withValues(alpha: 0.14) : Cm.cream)
-        : (onArtwork ? Cm.mediaGlass : Colors.transparent);
-    final border = selected ? Cm.cream.withValues(alpha: c.isDark || onArtwork ? 0.55 : 1) : (onArtwork ? Cm.mediaLine : c.lineStrong);
+    final fg = selected ? (onArtwork ? Cm.ink : c.onSolid) : (onArtwork ? Cm.mediaFg : c.fg);
+    final bg = selected ? (onArtwork ? Cm.white : c.solid) : (onArtwork ? Cm.mediaGlass : Colors.transparent);
+    final border = selected ? (onArtwork ? Cm.white : c.solid) : (onArtwork ? Cm.mediaLine : c.lineStrong);
     return Pressable(
       onTap: onTap,
       semanticLabel: semanticLabel ?? label,

@@ -8,7 +8,7 @@ export function RatingBadge({ rating }: { rating: MediaRating }) {
       className="inline-flex items-center gap-1 text-[13px] font-medium text-media-fg tabular-nums"
       title={`${rating.source} puanı`}
     >
-      <Star aria-hidden className="size-3.5 fill-star text-star" />
+      <Star aria-hidden className="size-3.5 fill-current" />
       <span className="sr-only">{rating.source} puanı </span>
       {formatRating(rating.value)}
     </span>

@@ -29,7 +29,7 @@ export function NotificationBell() {
     >
       <Bell aria-hidden className="size-5" strokeWidth={1.75} />
       {unread > 0 && (
-        <span aria-hidden className="absolute top-1 right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-cream px-1 text-[10.5px] leading-none font-semibold text-cream-fg tabular-nums">
+        <span aria-hidden className="absolute top-1 right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-solid px-1 text-[10.5px] leading-none font-semibold text-on-solid tabular-nums">
           {unread >= UNREAD_CAP ? `${UNREAD_CAP}+` : unread}
         </span>
       )}

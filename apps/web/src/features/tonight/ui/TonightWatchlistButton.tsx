@@ -38,11 +38,10 @@ export function TonightWatchlistButton({ pick, className }: { pick: TonightPick;
       aria-busy={interactions.pending.length > 0 || undefined}
       title={interactions.failed ? 'Kaydedilemedi, tekrar dene' : undefined}
       onClick={() => interactions.act('watchlist')}
-      className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:px-4', added && 'border-cream/50 bg-cream/12', interactions.failed && 'border-dislike', className)}
+      className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:px-4', added && 'border-white/50', interactions.failed && 'border-dislike', className)}
     >
       {added ? <Check aria-hidden /> : <Plus aria-hidden />}
-      <span className="sm:hidden">{added ? 'İzleme Listemde' : 'İzleme Listesi'}</span>
-      <span className="max-sm:hidden">{added ? 'İzleme Listemde' : 'İzleme Listesine Ekle'}</span>
+      {added ? 'Listende' : 'Listeme ekle'}
     </button>
   )
 }

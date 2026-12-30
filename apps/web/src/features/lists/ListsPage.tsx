@@ -26,8 +26,8 @@ export function ListsPage() {
     <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5 animate-rise-in">
         <div>
-          <p className="text-eyebrow font-medium text-fg-muted uppercase">Listelerim</p>
-          <h1 className="mt-4 font-display text-display font-semibold text-fg">
+          <p className="text-eyebrow font-semibold text-fg-muted">Listelerim</p>
+          <h1 className="mt-4 text-display font-bold text-fg">
             Kendi <em className="text-emphasis">koleksiyonların</em>
           </h1>
           <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Bir ruh hali, bir yönetmen, bir hafta sonu planı — izlemek istediklerini kendi listelerinde topla.</p>
@@ -64,7 +64,7 @@ export function ListsPage() {
             </ul>
             <div className="mt-10 flex justify-center">
               {query.hasNextPage && (
-                <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+                <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
                   {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
                 </Button>
               )}
@@ -97,7 +97,7 @@ function FirstListInvite({ onCreate }: { onCreate: (name?: string) => void }) {
         ))}
       </div>
       <h2 id="first-list" className="mt-7 font-display text-[1.6rem] leading-tight font-semibold text-fg">İlk listeni oluştur</h2>
-      <p className="mx-auto mt-2 max-w-md text-[14.5px] text-fg-muted">Listeler yalnızca senin. Yapımları film sayfalarındaki “Listeye ekle” ile toplarsın; izleme listen ayrı kalır.</p>
+      <p className="mx-auto mt-2 max-w-md text-[14.5px] text-fg-muted">Listeler yalnızca senin. Yapımları film sayfalarındaki “Bir listeme koy” ile toplarsın.</p>
       <div className="mt-7">
         <Button variant="primary" onClick={() => onCreate()}>
           <Plus aria-hidden /> Liste oluştur

@@ -44,6 +44,8 @@ public sealed class LibraryService(
         {
             LibraryView.Watchlist => states.Where(i => i.InWatchlist),
             LibraryView.Watched => states.Where(i => i.IsWatched),
+            LibraryView.Loved => states.Where(i => i.Reaction == Reaction.Like && i.IsWatched),
+            LibraryView.Taste => states.Where(i => i.Reaction == Reaction.Like && !i.IsWatched),
             _ => states.Where(i => i.Reaction == Reaction.Like),
         };
 
@@ -119,9 +121,10 @@ public sealed class LibraryService(
                 Watchlist = g.Sum(i => i.InWatchlist ? 1 : 0),
                 Watched = g.Sum(i => i.IsWatched ? 1 : 0),
                 Liked = g.Sum(i => i.Reaction == Reaction.Like ? 1 : 0),
+                Loved = g.Sum(i => i.Reaction == Reaction.Like && i.IsWatched ? 1 : 0),
             })
             .FirstOrDefaultAsync(cancellationToken);
-        return counts is null ? new LibraryCountsDto(0, 0, 0) : new LibraryCountsDto(counts.Watchlist, counts.Watched, counts.Liked);
+        return counts is null ? new LibraryCountsDto(0, 0, 0, 0) : new LibraryCountsDto(counts.Watchlist, counts.Watched, counts.Liked, counts.Loved);
     }
 
     private async Task<Dictionary<Guid, MediaSummaryRow>> SummaryRowsAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken)

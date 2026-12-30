@@ -22,7 +22,7 @@ export function FactsSection({ detail }: { detail: MediaDetail }) {
       <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
         {facts.map(([label, value]) => (
           <div key={label} className="min-w-0">
-            <dt className="text-[11.5px] font-medium tracking-[0.12em] text-fg-subtle uppercase">{label}</dt>
+            <dt className="text-[11.5px] font-semibold text-fg-subtle">{label}</dt>
             <dd className="mt-1.5 text-[15px] text-fg">{value}</dd>
           </div>
         ))}

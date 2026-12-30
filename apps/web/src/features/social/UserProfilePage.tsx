@@ -62,8 +62,8 @@ function Profile({ profile }: { profile: PublicProfile }) {
             {initials(profile.displayName)}
           </span>
           <div className="min-w-0">
-            <p className="text-eyebrow font-medium text-fg-muted uppercase">CineMatch üyesi</p>
-            <h1 className="mt-2 font-display text-display font-semibold break-words text-fg">{profile.displayName}</h1>
+            <p className="text-eyebrow font-semibold text-fg-muted">CineMatch üyesi</p>
+            <h1 className="mt-2 text-display font-bold break-words text-fg">{profile.displayName}</h1>
             <p className="mt-2 text-[14px] text-fg-muted">
               <span className="text-[17px] font-semibold text-fg tabular-nums">{profile.followerCount}</span> takipçi
               <span aria-hidden> · </span>
@@ -72,7 +72,7 @@ function Profile({ profile }: { profile: PublicProfile }) {
           </div>
         </div>
         {profile.isSelf ? (
-          <Link to={routes.profile} className={buttonVariants({ variant: 'secondary', className: 'border-line-strong bg-surface text-fg' })}>
+          <Link to={routes.profile} className={buttonVariants({ variant: 'quiet' })}>
             Bu senin profilin — Film DNA’na git
           </Link>
         ) : (
@@ -84,7 +84,7 @@ function Profile({ profile }: { profile: PublicProfile }) {
       </header>
 
       <section aria-labelledby="public-taste" className="mt-14 max-w-3xl">
-        <p className="text-eyebrow font-medium text-fg-muted uppercase">Zevk özeti</p>
+        <p className="text-eyebrow font-semibold text-fg-muted">Zevk özeti</p>
         {profile.taste ? (
           <>
             <h2 id="public-taste" className="mt-4 font-display text-[clamp(1.6rem,2.56vw,2.24rem)] leading-[1.1] font-semibold text-fg">
@@ -92,7 +92,7 @@ function Profile({ profile }: { profile: PublicProfile }) {
             </h2>
             {profile.taste.topGenres.length > 0 && (
               <div className="mt-8">
-                <h3 className="mb-4 text-[13px] font-medium tracking-[0.12em] text-fg-subtle uppercase">Sevdiği türler</h3>
+                <h3 className="mb-4 text-[13px] font-semibold text-fg-subtle">Sevdiği türler</h3>
                 <ShareBars
                   label="Sevdiği türler"
                   rows={profile.taste.topGenres.map((g) => ({ key: g.slug, label: g.name, share: g.share, href: genreHref(g.slug) }))}

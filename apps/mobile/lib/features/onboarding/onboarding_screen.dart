@@ -216,7 +216,7 @@ class _PickStep extends StatelessWidget {
                   duration: Motion.of(context, Motion.fast),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Radii.card),
-                    border: Border.all(color: on ? Cm.cream : context.cm.line, width: on ? 2.5 : 1),
+                    border: Border.all(color: on ? context.cm.solid : context.cm.line, width: on ? 2.5 : 1),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Stack(
@@ -237,8 +237,8 @@ class _PickStep extends StatelessWidget {
                           child: Container(
                             width: 26,
                             height: 26,
-                            decoration: const BoxDecoration(shape: BoxShape.circle, color: Cm.cream),
-                            child: Icon(AppIcons.check, size: 16, color: Cm.creamFg),
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: context.cm.solid),
+                            child: Icon(AppIcons.check, size: 16, color: context.cm.onSolid),
                           ),
                         ),
                       ),

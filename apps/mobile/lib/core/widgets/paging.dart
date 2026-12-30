@@ -14,7 +14,8 @@ class PagedSection<T> extends StatefulWidget {
     super.key,
     required this.fetch,
     required this.keyOf,
-    required this.itemBuilder,
+    this.itemBuilder,
+    this.itemsBuilder,
     this.initial,
     this.header,
     this.empty,
@@ -27,7 +28,10 @@ class PagedSection<T> extends StatefulWidget {
 
   final Future<PageOf<T>> Function(int page) fetch;
   final Object Function(T item) keyOf;
-  final Widget Function(BuildContext context, T item) itemBuilder;
+  final Widget Function(BuildContext context, T item)? itemBuilder;
+
+  /// Instead of [itemBuilder] when the items are laid out together (e.g. overlapping cards).
+  final Widget Function(BuildContext context, List<T> items)? itemsBuilder;
 
   /// A first page the caller already has (it is not fetched again).
   final PageOf<T>? initial;
@@ -174,7 +178,10 @@ class _PagedSectionState<T> extends State<PagedSection<T>> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ?widget.header?.call(context, first),
-        for (final item in _items) widget.itemBuilder(context, item),
+        if (widget.itemsBuilder != null)
+          widget.itemsBuilder!(context, List.unmodifiable(_items))
+        else
+          for (final item in _items) widget.itemBuilder!(context, item),
         if (_error != null)
           _Footer(
             padding: widget.footerPadding,

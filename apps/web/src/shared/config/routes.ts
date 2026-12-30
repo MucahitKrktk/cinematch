@@ -11,7 +11,10 @@ export const routes = {
   following: '/following',
   watched: '/library/watched',
   watchlist: '/library/watchlist',
-  liked: '/library/liked',
+  /** The library's titles with a heart. */
+  loved: '/library/loved',
+  /** "Bana göre" titles that shape the recommendations. */
+  taste: '/profile/taste',
   search: '/search',
   profile: '/profile',
   notifications: '/notifications',

@@ -3,12 +3,12 @@ import type { DiscoveryCollection } from '../api/homeFeed'
 
 /** Client-side labels for the collection keys returned by the API. Unknown keys are ignored. */
 const collectionLabels: Record<string, string> = {
-  'top-rated': 'En İyi Filmler',
-  'hidden-gems': 'Gizli Cevherler',
-  'by-genre': 'Türe Göre',
+  'top-rated': 'En iyi filmler',
+  'hidden-gems': 'Gizli cevherler',
+  'by-genre': 'Türe göre',
   'by-mood': 'Ruh Haline Göre',
   'by-runtime': 'Süreye Göre',
-  new: 'Yeni Çıkanlar',
+  new: 'Yeni çıkanlar',
 }
 
 /** Real Discover destinations: presets where the backend has one, otherwise the matching filter panel opens. */

@@ -175,8 +175,12 @@ void main() {
 
       await deck.decide(SwipeDecision.watched);
       expect(app.stateOf(first.media.id).isWatched, isTrue);
+      await deck.toggleLoved();
+      expect(deck.last!.loved, isTrue);
+      expect(app.stateOf(first.media.id).reaction, Reaction.like);
       await deck.undo();
       expect(app.stateOf(first.media.id).isWatched, isFalse);
+      expect(app.stateOf(first.media.id).reaction, Reaction.none);
       await deck.decide(SwipeDecision.watchlistAdded);
       expect(app.stateOf(first.media.id).inWatchlist, isTrue);
       await deck.decide(SwipeDecision.disliked);

@@ -9,7 +9,7 @@ import '../util/format.dart';
 import 'pressable.dart';
 import '../theme/app_icons.dart';
 
-/// "%96 eşleşme" — green tint. [onPage] uses the surface so light theme keeps a dark-green ink.
+/// "%96 eşleşme", white on a dark tint over artwork; [onPage] uses the page's own ink.
 class MatchBadge extends StatelessWidget {
   const MatchBadge(this.percent, {super.key, this.onPage = false, this.compact = false});
   final int percent;
@@ -21,24 +21,22 @@ class MatchBadge extends StatelessWidget {
     // Without an account the percentage is not personal, so it is not shown as a "match" at all.
     if (!AppScope.of(context).signedIn) return const SizedBox.shrink();
     final c = context.cm;
-    final lightPage = onPage && !c.isDark;
-    final fg = lightPage ? const Color(0xFF1F7A4A) : Cm.match;
+    final fg = onPage ? c.fg : Cm.mediaFg;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 9, vertical: compact ? 3 : 4),
       decoration: BoxDecoration(
-        color: lightPage ? const Color(0x1F2EA062) : (onPage ? Cm.matchBg : const Color(0xE00D2418)),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: fg.withValues(alpha: 0.35)),
+        color: onPage ? c.overlayActive : Cm.mediaScrim.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(Radii.pill),
       ),
       child: Text(
         formatMatch(percent),
-        style: CmType.number(fg, size: compact ? 11.5 : 12.5, weight: FontWeight.w500),
+        style: CmType.number(fg, size: compact ? 11.5 : 12.5, weight: FontWeight.w600),
       ),
     );
   }
 }
 
-/// Gold star + one-decimal value, optionally with its source ("TMDB").
+/// Star + one-decimal value, optionally with its source ("TMDB").
 class RatingBadge extends StatelessWidget {
   const RatingBadge(this.value, {super.key, this.source, this.color, this.size = 13});
   final double value;
@@ -55,7 +53,7 @@ class RatingBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(AppIcons.starOn, size: size + 3, color: Cm.star),
+          Icon(AppIcons.starOn, size: size + 1, color: fg),
           const SizedBox(width: 3),
           Text(formatRating(value), style: CmType.number(fg, size: size)),
           if (source != null) ...[const SizedBox(width: 5), Text(source!, style: CmType.meta(fg.withValues(alpha: 0.7), size: size - 1.5))],
@@ -78,15 +76,14 @@ class GenreLine extends StatelessWidget {
   );
 }
 
-/// Uppercase, tracked label above a headline.
+/// Short label above a headline.
 class Eyebrow extends StatelessWidget {
   const Eyebrow(this.text, {super.key, this.onArtwork = false});
   final String text;
   final bool onArtwork;
 
   @override
-  Widget build(BuildContext context) =>
-      Text(trUpper(text), style: CmType.eyebrow(onArtwork ? Cm.mediaMuted : context.cm.fgMuted), maxLines: 2);
+  Widget build(BuildContext context) => Text(text, style: CmType.eyebrow(onArtwork ? Cm.mediaMuted : context.cm.fgMuted), maxLines: 2);
 }
 
 /// Editorial header: eyebrow, title with a coloured accent, one sentence.
@@ -261,7 +258,7 @@ class ShareBar extends StatelessWidget {
                     width: box.maxWidth * value.clamp(0.04, 1),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(2),
-                      gradient: LinearGradient(colors: [Cm.cream.withValues(alpha: 0.35), c.isDark ? Cm.cream : c.emphasis]),
+                      gradient: LinearGradient(colors: [c.solid.withValues(alpha: 0.35), c.solid]),
                     ),
                   ),
                 ],

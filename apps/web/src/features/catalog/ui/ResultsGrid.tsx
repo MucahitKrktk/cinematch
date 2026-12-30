@@ -64,7 +64,7 @@ export function ResultsGrid({ results, onReset, emptyTitle = 'Bu seçimle bir ş
 
       <div className="mt-10 flex justify-center">
         {query.hasNextPage ? (
-          <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+          <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
             {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
           </Button>
         ) : capped ? (

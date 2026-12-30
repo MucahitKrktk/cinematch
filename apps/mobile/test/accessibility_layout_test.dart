@@ -11,14 +11,15 @@ void main() {
   const routes = [
     '/home',
     '/discover',
+    '/discover?feel=karanlik',
     '/discover/search',
     '/swipe',
     '/library?view=watchlist',
-    '/library?view=liked',
+    '/library?view=loved',
     '/library?view=watched',
-    '/library?view=lists',
     '/profile',
     '/profile/settings',
+    '/profile/taste',
     '/profile/following',
     '/home/trends',
     '/tonight',
@@ -76,8 +77,10 @@ void main() {
       final app = await tester.runAsync(signedInState);
       final id = await tester.runAsync(() => idOf(app!.api, 'Dune'));
       await pumpApp(tester, at: '/home/m/$id', size: size, textScale: _ax5, state: app);
-      // The detail bar's "Listeye ekle" button.
-      await tester.tap(find.bySemanticsLabel('Listeye ekle').first);
+      await tester.tap(find.bySemanticsLabel('Diğer işlemler'));
+      await settle(tester);
+      await tester.ensureVisible(find.text('Bir listeme koy'));
+      await tester.tap(find.text('Bir listeme koy'));
       await settle(tester);
       expect(find.text('Sessiz akşamlar'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -113,7 +116,7 @@ void main() {
 
     testWidgets('AX5 on a $phone phone: the swipe guide fits and scrolls', (tester) async {
       await pumpApp(tester, at: '/swipe', size: size, textScale: _ax5);
-      expect(find.textContaining('NASIL KULLANILIR'), findsOneWidget);
+      expect(find.textContaining('Nasıl kullanılır'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

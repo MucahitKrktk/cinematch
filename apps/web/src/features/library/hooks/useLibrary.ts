@@ -1,11 +1,11 @@
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { useViewerKey } from '@/features/auth/model/useSession'
 import { fetchLibrary, libraryKeys } from '../api/libraryApi'
-import { toLibraryApiQuery, type LibraryFilters, type LibraryView } from '../model/libraryParams'
+import { toLibraryApiQuery, type LibraryFilters, type TitleView } from '../model/libraryParams'
 
 const MAX_PAGES = 10
 
-export function useLibrary(view: LibraryView, filters: LibraryFilters) {
+export function useLibrary(view: TitleView, filters: LibraryFilters) {
   const viewer = useViewerKey()
   const apiQuery = toLibraryApiQuery(view, filters)
   const queryKey = libraryKeys.list(apiQuery, viewer)

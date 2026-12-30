@@ -19,7 +19,7 @@ export function OnboardingHeader({ step, onSkip, skipping }: OnboardingHeaderPro
               key={i}
               className={cn(
                 'block h-[3px] rounded-full transition-[width,background-color] duration-(--motion-slow) ease-emphasized',
-                i === step ? 'w-9 bg-cream' : i < step ? 'w-5 bg-fg-muted' : 'w-5 bg-line-strong',
+                i === step ? 'w-9 bg-solid' : i < step ? 'w-5 bg-fg-muted' : 'w-5 bg-line-strong',
               )}
             />
           ))}

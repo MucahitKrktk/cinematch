@@ -8,7 +8,12 @@ public enum LibraryView
 {
     Watchlist = 1,
     Watched = 2,
+    /// <summary>Every like, seen or not.</summary>
     Liked = 4,
+    /// <summary>Watched and liked: the hearts in the library.</summary>
+    Loved = 5,
+    /// <summary>Liked without having been watched ("bana göre"): it teaches the taste, it is not a library entry.</summary>
+    Taste = 6,
 }
 
 public enum LibrarySort
@@ -33,7 +38,7 @@ public sealed record LibraryQuery(
     int Page = 1,
     int PageSize = 24);
 
-public sealed record LibraryCountsDto(int Watchlist, int Watched, int Liked);
+public sealed record LibraryCountsDto(int Watchlist, int Watched, int Liked, int Loved);
 
 /// <param name="AddedAtUtc">When the title entered this view.</param>
 public sealed record LibraryItemDto(MediaSummaryDto Media, InteractionStateDto State, DateTime? AddedAtUtc, int? MatchPercent);

@@ -28,7 +28,7 @@ export function DiscoverShortcuts({ active, signedIn, onSelect }: { active: Coll
               className={cn(
                 'inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[13.5px] whitespace-nowrap backdrop-blur-md',
                 'transition-[background-color,border-color,color,transform] duration-(--motion-fast) ease-standard active:scale-[0.98]',
-                selected ? 'border-cream bg-cream text-cream-fg' : 'border-line bg-surface/60 text-fg hover:border-line-strong',
+                selected ? 'border-transparent bg-solid text-on-solid' : 'border-line bg-overlay-active text-fg hover:border-line-strong',
               )}
             >
               <Icon aria-hidden className="size-4" />

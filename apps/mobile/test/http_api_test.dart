@@ -375,8 +375,10 @@ void main() {
 
     test('home combines GET /home with the first watchlist page and keeps only known collections', () async {
       server.routes['GET /home'] = (_) => json({
+        'today': [media('m5', 'Heat')],
         'featured': [
-          {'media': media('m1', 'Dune'), 'matchPercent': 88},
+          {'media': media('m1', 'Dune'), 'matchPercent': 88, 'source': 'Watchlist', 'reason': null},
+          {'media': media('m4', 'Arrival'), 'matchPercent': 80, 'source': 'Taste', 'reason': null},
         ],
         'recommendations': [],
         'trending': [
@@ -386,7 +388,7 @@ void main() {
           {'key': 'by-mood', 'imageUrl': null},
           {'key': 'future-key', 'imageUrl': null},
         ],
-        'inWatchlist': [],
+        'inWatchlist': ['m5'],
       });
       server.routes['GET /library'] = (r) => json({
         'items': [
@@ -401,10 +403,13 @@ void main() {
         'pageSize': 12,
         'totalCount': 1,
         'hasMore': false,
-        'counts': {'watchlist': 1, 'watched': 0, 'liked': 0},
+        'counts': {'watchlist': 1, 'watched': 0, 'liked': 0, 'loved': 0},
       });
       final feed = await api.homeFeed();
       expect(server.to('/library').single.uri.queryParameters['view'], 'Watchlist');
+      expect(feed.featured.map((p) => (p.media.title, p.source)), [('Dune', HomePickSource.watchlist), ('Arrival', HomePickSource.taste)]);
+      expect(feed.today.single.title, 'Heat');
+      expect(feed.listed, {'m5'});
       expect(feed.watchlist.single.title, 'Severance');
       expect(feed.collections.map((c) => (c.key, c.label)), [('moods', 'Ruh Haline Göre')]);
       expect(feed.trending.single.rank, 1);
@@ -708,7 +713,7 @@ void main() {
       Map<String, Object?> empty(int page) => {'items': [], 'page': page, 'pageSize': 1, 'totalCount': 0, 'hasMore': false};
       server.routes['GET /library'] = (r) => json({
         ...empty(2),
-        'counts': {'watchlist': 0, 'watched': 0, 'liked': 0},
+        'counts': {'watchlist': 0, 'watched': 0, 'liked': 0, 'loved': 0},
       });
       server.routes['GET /users/me/reviews'] = (_) => json(empty(1));
       server.routes['GET /users'] = (_) => json(empty(3));

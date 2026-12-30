@@ -56,12 +56,6 @@ export function tasteSummary(taste: Taste): string | null {
   return sentences.length > 0 ? sentences.join(' ') : 'Zevkin tek bir türe bağlı değil; farklı türlerde tercihlerin dengeli.'
 }
 
-export const stageCopy: Record<Taste['stage'], { lead: string; emphasis: string }> = {
-  Starting: { lead: 'Zevk profilin', emphasis: 'yeni başlıyor' },
-  Forming: { lead: 'Zevk profilin', emphasis: 'şekilleniyor' },
-  Strong: { lead: 'Güçlü bir', emphasis: 'zevk profili' },
-}
-
 export function eraHref(b: Bucket) {
   const params = new URLSearchParams()
   if (b.from !== null) params.set('yearFrom', String(b.from))

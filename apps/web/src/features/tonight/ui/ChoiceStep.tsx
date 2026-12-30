@@ -38,7 +38,7 @@ export function ChoiceStep({ step, title, intro, summary, options, selected, onC
             <ArrowLeft aria-hidden className="size-4" /> Geri
           </button>
         )}
-        <p className="text-eyebrow font-medium text-media-muted uppercase">
+        <p className="text-eyebrow font-semibold text-media-muted">
           <span className="sr-only">Adım </span>
           {index + 1} / {steps.length}
         </p>
@@ -46,14 +46,14 @@ export function ChoiceStep({ step, title, intro, summary, options, selected, onC
           {steps.map((s, i) => (
             <span
               key={s}
-              className={cn('h-1 w-7 rounded-full transition-colors duration-(--motion-slow)', i <= index ? 'bg-cream' : 'bg-white/15')}
+              className={cn('h-1 w-7 rounded-full transition-colors duration-(--motion-slow)', i <= index ? 'bg-solid' : 'bg-white/15')}
             />
           ))}
         </div>
       </div>
 
       {summary && <p className="mt-4 text-[13px] text-media-muted">{summary}</p>}
-      <h1 className="mt-4 font-display text-display font-semibold text-balance text-media-fg">{title}</h1>
+      <h1 className="mt-4 text-display font-bold text-balance text-media-fg">{title}</h1>
       {intro && <p className="mt-4 max-w-md text-[16px] leading-snug text-media-muted">{intro}</p>}
 
       <div
@@ -72,7 +72,7 @@ export function ChoiceStep({ step, title, intro, summary, options, selected, onC
               'group flex min-h-16 animate-rise-in items-center gap-3 rounded-[16px] border px-3.5 py-3 text-left backdrop-blur-md sm:min-h-[4.75rem] sm:px-4',
               'transition-[background-color,border-color,transform] duration-(--motion-fast) ease-standard active:scale-[0.98]',
               selected === value
-                ? 'border-cream/70 bg-cream/15'
+                ? 'border-white/80 bg-white/15'
                 : 'border-white/12 bg-media-scrim/45 hover:border-white/30 hover:bg-media-scrim/70',
             )}
           >

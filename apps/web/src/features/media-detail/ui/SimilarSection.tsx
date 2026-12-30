@@ -1,4 +1,4 @@
-import { MatchCard } from '@/entities/media/ui/MatchCard'
+import { StillCard } from '@/entities/media/ui/StillCard'
 import { useInView } from '@/shared/lib/useInView'
 import { ScrollRow } from '@/shared/ui/ScrollRow'
 import { Skeleton } from '@/shared/ui/Skeleton'
@@ -14,17 +14,17 @@ export function SimilarSection({ mediaId, signedIn }: { mediaId: string; signedI
   if (inView && !isPending && (!data || data.length === 0)) return null
 
   return (
-    <DetailSection ref={ref} id="detail-similar" title={signedIn ? 'Sana Benzer Öneriler' : 'Benzer Yapımlar'}>
+    <DetailSection ref={ref} id="detail-similar" title={signedIn ? 'Sana benzer öneriler' : 'Benzer yapımlar'}>
       {!data ? (
         <div className={`grid grid-flow-col gap-3.5 overflow-hidden ${columns}`}>
           {Array.from({ length: 5 }, (_, i) => (
-            <Skeleton key={i} className="aspect-[1.18]" />
+            <Skeleton key={i} className="aspect-[1.28] rounded-[22px]" />
           ))}
         </div>
       ) : (
         <ScrollRow label="Benzer yapımlar" className={columns}>
           {data.map((item) => (
-            <MatchCard key={item.media.id} media={item.media} matchPercent={item.matchPercent} />
+            <StillCard key={item.media.id} media={item.media} matchPercent={signedIn ? item.matchPercent : undefined} />
           ))}
         </ScrollRow>
       )}

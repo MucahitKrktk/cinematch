@@ -27,7 +27,7 @@ export function SignInPromptHost() {
         >
           Ücretsiz hesap oluştur
         </Link>
-        <Link to={loginPathFor(here)} className={buttonVariants({ variant: 'secondary', className: 'w-full border-line-strong bg-surface text-fg' })}>
+        <Link to={loginPathFor(here)} className={buttonVariants({ variant: 'quiet', className: 'w-full' })}>
           Giriş yap
         </Link>
         <button type="button" onClick={dismissSignInPrompt} className="mt-1 self-center rounded-md px-3 py-2 text-[13.5px] text-fg-muted hover:text-fg">

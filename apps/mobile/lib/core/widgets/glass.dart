@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/tokens.dart';
@@ -41,7 +42,21 @@ class MaterialPreferencesScope extends InheritedNotifier<MaterialPreferences> {
 /// True when translucent materials should become opaque: Reduce Transparency or Increase Contrast.
 bool solidMaterials(BuildContext context) => MediaQuery.highContrastOf(context) || MaterialPreferencesScope.reduceTransparencyOf(context);
 
-/// Blur, then a gentle saturation lift so colour from the artwork behind still reads through the glass.
+/// The lens behind [GlassSurface.refract]; null until loaded, or where the renderer cannot run shaders on a backdrop.
+abstract final class GlassLens {
+  static ui.FragmentProgram? _program;
+
+  static Future<void> load() async {
+    if (!ui.ImageFilter.isShaderFilterSupported) return;
+    try {
+      _program = await ui.FragmentProgram.fromAsset('shaders/glass.frag');
+    } catch (_) {
+      // Without the lens the glass falls back to a plain blur.
+    }
+  }
+}
+
+/// Slight blur, then a gentle saturation lift so colour from the artwork behind still reads through the glass.
 final ui.ImageFilter _glassFilter = ui.ImageFilter.compose(
   outer: const ui.ColorFilter.matrix(<double>[
     // Saturation 1.35 with Rec. 709 luminance weights.
@@ -50,37 +65,54 @@ final ui.ImageFilter _glassFilter = ui.ImageFilter.compose(
     -0.0744, -0.2503, 1.3247, 0, 0, //
     0, 0, 0, 1, 0, //
   ]),
-  inner: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22, tileMode: TileMode.mirror),
+  inner: ui.ImageFilter.blur(sigmaX: 9, sigmaY: 9, tileMode: TileMode.mirror),
 );
 
-/// Translucent control surface for the navigation/control layer (tab bar, floating buttons). Flutter-drawn: it blurs and
-/// tints what is behind it and adds a thin light edge for depth. With [solidMaterials] it is an opaque surface instead.
-/// [overArtwork] uses the darker, theme-independent tint so light text stays legible over bright posters (HIG: dim
-/// clear glass over bright media).
+/// Clear glass for the control layer (tab bar, floating buttons), after Apple's Liquid Glass but drawn by Flutter so it
+/// looks the same on every system version. What is behind it stays recognisable; a light rim gives it an edge.
+///
+/// With [refract] the rim also bends the picture like a lens. That needs the capsule's place on the screen while
+/// painting, so it is only for surfaces that do not move with a scroll view or a page transition; the rest blur.
+/// [overArtwork] is the look over pictures (dimmed slightly, white content); otherwise it follows the theme.
+/// With [solidMaterials] it is an opaque surface instead.
 class GlassSurface extends StatelessWidget {
-  const GlassSurface({super.key, required this.child, required this.borderRadius, this.overArtwork = false, this.shadow = false});
+  const GlassSurface({
+    super.key,
+    required this.child,
+    required this.borderRadius,
+    this.overArtwork = false,
+    this.shadow = false,
+    this.refract = false,
+    this.bend = 18,
+    this.bezel = 18,
+  });
 
   final Widget child;
   final BorderRadius borderRadius;
   final bool overArtwork;
   final bool shadow;
+  final bool refract;
+
+  /// How far the rim reaches inwards for its picture, and how wide the rim is (logical pixels).
+  final double bend;
+  final double bezel;
 
   @override
   Widget build(BuildContext context) {
     final c = context.cm;
-    final solid = solidMaterials(context);
+    final dark = c.isDark || overArtwork;
     final highContrast = MediaQuery.highContrastOf(context);
     final shadows = shadow
         ? [
             BoxShadow(
-              color: Colors.black.withValues(alpha: c.isDark || overArtwork ? 0.32 : 0.12),
-              blurRadius: 22,
-              offset: const Offset(0, 8),
+              color: Colors.black.withValues(alpha: dark ? 0.25 : 0.12),
+              blurRadius: 30,
+              offset: const Offset(0, 10),
             ),
           ]
         : null;
 
-    if (solid) {
+    if (solidMaterials(context)) {
       return DecoratedBox(
         decoration: BoxDecoration(
           color: overArtwork ? const Color(0xF2101114) : c.sidebar,
@@ -94,68 +126,135 @@ class GlassSurface extends StatelessWidget {
       );
     }
 
-    final tint = overArtwork
-        ? Cm.mediaScrim.withValues(alpha: 0.42)
-        // Dense enough that labels stay legible over any poster (bright or dark), light enough for colour to show.
-        : (c.isDark ? c.canvas.withValues(alpha: 0.62) : const Color(0xFFF7F4EE).withValues(alpha: 0.78));
+    final program = refract ? GlassLens._program : null;
+    final surface = CustomPaint(
+      foregroundPainter: _GlassRimPainter(borderRadius: borderRadius, dark: dark),
+      child: ColoredBox(
+        // The lens dims by itself; the light theme needs a wash for dark ink.
+        color: dark ? Cm.mediaScrim.withValues(alpha: program != null ? 0 : 0.34) : Colors.white.withValues(alpha: 0.58),
+        child: child,
+      ),
+    );
     return DecoratedBox(
       decoration: BoxDecoration(borderRadius: borderRadius, boxShadow: shadows),
       child: ClipRRect(
         borderRadius: borderRadius,
-        child: BackdropFilter(
-          filter: _glassFilter,
-          child: CustomPaint(
-            foregroundPainter: _GlassEdgePainter(borderRadius: borderRadius, light: !c.isDark && !overArtwork),
-            // Tint and sheen are separate layers: a BoxDecoration ignores its colour when it also has a gradient.
-            child: ColoredBox(
-              color: tint,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  // A faint sheen at the top edge; nothing moves or glows.
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.white.withValues(alpha: c.isDark || overArtwork ? 0.07 : 0.22),
-                      Colors.white.withValues(alpha: 0),
-                    ],
-                    stops: const [0, 0.55],
-                  ),
-                ),
-                child: child,
-              ),
-            ),
-          ),
-        ),
+        child: program != null
+            ? _Lens(
+                program: program,
+                pixelRatio: MediaQuery.devicePixelRatioOf(context),
+                bend: bend,
+                bezel: bezel,
+                dim: dark ? 0.26 : 0,
+                child: surface,
+              )
+            : BackdropFilter(filter: _glassFilter, child: surface),
       ),
     );
   }
 }
 
-class _GlassEdgePainter extends CustomPainter {
-  _GlassEdgePainter({required this.borderRadius, required this.light});
+/// Backdrop filter whose shader knows where on the screen the capsule is.
+class _Lens extends SingleChildRenderObjectWidget {
+  const _Lens({required this.program, required this.pixelRatio, required this.bend, required this.bezel, required this.dim, super.child});
+  final ui.FragmentProgram program;
+  final double pixelRatio;
+  final double bend;
+  final double bezel;
+  final double dim;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderLens(program.fragmentShader())
+    ..pixelRatio = pixelRatio
+    ..bend = bend
+    ..bezel = bezel
+    ..dim = dim;
+
+  @override
+  void updateRenderObject(BuildContext context, covariant _RenderLens object) {
+    object
+      ..pixelRatio = pixelRatio
+      ..bend = bend
+      ..bezel = bezel
+      ..dim = dim
+      ..markNeedsPaint();
+  }
+}
+
+class _RenderLens extends RenderProxyBox {
+  _RenderLens(this._shader);
+  final ui.FragmentShader _shader;
+  double pixelRatio = 1;
+  double bend = 0;
+  double bezel = 1;
+  double dim = 0;
+
+  @override
+  bool get alwaysNeedsCompositing => child != null;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (child == null) return;
+    final rect = MatrixUtils.transformRect(getTransformTo(null), Offset.zero & size);
+    // The shader works in the backdrop's own (physical) pixels.
+    _shader
+      ..setFloat(2, rect.left * pixelRatio)
+      ..setFloat(3, rect.top * pixelRatio)
+      ..setFloat(4, rect.width * pixelRatio)
+      ..setFloat(5, rect.height * pixelRatio)
+      ..setFloat(6, bezel * pixelRatio)
+      ..setFloat(7, bend * pixelRatio)
+      ..setFloat(8, 4 * pixelRatio)
+      ..setFloat(9, dim);
+    final layer = (this.layer as BackdropFilterLayer?) ?? BackdropFilterLayer();
+    layer.filter = ui.ImageFilter.shader(_shader);
+    context.pushLayer(layer, super.paint, offset);
+    this.layer = layer;
+  }
+
+  @override
+  void dispose() {
+    _shader.dispose();
+    super.dispose();
+  }
+}
+
+/// The light on the glass: bright on the top-left and bottom-right edges, faint between, with a soft sheen inside.
+class _GlassRimPainter extends CustomPainter {
+  _GlassRimPainter({required this.borderRadius, required this.dark});
   final BorderRadius borderRadius;
-  final bool light;
+  final bool dark;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: light
-            ? [Colors.white.withValues(alpha: 0.95), const Color(0x1A1C1610), const Color(0x261C1610)]
-            : [Colors.white.withValues(alpha: 0.26), Colors.white.withValues(alpha: 0.06), Colors.white.withValues(alpha: 0.12)],
-        stops: const [0, 0.6, 1],
-      ).createShader(rect);
-    canvas.drawRRect(borderRadius.toRRect(rect.deflate(0.5)), paint);
+    LinearGradient light(List<double> alphas) => LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [for (final a in alphas) Colors.white.withValues(alpha: a)],
+      stops: const [0, 0.32, 0.72, 1],
+    );
+    canvas
+      ..drawRRect(borderRadius.toRRect(rect), Paint()..shader = light(const [0.13, 0.02, 0, 0.07]).createShader(rect))
+      ..drawRRect(
+        borderRadius.toRRect(rect.deflate(0.5)),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..shader =
+              (dark
+                      ? light(const [0.72, 0.24, 0.2, 0.5])
+                      : const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Colors.white, Color(0x1F111113), Color(0x29111113)],
+                        ))
+                  .createShader(rect),
+      );
   }
 
   @override
-  bool shouldRepaint(_GlassEdgePainter old) => old.light != light || old.borderRadius != borderRadius;
+  bool shouldRepaint(_GlassRimPainter old) => old.dark != dark || old.borderRadius != borderRadius;
 }
 
 /// Background blur for bars and chips that honours Reduce Transparency / Increase Contrast (no blur then; callers make

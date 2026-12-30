@@ -15,6 +15,8 @@ class CmColors extends ThemeExtension<CmColors> {
     required this.fgMuted,
     required this.fgSubtle,
     required this.emphasis,
+    required this.solid,
+    required this.onSolid,
     required this.overlayHover,
     required this.overlayActive,
     required this.glass,
@@ -31,6 +33,10 @@ class CmColors extends ThemeExtension<CmColors> {
   final Color fgMuted;
   final Color fgSubtle;
   final Color emphasis;
+
+  /// The one filled control of a view and what is written on it: white on dark, black on light.
+  final Color solid;
+  final Color onSolid;
   final Color overlayHover;
   final Color overlayActive;
   final Color glass;
@@ -43,10 +49,12 @@ class CmColors extends ThemeExtension<CmColors> {
     surfaceRaised: Color(0xFF1B1C21),
     line: Color(0x12FFFFFF), // white 7%
     lineStrong: Color(0x21FFFFFF), // white 13%
-    fg: Color(0xFFF3ECE1),
-    fgMuted: Color(0xFFA39D94),
-    fgSubtle: Color(0xFF8C867E),
-    emphasis: Color(0xFFD9C7AD),
+    fg: Color(0xFFF5F5F7),
+    fgMuted: Color(0xFFA9A9AF),
+    fgSubtle: Color(0xFF8E8E94),
+    emphasis: Color(0xFFC9C9CF),
+    solid: Color(0xFFFFFFFF),
+    onSolid: Color(0xFF111113),
     overlayHover: Color(0x0BFFFFFF),
     overlayActive: Color(0x13FFFFFF),
     glass: Color(0x9E121317), // #121317 @ 62%
@@ -54,18 +62,20 @@ class CmColors extends ThemeExtension<CmColors> {
   );
 
   static const light = CmColors(
-    canvas: Color(0xFFF5F2EC),
-    sidebar: Color(0xFFEFEBE4),
+    canvas: Color(0xFFF5F5F7),
+    sidebar: Color(0xFFEFEFF2),
     surface: Color(0xFFFFFFFF),
-    surfaceRaised: Color(0xFFF9F7F3),
-    line: Color(0x141C1610),
-    lineStrong: Color(0x261C1610),
-    fg: Color(0xFF1C1915),
-    fgMuted: Color(0xFF5F5850),
-    fgSubtle: Color(0xFF706A62),
-    emphasis: Color(0xFF7D5F36),
-    overlayHover: Color(0x0A1C1610),
-    overlayActive: Color(0x121C1610),
+    surfaceRaised: Color(0xFFF9F9FB),
+    line: Color(0x14111113),
+    lineStrong: Color(0x26111113),
+    fg: Color(0xFF1C1C1E),
+    fgMuted: Color(0xFF5B5B61),
+    fgSubtle: Color(0xFF6C6C72),
+    emphasis: Color(0xFF4A4A50),
+    solid: Color(0xFF1C1C1E),
+    onSolid: Color(0xFFFFFFFF),
+    overlayHover: Color(0x0A111113),
+    overlayActive: Color(0x12111113),
     glass: Color(0xB3FFFFFF),
     isDark: false,
   );
@@ -79,18 +89,27 @@ class CmColors extends ThemeExtension<CmColors> {
 
 /// Theme-independent colours: text and controls placed on artwork, and semantic accents.
 abstract final class Cm {
-  static const mediaFg = Color(0xFFF5EFE6);
-  static const mediaMuted = Color(0xFFC9C1B6);
+  static const mediaFg = Color(0xFFFFFFFF);
+  static const mediaMuted = Color(0xD0FFFFFF);
   static const mediaScrim = Color(0xFF08090B);
-  static const mediaEmphasis = Color(0xFFD9C7AD);
-  static const cream = Color(0xFFF3E9DA);
-  static const creamFg = Color(0xFF16130F);
+  static const mediaEmphasis = Color(0xFFFFFFFF);
+
+  /// The filled control over artwork, in both themes, and its ink.
+  static const white = Color(0xFFFFFFFF);
+  static const ink = Color(0xFF111113);
+
+  /// The mark's own colour, as drawn in the launcher icon and the native launch screens.
+  static const brand = Color(0xFFF3E9DA);
   static const match = Color(0xFF6FDC9C);
-  static const matchBg = Color(0x382EA062); // rgb(46 160 98 / .22)
   static const star = Color(0xFFF4B740);
   static const like = Color(0xFF3FBF7F);
   static const dislike = Color(0xFFE5484D);
   static const watchlist = Color(0xFF4C8DFF);
+
+  /// The swipe verdicts, as on any deck of cards: green yes, red no, blue for later.
+  static const yes = Color(0xFF14A35A);
+  static const no = Color(0xFFF23F4C);
+  static const later = Color(0xFF2F7CF6);
   static const alert = Color(0xFFE5484D);
 
   /// Dark glass for controls over artwork (web `bg-black/35` + blur).
@@ -106,11 +125,11 @@ abstract final class Space {
 }
 
 abstract final class Radii {
-  static const card = 10.0;
-  static const control = 12.0;
-  static const sheet = 22.0;
+  static const card = 16.0;
+  static const control = 14.0;
+  static const sheet = 30.0;
   static const nav = 18.0;
-  static const poster = 18.0;
+  static const poster = 24.0;
   static const pill = 999.0;
 }
 

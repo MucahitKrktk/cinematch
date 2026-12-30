@@ -15,7 +15,7 @@ interface ChoicesBarProps {
 const pill = (active: boolean) =>
   cn(
     'h-9 rounded-full border px-3.5 text-[13px] transition-[background-color,border-color,color] duration-(--motion-fast) ease-standard',
-    active ? 'border-cream bg-cream text-cream-fg' : 'border-white/12 bg-white/[0.06] text-media-fg hover:border-white/25 hover:bg-white/[0.12]',
+    active ? 'border-transparent bg-white text-[#111113]' : 'border-white/12 bg-white/[0.06] text-media-fg hover:border-white/25 hover:bg-white/[0.12]',
   )
 
 /** The answers stay visible and editable; the optional refinement (genre, era) never blocks a decision. */
@@ -47,7 +47,7 @@ export function ChoicesBar({ choices, moodGenres, onEdit, onRefine }: ChoicesBar
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className={cn(chip, refinements.length > 0 && 'border-cream/50 bg-cream/12')}
+          className={cn(chip, refinements.length > 0 && 'border-white/50 bg-white/15')}
         >
           <SlidersHorizontal aria-hidden />
           {refinements.length > 0 ? refinements.join(' · ') : 'İnce ayar'}
@@ -61,7 +61,7 @@ export function ChoicesBar({ choices, moodGenres, onEdit, onRefine }: ChoicesBar
         >
           <p className="text-[13px] text-media-muted">İsteğe bağlı — istersen biraz daha daralt.</p>
           <fieldset>
-            <legend className="mb-2 text-[11.5px] font-medium tracking-[0.14em] text-media-muted uppercase">Tür</legend>
+            <legend className="mb-2 text-[11.5px] font-semibold text-media-muted">Tür</legend>
             <div className="flex flex-wrap gap-2">
               <button type="button" aria-pressed={!choices.genre} className={pill(!choices.genre)} onClick={() => refine({ genre: undefined, era: choices.era })}>
                 Hepsi
@@ -75,7 +75,7 @@ export function ChoicesBar({ choices, moodGenres, onEdit, onRefine }: ChoicesBar
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-2 text-[11.5px] font-medium tracking-[0.14em] text-media-muted uppercase">Dönem</legend>
+            <legend className="mb-2 text-[11.5px] font-semibold text-media-muted">Dönem</legend>
             <div className="flex flex-wrap gap-2">
               <button type="button" aria-pressed={!choices.era} className={pill(!choices.era)} onClick={() => refine({ genre: choices.genre, era: undefined })}>
                 Hepsi

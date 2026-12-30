@@ -15,7 +15,7 @@ It is **not** a streaming service and **not** a Netflix clone. No playback.
 ## Modules
 | Module | Status |
 |---|---|
-| App shell (sidebar, top bar + search input, routing, theme) | ✅ Phase 1 |
+| App shell (floating glass bar + search, routing, theme) | ✅ Phase 1 |
 | Home | ✅ Phase 1 |
 | Auth (register/login/logout, session restore, httpOnly refresh cookie, protected routes) | ✅ Phase 2 |
 | Taste onboarding (watched → like/dislike → app) | ✅ Phase 2 |

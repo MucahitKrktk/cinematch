@@ -17,7 +17,7 @@ export function OtherPaths({ choices, primary = false }: { choices: CompleteChoi
         <RotateCcw aria-hidden /> Seçimleri Değiştir
       </Link>
       <Link to={routes.swipe} className={buttonVariants({ variant: 'secondary', size: primary ? 'md' : 'sm' })}>
-        <Layers aria-hidden /> Film Swipe
+        <Layers aria-hidden /> Kaydır
       </Link>
       <Link to={discoverFor(choices)} className={buttonVariants({ variant: 'secondary', size: primary ? 'md' : 'sm' })}>
         <Compass aria-hidden /> Keşfet
@@ -40,14 +40,14 @@ export function RerollsUsed({ choices }: { choices: CompleteChoices }) {
 export function DecisionEmpty({ choices, exhausted, className }: { choices: CompleteChoices; exhausted: boolean; className?: string }) {
   return (
     <div className={cn('max-w-2xl animate-rise-in', className)}>
-      <p className="text-eyebrow font-medium text-media-muted uppercase">Bu akşam</p>
-      <h1 id="tonight-title" className="mt-4 font-display text-display font-semibold text-balance text-media-fg">
+      <p className="text-eyebrow font-semibold text-media-muted">Bu akşam</p>
+      <h1 id="tonight-title" className="mt-4 text-display font-bold text-balance text-media-fg">
         {exhausted ? 'Uygun seçenekleri' : 'Bu seçimlere uyan bir şey'}
         <br />
         <em className="text-media-emphasis">{exhausted ? 'birlikte gezdik.' : 'bulamadık.'}</em>
       </h1>
       <p className="mt-4 max-w-md text-[16px] leading-snug text-media-muted">
-        Seçimlerini değiştirebilir, Film Swipe ile zevkini keskinleştirebilir ya da Keşfet’te kendin göz atabilirsin.
+        Seçimlerini değiştirebilir, kaydırarak zevkini keskinleştirebilir ya da Keşfet’te kendin göz atabilirsin.
       </p>
       <div className="mt-7">
         <OtherPaths choices={choices} primary />

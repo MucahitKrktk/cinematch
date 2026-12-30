@@ -8,9 +8,9 @@ export interface SignInReason {
 
 /** What a guest tried to do, in the words the prompt uses. */
 export const signInReasons = {
-  watchlist: { title: 'İzleme listen seni bekliyor', body: 'Yapımları izleme listene eklemek için ücretsiz bir hesap oluştur; listen her cihazında seninle gelir.' },
+  watchlist: { title: 'Listen seni bekliyor', body: 'Yapımları listene eklemek için ücretsiz bir hesap oluştur; listen her cihazında seninle gelir.' },
   watched: { title: 'İzlediklerini kaydet', body: 'İzlediklerini işaretlemek için bir hesap gerekli; önerilerin de izlediklerine göre şekillenir.' },
-  taste: { title: 'Zevkini tanıyalım', body: 'Beğendiklerin önerilerini kişiselleştirir. Kaydetmek için ücretsiz bir hesap oluştur.' },
+  taste: { title: 'Zevkini tanıyalım', body: 'Sana göre olanlar önerilerini kişiselleştirir. Kaydetmek için ücretsiz bir hesap oluştur.' },
   list: { title: 'Kendi listelerini oluştur', body: 'Yapımları listelere eklemek ve paylaşmak için bir hesap gerekli.' },
   review: { title: 'Sen ne düşünüyorsun?', body: 'Puan vermek, yorum yazmak ve yorumları bildirmek için giriş yapmalısın.' },
   report: { title: 'Bize bildir', body: 'Kurallara aykırı bir içeriği bildirmek için giriş yapmalısın.' },

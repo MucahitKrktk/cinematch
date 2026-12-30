@@ -1,85 +1,96 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
-import '../../core/util/format.dart';
 import '../../core/widgets/artwork.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/forms.dart';
+import '../../core/widgets/media_cards.dart';
 import '../../core/widgets/page.dart';
 import '../../core/widgets/pressable.dart';
 import '../../core/widgets/states.dart';
 import '../../data/models.dart';
 import '../../core/theme/app_icons.dart';
 
-/// "Listelerim" inside the Library tab.
-class ListsTab extends StatelessWidget {
-  const ListsTab({super.key});
+/// The member's own lists as a row of folders under "Listem", the first one being the way to a new one.
+class ListFolders extends StatelessWidget {
+  const ListFolders({super.key});
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    final c = context.cm;
+    final width = rowCardWidth(context, 138);
+    final cover = width / 1.55;
     return Loader<List<ListSummary>>(
       reloadKey: app.revision,
       load: app.api.lists,
-      loading: const Padding(padding: EdgeInsets.all(Space.gutter), child: Skeleton(height: 220)),
-      builder: (context, lists, _) {
-        if (lists.isEmpty) return const Padding(padding: EdgeInsets.only(top: 20), child: _EmptyLists());
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(Space.gutter, 18, Space.gutter, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AdaptiveRow(
-                content: Text('${lists.length} liste', style: CmType.meta(context.cm.fgMuted, size: 14)),
-                trailing: CmButton(label: 'Yeni liste', icon: AppIcons.add, size: ButtonSize.sm, onPressed: () => showListEditor(context)),
-              ),
-              const SizedBox(height: 16),
-              for (final l in lists)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 18),
-                  child: ListCard(list: l),
-                ),
-            ],
+      loading: SizedBox(height: cover + 70),
+      builder: (context, lists, _) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: 'Listelerin',
+          child: ScrollRow(
+            height: cover + 10 + MediaQuery.textScalerOf(context).scale(42),
+            gap: 12,
+            itemCount: lists.length + 1,
+            itemBuilder: (context, i) => SizedBox(
+              width: width,
+              child: i == 0
+                  ? _folder(
+                      context,
+                      onTap: () => showListEditor(context),
+                      semantics: 'Yeni liste oluştur',
+                      cover: DecoratedBox(
+                        decoration: BoxDecoration(color: c.overlayActive, borderRadius: BorderRadius.circular(Radii.card)),
+                        child: Center(child: Icon(AppIcons.add, size: 26, color: c.fg)),
+                      ),
+                      name: 'Yeni liste',
+                    )
+                  : _folder(
+                      context,
+                      onTap: () => context.push('/library/lists/${lists[i - 1].id}'),
+                      semantics: '${lists[i - 1].name} listesi, ${lists[i - 1].itemCount} yapım',
+                      cover: ListCover(posters: lists[i - 1].previewPosters),
+                      name: lists[i - 1].name,
+                      count: lists[i - 1].itemCount,
+                    ),
+            ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
-}
 
-class ListCard extends StatelessWidget {
-  const ListCard({super.key, required this.list});
-  final ListSummary list;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _folder(
+    BuildContext context, {
+    required VoidCallback onTap,
+    required String semantics,
+    required Widget cover,
+    required String name,
+    int? count,
+  }) {
     final c = context.cm;
     return Pressable(
-      onTap: () => context.push('/library/lists/${list.id}'),
-      semanticLabel: '${list.name}, ${list.itemCount} yapım, ${relativeTime(list.updatedAt)} güncellendi',
+      onTap: onTap,
+      semanticLabel: semantics,
       excludeChildSemantics: true,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AspectRatio(aspectRatio: 2.2, child: ListCover(posters: list.previewPosters)),
-          const SizedBox(height: 10),
+          AspectRatio(aspectRatio: 1.55, child: cover),
+          const SizedBox(height: 8),
           Text(
-            list.name,
-            style: CmType.display(18, color: c.fg),
+            name,
+            style: CmType.label(c.fg, size: 14, weight: FontWeight.w600),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          if (list.description != null) ...[
-            const SizedBox(height: 2),
-            Text(list.description!, style: CmType.body(c.fgMuted, size: 14, height: 1.4), maxLines: 2, overflow: TextOverflow.ellipsis),
-          ],
-          const SizedBox(height: 4),
-          Text('${list.itemCount} yapım · ${relativeTime(list.updatedAt)} güncellendi', style: CmType.meta(c.fgSubtle, size: 12.5)),
+          if (count != null) Text('$count yapım', style: CmType.meta(c.fgMuted, size: 12.5), maxLines: 1),
         ],
       ),
     );
@@ -116,79 +127,6 @@ class ListCover extends StatelessWidget {
                   ),
               ],
             ),
-    );
-  }
-}
-
-class _EmptyLists extends StatelessWidget {
-  const _EmptyLists();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cm;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
-      child: CustomPaint(
-        painter: DashedBorderPainter(color: c.lineStrong),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 30, 20, 26),
-          child: Column(
-            children: [
-              ExcludeSemantics(
-                child: SizedBox(
-                  height: 92,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (final angle in const [-8.0, 0.0, 8.0])
-                        Transform.rotate(
-                          angle: angle * math.pi / 180,
-                          child: Container(
-                            width: 52,
-                            height: 78,
-                            margin: const EdgeInsets.symmetric(horizontal: 4),
-                            decoration: BoxDecoration(
-                              color: c.surface,
-                              borderRadius: BorderRadius.circular(7),
-                              border: Border.all(color: c.lineStrong),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                'İlk listeni oluştur',
-                style: CmType.display(22, color: c.fg),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'Bir ruh hali, bir arkadaş ya da bir hafta sonu için yapımları bir araya getir.',
-                style: CmType.body(c.fgMuted, size: 14.5),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 18),
-              CmButton(label: 'Yeni liste', icon: AppIcons.add, onPressed: () => showListEditor(context)),
-              const SizedBox(height: 16),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final s in const ['Hafta sonu maratonu', 'Aileyle izlemelik', 'Yağmurlu akşamlar'])
-                    PillChip(
-                      label: s,
-                      onTap: () => showListEditor(context, suggestedName: s),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -295,7 +233,7 @@ class _ListEditorState extends State<_ListEditor> {
               ),
             ),
             const SizedBox(width: 12),
-            Switch.adaptive(value: _isPublic, activeTrackColor: Cm.cream, onChanged: (v) => setState(() => _isPublic = v)),
+            Switch.adaptive(value: _isPublic, activeTrackColor: Cm.like, onChanged: (v) => setState(() => _isPublic = v)),
           ],
         ),
       ),

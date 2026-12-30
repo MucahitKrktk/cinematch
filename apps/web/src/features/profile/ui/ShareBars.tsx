@@ -18,7 +18,7 @@ export function ShareBars({ rows, label }: { rows: ShareRow[]; label: string }) 
             <span className="w-28 shrink-0 truncate text-[14px] text-fg sm:w-32">{row.label}</span>
             <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-line">
               <span
-                className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,var(--color-emphasis),var(--color-cream))] transition-[width] duration-(--motion-slow) ease-emphasized"
+                className="absolute inset-y-0 left-0 rounded-full bg-solid transition-[width] duration-(--motion-slow) ease-emphasized"
                 style={{ width: `${Math.max(row.share > 0 ? 4 : 0, (row.share / max) * 100)}%` }}
               />
             </span>

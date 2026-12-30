@@ -8,7 +8,7 @@ describe('toDiscoveryTiles', () => {
       { key: 'unknown', imageUrl: null },
     ])
     expect(tiles).toEqual([
-      { key: 'hidden-gems', label: 'Gizli Cevherler', imageUrl: null, to: '/discover?collection=hidden-gems' },
+      { key: 'hidden-gems', label: 'Gizli cevherler', imageUrl: null, to: '/discover?collection=hidden-gems' },
     ])
   })
 })

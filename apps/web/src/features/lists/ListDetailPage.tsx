@@ -53,16 +53,16 @@ export function ListDetailPage() {
       </Link>
       <header className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-5 animate-rise-in">
         <div className="min-w-0 max-w-3xl">
-          <p className="text-eyebrow font-medium text-fg-muted uppercase">
+          <p className="text-eyebrow font-semibold text-fg-muted">
             Liste · {countLabel(list.itemCount)}
             <span className="normal-case tracking-normal"> · {timeAgo(list.updatedAtUtc)} güncellendi{list.isPublic && ' · herkese açık'}</span>
           </p>
-          <h1 className="mt-4 font-display text-display font-semibold break-words text-fg">{list.name}</h1>
+          <h1 className="mt-4 text-display font-bold break-words text-fg">{list.name}</h1>
           {list.description && <p className="mt-4 max-w-xl text-[16px] whitespace-pre-line text-fg-muted">{list.description}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           {list.isPublic && <CopyLinkButton listId={list.id} />}
-          <Button variant="secondary" className="border-line-strong bg-surface text-fg" onClick={() => setDialog('edit')}>
+          <Button variant="quiet" onClick={() => setDialog('edit')}>
             <Pencil aria-hidden /> Düzenle
           </Button>
           <Button variant="ghost" onClick={() => setDialog('delete')} className="hover:text-[#f4a3a6] light:hover:text-[#b42328]">
@@ -86,7 +86,7 @@ export function ListDetailPage() {
             <ListItems list={list} items={items} />
             <div className="mt-10 flex justify-center">
               {query.hasNextPage && (
-                <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+                <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
                   {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
                 </Button>
               )}
@@ -191,7 +191,7 @@ function DeleteListDialog({ open, onClose, list }: { open: boolean; onClose: () 
       onClose={onClose}
       initialFocus={cancelRef}
       title="Liste silinsin mi?"
-      description={<>“{list.name}” ve içindeki {countLabel(list.itemCount).toLowerCase()} kaydı silinir. Yapımlar, izleme listen ve diğer listelerin etkilenmez.</>}
+      description={<>“{list.name}” ve içindeki {countLabel(list.itemCount).toLowerCase()} kaydı silinir. Yapımlar, Listem ve diğer listelerin etkilenmez.</>}
     >
       {remove.isError && <div className="mb-4"><FormAlert>Liste silinemedi. Tekrar dene.</FormAlert></div>}
       <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
@@ -242,7 +242,7 @@ function CopyLinkButton({ listId }: { listId: string }) {
     )
   }
   return (
-    <Button variant="secondary" className="border-line-strong bg-surface text-fg" onClick={copy}>
+    <Button variant="quiet" onClick={copy}>
       {state === 'copied' ? <Check aria-hidden /> : <Link2 aria-hidden />}
       <span aria-live="polite">{state === 'copied' ? 'Bağlantı kopyalandı' : 'Bağlantıyı kopyala'}</span>
     </Button>

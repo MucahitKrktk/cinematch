@@ -9,7 +9,7 @@ import { RatingBadge } from './RatingBadge'
 export function PosterCard({ media, matchPercent }: { media: MediaSummary; matchPercent?: number | null }) {
   return (
     <Link to={routes.media(media)} className="group block rounded-card">
-      <div className="relative aspect-[2/3] overflow-hidden rounded-card border border-line bg-surface shadow-card transition-[border-color,box-shadow] duration-(--motion-base) ease-standard group-hover:border-white/25 group-hover:shadow-lift">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-card bg-surface shadow-card transition-[box-shadow] duration-(--motion-base) ease-standard after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] group-hover:shadow-lift">
         <Artwork
           src={media.posterSmallUrl ?? media.backdropSmallUrl}
           alt=""

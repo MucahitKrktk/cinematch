@@ -2,8 +2,8 @@ import type { MediaSummary } from '@/entities/media/model'
 import type { SwipeCardData } from '../api/swipeApi'
 import type { Decision } from './gesture'
 
-/** A committed card: one of the three directions, or "Listeme ekle" (add to watchlist and move on; never counts as a like). */
-export type SwipeDecision = Decision | 'watchlist'
+/** A committed card: one of the three directions, or "Zaten izledim" (into the library, and on to the next card). */
+export type SwipeDecision = Decision | 'watched'
 
 export const BATCH_SIZE = 10
 export const PREFETCH_AT = 3
@@ -23,7 +23,9 @@ export interface LikedEntry {
   matchPercent: number
 }
 
-export type Notice = { kind: 'decision-failed' | 'watchlist-failed'; title: string }
+export interface Notice {
+  title: string
+}
 
 export interface DeckState {
   sessionId: string
@@ -36,12 +38,11 @@ export interface DeckState {
   /** Card animating out; also the double-action lock. */
   exiting: { card: SwipeCardData; decision: SwipeDecision } | null
   recent: RecentEntry[]
-  /** Liked in this tab, newest first: shown in the first summary. */
+  /** "Bana göre" in this tab, newest first: shown in the first summary. */
   liked: LikedEntry[]
-  watchlist: Record<string, boolean>
   notice: Notice | null
   /** The latest decision, kept on screen in words until the next one. */
-  last: { title: string; decision: SwipeDecision } | null
+  last: { id: string; title: string; decision: SwipeDecision; loved: boolean } | null
 }
 
 export type DeckAction =
@@ -49,12 +50,12 @@ export type DeckAction =
   | { type: 'exited'; id: string }
   | { type: 'persisted'; id: string }
   | { type: 'persistFailed'; card: SwipeCardData; decision: SwipeDecision }
-  | { type: 'watchlist'; media: MediaSummary; value: boolean }
-  | { type: 'watchlistFailed'; media: MediaSummary; value: boolean }
+  /** The heart under "Zaten izledim". */
+  | { type: 'loved'; id: string; value: boolean }
   | { type: 'dismissNotice' }
 
 export function initialDeckState(session: { sessionId: string; evaluated: number }): DeckState {
-  return { ...session, decided: {}, restored: [], exiting: null, recent: [], liked: [], watchlist: {}, notice: null, last: null }
+  return { ...session, decided: {}, restored: [], exiting: null, recent: [], liked: [], notice: null, last: null }
 }
 
 const withoutRecent = (recent: RecentEntry[], id: string, kind?: RecentKind) =>
@@ -65,7 +66,7 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
     case 'decide': {
       const id = action.card.media.id
       if (state.exiting || state.decided[id]) return state // locked / duplicate
-      const recent: RecentEntry[] = [{ media: action.card.media, kind: action.decision }, ...withoutRecent(state.recent, id, 'watchlist')].slice(0, MAX_RECENT * 2)
+      const recent: RecentEntry[] = [{ media: action.card.media, kind: action.decision }, ...withoutRecent(state.recent, id)].slice(0, MAX_RECENT * 2)
       return {
         ...state,
         evaluated: state.evaluated + 1,
@@ -75,7 +76,7 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
         recent,
         liked: action.decision === 'like' ? [{ media: action.card.media, matchPercent: action.card.matchPercent }, ...state.liked] : state.liked,
         notice: null,
-        last: { title: action.card.media.title, decision: action.decision },
+        last: { id, title: action.card.media.title, decision: action.decision, loved: false },
       }
     }
     case 'exited':
@@ -95,23 +96,12 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
         restored: [id, ...state.restored],
         recent: withoutRecent(state.recent, id, action.decision),
         liked: state.liked.filter((l) => l.media.id !== id),
-        notice: { kind: 'decision-failed', title: action.card.media.title },
+        notice: { title: action.card.media.title },
         last: null,
       }
     }
-    case 'watchlist':
-    case 'watchlistFailed': {
-      const { media, value } = action
-      const recent = value
-        ? [{ media, kind: 'watchlist' as const }, ...withoutRecent(state.recent, media.id, 'watchlist')]
-        : withoutRecent(state.recent, media.id, 'watchlist')
-      return {
-        ...state,
-        watchlist: { ...state.watchlist, [media.id]: value },
-        recent,
-        notice: action.type === 'watchlistFailed' ? { kind: 'watchlist-failed', title: media.title } : state.notice,
-      }
-    }
+    case 'loved':
+      return state.last?.id === action.id && state.last.decision === 'watched' ? { ...state, last: { ...state.last, loved: action.value } } : state
     case 'dismissNotice':
       return { ...state, notice: null }
   }

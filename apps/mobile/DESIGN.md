@@ -4,32 +4,24 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
 çalıştırılıp incelenen web (izole üretim stack'i). Yeni bir kimlik yok: webin dili dokunmatik ekrana uyarlanıyor.
 
 ## Webden taşınan kurallar
-- **Renk afişten gelir.** Arayüz neredeyse siyah (`canvas #0a0b0d`), sıcak kırık beyaz yazı (`fg #f3ece1`), sessiz gri
-  (`fg-muted #a39d94`, `fg-subtle #8c867e`). Yüzeyler `surface #131418` / `surface-raised #1b1c21`; kenarlıklar beyaz %7 / %13.
-  Açık tema da aynı tokenlarla (`#f5f2ec` tuval, `#1c1915` yazı, `#7d5f36` vurgu).
-- **Afiş üstündeki metin** her zaman `media-scrim #08090b` geçişi üstünde, `media-fg #f5efe6` / `media-muted #c9c1b6`.
-- **Vurgular:** krem ana eylem `#f3e9da` (ekranda bir tane), eşleşme `#6fdc9c` (%22 yeşil zemin), yıldız `#f4b740`,
-  beğen `#3fbf7f`, beğenme `#e5484d`, izleme listesi `#4c8dff`. Neon, parıltı, yoğun gradyan yok.
-- **Tipografi:** başlıklar Plus Jakarta Sans 600/700, italik yok (ikinci satır `emphasis #d9c7ad` rengiyle ayrılır; ölçek 34/28/22/18), sayılar ve arayüz Inter 400/500/600.
-  Eyebrow 12 px büyük harf, geniş aralık; bölüm başlığı 22 px 600 + chevron; kart başlığı 16.5 px; meta 13 px; ayırıcı ` · `.
-  Puan tek ondalık noktalı (`8.5`), süre `2s 49dk`, eşleşme `%96 eşleşme`. Sayılar tabular.
-- **Biçim:** kart 10 px yarıçap, kontrol 12 px, düğme/çip/arama tamamen yuvarlak; 1 px ince kenarlık; gölge yalnızca dinlenen
-  kartta hafif. Cam (yarı saydam + bulanık) yalnızca afiş üstündeki kontrollerde ve alt gezinmede.
-- **Oranlar:** öneri kartı 1.18:1 (backdrop), trend kartı 1.37:1, keşif karosu 2.1:1, afiş 2:3, detay hero tam genişlik.
+- **Her ekran, içindeki filmin ışığıyla aydınlanır.** Sahne ekranı doldurur ya da bulanık renkleri sayfanın arkasına yayılır
+  (`Ambient`). Arayüzün kendisi neredeyse renksizdir: koyu temada tuval `#0a0b0d`, yazı `#f5f5f7`; açık temada `#f5f5f7` ve `#1c1c1e`.
+- **Tek dolu düğme:** `solid` (koyu temada beyaz, açık temada koyu). Diğerleri cam ya da düz yazı. Yıldız `#f4b740` yalnızca verilen puanda.
+- **Afiş üstündeki metin** her zaman `media-scrim #08090b` geçişi üstünde ve beyazdır.
+- **Tipografi:** Apple cihazlarda sistem yazısı (SF Pro), Android'de Inter. Sıralamayı boyut ve kalınlık kurar: ekran başına tek
+  büyük başlık (43–58), 700; büyük harfli etiket ve geniş harf aralığı yok. Puan `8.5`, süre `2s 49dk`, ayırıcı ` · `.
+- **Biçim:** sahne kartı 22, cüzdan kartı 32, kaydırma kartı 34 px yarıçap; düğme/çip/arama tamamen yuvarlak. Kartların kenarı ince iç ışık.
 - **Hareket:** yavaş başlayıp yumuşak biten, kısa; zıplama yok. 90 / 160 / 240 / 420 ms; basınca 0.98 ölçek.
-  Azaltılmış hareket tercihinde süreler sıfıra iner, karusel durur.
+  Azaltılmış hareket tercihinde süreler sıfıra iner.
 
 ## Mobile uyarlama
 - Kenar boşluğu 20 px, bölümler arası 40 px, başlık→içerik 16 px, kartlar arası 14 px (web mobil ölçüleri).
-- Web'in üst çubuğu + yan menüsü yerine **yüzen alt gezinme**: 5 sekme — Ana Sayfa, Keşfet, Kaydır, Kütüphane, Profil.
-  Kaydır sekmesi zaten var; ayrıca büyük orta düğme yok. Arama Keşfet'in içinde, Trendler ve "Bu akşam" Ana Sayfa'dan açılır,
-  Listelerim Kütüphane'nin bir sekmesi, Takip/Ayarlar Profil'den.
-- **Alt gezinme:** kenarlardan 12 px içeride, 64 px yükseklik, 18 px yarıçap, 1 px `line-strong` kenarlık, tuval rengi %78 +
-  24 px bulanıklık. Seçili sekme: `overlay` arka plan + yazı `fg` + kalın etiket (yalnızca renge dayanmaz). Yüksek kontrast /
-  bulanıklık kapalıyken %96 opak düz yüzey. Alt güvenli alan hesaba katılır; içerik çubuğun altında kaybolmaz (kabuk,
-  `MediaQuery.padding.bottom` değerine çubuğun yüksekliğini ekler). Klavye açıkken ve tam ekran akışlarda (giriş,
-  onboarding, "Bu akşam", oturum sonucu) çubuk gizlenir.
-- **Tek el:** ana eylemler alt yarıda; Swipe'ın üç düğmesi baş parmak bölgesinde; "Bu akşam" seçenekleri ekranın alt yarısında.
+- **Yüzen alt gezinme:** cam kapsülde dört sekme (Ana Sayfa, Kaydır, Filmlerim, Profil), yanında yuvarlak Keşfet/arama düğmesi.
+  288×62 px, yarıçap 31. Seçili sekme renk değil, ikinci bir saydam cam parçasıdır. Trendler ve "Bu akşam" Ana Sayfa'dan,
+  kendi listelerin Listem'den, Takip/Ayarlar Profil'den açılır. Film sayfasında çubuğun yerine "Listeme ekle" gelir.
+  Alt güvenli alan hesaba katılır (kabuk `MediaQuery.padding.bottom` değerine çubuğun yüksekliğini ekler). Klavye açıkken ve
+  tam ekran akışlarda çubuk gizlenir.
+- **Tek el:** ana eylemler alt yarıda; Kaydır'da düğme yok, kart her yerinden sürüklenir; "Bu akşam" seçenekleri ekranın alt yarısında.
 - **Geri gezinme:** iOS kenardan kaydırma ve Android geri tuşu go_router yığınıyla çalışır; sekmeler kendi yığınını korur;
   sekmeye tekrar dokunmak yığının başına döner.
 
@@ -53,22 +45,22 @@ Kaynaklar: `docs/DESIGN_SYSTEM.md`, `apps/web/src/shared/styles/index.css` ve 2 
   başlık kalır. Kapat düğmesinin iOS'ta solda olması yalnızca tek görünümlü sheet'ler içindir (HIG, Sheets).
 
 ## Hesapsız kullanım
-Karşılama ekranındaki "Hesapsız göz at" uygulamayı misafir olarak açar (cihazda hatırlanır; çıkış yapınca karşılama ekranına dönülür). Ana Sayfa, Keşfet, arama, trendler, detay, kişi ve "Bu akşam" açıktır. Kaydır, Kütüphane ve Profil sekmeleri yerinde kalır ama ne işe yaradıklarını anlatan bir kapı gösterir (`GuestGate`). Kaydetme, puan, yorum, liste ve takip gibi işlemler ekranda bir giriş sayfası açar (`showSignInSheet`); hiçbir şey değişmiş gibi görünmez. Misafire eşleşme yüzdesi gösterilmez; Ana Sayfa'da rafın adı "Çok Sevilenler" olur ve tek bir davet kartı çıkar.
+Karşılama ekranındaki "Hesapsız göz at" uygulamayı misafir olarak açar (cihazda hatırlanır; çıkış yapınca karşılama ekranına dönülür). Ana Sayfa, Keşfet, arama, trendler, detay, kişi ve "Bu akşam" açıktır. Kaydır, Filmlerim ve Profil sekmeleri yerinde kalır ama ne işe yaradıklarını anlatan bir kapı gösterir (`GuestGate`). Kaydetme, puan, yorum, liste ve takip gibi işlemler ekranda bir giriş sayfası açar (`showSignInSheet`); hiçbir şey değişmiş gibi görünmez. Misafire eşleşme yüzdesi gösterilmez; Ana Sayfa'da ilk sıranın adı "Çok sevilenler" olur ve tek bir davet kartı çıkar.
 
 ## Ekranlar
 | Akış | Ekran |
 |---|---|
 | Giriş | Karşılama (afiş bandı + "İyi filmler / *doğru insanları bulur.*"), Giriş, Kayıt, Şifremi unuttum, Yeni şifre |
 | Onboarding | 1) izlediklerini seç (2:3 afiş ızgarası) 2) nasıl buldun (beğendim / beğenmedim) → "Film zevkini *tanımaya başladık.*" |
-| Ana Sayfa | Hero karusel + "Bana bir şey seç", ruh hali çipleri, Sana Özel Öneriler, İzleme listen, Bu Hafta Yükselenler, Keşfet karoları |
+| Ana Sayfa | "Bugün öne çıkanlar" (günün en çok izlenen 6 film ve dizisi; elle kaydırılır, noktalar yerini gösterir), "Listeme ekle" / "Nerede izlenir?", sahne kartları, üyeye "Bu akşam senin filmin/dizin" kartı (önce Listem, sonra Bana göre dediklerin, sonra öneriler; karıştırılır), ruh hali çipleri, Bu hafta yükselenler, Keşfet karoları |
 | Bu akşam | ruh hali → tür → süre (1 / 3 ilerleme), karar sahnesi, "Neden bu?", Başka bir şey seç, alternatifler |
-| Keşfet | başlık, kısayollar, Tümü/Film/Dizi, Filtreler alt sayfası, etkin filtre çipleri, 2 sütun afiş ızgarası; Arama (yapımlar + kişiler, son aramalar); Trendler |
-| Kaydır | Karışık/Film/Dizi, kart yığını (sürükledikçe yönün rengi, büyüyen simge ve kararın adı; ilgili düğme parlar), kartın altında sonuç satırı ve yazılı üç yön (← beğenmedim, ↑ izledim, → beğendim; dokunarak da seçilir; izleme listesi “…” menüsünde), geri al, oturum sonucu; ilk 10 kararda "Seni tanımaya başladım" özeti |
-| Detay | hero, eylemler (fragman varsa "Fragmanı izle": YouTube'da açılır), Özet, Neden sana uygun?, Oyuncular ve Ekip, Detaylar, Nerede izlenir?, İzleyenler ne düşünüyor? (puan + yorumlar), Sana Benzer |
+| Keşfet | "Canın ne çekiyor?": beş duygu şeridi, kısayollar, Tüm katalog. Parametreyle: katalog (tür, filtre alt sayfası, çipler, 2 sütun afiş); Arama (yapımlar + kişiler, son aramalar); Trendler |
+| Kaydır | Karışık/Film/Dizi, kart yığını (düğme yok; sürükledikçe kart sağda yeşile, solda kırmızıya, yukarıda maviye boyanır, üstündeki eğik damga büyür ve bırakınca sayılacağı anda beyaza döner; jestsiz yol "…" menüsü ve VoiceOver/TalkBack eylemleri), → Bana göre, ↑ Sonra izle, ← Bana göre değil, köşede "Zaten izledim" ve ardından "Sevdin mi?"; sonuç satırı, geri al, oturum sonucu; ilk 10 kararda "Seni tanımaya başladım" özeti |
+| Detay | sahne, altta "Listeme ekle", "Kütüphaneme ekle", izlendiyse kalp, fragman, "…" (Bana göre, Bana göre değil, Bir listeme koy), büyük eşleşme yüzdesi, Özet, Oyuncular ve ekip, Detaylar, Nerede izlenir?, İzleyenler ne düşünüyor? (puan + yorumlar), Sana benzer |
 | Kişi | portre, roller, ad, doğum/yaş · doğum yeri, biyografi (devamını oku), Yapımları ızgarası; oyuncu kartları ve kişi araması buraya açılır (`/<sekme>/p/:id`) |
-| Bildirimler | Ana Sayfa'daki zil (krem sayaç) → başlık, satırlar (avatar, tek cümle, zaman, "Yeni"); açılınca okundu sayılır (`/<sekme>/notifications`). Takip ekranında "Son paylaşımlar": takip edilenlerin yorumları |
-| Kütüphane | İzlenecek / Beğenilen / İzlenen / Listeler; satır + geri al; liste detayı ve düzenleme |
-| Profil | avatar, sayılar, Film DNA, Yorumlarım, Takip Ettiklerim, üye profili, Ayarlar, Gizlilik, Koşullar |
+| Bildirimler | Ana Sayfa'daki zil (sayaç) → başlık, satırlar (avatar, tek cümle, zaman, "Yeni"); açılınca okundu sayılır (`/<sekme>/notifications`). Takip ekranında "Son paylaşımlar": takip edilenlerin yorumları |
+| Filmlerim | Listem (izleyeceklerin; kendi listelerin klasör olarak üstte) / Kütüphanem (izlediklerin; "Sevdiklerim" süzgeci); cüzdan gibi üst üste kartlar + geri al; liste detayı ve düzenleme |
+| Profil | tür küreleri, ad, tek cümle, sayılar, Zevkini oluşturanlar (`/profile/taste`, tek tek çıkarılabilir), Yorumlarım, Takip ettiklerin, üye profili, Ayarlar, Gizlilik, Koşullar |
 
 ## Veri
 `lib/data/api.dart` web'in kullandığı REST uçlarını yansıtan arayüz; modeller API alan adlarıyla aynı (`fromJson`).
@@ -83,8 +75,16 @@ Uygulama simgesi web logosunun işaretidir (krem `#f3e9da`, tuval `#0a0b0d` üst
 Android 13 temalı simge dahil). Açılış ekranı ve Android pencere arka planı tuval rengindedir (`@color/canvas`), ilk
 kareden önce beyaz parlama olmaz.
 
+**Açılış animasyonu** (`lib/app/launch.dart`, `launch_scene.dart`): yerel açılış ekranındaki işaretin tam üstünden başlar. İşaret bir
+projektördür: lamba titreyip yanar, halka bir tur döner, boşluktan kaçan ışık karanlık duvardaki afişleri tarar, "CineMatch" yazısı ışık
+geçerken yanar; tur bitince duvarın tamamı aydınlanır ve mercek açılıp uygulamayı gösterir (yaklaşık 2,4 sn, hafif titreşim). Afişler
+kodla çizilen uydurma filmlerdir: ağ ve telif gerektirmez. Uygulama hazır değilse halka dönmeye devam eder; dokununca atlanır; derin
+bağlantı ve Hareketi Azalt kısa bir geçişle açılır.
+
+Kaydır sekmesinin simgesi iki platformda da kendi çizimimizdir (`CineIcons.ttf`, üreten: `tool/make_icon_font.py`).
+
 ## Fontlar
-Plus Jakarta Sans ve Inter (SIL Open Font License 1.1), Google Fonts'tan statik TTF olarak `assets/fonts/` altında.
+Inter (SIL Open Font License 1.1), Google Fonts'tan statik TTF olarak `assets/fonts/` altında; yalnızca Android'de görünür. Apple cihazlarda sistem yazısı kullanılır, uygulamayla dağıtılmaz.
 
 ## Çalıştırma ve kontrol
 - Gerçek API: `flutter run --dart-define=API_BASE_URL=http://localhost:5080/api/v1`. `localhost` cihazın kendisidir:

@@ -4,7 +4,7 @@ import { routes } from '@/shared/config/routes'
 import { buttonVariants } from '@/shared/ui/buttonVariants'
 
 const steps: readonly { Icon: LucideIcon; title: string; body: string }[] = [
-  { Icon: Hand, title: 'Kaydır', body: 'Sağa beğendim, sola beğenmedim, yukarı izledim.' },
+  { Icon: Hand, title: 'Kaydır', body: 'Sağa bana göre, sola değil, yukarı sonra izle.' },
   { Icon: Sparkles, title: 'Seni tanısın', body: 'Beğendiklerini seven insanların neler sevdiğine bakar.' },
   { Icon: Tv, title: 'Bu akşam hazır', body: 'Ne izleyeceğin, neden sana uyduğuyla birlikte önünde.' },
 ]
@@ -12,7 +12,7 @@ const steps: readonly { Icon: LucideIcon; title: string; body: string }[] = [
 /** Why have an account, in three steps: the one promise the app makes, shown to guests right under the hero. */
 export function GuestPromise() {
   return (
-    <section aria-labelledby="home-promise" className="rounded-card border border-line-strong bg-surface p-6 sm:p-8">
+    <section aria-labelledby="home-promise" className="rounded-[28px] bg-overlay-active p-6 shadow-[inset_0_0_0_1px_var(--line-strong)] sm:p-9">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h2 id="home-promise" className="font-display text-[26px] leading-tight font-semibold text-balance text-fg sm:text-[30px]">

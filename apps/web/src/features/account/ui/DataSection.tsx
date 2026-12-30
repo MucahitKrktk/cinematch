@@ -20,7 +20,7 @@ export function DataSection() {
     >
       <div className="flex flex-col items-start gap-4">
         {mutation.isError && <FormAlert>{toAccountError(mutation.error).message}</FormAlert>}
-        <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={mutation.isPending} onClick={() => mutation.mutate()}>
+        <Button variant="quiet" disabled={mutation.isPending} onClick={() => mutation.mutate()}>
           <Download aria-hidden /> {mutation.isPending ? 'Hazırlanıyor…' : 'Verilerimi indir'}
         </Button>
       </div>

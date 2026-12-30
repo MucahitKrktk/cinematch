@@ -2,25 +2,29 @@ import { expect, test } from '@playwright/test'
 import { createMember, signIn, titleId } from './support'
 
 test.describe('library and lists', () => {
-  test('watchlist and favorites show up in the library, and can be undone', async ({ page, request }) => {
+  test('a title moves from the list to the library, gets a heart, and can be taken out', async ({ page, request }) => {
     const id = await titleId(request, 'Arrival')
     await signIn(page, await createMember(request))
     await page.goto(`/movie/${id}`)
 
     const saved = () => page.waitForResponse((r) => r.url().endsWith('/api/v1/interactions') && r.ok())
-    await Promise.all([saved(), page.getByRole('button', { name: 'İzleme Listesine Ekle' }).click()])
-    await expect(page.getByRole('button', { name: 'İzleme Listemde' })).toHaveAttribute('aria-pressed', 'true')
-    await Promise.all([saved(), page.getByRole('button', { name: 'Favorilere ekle' }).click()])
-    await expect(page.getByRole('button', { name: 'Favorilerden çıkar' })).toHaveAttribute('aria-pressed', 'true')
-
+    await Promise.all([saved(), page.getByRole('button', { name: 'Listeme ekle' }).click()])
+    await expect(page.getByRole('button', { name: 'Listende' })).toHaveAttribute('aria-pressed', 'true')
     await page.goto('/library/watchlist')
     await expect(page.locator(`a[href$="${id}"]`).first()).toBeVisible()
-    await page.goto('/library/favorites')
+
+    // Watching it takes it off the list; the heart is asked for only now.
+    await page.goto(`/movie/${id}`)
+    await Promise.all([saved(), page.getByRole('button', { name: 'Kütüphaneme ekle' }).click()])
+    await expect(page.getByRole('button', { name: 'Listeme ekle' })).toBeVisible()
+    await Promise.all([saved(), page.getByRole('button', { name: /Sevdin mi/ }).click()])
+    await page.goto('/library/favorites') // an old address
+    await expect(page).toHaveURL('/library/loved')
     await expect(page.locator(`a[href$="${id}"]`).first()).toBeVisible()
 
     await page.goto(`/movie/${id}`)
-    await Promise.all([saved(), page.getByRole('button', { name: 'İzleme Listemde' }).click()])
-    await expect(page.getByRole('button', { name: 'İzleme Listesine Ekle' })).toBeVisible()
+    await Promise.all([saved(), page.getByRole('button', { name: 'Kütüphanende' }).click()])
+    await expect(page.getByRole('button', { name: 'Kütüphaneme ekle' })).toBeVisible()
   })
 
   test('a custom list: create from a title page, find it under Listelerim, open it, remove the title', async ({ page, request }) => {
@@ -30,8 +34,9 @@ test.describe('library and lists', () => {
     await expect(page.getByRole('heading', { name: 'İlk listeni oluştur' })).toBeVisible()
 
     await page.goto(`/movie/${id}`)
-    await page.getByRole('button', { name: /için listeye ekle/ }).click()
-    const picker = page.getByRole('dialog', { name: 'Listeye ekle' })
+    await page.getByRole('button', { name: 'Diğer işlemler' }).click()
+    await page.getByRole('menuitem', { name: 'Bir listeme koy' }).click()
+    const picker = page.getByRole('dialog', { name: 'Bir listeme koy' })
     await picker.getByLabel('Yeni liste').fill('Hafta sonu')
     await picker.getByRole('button', { name: 'Oluştur ve ekle' }).click()
     await expect(picker.getByRole('button', { name: /Hafta sonu/ })).toHaveAttribute('aria-pressed', 'true')

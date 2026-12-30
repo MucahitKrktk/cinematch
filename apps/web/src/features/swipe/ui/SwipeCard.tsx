@@ -1,7 +1,7 @@
-import { ArrowUpRight, Star, Target } from 'lucide-react'
+import { ChevronRight, Eye } from 'lucide-react'
 import { Link } from 'react-router'
-import { useImperativeHandle, useLayoutEffect, useRef, type PointerEvent, type Ref } from 'react'
-import { formatMediaMeta, formatRating } from '@/entities/media/format'
+import { Fragment, useImperativeHandle, useLayoutEffect, useRef, type CSSProperties, type PointerEvent, type Ref } from 'react'
+import { formatMediaMeta } from '@/entities/media/format'
 import { routes } from '@/shared/config/routes'
 import { cn } from '@/shared/lib/cn'
 import { Artwork } from '@/shared/ui/Artwork'
@@ -12,7 +12,7 @@ import { dragIntent, dragRotation, resolveGesture, type Decision } from '../mode
 import { reasonText } from '@/entities/recommendation/reasonText'
 
 export interface SwipeCardHandle {
-  /** Animates the card out: sideways for like/dislike, upwards for "izledim" and for the watchlist button. */
+  /** Animates the card out: sideways for "bana göre" / "bana göre değil", upwards for "sonra izle" and "zaten izledim". */
   exit: (decision: SwipeDecision) => void
   springBack: () => void
 }
@@ -22,9 +22,11 @@ interface SwipeCardProps {
   interactive: boolean
   /** Released past a threshold. The parent decides whether to commit (exit) or spring back. */
   onGesture: (decision: Decision) => void
-  /** Live drag intent for button highlighting and next-card promotion. */
+  /** Live drag intent, for promoting the next card. */
   onDrag: (decision: SwipeDecision | null, strength: number) => void
   onExited: () => void
+  /** "Zaten izledim" in the corner: the one answer that is not a direction. */
+  onWatched: () => void
   ref?: Ref<SwipeCardHandle>
 }
 
@@ -37,7 +39,7 @@ const intents: SwipeDecision[] = ['like', 'dislike', 'watched', 'watchlist']
  * Draggable poster card. Transforms are written straight to the DOM during a drag so pointer
  * movement never re-renders React; durations/easings come from the motion tokens (reduced-motion aware).
  */
-export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref }: SwipeCardProps) {
+export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, onWatched, ref }: SwipeCardProps) {
   const element = useRef<HTMLDivElement>(null)
   const drag = useRef({ phase: 'idle' as Phase, pointerId: -1, x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0, t: 0 })
   const { media } = card
@@ -142,94 +144,87 @@ export function SwipeCard({ card, interactive, onGesture, onDrag, onExited, ref 
       onPointerCancel={onPointerUp}
       aria-hidden={!interactive}
       className={cn(
-        'relative aspect-[2/3] w-full touch-none overflow-hidden rounded-[18px] border border-white/12 bg-surface shadow-lift select-none will-change-transform',
+        'relative size-full touch-none overflow-hidden rounded-[34px] bg-surface shadow-lift select-none will-change-transform',
         interactive ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none',
       )}
     >
       <Artwork src={media.posterUrl} alt="" draggable={false} loading="eager" className="absolute inset-0 size-full" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_9_11/0.55)_0%,transparent_22%,transparent_38%,rgb(8_9_11/0.72)_62%,rgb(8_9_11/0.97)_100%)]" />
+      <div className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(180deg,rgb(8_9_11/0.35)_0%,transparent_20%,transparent_44%,rgb(8_9_11/0.7)_74%,rgb(8_9_11/0.92)_100%)] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)]" />
+      <Verdict />
 
-      {/* Drag feedback: the direction's colour washes over the card, strongest at the edge it is heading for. */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(270deg,rgb(63_191_127/0.62),rgb(63_191_127/0.18)_70%)] opacity-(--intent-like,0)" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(229_72_77/0.62),rgb(229_72_77/0.18)_70%)] opacity-(--intent-dislike,0)" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(244_183_64/0.62),rgb(244_183_64/0.18)_70%)] opacity-(--intent-watched,0)" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(76_141_255/0.62),rgb(76_141_255/0.18)_70%)] opacity-(--intent-watchlist,0)" />
-      <IntentStamp />
+      {interactive && (
+        <button
+          type="button"
+          data-no-drag
+          onClick={onWatched}
+          className="glass-piece absolute top-4 right-4 inline-flex h-11 items-center gap-2 rounded-full px-4.5 text-[15px] font-semibold text-media-fg transition-transform duration-(--motion-fast) hover:bg-white/20 active:scale-95"
+        >
+          <Eye aria-hidden className="size-[18px]" /> {decisionLook.watched.label}
+        </button>
+      )}
 
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
-        <p className="min-w-0 text-[13px] leading-snug font-medium text-media-fg">
-          <span className="sr-only">Türler: </span>
-          {media.genres.slice(0, 3).join(' · ')}
+      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+        <h2 className="line-clamp-3 text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.04] font-bold tracking-[-0.03em] text-balance text-media-fg">{media.title}</h2>
+        <p className="mt-2 text-[15.5px] font-medium text-media-fg">
+          {[formatMediaMeta(media), media.genres.slice(0, 2).join(', ')].filter(Boolean).join(' · ')}
         </p>
-        {media.rating && (
-          <p className="shrink-0 text-right leading-none text-media-fg">
-            <span className="inline-flex items-center gap-1.5 text-[20px] font-semibold tabular-nums">
-              <Star aria-hidden className="size-[18px] fill-star text-star" />
-              {formatRating(media.rating.value)}
-            </span>
-            <span className="mt-1 block text-[11px] text-media-muted">({media.rating.source})</span>
-          </p>
+        <p className="mt-2 text-[15px] leading-snug text-media-muted">
+          <span className="font-semibold text-media-fg">Sana %{card.matchPercent} uygun.</span> {reasonText(card.reason, card.confidence)}
+        </p>
+        {interactive && (
+          <Link
+            to={routes.media(media)}
+            data-no-drag
+            draggable={false}
+            className="mt-2.5 -ml-1 inline-flex items-center gap-0.5 rounded-full px-1 py-0.5 text-[15px] font-semibold text-media-fg underline-offset-4 hover:underline"
+          >
+            Ayrıntılar <ChevronRight aria-hidden className="size-4" />
+          </Link>
         )}
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-        <h2 className="font-display text-[clamp(1.52rem,2.56vw,2.08rem)] leading-[1.1] font-semibold text-balance text-media-fg">{media.title}</h2>
-        <p className="mt-2 flex items-center justify-between gap-3 text-[14px] text-media-muted">
-          <span>{formatMediaMeta(media)}</span>
-          {interactive && (
-            <Link
-              to={routes.media(media)}
-              data-no-drag
-              draggable={false}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-media-scrim/45 px-3 py-1 text-[12.5px] text-media-fg backdrop-blur-md transition-colors duration-(--motion-fast) hover:border-white/35"
-            >
-              Detaylar <ArrowUpRight aria-hidden className="size-3.5" />
-            </Link>
-          )}
-        </p>
-        {card.overview && <p className="mt-2.5 line-clamp-2 text-[14.5px] leading-snug text-media-fg/90">{card.overview}</p>}
-
-        <div className="mt-4 flex items-start gap-3 rounded-[14px] border border-white/10 bg-media-scrim/60 p-3.5 backdrop-blur-md">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-match/30 bg-match-bg text-match">
-            <Target aria-hidden className="size-[18px]" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-[16px] font-semibold text-media-fg">%{card.matchPercent} sana uygun</p>
-            <p className="mt-0.5 text-[12.5px] leading-snug text-media-muted">{reasonText(card.reason, card.confidence)}</p>
-          </div>
-        </div>
       </div>
     </div>
   )
 }
 
 /**
- * What letting go will do, growing with the drag: a coloured disc with the icon (+ adds to your taste, − removes the title)
- * and the word under it. Sideways it sits on the trailing side, so it stays in view as the card moves out.
+ * What letting go will do, stamped on the card itself: green on the way right, red on the way left, blue upwards. The
+ * colour floods in from the side that stays in view, the stamp sits there at a tilt, and it turns white once the drag
+ * counts. Under reduced motion it only fades in.
  */
-function IntentStamp() {
-  const place: Record<SwipeDecision, string> = {
-    like: 'top-[22%] left-6 [--i:var(--intent-like,0)] [--tone:var(--color-like)]',
-    dislike: 'top-[22%] right-6 [--i:var(--intent-dislike,0)] [--tone:var(--color-dislike)]',
-    watched: 'top-[24%] left-1/2 -translate-x-1/2 [--i:var(--intent-watched,0)] [--tone:var(--color-star)]',
-    watchlist: 'top-[24%] left-1/2 -translate-x-1/2 [--i:var(--intent-watchlist,0)] [--tone:var(--color-watchlist)]',
+function Verdict() {
+  const place: Record<SwipeDecision, { from: string; stamp: string }> = {
+    like: { from: 'to bottom right', stamp: 'left-6 top-[17%] -rotate-12 origin-top-left items-start [--i:var(--intent-like,0)]' },
+    dislike: { from: 'to bottom left', stamp: 'right-6 top-[17%] rotate-12 origin-top-right items-end [--i:var(--intent-dislike,0)]' },
+    watchlist: { from: 'to top', stamp: 'inset-x-0 top-[22%] items-center [--i:var(--intent-watchlist,0)]' },
+    watched: { from: 'to top', stamp: 'inset-x-0 top-[22%] items-center [--i:var(--intent-watched,0)]' },
   }
   return (
-    <div aria-hidden className="pointer-events-none">
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-10">
       {intents.map((d) => {
-        const { Icon, label, sign } = decisionLook[d]
+        const { Icon, solid, color, label } = decisionLook[d]
+        const icon = <Icon className={cn('size-14', solid && 'fill-current')} strokeWidth={2.4} />
+        const wash = [86, 46, 6].map((a) => `color-mix(in srgb, ${color} ${a}%, transparent)`)
         return (
-          <span key={d} className={cn('absolute z-10 flex flex-col items-center gap-3 opacity-(--i)', place[d])}>
-            <span className="relative grid size-24 scale-[calc(0.55+0.45*var(--i))] place-items-center rounded-full bg-(--tone) text-media-scrim shadow-[0_12px_40px_rgb(0_0_0/0.45)] motion-reduce:hidden">
-              <Icon className="size-11" strokeWidth={2.2} />
-              {sign && (
-                <span className="absolute -top-1 -right-1 grid size-9 place-items-center rounded-full bg-media-fg text-[26px] leading-none font-semibold text-media-scrim">
-                  {sign}
-                </span>
+          <Fragment key={d}>
+            <span
+              className="absolute inset-0 opacity-(--wash)"
+              style={{ '--wash': `var(--intent-${d}, 0)`, backgroundImage: `linear-gradient(${place[d].from}, ${wash[0]}, ${wash[1]} 42%, ${wash[2]})` } as CSSProperties}
+            />
+            <span
+              className={cn(
+                'absolute flex scale-[calc(0.55+0.5*var(--i))] flex-col gap-3 opacity-[calc(var(--i)*1.8)] [--armed:clamp(0,(var(--i)-0.96)*25,1)] motion-reduce:scale-100',
+                place[d].stamp,
               )}
+            >
+              <span className="relative grid size-28 place-items-center rounded-full text-white shadow-lift" style={{ backgroundColor: color }}>
+                {icon}
+                <span className="absolute inset-0 grid place-items-center rounded-full bg-white opacity-(--armed)" style={{ color }}>
+                  {icon}
+                </span>
+              </span>
+              <span className="text-[27px] leading-none font-bold tracking-[-0.02em] whitespace-nowrap text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.45)]">{label}</span>
             </span>
-            <span className="rounded-full border-2 border-(--tone) bg-media-scrim/80 px-4 py-1.5 text-[17px] font-semibold text-media-fg">{label}</span>
-          </span>
+          </Fragment>
         )
       })}
     </div>

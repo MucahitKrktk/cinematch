@@ -19,6 +19,11 @@ public sealed class TasteProfileTests
 
         Assert.Equal(1.0, TasteProfile.WeightOf(State(s => s.React(Reaction.Like, InteractionSource.Swipe, Now))));
         Assert.Equal(0.25, TasteProfile.WeightOf(State(s => s.MarkWatched(InteractionSource.Swipe, Now))));
+        Assert.Equal(1.5, TasteProfile.WeightOf(State(s =>
+        {
+            s.MarkWatched(InteractionSource.Swipe, Now);
+            s.React(Reaction.Like, InteractionSource.Swipe, Now);
+        }))); // seen and loved outweighs "this is my kind of film"
         Assert.Equal(0.5, TasteProfile.WeightOf(State(s => s.AddToWatchlist(InteractionSource.Swipe, Now))));
         Assert.Equal(0, TasteProfile.WeightOf(State(s => s.Skip(InteractionSource.Swipe, Now))));
     }

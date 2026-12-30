@@ -31,8 +31,8 @@ export function FollowingPage() {
   return (
     <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
       <header className="animate-rise-in">
-        <p className="text-eyebrow font-medium text-fg-muted uppercase">Takip Ettiklerim</p>
-        <h1 className="mt-4 font-display text-display font-semibold text-fg">
+        <p className="text-eyebrow font-semibold text-fg-muted">Takip Ettiklerim</p>
+        <h1 className="mt-4 text-display font-bold text-fg">
           Zevkine <em className="text-emphasis">yakın insanlar</em>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Zevkine güvendiğin üyeleri takip et; profillerindeki tür özetleri yeni bir akşam için fikir versin.</p>
@@ -137,7 +137,7 @@ function More({ query }: { query: { hasNextPage: boolean; isFetchingNextPage: bo
   if (!query.hasNextPage) return null
   return (
     <div className="mt-8 flex justify-center">
-      <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+      <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
         {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
       </Button>
     </div>

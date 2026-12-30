@@ -107,8 +107,8 @@ function PersonView({ person }: { person: Person }) {
       <header className="mt-6 flex animate-rise-in flex-col gap-6 sm:flex-row sm:gap-9">
         <Portrait person={person} />
         <div className="min-w-0 flex-1">
-          {person.roles.length > 0 && <p className="text-eyebrow font-medium text-fg-muted uppercase">{rolesLine(person.roles)}</p>}
-          <h1 className="mt-3 font-display text-display font-semibold break-words text-fg">{person.name}</h1>
+          {person.roles.length > 0 && <p className="text-eyebrow font-semibold text-fg-muted">{rolesLine(person.roles)}</p>}
+          <h1 className="mt-3 text-display font-bold break-words text-fg">{person.name}</h1>
           {facts.length > 0 && <p className="mt-3 text-[14px] text-fg-muted">{facts.join(' · ')}</p>}
           <Biography person={person} />
         </div>

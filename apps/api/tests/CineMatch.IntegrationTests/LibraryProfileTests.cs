@@ -120,6 +120,17 @@ public sealed class LibraryProfileTests(ApiFactory factory)
         Assert.Null(watched.Items[0].MatchPercent); // match only where a decision is pending
         Assert.Equal("Whiplash", Assert.Single((await LibraryAsync(token, "?view=Liked")).Items).Media.Title);
 
+        // "Bana göre" (liked, unseen) and the library's hearts (watched and liked) are different views.
+        Assert.Equal("Whiplash", Assert.Single((await LibraryAsync(token, "?view=Taste")).Items).Media.Title);
+        Assert.Empty((await LibraryAsync(token, "?view=Loved")).Items);
+        await ActAsync(token, await IdAsync("Joker"), "Like");
+        Assert.Equal("Joker", Assert.Single((await LibraryAsync(token, "?view=Loved")).Items).Media.Title);
+        Assert.Equal("Whiplash", Assert.Single((await LibraryAsync(token, "?view=Taste")).Items).Media.Title);
+
+        // A watched title is in the library, never on the list as well.
+        await ActAsync(token, await IdAsync("Joker"), "WatchlistAdd");
+        Assert.Equal(5, (await LibraryAsync(token, "?view=Watchlist")).TotalCount);
+
         Assert.Equal(HttpStatusCode.BadRequest, (await _client.SendAuthorizedAsync(HttpMethod.Get, "/api/v1/library?view=Everything", token)).StatusCode);
     }
 

@@ -36,8 +36,8 @@ export function NotificationsPage() {
   return (
     <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
       <header className="animate-rise-in">
-        <p className="text-eyebrow font-medium text-fg-muted uppercase">Bildirimler</p>
-        <h1 className="mt-4 font-display text-display font-semibold text-fg">
+        <p className="text-eyebrow font-semibold text-fg-muted">Bildirimler</p>
+        <h1 className="mt-4 text-display font-bold text-fg">
           Senden sonra <em className="text-emphasis">neler oldu?</em>
         </h1>
         <p className="mt-4 max-w-xl text-[16px] text-fg-muted">Seni takip etmeye başlayanlar ve takip ettiklerinin yeni yorumları.</p>
@@ -91,7 +91,7 @@ function NotificationRow({ item }: { item: Notification }) {
         <p className="mt-0.5 text-[12.5px] text-fg-subtle">{timeAgo(item.occurredAtUtc)}</p>
       </div>
       {item.isUnread && (
-        <span className="shrink-0 rounded-full bg-cream px-2 py-0.5 text-[11px] font-semibold text-cream-fg">Yeni</span>
+        <span className="shrink-0 rounded-full bg-solid px-2 py-0.5 text-[11px] font-semibold text-on-solid">Yeni</span>
       )}
     </li>
   )

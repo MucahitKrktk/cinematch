@@ -8,21 +8,60 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   Widget app(String value, String? link) => MaterialApp(home: Text('$value ${link ?? 'no link'}'));
 
-  testWidgets('the launch view stays until the app is ready; progress shows only when that takes long', (tester) async {
+  Finder opening() => find.byType(LaunchView);
+
+  testWidgets('the projector turns once, then its lens opens onto the app', (tester) async {
+    await tester.pumpWidget(LaunchGate<String>(prepare: () async => 'ready', builder: app));
+    expect(opening(), findsOneWidget);
+    expect(find.bySemanticsLabel('CineMatch açılıyor'), findsOneWidget);
+    // The app is built behind it, unseen and untouchable, until the turn is over.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('ready no link'), findsOneWidget);
+    expect(find.text('ready no link').hitTestable(), findsNothing);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(opening(), findsNothing);
+    expect(find.text('ready no link').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('it keeps turning until the app is ready', (tester) async {
     final ready = Completer<String>();
     await tester.pumpWidget(LaunchGate<String>(prepare: () => ready.future, builder: app));
-    expect(find.byType(LaunchView), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
-    await tester.pump(const Duration(seconds: 2));
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-
+    for (var i = 0; i < 60; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(opening(), findsOneWidget);
+    expect(tester.hasRunningAnimations, isTrue);
     ready.complete('ready');
-    // Still there while the app's first frames are built and it fades in.
-    await tester.pump();
-    expect(find.byType(LaunchView), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.text('ready no link'), findsOneWidget);
-    expect(find.byType(LaunchView), findsNothing);
+    expect(opening(), findsNothing);
+  });
+
+  testWidgets('a tap skips it', (tester) async {
+    await tester.pumpWidget(LaunchGate<String>(prepare: () async => 'ready', builder: app));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.tapAt(const Offset(200, 200));
+    for (var i = 0; i < 9; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(opening(), findsNothing);
+  });
+
+  testWidgets('reduced motion fades straight into the app', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pumpWidget(LaunchGate<String>(prepare: () async => 'ready', builder: app));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(opening(), findsNothing);
+    expect(find.text('ready no link'), findsOneWidget);
   });
 
   testWidgets('a deep link that arrives during launch becomes the start location', (tester) async {

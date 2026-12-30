@@ -36,7 +36,7 @@ export function MyReviews() {
         ) : items.length === 0 ? (
           <div className="flex max-w-3xl flex-col items-start gap-4 rounded-card border border-dashed border-line-strong p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[14.5px] text-fg-muted">Henüz bir yorum yazmadın. İzlediğin bir yapımın sayfasından düşüncelerini paylaşabilirsin.</p>
-            <Link to={routes.discover} className={buttonVariants({ variant: 'secondary', className: 'border-line-strong bg-surface text-fg' })}>Keşfet</Link>
+            <Link to={routes.discover} className={buttonVariants({ variant: 'quiet' })}>Keşfet</Link>
           </div>
         ) : (
           <>
@@ -45,7 +45,7 @@ export function MyReviews() {
             </ul>
             {query.hasNextPage && (
               <div className="mt-6 max-w-3xl">
-                <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+                <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
                   {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
                 </Button>
               </div>

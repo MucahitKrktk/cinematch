@@ -1,5 +1,5 @@
+import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' show ImageFilter, TileMode;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -13,6 +13,7 @@ import '../../core/util/format.dart';
 import '../../core/util/text_size.dart';
 import '../../core/widgets/artwork.dart';
 import '../../core/widgets/buttons.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/media_cards.dart';
 import '../../core/widgets/page.dart';
 import '../../core/widgets/pressable.dart';
@@ -28,56 +29,22 @@ const _commitDistance = 120.0;
 const _commitVelocity = 600.0;
 const _maxDragRotation = 8 * math.pi / 180;
 
-/// The decision a drag points at (right: liked, left: disliked, mostly upward: watched) and how close (0–1) it is
-/// to committing.
+/// The decision a drag points at (right: "bana göre", left: "bana göre değil", mostly upward: "sonra izle") and how
+/// close (0–1) it is to committing.
 (SwipeDecision?, double) _lean(Offset o) {
-  if (o.dy < 0 && -o.dy > o.dx.abs()) return (SwipeDecision.watched, (-o.dy / _commitDistance).clamp(0.0, 1.0));
+  if (o.dy < 0 && -o.dy > o.dx.abs()) return (SwipeDecision.watchlistAdded, (-o.dy / _commitDistance).clamp(0.0, 1.0));
   if (o.dx == 0) return (null, 0);
   return (o.dx > 0 ? SwipeDecision.liked : SwipeDecision.disliked, (o.dx.abs() / _commitDistance).clamp(0.0, 1.0));
 }
 
-/// How a decision looks and reads everywhere on this screen: badge on the card, direction row, result line.
-/// [outcome] says what letting go will do; [done] completes "<title> …" afterwards.
-/// [sign] marks what counts for (+) or against (−) a title.
-typedef _DecisionLook = ({Color color, IconData icon, String? sign, IconData? arrow, String label, String outcome, String done});
+/// How a decision looks and reads everywhere on this screen; [done] completes "<title> …" afterwards.
+typedef _DecisionLook = ({IconData icon, Color color, String label, String done});
 
 _DecisionLook _look(SwipeDecision decision) => switch (decision) {
-  SwipeDecision.disliked => (
-    color: Cm.dislike,
-    icon: AppIcons.dislikeOn,
-    sign: '−',
-    arrow: AppIcons.towardLeft,
-    label: 'Beğenmedim',
-    outcome: 'Bir daha önerilmez, türü önerilmeye devam eder',
-    done: 'bir daha önerilmeyecek',
-  ),
-  SwipeDecision.watched => (
-    color: Cm.star,
-    icon: AppIcons.watched,
-    sign: null,
-    arrow: AppIcons.towardUp,
-    label: 'İzledim',
-    outcome: 'İzlediklerine eklenir',
-    done: 'izlediklerine eklendi',
-  ),
-  SwipeDecision.liked => (
-    color: Cm.like,
-    icon: AppIcons.likeOn,
-    sign: '+',
-    arrow: AppIcons.towardRight,
-    label: 'Beğendim',
-    outcome: 'Beğendiklerine eklenir, benzerleri öne çıkar',
-    done: 'beğendiklerine eklendi',
-  ),
-  SwipeDecision.watchlistAdded => (
-    color: Cm.watchlist,
-    icon: AppIcons.add,
-    sign: null,
-    arrow: null,
-    label: 'İzleme listesine ekle',
-    outcome: 'İzleme listene eklenir',
-    done: 'izleme listene eklendi',
-  ),
+  SwipeDecision.disliked => (icon: AppIcons.notForMe, color: Cm.no, label: 'Bana göre değil', done: 'bir daha önerilmeyecek'),
+  SwipeDecision.watchlistAdded => (icon: AppIcons.watchlistOn, color: Cm.later, label: 'Sonra izle', done: 'listene eklendi'),
+  SwipeDecision.liked => (icon: AppIcons.forMe, color: Cm.yes, label: 'Bana göre', done: 'zevkine işlendi'),
+  SwipeDecision.watched => (icon: AppIcons.watched, color: Cm.ink, label: 'Zaten izledim', done: 'kütüphanene eklendi'),
 };
 
 class SwipeScreen extends StatefulWidget {
@@ -94,8 +61,9 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
   Animation<Offset>? _flight;
   bool _busy = false;
 
-  /// The latest decision, spelled out under the card until it is undone or the next one replaces it.
-  final _result = ValueNotifier<SwipeRecord?>(null);
+  /// The latest decision, spelled out under the top row for a moment (longer when it asks "Sevdin mi?").
+  final _result = ValueNotifier<Recommended?>(null);
+  Timer? _resultTimer;
 
   @override
   void initState() {
@@ -117,6 +85,7 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
     _anim.dispose();
     _deck.dispose();
     _drag.dispose();
+    _resultTimer?.cancel();
     _result.dispose();
     super.dispose();
   }
@@ -142,7 +111,9 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
     final target = switch (decision) {
       SwipeDecision.liked => Offset(w * 1.5, _drag.value.dy + 40),
       SwipeDecision.disliked => Offset(-w * 1.5, _drag.value.dy + 40),
-      SwipeDecision.watched || SwipeDecision.watchlistAdded => Offset(_drag.value.dx, -MediaQuery.sizeOf(context).height),
+      SwipeDecision.watchlistAdded => Offset(_drag.value.dx, -MediaQuery.sizeOf(context).height * 1.2),
+      // Down towards "Filmlerim", where it now lives.
+      SwipeDecision.watched => Offset(0, MediaQuery.sizeOf(context).height * 1.2),
     };
     // Leaving the tab pauses the animation; the decision is saved on time all the same.
     await Future.any([
@@ -154,7 +125,9 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
     _flight = null;
     final item = _deck.top!;
     final title = item.media.title;
-    _result.value = SwipeRecord(item, decision);
+    _result.value = item;
+    _resultTimer?.cancel();
+    _resultTimer = Timer(Duration(seconds: decision == SwipeDecision.watched ? 8 : 3), () => _result.value = null);
     _drag.value = Offset.zero;
     _busy = false;
     try {
@@ -162,7 +135,7 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
       SemanticsService.sendAnnouncement(view, '$title ${_look(decision).done}', TextDirection.ltr);
     } catch (e) {
       if (!mounted) return;
-      if (identical(_result.value?.item, item)) _result.value = null; // not saved: the card is back
+      if (identical(_result.value, item)) _result.value = null; // not saved: the card is back
       showError(context, e);
     }
   }
@@ -179,8 +152,8 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
     final o = _drag.value;
     final v = d.velocity.pixelsPerSecond;
     final SwipeDecision? decision;
-    if (_lean(o).$1 == SwipeDecision.watched) {
-      decision = -o.dy > _commitDistance || (v.dy < -_commitVelocity && -o.dy > 28) ? SwipeDecision.watched : null;
+    if (_lean(o).$1 == SwipeDecision.watchlistAdded) {
+      decision = -o.dy > _commitDistance || (v.dy < -_commitVelocity && -o.dy > 28) ? SwipeDecision.watchlistAdded : null;
     } else {
       final flick = v.dx.abs() > _commitVelocity && o.dx.abs() > 28;
       decision = o.dx.abs() > _commitDistance || flick ? ((flick ? v.dx : o.dx) > 0 ? SwipeDecision.liked : SwipeDecision.disliked) : null;
@@ -201,17 +174,29 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
       subtitle: top?.media.title,
       builder: (sheet) => Column(
         children: [
+          SegmentedControl<SwipeTypeFilter>(
+            label: 'İçerik türü',
+            expand: true,
+            options: [for (final t in SwipeTypeFilter.values) (t, t.label)],
+            value: _deck.type,
+            onChanged: (t) {
+              Navigator.pop(sheet);
+              _deck.setType(t);
+            },
+          ),
+          const SizedBox(height: 8),
           if (top != null) ...[
             for (final (d, hint) in const [
               (SwipeDecision.liked, 'Sağa kaydır'),
-              (SwipeDecision.watched, 'Yukarı kaydır'),
+              (SwipeDecision.watchlistAdded, 'Yukarı kaydır'),
               (SwipeDecision.disliked, 'Sola kaydır'),
-              (SwipeDecision.watchlistAdded, 'Sonra izlemek için sakla'),
+              (SwipeDecision.watched, 'Kütüphaneme ekle'),
             ])
-              _MenuRow(icon: _look(d).icon, color: _look(d).color, label: _look(d).label, hint: hint, onTap: () => _commit(d)),
+              SheetRow(icon: _look(d).icon, label: _look(d).label, hint: hint, onTap: () => Navigator.pop(sheet, () => _commit(d))),
           ],
-          if (_deck.last != null) _MenuRow(icon: AppIcons.undo, label: 'Geri al', hint: _deck.last!.item.media.title, onTap: _undo),
-          _MenuRow(icon: AppIcons.help, label: 'Nasıl kullanılır?', onTap: () => showSwipeTutorial(context)),
+          if (_deck.last != null)
+            SheetRow(icon: AppIcons.undo, label: 'Geri al', hint: _deck.last!.item.media.title, onTap: () => Navigator.pop(sheet, _undo)),
+          SheetRow(icon: AppIcons.help, label: 'Nasıl kullanılır?', onTap: () => Navigator.pop(sheet, () => showSwipeTutorial(context))),
         ],
       ),
     );
@@ -224,851 +209,492 @@ class _SwipeScreenState extends State<SwipeScreen> with TickerProviderStateMixin
       final title = _deck.last?.item.media.title;
       _result.value = null;
       await _deck.undo();
-      // The card coming back is the visible confirmation; a snack bar here would cover the action buttons.
+      // The card coming back is the visible confirmation; a snack bar here would cover its words.
       SemanticsService.sendAnnouncement(view, '${title ?? 'Son karar'} geri alındı', TextDirection.ltr);
     } catch (e) {
       if (mounted) showError(context, e);
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final top = MediaQuery.paddingOf(context).top;
-    final bottom = MediaQuery.paddingOf(context).bottom;
-    return Scaffold(
-      body: ListenableBuilder(
-        listenable: _deck,
-        builder: (context, _) => Stack(
-          children: [
-            // Faint ambient backdrop from the current card (artwork carries the colour).
-            Positioned.fill(child: _Ambient(url: _deck.top?.media.backdropSmallUrl)),
-            Padding(
-              padding: EdgeInsets.fromLTRB(Space.gutter, top + 8, Space.gutter, bottom + 12),
-              child: Column(
-                children: [
-                  _Header(deck: _deck, onUndo: _undo, onMore: _showActions),
-                  const SizedBox(height: 14),
-                  // Swipe the card or tap a direction under it; the "…" menu and accessibility actions do the same.
-                  Expanded(child: _body(context)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+  Future<void> _love() async {
+    HapticFeedback.lightImpact();
+    try {
+      await _deck.toggleLoved();
+    } catch (e) {
+      if (mounted) showError(context, e);
+    }
   }
 
-  Widget _body(BuildContext context) {
-    if (_deck.showSummary || _deck.finished) {
-      return _SessionSummary(deck: _deck, finished: _deck.finished && !_deck.showSummary);
-    }
-    if (_deck.deck.isEmpty) {
-      if (_deck.error != null) return ErrorState(error: _deck.error!, onRetry: _deck.retry, busy: _deck.loading);
-      return const Center(child: SizedBox.square(dimension: 22, child: CircularProgressIndicator.adaptive(strokeWidth: 2)));
-    }
-    return LayoutBuilder(
-      builder: (context, box) {
-        // Accessibility text on a small phone: the card needs all the height; the "…" menu lists the decisions.
-        if (isAccessibilityText(context) && box.maxHeight < 460) return _cards();
-        return Column(
-          children: [
-            Expanded(child: _cards()),
-            const SizedBox(height: 24), // the waiting cards peek out below the top one
-            _StatusLine(drag: _drag, result: _result),
-            const SizedBox(height: 8),
-            _Directions(drag: _drag, onDecide: _commit),
-          ],
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: ListenableBuilder(
+      listenable: _deck,
+      builder: (context, _) {
+        final insets = MediaQuery.paddingOf(context);
+        final playing = !_deck.showSummary && !_deck.finished && _deck.deck.isNotEmpty;
+        final header = Positioned(
+          left: 12,
+          right: 12,
+          top: insets.top + 4,
+          child: _Header(
+            undoTitle: _deck.last?.item.media.title,
+            onUndo: _undo,
+            onMore: _showActions,
+            onWatched: playing ? () => _commit(SwipeDecision.watched) : null,
+            onArtwork: playing || context.cm.isDark,
+          ),
+        );
+        if (!playing) {
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Ambient(_deck.last?.item.media.backdropSmallUrl),
+              Padding(padding: EdgeInsets.fromLTRB(Space.gutter, insets.top + 60, Space.gutter, insets.bottom + 12), child: _pause()),
+              header,
+            ],
+          );
+        }
+        final large = isAccessibilityText(context);
+        return OverStill(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned.fill(
+                child: _Deck(
+                  cards: _deck.deck.take(2).toList(),
+                  drag: _drag,
+                  textBottom: insets.bottom + 26,
+                  textTop: insets.top + 60,
+                  onPanUpdate: _busy ? null : _onPanUpdate,
+                  onPanEnd: _busy ? null : _onPanEnd,
+                  // The decisions as accessibility actions on the card itself (VoiceOver rotor / TalkBack actions).
+                  actions: {
+                    for (final d in SwipeDecision.values) CustomSemanticsAction(label: _look(d).label): () => _commit(d),
+                    if (_deck.last != null) const CustomSemanticsAction(label: 'Son kararı geri al'): _undo,
+                  },
+                ),
+              ),
+              header,
+              Positioned(
+                left: 12,
+                right: 12,
+                top: insets.top + 60,
+                child: ValueListenableBuilder(
+                  valueListenable: _result,
+                  builder: (context, item, _) {
+                    final last = _deck.last;
+                    final shown = item != null && last != null && identical(last.item, item) && !large;
+                    return shown ? _ResultPill(key: const ValueKey('swipe-status'), record: last, onLove: _love) : const SizedBox.shrink();
+                  },
+                ),
+              ),
+            ],
+          ),
         );
       },
-    );
-  }
+    ),
+  );
 
-  Widget _cards() {
+  /// Nothing to swipe right now: the summary, an error, or the first cards on their way.
+  Widget _pause() {
+    if (_deck.showSummary || _deck.finished) return _SessionSummary(deck: _deck, finished: _deck.finished && !_deck.showSummary);
+    if (_deck.error != null) return ErrorState(error: _deck.error!, onRetry: _deck.retry, busy: _deck.loading);
+    return const Center(child: SizedBox.square(dimension: 22, child: CircularProgressIndicator.adaptive(strokeWidth: 2)));
+  }
+}
+
+/// The card in play over the next one, each a film from edge to edge.
+class _Deck extends StatelessWidget {
+  const _Deck({
+    required this.cards,
+    required this.drag,
+    required this.textBottom,
+    required this.textTop,
+    required this.onPanUpdate,
+    required this.onPanEnd,
+    required this.actions,
+  });
+  final List<Recommended> cards;
+  final ValueNotifier<Offset> drag;
+  final double textBottom;
+  final double textTop;
+  final GestureDragUpdateCallback? onPanUpdate;
+  final GestureDragEndCallback? onPanEnd;
+  final Map<CustomSemanticsAction, VoidCallback> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = cards.first;
+    // Built once per card, not per frame of the drag.
+    final card = _SwipeCard(key: ValueKey(top.media.id), item: top, textBottom: textBottom, textTop: textTop, actions: actions);
+    final next = cards.length < 2
+        ? null
+        : _SwipeCard(key: ValueKey(cards[1].media.id), item: cards[1], textBottom: textBottom, textTop: textTop);
     return LayoutBuilder(
-      builder: (context, box) {
-        final compact = box.maxHeight < 440;
-        final cards = _deck.deck.take(3).toList();
-        return ValueListenableBuilder(
-          valueListenable: _drag,
-          builder: (context, offset, _) {
-            final (lean, progress) = _lean(offset);
-            return Stack(
-              clipBehavior: Clip.none,
-              children: [
-                for (var i = cards.length - 1; i >= 1; i--) _waiting(cards[i], i, progress, compact),
-                _topCard(context, cards.first, offset, box, compact),
-                // Not on the card: a sideways drag would carry it off the screen just when it matters.
-                if (lean != null)
-                  Positioned.fill(
+      builder: (context, box) => ValueListenableBuilder(
+        valueListenable: drag,
+        builder: (context, offset, _) {
+          final lift = (offset.distance / 90).clamp(0.0, 1.0);
+          final turn = (offset.dx / box.maxWidth) * _maxDragRotation * 2.2;
+          final leaving = offset.dx.abs() > box.maxWidth;
+          final angle = leaving ? turn.sign * 14 * math.pi / 180 : turn.clamp(-_maxDragRotation, _maxDragRotation);
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              if (next != null)
+                Positioned.fill(
+                  key: ValueKey('card-${cards[1].media.id}'),
+                  child: ExcludeSemantics(
                     child: IgnorePointer(
-                      child: ExcludeSemantics(
-                        child: Align(
-                          alignment: const Alignment(0, -0.35),
-                          child: Opacity(
-                            opacity: (progress * 1.6).clamp(0.0, 1.0),
-                            child: Column(
-                              key: const ValueKey('swipe-intent'),
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (!compact && !Motion.reduced(context)) ...[
-                                  _IntentStamp(look: _look(lean), strength: progress),
-                                  const SizedBox(height: 14),
-                                ],
-                                _IntentBadge(look: _look(lean), armed: progress >= 1),
-                              ],
-                            ),
+                      // Only its picture, a little darker, until it is its turn.
+                      child: DecoratedBox(
+                        position: DecorationPosition.foreground,
+                        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45 * (1 - lift))),
+                        child: next,
+                      ),
+                    ),
+                  ),
+                ),
+              Positioned.fill(
+                key: ValueKey('card-${top.media.id}'),
+                child: GestureDetector(
+                  onTap: () => openMedia(context, top.media.id),
+                  onPanUpdate: onPanUpdate,
+                  onPanEnd: onPanEnd,
+                  child: Transform.translate(
+                    offset: offset,
+                    child: Transform.rotate(
+                      angle: angle,
+                      alignment: const Alignment(0, 1.4),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(54 * lift),
+                          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.55 * lift), blurRadius: 60)],
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(54 * lift),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              card,
+                              _Verdict(drag: offset, top: textTop),
+                            ],
                           ),
                         ),
                       ),
                     ),
                   ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
-
-  /// Waiting cards sit behind, slightly smaller and dimmed; the next one rises as the drag progresses.
-  Widget _waiting(Recommended item, int depth, double progress, bool compact) {
-    final rise = depth == 1 ? progress : 0.0;
-    final scale = (depth == 1 ? 0.94 : 0.88) + rise * 0.06;
-    final dy = (depth == 1 ? 14.0 : 26.0) * (1 - rise);
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: ExcludeSemantics(
-          child: Transform.translate(
-            offset: Offset(0, dy),
-            child: Transform.scale(
-              scale: scale,
-              alignment: Alignment.bottomCenter,
-              child: Opacity(
-                opacity: depth == 1 ? 0.55 + rise * 0.45 : 0.3,
-                child: _SwipeCard(item: item, compact: compact, interactive: false),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _topCard(BuildContext context, Recommended item, Offset offset, BoxConstraints box, bool compact) {
-    final rotation = (offset.dx / box.maxWidth) * _maxDragRotation * 2.2;
-    final exiting = offset.dx.abs() > box.maxWidth;
-    final angle = exiting ? rotation.sign * 16 * math.pi / 180 : rotation.clamp(-_maxDragRotation, _maxDragRotation);
-    return Positioned.fill(
-      child: GestureDetector(
-        onPanUpdate: _busy ? null : _onPanUpdate,
-        onPanEnd: _busy ? null : _onPanEnd,
-        child: Transform.translate(
-          offset: offset,
-          child: Transform.rotate(
-            angle: angle,
-            alignment: const Alignment(0, 1.4),
-            // The swipe decisions as accessibility actions on the card itself (VoiceOver rotor / TalkBack actions).
-            child: _SwipeCard(
-              item: item,
-              compact: compact,
-              interactive: true,
-              drag: offset,
-              actions: {
-                for (final d in SwipeDecision.values) CustomSemanticsAction(label: _look(d).label): () => _commit(d),
-                if (_deck.last != null) const CustomSemanticsAction(label: 'Son kararı geri al'): _undo,
-              },
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.deck, required this.onUndo, required this.onMore});
-  final SwipeController deck;
-  final VoidCallback onUndo;
-  final VoidCallback onMore;
-
-  @override
-  Widget build(BuildContext context) {
-    final title = Semantics(header: true, child: const Eyebrow('Film kaydır'));
-    // Undo sits next to the title, always in the same place, so a mistaken swipe is one tap away.
-    final undo = deck.last == null ? null : _UndoPill(title: deck.last!.item.media.title, onTap: onUndo);
-    final more = Tooltip(
-      message: 'Diğer işlemler',
-      excludeFromSemantics: true,
-      child: GlassIconButton(icon: AppIcons.more, label: 'Diğer işlemler', onArtwork: false, onTap: onMore),
-    );
-    final type = SegmentedControl<SwipeTypeFilter>(
-      label: 'İçerik türü',
-      expand: true,
-      options: [for (final t in SwipeTypeFilter.values) (t, t.label)],
-      value: deck.type,
-      onChanged: deck.setType,
-    );
-    // Accessibility sizes: title, "…" and ring share a row; undo gets a line of its own.
-    if (isAccessibilityText(context)) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(child: title),
-              more,
-              const SizedBox(width: 8),
-              _SessionRing(count: deck.history.length),
-            ],
-          ),
-          if (undo != null) ...[const SizedBox(height: 8), Align(alignment: Alignment.centerLeft, child: undo)],
-          const SizedBox(height: 8),
-          type,
-        ],
-      );
-    }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 44,
-                child: Row(
-                  children: [
-                    Expanded(child: title),
-                    if (undo != null) ...[undo, const SizedBox(width: 4)],
-                    more,
-                  ],
                 ),
               ),
-              const SizedBox(height: 8),
-              type,
             ],
-          ),
-        ),
-        const SizedBox(width: 14),
-        _SessionRing(count: deck.history.length),
-      ],
+          );
+        },
+      ),
     );
   }
 }
 
-class _UndoPill extends StatelessWidget {
-  const _UndoPill({required this.title, required this.onTap});
-  final String title;
-  final VoidCallback onTap;
+/// Undo and the "…" menu on the left; "Zaten izledim" on the right, for a title seen before CineMatch.
+class _Header extends StatelessWidget {
+  const _Header({required this.undoTitle, required this.onUndo, required this.onMore, required this.onWatched, required this.onArtwork});
+  final String? undoTitle;
+  final VoidCallback onUndo;
+  final VoidCallback onMore;
+  final VoidCallback? onWatched;
+  final bool onArtwork;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      GlassIconButton(icon: AppIcons.more, label: 'Diğer işlemler', onArtwork: onArtwork, refract: true, onTap: onMore),
+      const SizedBox(width: 8),
+      if (undoTitle != null)
+        GlassIconButton(icon: AppIcons.undo, label: 'Son kararı geri al: $undoTitle', onArtwork: onArtwork, refract: true, onTap: onUndo),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: onWatched == null
+              ? null
+              : Pressable(
+                  onTap: onWatched,
+                  semanticLabel: 'Zaten izledim',
+                  excludeChildSemantics: true,
+                  borderRadius: BorderRadius.circular(22),
+                  child: SizedBox(
+                    height: 44,
+                    child: GlassSurface(
+                      borderRadius: BorderRadius.circular(22),
+                      overArtwork: true,
+                      refract: true,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            children: [
+                              Icon(AppIcons.watched, size: 19, color: Cm.mediaFg),
+                              const SizedBox(width: 8),
+                              Text('Zaten izledim', style: CmType.label(Cm.mediaFg, size: 14.5, weight: FontWeight.w600)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// What the last decision did; after "Zaten izledim" it asks the one question that matters.
+class _ResultPill extends StatelessWidget {
+  const _ResultPill({super.key, required this.record, required this.onLove});
+  final SwipeRecord record;
+  final VoidCallback onLove;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.cm;
-    return Tooltip(
-      message: 'Son kararı geri al',
-      excludeFromSemantics: true,
-      child: Pressable(
-        onTap: onTap,
-        semanticLabel: 'Son kararı geri al: $title',
-        excludeChildSemantics: true,
-        borderRadius: BorderRadius.circular(22),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: c.lineStrong),
-          ),
+    final asks = record.decision == SwipeDecision.watched;
+    final look = _look(record.decision);
+    return Align(
+      alignment: Alignment.topCenter,
+      child: GlassSurface(
+        borderRadius: BorderRadius.circular(24),
+        overArtwork: true,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(9, asks ? 4 : 8, asks ? 4 : 18, asks ? 4 : 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(AppIcons.undo, size: 16, color: c.fg),
-              const SizedBox(width: 6),
-              Flexible(child: Text('Geri al', style: CmType.label(c.fg, size: 13.5))),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// One row of the actions sheet: tinted icon, label and (optionally) the gesture that does the same.
-class _MenuRow extends StatelessWidget {
-  const _MenuRow({required this.icon, required this.label, required this.onTap, this.color, this.hint});
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final Color? color;
-  final String? hint;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cm;
-    final tint = color ?? c.fg;
-    return Pressable(
-      onTap: () => Navigator.pop(context, onTap),
-      semanticLabel: hint == null ? label : '$label. $hint',
-      excludeChildSemantics: true,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: c.line)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: tint.withValues(alpha: 0.14)),
-              child: Icon(icon, size: 18, color: tint),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: CmType.label(c.fg, size: 16, weight: FontWeight.w600)),
-                  if (hint != null) Text(hint!, style: CmType.meta(c.fgMuted)),
-                ],
+              Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: look.color),
+                child: Icon(look.icon, size: 16, color: Cm.white),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Decorative thin green circle with the session count (no progress semantics; the count is the information).
-class _SessionRing extends StatelessWidget {
-  const _SessionRing({required this.count});
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cm;
-    final digits = '$count'.length;
-    return Semantics(
-      label: 'Bu oturumda $count değerlendirme',
-      excludeSemantics: true,
-      child: Container(
-        width: 64,
-        height: 64,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: Cm.like.withValues(alpha: 0.75), width: 1.5),
-        ),
-        padding: const EdgeInsets.all(6),
-        child: FittedBox(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('$count', style: CmType.number(c.fg, size: digits > 2 ? 16 : 20)),
-              Text('değerlendirme', style: CmType.meta(c.fgMuted, size: 8.5)),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Ambient extends StatelessWidget {
-  const _Ambient({this.url});
-  final String? url;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cm;
-    return IgnorePointer(
-      child: AnimatedSwitcher(
-        duration: Motion.of(context, Motion.crossfade),
-        child: Stack(
-          key: ValueKey(url),
-          fit: StackFit.expand,
-          children: [
-            Opacity(
-              opacity: c.isDark ? 0.22 : 0.12,
-              child: ImageFiltered(imageFilter: _blur, child: Artwork(url, cacheWidth: 300)),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [c.canvas.withValues(alpha: 0.6), c.canvas],
+              const SizedBox(width: 11),
+              // Screen readers hear this as an announcement after each decision.
+              Flexible(
+                child: ExcludeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        record.item.media.title,
+                        style: CmType.label(Cm.mediaFg, size: 14, weight: FontWeight.w600),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(look.done, style: CmType.label(Cm.mediaMuted, size: 13), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+              if (asks) ...[
+                const SizedBox(width: 14),
+                Pressable(
+                  onTap: onLove,
+                  semanticLabel: 'Sevdin mi? ${record.item.media.title}',
+                  toggled: record.loved,
+                  excludeChildSemantics: true,
+                  borderRadius: BorderRadius.circular(22),
+                  child: Container(
+                    height: 44,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: record.loved ? Cm.white : Cm.white.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(22),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(record.loved ? AppIcons.likeOn : AppIcons.like, size: 18, color: record.loved ? Cm.ink : Cm.white),
+                        const SizedBox(width: 7),
+                        Text(
+                          record.loved ? 'Sevdin' : 'Sevdin mi?',
+                          style: CmType.label(record.loved ? Cm.ink : Cm.white, size: 14, weight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-final _blur = ImageFilter.blur(sigmaX: 40, sigmaY: 40, tileMode: TileMode.decal);
-
 class _SwipeCard extends StatelessWidget {
-  const _SwipeCard({required this.item, required this.compact, required this.interactive, this.drag = Offset.zero, this.actions});
+  const _SwipeCard({super.key, required this.item, required this.textBottom, required this.textTop, this.actions});
   final Recommended item;
-  final bool compact;
-  final bool interactive;
-  final Offset drag;
+
+  /// The area the words may use: above the tab bar, below the top row.
+  final double textBottom;
+  final double textTop;
   final Map<CustomSemanticsAction, VoidCallback>? actions;
 
   @override
   Widget build(BuildContext context) {
     final m = item.media;
-    final (lean, strength) = _lean(drag);
     final large = isAccessibilityText(context);
     return Semantics(
       label:
-          '${m.title}, ${formatMeta(m)}, ${item.match.percent} yüzde uygun. '
-          'Sağa kaydır: beğendim, sola: beğenmedim, yukarı: izledim.',
+          '${m.title}, ${formatMeta(m)}, yüzde ${item.match.percent} uygun. '
+          'Sağa kaydır: bana göre, sola: bana göre değil, yukarı: sonra izle. Dokununca detayları açılır.',
       container: true,
+      excludeSemantics: true,
       customSemanticsActions: actions,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Radii.poster),
-          border: Border.all(color: Cm.mediaLine.withValues(alpha: 0.18)),
-          boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 30, offset: Offset(0, 18), spreadRadius: -12)],
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Artwork(m.posterUrl, alignment: const Alignment(0, -0.35)),
-            Scrim(stops: large ? const [0, 0.7, 1] : const [0, 0.48, 0.8], strength: 1),
-            const Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.16, 0.3], strength: 0.55),
-            // Drag feedback on the card itself; the decision in words stays put above the deck (see [_IntentBadge]).
-            if (lean != null && strength > 0) _EdgeTint(lean: lean, strength: strength),
-            if (large)
-              _largeText(context)
-            else
-              Positioned(
-                left: 16,
-                top: 16,
-                right: 16,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: GenreLine(m.genres.take(2), size: 13.5)),
-                    if (m.rating != null)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          RatingBadge(m.rating!.value, color: Cm.mediaFg, size: 17),
-                          Text('(${m.rating!.source})', style: CmType.meta(Cm.mediaMuted, size: 11.5)),
-                        ],
-                      ),
-                  ],
-                ),
-              ),
-            if (!large)
-              Positioned(
-                left: 18,
-                right: 18,
-                bottom: 16,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      m.title,
-                      textScaler: displayScaler(context),
-                      style: CmType.display(compact ? 24 : 28, color: Cm.mediaFg),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Expanded(child: Text(formatMeta(m), style: CmType.meta(Cm.mediaMuted, size: 14))),
-                        if (interactive)
-                          CmButton(
-                            label: 'Detaylar',
-                            icon: AppIcons.open,
-                            variant: ButtonVariant.media,
-                            size: ButtonSize.sm,
-                            semanticLabel: '${m.title} detayları',
-                            onPressed: () => openMedia(context, m.id),
-                          ),
-                      ],
-                    ),
-                    if (!compact && item.overview != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        item.overview!,
-                        style: CmType.body(Cm.mediaMuted, size: 14, height: 1.42),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                    const SizedBox(height: 12),
-                    _MatchPanel(match: item.match, compact: compact),
-                  ],
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Accessibility text sizes: one column from the top of the card down (nothing layered over anything else). Texts
-  /// give way before "Detaylar", which always stays whole; the full information is on the detail page and in the
-  /// card's spoken label.
-  Widget _largeText(BuildContext context) {
-    final m = item.media;
-    return Positioned.fill(
-      left: 16,
-      right: 16,
-      top: 16,
-      bottom: 16,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Flexible(
-            child: Text(
-              m.title,
-              textScaler: displayScaler(context),
-              style: CmType.display(28, color: Cm.mediaFg),
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Flexible(
-            child: Text(formatMeta(m), style: CmType.meta(Cm.mediaMuted, size: 14), maxLines: 2, overflow: TextOverflow.ellipsis),
-          ),
-          const SizedBox(height: 6),
-          Flexible(
-            child: Text(
-              '%${item.match.percent} sana uygun',
-              style: CmType.label(Cm.match, size: 15, weight: FontWeight.w600),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          if (interactive) ...[
-            const SizedBox(height: 10),
-            CmButton(
-              label: 'Detaylar',
-              icon: AppIcons.open,
-              variant: ButtonVariant.media,
-              size: ButtonSize.sm,
-              semanticLabel: '${m.title} detayları',
-              onPressed: () => openMedia(context, m.id),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _EdgeTint extends StatelessWidget {
-  const _EdgeTint({required this.lean, required this.strength});
-  final SwipeDecision lean;
-  final double strength;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = _look(lean).color;
-    final edge = switch (lean) {
-      SwipeDecision.liked => Alignment.centerRight,
-      SwipeDecision.disliked => Alignment.centerLeft,
-      SwipeDecision.watched || SwipeDecision.watchlistAdded => Alignment.topCenter,
-    };
-    return IgnorePointer(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: edge,
-            end: -edge,
-            colors: [
-              color.withValues(alpha: 0.62 * strength),
-              color.withValues(alpha: 0.18 * strength),
-            ],
-            stops: const [0, 0.7],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The decision as a sign over the deck: a disc in its colour that grows with the drag and is full size once letting go counts.
-class _IntentStamp extends StatelessWidget {
-  const _IntentStamp({required this.look, required this.strength});
-  final _DecisionLook look;
-  final double strength;
-
-  @override
-  Widget build(BuildContext context) => Transform.scale(
-    scale: 0.55 + 0.45 * strength,
-    child: SizedBox.square(
-      dimension: 100,
       child: Stack(
-        clipBehavior: Clip.none,
+        fit: StackFit.expand,
         children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: look.color,
-                shape: BoxShape.circle,
-                boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 36, offset: Offset(0, 12))],
+          Still(m),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: [0, 0.16, 0.44, 0.8, 1],
+                colors: [Color(0x59000000), Color(0x00000000), Color(0x00000000), Color(0xCC000000), Color(0xE6000000)],
               ),
-              child: Icon(look.icon, size: 48, color: Cm.mediaScrim),
             ),
           ),
-          if (look.sign != null)
-            Positioned(
-              top: -4,
-              right: -4,
-              child: Container(
-                width: 36,
-                height: 36,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(color: Cm.mediaFg, shape: BoxShape.circle),
-                child: Text(
-                  look.sign!,
-                  textScaler: TextScaler.noScaling,
-                  style: CmType.label(Cm.mediaScrim, size: 26, weight: FontWeight.w600).copyWith(height: 1),
-                ),
-              ),
-            ),
-        ],
-      ),
-    ),
-  );
-}
-
-/// The decision in words over the deck: outlined while leaning, solid once letting go will count.
-class _IntentBadge extends StatelessWidget {
-  const _IntentBadge({required this.look, required this.armed});
-  final _DecisionLook look;
-  final bool armed;
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = armed ? Cm.mediaScrim : Cm.mediaFg;
-    return AnimatedScale(
-      scale: armed ? 1.08 : 1,
-      duration: Motion.of(context, Motion.instant),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: armed ? look.color : Cm.mediaScrim.withValues(alpha: 0.78),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: look.color, width: 2),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(look.icon, size: 22, color: armed ? ink : look.color),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(look.label, style: CmType.label(ink, size: 17, weight: FontWeight.w700)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One line under the card: how to start, what letting go would do, and what the last decision did.
-class _StatusLine extends StatelessWidget {
-  const _StatusLine({required this.drag, required this.result});
-  final ValueNotifier<Offset> drag;
-  final ValueNotifier<SwipeRecord?> result;
-
-  @override
-  Widget build(BuildContext context) {
-    // At accessibility sizes the card needs the room; the badge on it still names the decision.
-    if (isAccessibilityText(context)) return const SizedBox.shrink();
-    final c = context.cm;
-    final style = CmType.label(c.fgMuted, size: 13);
-    // Screen readers get the same through the card's label and an announcement after each decision.
-    return ExcludeSemantics(
-      child: SizedBox(
-        key: const ValueKey('swipe-status'),
-        height: MediaQuery.textScalerOf(context).scale(20),
-        child: ListenableBuilder(
-          listenable: Listenable.merge([drag, result]),
-          builder: (context, _) {
-            final (lean, strength) = _lean(drag.value);
-            final last = result.value;
-            if (lean != null && strength > 0.15) {
-              return Center(
-                child: Text(
-                  _look(lean).outcome,
-                  style: style.copyWith(color: c.fg),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              );
-            }
-            if (last == null) {
-              return Center(
-                child: Text('Kartı bir yöne kaydır ya da aşağıdan seç', style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
-              );
-            }
-            final look = _look(last.decision);
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          Positioned(
+            left: 24,
+            right: 24,
+            top: textTop,
+            bottom: textBottom,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(look.icon, size: 15, color: look.color),
-                const SizedBox(width: 6),
                 Flexible(
                   child: Text(
-                    last.item.media.title,
-                    style: style.copyWith(color: c.fg),
-                    maxLines: 1,
+                    m.title,
+                    textScaler: displayScaler(context),
+                    style: CmType.display(heroSize(m.title, max: 40), color: Cm.mediaFg).copyWith(shadows: _halo),
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(width: 5),
-                Text(look.done, style: style),
+                const SizedBox(height: 8),
+                Flexible(
+                  child: Text(
+                    [formatMeta(m), 'sana %${item.match.percent} uygun'].where((x) => x.isNotEmpty).join(' · '),
+                    style: CmType.label(Cm.mediaFg, size: 16).copyWith(shadows: _halo),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (!large && item.match.reason != null) ...[
+                  const SizedBox(height: 6),
+                  Flexible(
+                    child: Text(
+                      reasonText(item.match.reason!, MatchConfidence.high),
+                      style: CmType.label(Cm.mediaMuted, size: 14.5, weight: FontWeight.w400).copyWith(shadows: _halo),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               ],
-            );
-          },
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// The three directions, laid out where they are (left, up, right): a legend that lights up with the drag and also
-/// decides by tap.
-class _Directions extends StatelessWidget {
-  const _Directions({required this.drag, required this.onDecide});
-  final ValueNotifier<Offset> drag;
-  final void Function(SwipeDecision) onDecide;
+const _halo = [Shadow(color: Color(0x66000000), blurRadius: 14)];
 
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: drag,
-    builder: (context, offset, _) {
-      final (lean, strength) = _lean(offset);
-      return Row(
-        children: [
-          for (final (i, d) in const [SwipeDecision.disliked, SwipeDecision.watched, SwipeDecision.liked].indexed) ...[
-            if (i > 0) const SizedBox(width: 8),
-            Expanded(
-              child: _Direction(look: _look(d), active: lean == d ? strength : 0, onTap: () => onDecide(d)),
-            ),
-          ],
-        ],
-      );
-    },
-  );
-}
+/// What letting go will do, stamped on the card itself: green on the way right, red on the way left, blue upwards. The
+/// colour floods in from the side that stays in view, the stamp sits there at a tilt, and it jumps once the drag counts.
+class _Verdict extends StatelessWidget {
+  const _Verdict({required this.drag, required this.top});
+  final Offset drag;
 
-class _Direction extends StatelessWidget {
-  const _Direction({required this.look, required this.active, required this.onTap});
-  final _DecisionLook look;
-
-  /// 0–1: how close the current drag is to this decision.
-  final double active;
-  final VoidCallback onTap;
+  /// Below the header, so the stamp never runs under its buttons.
+  final double top;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.cm;
-    final arrow = Icon(look.arrow, size: 14, color: c.fgMuted);
-    final pointsRight = look.arrow == AppIcons.towardRight;
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: look.label,
-      excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(16),
-      child: Transform.scale(
-        scale: Motion.reduced(context) ? 1 : 1 + 0.08 * active,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
+    final (lean, strength) = _lean(drag);
+    if (lean == null || strength < 0.04) return const SizedBox.shrink();
+    final look = _look(lean);
+    final from = switch (lean) {
+      SwipeDecision.liked => Alignment.topLeft,
+      SwipeDecision.disliked => Alignment.topRight,
+      _ => Alignment.bottomCenter,
+    };
+    final up = lean == SwipeDecision.watchlistAdded;
+    final ink = Curves.easeOut.transform(strength);
+    final counts = strength >= 1;
+    final stamp = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: up ? CrossAxisAlignment.center : (from.x < 0 ? CrossAxisAlignment.start : CrossAxisAlignment.end),
+      children: [
+        Container(
+          width: 112,
+          height: 112,
           decoration: BoxDecoration(
-            color: look.color.withValues(alpha: 0.08 + 0.24 * active),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: look.color.withValues(alpha: 0.3 + 0.7 * active)),
+            shape: BoxShape.circle,
+            color: counts ? Cm.white : look.color,
+            boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 26, offset: Offset(0, 8))],
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // The arrow points outward on its own side.
-                  if (!pointsRight) ...[arrow, const SizedBox(width: 6)],
-                  Icon(look.icon, size: 17, color: look.color),
-                  if (pointsRight) ...[const SizedBox(width: 6), arrow],
-                ],
-              ),
-              // Accessibility sizes: the icons stay (named for screen readers); the words are in the "…" menu.
-              if (!isAccessibilityText(context)) ...[
-                const SizedBox(height: 3),
-                Text(look.label, style: CmType.label(c.fg, size: 12.5), textAlign: TextAlign.center, maxLines: 2),
+          child: Icon(look.icon, size: 58, color: counts ? look.color : Cm.white),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          look.label,
+          style: CmType.display(27, color: Cm.white).copyWith(shadows: _halo),
+        ),
+      ],
+    );
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: from,
+              end: -from,
+              stops: const [0, 0.42, 1],
+              colors: [
+                for (final a in const [0.86, 0.46, 0.06]) look.color.withValues(alpha: a * ink),
               ],
-            ],
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(26, top + 26, 26, 0),
+            child: Align(
+              alignment: up ? const Alignment(0, -0.1) : from,
+              child: Transform.rotate(
+                angle: from.x * 12 * math.pi / 180,
+                child: Transform.scale(
+                  key: const ValueKey('swipe-intent'),
+                  alignment: up ? Alignment.center : from,
+                  scale: Motion.reduced(context) ? 1 : 0.55 + 0.45 * ink,
+                  child: AnimatedScale(
+                    scale: counts ? 1.1 : 1,
+                    duration: Motion.of(context, Motion.fast),
+                    curve: Curves.easeOutBack,
+                    child: Opacity(
+                      opacity: (strength * 1.8).clamp(0.0, 1.0),
+                      child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.2, child: stamp),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
     );
   }
-}
-
-class _MatchPanel extends StatelessWidget {
-  const _MatchPanel({required this.match, required this.compact});
-  final Match match;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.all(compact ? 10 : 13),
-    decoration: BoxDecoration(
-      color: Cm.mediaScrim.withValues(alpha: 0.55),
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: Cm.mediaLine.withValues(alpha: 0.18)),
-    ),
-    child: Row(
-      children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Cm.matchBg,
-            border: Border.all(color: Cm.match.withValues(alpha: 0.4)),
-          ),
-          child: Icon(AppIcons.match, size: 18, color: Cm.match),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('%${match.percent} sana uygun', style: CmType.label(Cm.mediaFg, size: 16, weight: FontWeight.w600)),
-              const SizedBox(height: 2),
-              if (match.reason != null)
-                Text(
-                  reasonText(match.reason!, match.confidence),
-                  style: CmType.body(Cm.mediaMuted, size: 13, height: 1.35),
-                  maxLines: compact ? 1 : 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
 }
 
 class _SessionSummary extends StatefulWidget {
@@ -1120,16 +746,16 @@ class _SessionSummaryState extends State<_SessionSummary> {
                   Row(
                     children: [
                       for (final (d, label) in const [
-                        (SwipeDecision.liked, 'beğendin'),
+                        (SwipeDecision.liked, 'sana göre'),
+                        (SwipeDecision.watchlistAdded, 'listende'),
                         (SwipeDecision.watched, 'izlemişsin'),
-                        (SwipeDecision.disliked, 'beğenmedin'),
                       ])
-                        _Stat(icon: _look(d).icon, color: _look(d).color, value: deck.count(d), label: label),
+                        _Stat(icon: _look(d).icon, value: deck.count(d), label: label),
                     ],
                   ),
                   if (likes.isNotEmpty) ...[
                     const SizedBox(height: 20),
-                    Text('Sevdiklerin', style: CmType.label(c.fgMuted, size: 13)),
+                    Text('En çok sana göre olanlar', style: CmType.label(c.fgMuted, size: 13)),
                     const SizedBox(height: 10),
                     _SummaryPosters(items: likes),
                   ] else if (recent.isNotEmpty) ...[
@@ -1166,10 +792,10 @@ class _SessionSummaryState extends State<_SessionSummary> {
                   Text(body, style: CmType.body(c.fgMuted, size: 14)),
                   const SizedBox(height: 18),
                   CmButton(
-                    label: 'Beğendiklerime git',
+                    label: 'Listeme git',
                     variant: ButtonVariant.outline,
                     expand: true,
-                    onPressed: () => context.go('/library?view=liked'),
+                    onPressed: () => context.go('/library?view=watchlist'),
                   ),
                 ],
               ),
@@ -1232,9 +858,8 @@ class _SummaryPosters extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.icon, required this.color, required this.value, required this.label});
+  const _Stat({required this.icon, required this.value, required this.label});
   final IconData icon;
-  final Color color;
   final int value;
   final String label;
 
@@ -1250,7 +875,7 @@ class _Stat extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, size: 15, color: color),
+                Icon(icon, size: 15, color: c.fg),
                 const SizedBox(width: 6),
                 Text('$value', style: CmType.display(22, color: c.fg)),
               ],
@@ -1288,7 +913,7 @@ class _Thumb extends StatelessWidget {
                 width: 20,
                 height: 20,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: look.color),
-                child: Icon(look.icon, size: 12, color: Colors.white),
+                child: Icon(look.icon, size: 12, color: Cm.white),
               ),
             ),
           ],

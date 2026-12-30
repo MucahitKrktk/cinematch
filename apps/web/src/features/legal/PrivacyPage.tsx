@@ -44,7 +44,7 @@ export function PrivacyPage() {
                 Görünen adın, yazdığın yorumlar ve o yapıma verdiğin puan herkese açıktır; seni takip edenler yeni yorumlarını akışlarında ve bildirimlerinde görür. Birini takip ettiğinde o kişi bunu bildirim olarak görür.
               </p>
               <p>
-                İzlediklerin, beğenilerin, izleme listen ve listelerin gizlidir. Bir listeyi yalnızca sen <strong>“Bağlantıyla paylaş”</strong>ı açarsan, bağlantıyı bilen herkes (hesabı olmayanlar dahil) o listenin adını, açıklamasını, yapımlarını ve görünen adını görebilir; paylaşımı istediğin an kapatabilirsin.
+                İzlediklerin, sevdiklerin, listen ve kendi listelerin gizlidir. Bir listeyi yalnızca sen <strong>“Bağlantıyla paylaş”</strong>ı açarsan, bağlantıyı bilen herkes (hesabı olmayanlar dahil) o listenin adını, açıklamasını, yapımlarını ve görünen adını görebilir; paylaşımı istediğin an kapatabilirsin.
               </p>
             </>
           ),

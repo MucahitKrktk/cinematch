@@ -75,11 +75,11 @@ export function SharedListPage() {
     <div className="px-(--gutter) pt-6 pb-20 sm:pt-10">
       <header className="flex animate-rise-in flex-wrap items-end justify-between gap-x-6 gap-y-5">
         <div className="max-w-3xl min-w-0">
-          <p className="text-eyebrow font-medium text-fg-muted uppercase">
+          <p className="text-eyebrow font-semibold text-fg-muted">
             Paylaşılan liste · {countLabel(list.itemCount)}
             <span className="tracking-normal normal-case"> · {timeAgo(list.updatedAtUtc)} güncellendi</span>
           </p>
-          <h1 className="mt-4 font-display text-display font-semibold break-words text-fg">{list.name}</h1>
+          <h1 className="mt-4 text-display font-bold break-words text-fg">{list.name}</h1>
           {list.description && <p className="mt-4 max-w-xl text-[16px] whitespace-pre-line text-fg-muted">{list.description}</p>}
           <p className="mt-4 text-[14px] text-fg-muted">
             Hazırlayan:{' '}
@@ -101,7 +101,7 @@ export function SharedListPage() {
           {reporting && <ReportDialog open onClose={() => setReporting(false)} target={{ kind: 'list', userId: ownerId, listId: list.id }} />}
         </div>
         {isOwner ? (
-          <Link to={routes.list(list.id)} className={buttonVariants({ variant: 'secondary', className: 'border-line-strong bg-surface text-fg' })}>
+          <Link to={routes.list(list.id)} className={buttonVariants({ variant: 'quiet' })}>
             <Pencil aria-hidden /> Listeyi düzenle
           </Link>
         ) : (
@@ -123,7 +123,7 @@ export function SharedListPage() {
             </ul>
             {query.hasNextPage && (
               <div className="mt-10 flex justify-center">
-                <Button variant="secondary" className="border-line-strong bg-surface text-fg" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
+                <Button variant="quiet" disabled={query.isFetchingNextPage} onClick={() => void query.fetchNextPage()}>
                   {query.isFetchingNextPage ? 'Yükleniyor…' : 'Daha fazla göster'}
                 </Button>
               </div>

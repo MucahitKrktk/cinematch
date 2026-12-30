@@ -43,8 +43,8 @@ export function ProfileSection({ user }: { user: User }) {
         <TextField label="E-posta" value={user.email} readOnly aria-readonly hint="E-posta adresi değiştirilemez." />
         <Button
           type="submit"
-          variant="secondary"
-          className="self-start border-line-strong bg-surface text-fg"
+          variant="quiet"
+          className="self-start"
           disabled={mutation.isPending || !formState.isDirty}
         >
           {mutation.isPending ? 'Kaydediliyor…' : 'Kaydet'}

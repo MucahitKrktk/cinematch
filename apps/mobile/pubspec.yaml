@@ -38,9 +38,8 @@ flutter:
           weight: 500
         - asset: assets/fonts/Inter-600.ttf
           weight: 600
-    - family: PlusJakartaSans
+    - family: CineIcons
       fonts:
-        - asset: assets/fonts/PlusJakartaSans-600.ttf
-          weight: 600
-        - asset: assets/fonts/PlusJakartaSans-700.ttf
-          weight: 700
+        - asset: assets/fonts/CineIcons.ttf
+  shaders:
+    - shaders/glass.frag

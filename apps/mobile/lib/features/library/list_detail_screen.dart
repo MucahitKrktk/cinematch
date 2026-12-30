@@ -142,7 +142,7 @@ class ListDetailScreen extends StatelessWidget {
                     empty: (context) => EmptyState(
                       icon: AppIcons.list,
                       title: 'Bu liste henüz boş',
-                      body: 'Bir yapımın detayında “Listeye ekle”ye dokunarak buraya ekleyebilirsin.',
+                      body: 'Bir yapımın detayında “…” menüsünden “Bir listeme koy”a dokunarak buraya ekleyebilirsin.',
                       action: CmButton(label: 'Keşfet’e git', icon: AppIcons.discover(), onPressed: () => context.go('/discover')),
                     ),
                     itemBuilder: (context, item) => Padding(

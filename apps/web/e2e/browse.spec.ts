@@ -11,6 +11,8 @@ test.describe('home, discover and search', () => {
 
   test('discover filters results through the URL', async ({ page }) => {
     await page.goto('/discover')
+    await page.getByRole('link', { name: 'Tüm katalog' }).click() // the first page only asks "Canın ne çekiyor?"
+    await expect(page).toHaveURL(/browse=all/)
     await expect(page.locator('a[href^="/film/"], a[href^="/dizi/"]').first()).toBeVisible()
     const all = await page.locator('a[href^="/film/"], a[href^="/dizi/"]').count()
 

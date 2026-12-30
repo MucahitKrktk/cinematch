@@ -47,7 +47,7 @@ function Offers({ availability }: { availability: Availability }) {
     <div className="space-y-5">
       {groupOffers(availability.offers).map((group) => (
         <div key={group.type}>
-          <p className="text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">{group.label}</p>
+          <p className="text-[12px] font-semibold text-fg-subtle">{group.label}</p>
           <ul aria-label={group.label} className="mt-2 flex flex-wrap gap-2.5">
             {group.offers.map((offer) => (
               <li key={`${offer.service}-${offer.type}`}>

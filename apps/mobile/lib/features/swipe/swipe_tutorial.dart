@@ -8,36 +8,36 @@ import '../../core/theme/typography.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/text_blocks.dart';
 
-/// One step of the gesture guide; [direction] is where the demo card travels (zero: the undo step, card comes back).
-typedef _Step = ({String title, String body, IconData icon, Color color, Offset direction});
+/// One step of the gesture guide; [direction] is where the demo card travels (zero: the last step, card comes back).
+typedef _Step = ({String title, String body, IconData icon, Color? color, Offset direction});
 
 List<_Step> _guideSteps() => [
   (
-    title: 'Sağa kaydır: beğendim',
-    body: 'Kütüphane’deki Beğenilen sekmesine eklenir; benzerleri önerilerinde öne çıkar.',
-    icon: AppIcons.likeOn,
-    color: Cm.like,
+    title: 'Sağa kaydır: bana göre',
+    body: 'Bu tarz yapımları sevdiğini öğreniriz ve benzerleri öne çıkar. İzlemiş olman gerekmez.',
+    icon: AppIcons.forMe,
+    color: Cm.yes,
     direction: const Offset(1, 0),
   ),
   (
-    title: 'Sola kaydır: beğenmedim',
+    title: 'Sola kaydır: bana göre değil',
     body: 'Bu yapım sana bir daha önerilmez. Aynı türdeki diğer yapımlar önerilmeye devam eder.',
-    icon: AppIcons.dislikeOn,
-    color: Cm.dislike,
+    icon: AppIcons.notForMe,
+    color: Cm.no,
     direction: const Offset(-1, 0),
   ),
   (
-    title: 'Yukarı kaydır: izledim',
-    body: 'Daha önce izlediğin yapımlar Kütüphane’deki İzlenen sekmesine eklenir.',
-    icon: AppIcons.watched,
-    color: Cm.star,
+    title: 'Yukarı kaydır: sonra izle',
+    body: 'Listene eklenir; bir akşam ne izleyeceğini sorduğunda önce oradan seçeriz.',
+    icon: AppIcons.watchlistOn,
+    color: Cm.later,
     direction: const Offset(0, -1),
   ),
   (
-    title: 'Yanlış mı kaydırdın? Geri al',
-    body: 'Üstteki “Geri al” son kararı kartıyla birlikte geri getirir. Kaydırmak istemezsen kartın altındaki yönlere dokunabilirsin.',
-    icon: AppIcons.undo,
-    color: Cm.watchlist,
+    title: 'Daha önce izlediysen',
+    body: 'Sağ üstteki “Zaten izledim” onu kütüphanene ekler ve sevip sevmediğini sorar. Yanlış kaydırırsan sol üstten geri alabilirsin.',
+    icon: AppIcons.watched,
+    color: null,
     direction: Offset.zero,
   ),
 ];
@@ -203,7 +203,10 @@ class _DemoState extends State<_Demo> with SingleTickerProviderStateMixin {
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [Color.lerp(c.surfaceRaised, step.color, 0.25 * badge)!, c.surfaceRaised],
+                            colors: [
+                              Color.lerp(c.surfaceRaised, step.color ?? c.fg, (step.color == null ? 0.16 : 0.85) * badge)!,
+                              c.surfaceRaised,
+                            ],
                           ),
                         ),
                         alignment: Alignment.center,
@@ -212,8 +215,8 @@ class _DemoState extends State<_Demo> with SingleTickerProviderStateMixin {
                           child: Container(
                             width: 44,
                             height: 44,
-                            decoration: BoxDecoration(shape: BoxShape.circle, color: step.color.withValues(alpha: 0.9)),
-                            child: Icon(step.icon, color: Colors.white, size: 22),
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: step.color ?? c.solid),
+                            child: Icon(step.icon, color: step.color == null ? c.onSolid : Cm.white, size: 22),
                           ),
                         ),
                       ),

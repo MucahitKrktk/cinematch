@@ -1,11 +1,11 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { ApiError } from '@/shared/api/httpClient'
 import { routes } from '@/shared/config/routes'
 import { mediaIdFromSegment } from '@/shared/lib/mediaPath'
-import { useAmbientColor } from '@/shared/lib/useAmbientColor'
 import { useDocumentMeta } from '@/shared/lib/useDocumentMeta'
 import { usePrefersReducedMotion } from '@/shared/motion/usePrefersReducedMotion'
+import { Ambient } from '@/shared/ui/Ambient'
 import type { MediaDetail } from './api/mediaDetailApi'
 import { useDetailInteractions } from './hooks/useDetailInteractions'
 import { useMediaDetail } from './hooks/useMediaDetail'
@@ -38,7 +38,6 @@ export function MediaDetailPage() {
 
 function DetailView({ detail }: { detail: MediaDetail }) {
   const interactions = useDetailInteractions(detail)
-  const ambient = useAmbientColor(detail.backdropSmallUrl)
   const { pathname, search, hash } = useLocation()
   const navigate = useNavigate()
   const reduceMotion = usePrefersReducedMotion()
@@ -64,15 +63,14 @@ function DetailView({ detail }: { detail: MediaDetail }) {
   })
 
   return (
-    <article
-      className="ambient-transition relative isolate"
-      style={ambient ? ({ '--ambient': ambient } as CSSProperties) : undefined}
-    >
+    <article className="relative isolate">
+      {/* The whole page is lit by the title's own picture. */}
+      <Ambient src={detail.backdropSmallUrl ?? detail.posterSmallUrl} className="top-[calc(-1*var(--topbar-h))] h-[max(130rem,220vh)]" />
       <DetailHero detail={detail} interactions={interactions} />
 
-      <div className="space-y-16 px-(--gutter) pt-4 pb-20">
-        <OverviewSection detail={detail} />
+      <div className="relative space-y-16 px-(--gutter) pb-20">
         <MatchSection detail={detail} />
+        <OverviewSection detail={detail} />
         <CastSection detail={detail} />
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
           <FactsSection detail={detail} />

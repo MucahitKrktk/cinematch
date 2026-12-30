@@ -93,7 +93,7 @@ function ComposerForm({ mediaId, review, onClose, bodyRef }: Pick<Props, 'mediaI
       </div>
 
       <label className="flex cursor-pointer items-start gap-3 text-[14px] text-fg">
-        <input type="checkbox" checked={spoilers} onChange={(e) => setSpoilers(e.target.checked)} className="mt-1 size-4 accent-[var(--color-cream)]" />
+        <input type="checkbox" checked={spoilers} onChange={(e) => setSpoilers(e.target.checked)} className="mt-1 size-4 accent-[var(--color-solid)]" />
         <span>
           Spoiler içeriyor
           <span className="block text-[12.5px] text-fg-subtle">İşaretlersen yorum, okuyan kişi göstermeyi seçene kadar gizli kalır.</span>

@@ -56,9 +56,9 @@ describe('pickReason', () => {
     expect(pickReason(reason({ moodGenres: ['Suç', 'Gizem'], runtimeMinutes: 50 }), 'dark', 'TvShow'))
       .toBe('Suç ve gizem ile karanlık bir akşama uyuyor ve bölümleri 50 dk.')
     expect(pickReason(reason({ kind: 'HighlyRated', fitsTime: true, timeLimitMinutes: 90, inWatchlist: true }), 'fun', 'Movie'))
-      .toBe('Yüksek puanlı ve çok sevilen bir yapım, 90 dakikanın altında ve zaten izleme listendeydi.')
+      .toBe('Yüksek puanlı ve çok sevilen bir yapım, 90 dakikanın altında ve zaten listendeydi.')
     expect(pickReason(reason({ kind: 'TasteMatch', tasteGenres: ['Dram'], similarTitle: 'Prisoners', fitsTime: true, timeLimitMinutes: 120, inWatchlist: true }), 'dark', 'Movie'))
-      .toBe('Dram tercihlerine uyuyor, 2 saat sınırının altında ve zaten izleme listendeydi.')
+      .toBe('Dram tercihlerine uyuyor, 2 saat sınırının altında ve zaten listendeydi.')
   })
 })
 

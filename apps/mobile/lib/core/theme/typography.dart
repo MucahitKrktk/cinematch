@@ -1,46 +1,76 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// Shared hierarchy with the web: Plus Jakarta Sans for headlines, Inter for everything else.
+/// One type family per platform, the one people already read all day: SF Pro on Apple devices (the system font, so it
+/// is never bundled), Inter elsewhere. Hierarchy comes from size and weight only; no second display face.
 abstract final class CmType {
-  static const sans = 'Inter';
-  static const headline = 'PlusJakartaSans';
+  static bool get _apple => defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.macOS;
+  static String get sans => _apple ? 'CupertinoSystemText' : 'Inter';
+  static String get _large => _apple ? 'CupertinoSystemDisplay' : 'Inter';
   static const _tabular = [FontFeature.tabularFigures()];
 
-  /// Headline in Plus Jakarta Sans. Sizes in use: 34 (page title), 28 (title on a card or page), 22, 18; larger only
-  /// for a single number. The accent part of a hero differs by colour (`emphasis`), not by style.
-  static TextStyle display(double size, {Color? color, FontWeight weight = FontWeight.w700}) => TextStyle(
-    fontFamily: headline,
+  /// Letter spacing for running text: Apple's own tracking for SF at each size, a slight tightening for Inter. Always
+  /// set, because an unset one is inherited from Material's loose default.
+  static double _track(double size) {
+    if (!_apple) return -0.008 * size;
+    if (size <= 12) return 0;
+    if (size <= 17) return -0.086 * (size - 12);
+    return -0.44;
+  }
+
+  /// Titles. Sizes in use: 52–40 (the title a screen is about), 34 (page title), 28, 22, 18.
+  static TextStyle display(double size, {Color? color, FontWeight? weight}) => TextStyle(
+    fontFamily: _large,
     fontSize: size,
-    height: 1.14,
-    letterSpacing: -0.016 * size,
-    wordSpacing: 0.06 * size,
-    fontWeight: weight,
+    height: 1.1,
+    letterSpacing: -0.018 * size,
+    fontWeight: weight ?? (_apple ? FontWeight.w700 : FontWeight.w600),
     color: color,
   );
 
-  /// 12px, uppercase, wide tracking (callers upper-case the text with Turkish rules).
+  /// The short line above a headline: sentence case, no tracking.
   static TextStyle eyebrow(Color color) =>
-      TextStyle(fontFamily: sans, fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 3.2, height: 1.3, color: color);
+      TextStyle(fontFamily: sans, fontSize: 15, letterSpacing: _track(15), fontWeight: FontWeight.w600, height: 1.3, color: color);
 
   static TextStyle section(Color color) =>
-      TextStyle(fontFamily: sans, fontSize: 21, fontWeight: FontWeight.w600, height: 1.2, letterSpacing: -0.2, color: color);
+      TextStyle(fontFamily: _large, fontSize: 21, fontWeight: FontWeight.w600, height: 1.2, letterSpacing: -0.2, color: color);
 
   static TextStyle cardTitle(Color color) =>
-      TextStyle(fontFamily: sans, fontSize: 16.5, fontWeight: FontWeight.w600, height: 1.25, color: color);
+      TextStyle(fontFamily: sans, fontSize: 16.5, letterSpacing: _track(16.5), fontWeight: FontWeight.w600, height: 1.25, color: color);
 
   static TextStyle body(Color color, {double size = 15, double height = 1.5, FontWeight weight = FontWeight.w400}) =>
-      TextStyle(fontFamily: sans, fontSize: size, height: height, fontWeight: weight, color: color);
+      TextStyle(fontFamily: sans, fontSize: size, letterSpacing: _track(size), height: height, fontWeight: weight, color: color);
 
   static TextStyle label(Color color, {double size = 14.5, FontWeight weight = FontWeight.w500}) =>
-      TextStyle(fontFamily: sans, fontSize: size, height: 1.25, fontWeight: weight, color: color);
+      TextStyle(fontFamily: sans, fontSize: size, letterSpacing: _track(size), height: 1.25, fontWeight: weight, color: color);
 
   static TextStyle meta(Color color, {double size = 13}) =>
-      TextStyle(fontFamily: sans, fontSize: size, height: 1.35, color: color, fontFeatures: _tabular);
+      TextStyle(fontFamily: sans, fontSize: size, letterSpacing: _track(size), height: 1.35, color: color, fontFeatures: _tabular);
 
-  static TextStyle number(Color color, {double size = 13, FontWeight weight = FontWeight.w600}) =>
-      TextStyle(fontFamily: sans, fontSize: size, fontWeight: weight, height: 1.2, color: color, fontFeatures: _tabular);
+  static TextStyle number(Color color, {double size = 13, FontWeight weight = FontWeight.w600}) => TextStyle(
+    fontFamily: sans,
+    fontSize: size,
+    letterSpacing: _track(size),
+    fontWeight: weight,
+    height: 1.2,
+    color: color,
+    fontFeatures: _tabular,
+  );
+}
+
+/// Size for the title a whole screen is about: as large as its longest word and its length allow.
+double heroSize(String title, {double max = 52}) {
+  final longest = title.split(RegExp(r'\s+')).fold(0, (n, w) => math.max(n, w.length));
+  final fit = longest > 14
+      ? 34.0
+      : longest > 11 || title.length > 26
+      ? 40.0
+      : title.length > 16
+      ? 46.0
+      : 52.0;
+  return math.min(fit, max);
 }
 
 /// Turkish upper-casing (i → İ, ı → I) for eyebrows; Dart's toUpperCase is locale-neutral.

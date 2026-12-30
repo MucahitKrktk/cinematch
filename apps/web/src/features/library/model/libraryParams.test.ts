@@ -10,6 +10,7 @@ describe('library params', () => {
 
   it('maps to the API including decade ranges', () => {
     expect(toLibraryApiQuery('watchlist', { decade: '2010', sort: 'match' })).toBe('view=Watchlist&pageSize=24&yearFrom=2010&sort=Match')
+    expect(toLibraryApiQuery('loved', {})).toBe('view=Loved&pageSize=24')
     expect(toLibraryApiQuery('watched', { decade: 'classic', type: 'movie' })).toBe('view=Watched&pageSize=24&type=Movie&yearTo=1989')
   })
 
@@ -17,7 +18,11 @@ describe('library params', () => {
     const state = { inWatchlist: false, isWatched: true, reaction: 'None' }
     expect(belongsToView('watchlist', state)).toBe(false)
     expect(belongsToView('watched', state)).toBe(true)
-    expect(belongsToView('liked', { ...state, reaction: 'Like' })).toBe(true)
+    expect(belongsToView('loved', state)).toBe(false)
+    expect(belongsToView('loved', { ...state, reaction: 'Like' })).toBe(true)
+    // "Bana göre" is about titles not seen yet: once watched, the same mark is a heart in the library.
+    expect(belongsToView('taste', { ...state, reaction: 'Like' })).toBe(false)
+    expect(belongsToView('taste', { ...state, isWatched: false, reaction: 'Like' })).toBe(true)
   })
 
   it('formats when a title was added', () => {

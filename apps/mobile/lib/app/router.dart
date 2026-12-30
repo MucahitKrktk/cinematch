@@ -159,6 +159,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = '/home'}) => GoRout
               ),
               routes: [
                 GoRoute(path: 'following', builder: (_, _) => const FollowingScreen()),
+                GoRoute(path: 'taste', builder: (_, _) => const TasteTitlesScreen()),
                 GoRoute(
                   path: 'settings',
                   builder: (_, _) => const SettingsScreen(),

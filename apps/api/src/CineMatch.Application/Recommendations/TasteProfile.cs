@@ -67,7 +67,8 @@ public sealed class TasteProfile
 
     /// <summary>
     /// The central signal weights (used by the engine and by Film DNA):
-    /// like +1 · explicit rating ±1 ((r − 5.5) / 4.5) · watched without opinion +0.25 ·
+    /// watched and loved +1.5 · like without having seen it ("bana göre", a taste for that kind of title) +1 ·
+    /// explicit rating ±1 ((r − 5.5) / 4.5) · watched without opinion +0.25 ·
     /// watchlist +0.5 (interest, weaker than a like). Skips are events only and never reach this state, so they stay neutral.
     /// Never negative: a dislike or a poor rating is a verdict on that title (which is no longer recommended), not on its
     /// genres — someone who turns down one drama may love the next.
@@ -78,7 +79,7 @@ public sealed class TasteProfile
 
         var weight = state.Reaction == Reaction.Like ? 1.0 : 0;
         if (state.Rating is { } rating) weight += (rating - 5.5) / 4.5;
-        else if (weight == 0 && state.IsWatched) weight = 0.25; // watched without opinion: mild interest
+        else if (state.IsWatched) weight = weight == 0 ? 0.25 : 1.5; // seen without an opinion: mild interest; seen and loved: the surest signal
         if (state.InWatchlist) weight += 0.5;
         return Math.Max(0, weight);
     }

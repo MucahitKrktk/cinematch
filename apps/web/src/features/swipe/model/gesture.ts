@@ -1,7 +1,7 @@
 import { swipe } from '@/shared/motion/tokens'
 
-/** What a drag can mean: right "beğendim", left "beğenmedim", up "izledim". Adding to the watchlist is a button, never a gesture. */
-export type Decision = 'like' | 'dislike' | 'watched'
+/** What a drag can mean: right "bana göre", left "bana göre değil", up "sonra izle". "Zaten izledim" is a button, never a gesture. */
+export type Decision = 'like' | 'dislike' | 'watchlist'
 
 export interface DragSample {
   dx: number
@@ -24,7 +24,7 @@ export function resolveGesture({ dx, dy, vx, vy }: DragSample, t: Thresholds = s
     return null
   }
   const flick = vy <= -t.commitVelocityPxPerMs && dy <= -t.minFlickPx
-  return dy <= -t.commitDistancePx || flick ? 'watched' : null
+  return dy <= -t.commitDistancePx || flick ? 'watchlist' : null
 }
 
 /** Live feedback while dragging: which action is being approached and how close (0–1). */
@@ -33,7 +33,7 @@ export function dragIntent({ dx, dy }: Pick<DragSample, 'dx' | 'dy'>, t: Thresho
     if (dx === 0) return { decision: null, strength: 0 }
     return { decision: dx > 0 ? 'like' : 'dislike', strength: Math.min(1, Math.abs(dx) / t.commitDistancePx) }
   }
-  if (dy < 0) return { decision: 'watched', strength: Math.min(1, -dy / t.commitDistancePx) }
+  if (dy < 0) return { decision: 'watchlist', strength: Math.min(1, -dy / t.commitDistancePx) }
   return { decision: null, strength: 0 }
 }
 

@@ -10,8 +10,8 @@ export function LegalDocument({ eyebrow, title, updated, intro, sections }: { ey
   return (
     <article className="px-(--gutter) pt-6 pb-20 sm:pt-10">
       <header className="animate-rise-in">
-        <p className="text-eyebrow font-medium text-fg-muted uppercase">{eyebrow}</p>
-        <h1 className="mt-4 font-display text-display font-semibold text-fg">{title}</h1>
+        <p className="text-eyebrow font-semibold text-fg-muted">{eyebrow}</p>
+        <h1 className="mt-4 text-display font-bold text-fg">{title}</h1>
         <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-fg-muted">{intro}</p>
         <p className="mt-3 text-[13px] text-fg-subtle">Son güncelleme: {updated}</p>
       </header>

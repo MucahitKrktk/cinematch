@@ -11,7 +11,7 @@ import '../../core/widgets/text_blocks.dart';
 
 /// What a guest tried to do, in the words the sign-in sheet uses.
 enum SignInReason {
-  watchlist('İzleme listen seni bekliyor', 'Yapımları kaydetmek için ücretsiz bir hesap oluştur; listen her cihazında seninle gelir.'),
+  watchlist('Listen seni bekliyor', 'Yapımları kaydetmek için ücretsiz bir hesap oluştur; listen her cihazında seninle gelir.'),
   taste(
     'Zevkini tanıyalım',
     'Beğenilerin, izlediklerin ve puanların önerilerini kişiselleştirir. Kaydetmek için ücretsiz bir hesap oluştur.',
@@ -72,14 +72,14 @@ enum GuestGateKind {
     'Kaydırdıkça',
     'seni tanıyoruz.',
     'Kaydırma her kararını zevk profiline işler; bu yüzden bir hesapla çalışır. Kaydırdıkların kaybolmaz, önerilerin her kartta biraz daha sana benzer.',
-    ['Sağa: beğendim', 'Sola: beğenmedim', 'Yukarı: izledim'],
+    ['Sağa: bana göre', 'Sola: bana göre değil', 'Yukarı: sonra izle'],
   ),
   library(
-    'Kütüphanem',
+    'Filmlerim',
     'İzlediklerin ve',
     'izleyeceklerin tek yerde.',
-    'Kütüphanen sana özeldir: izleme listen, izlediklerin, beğendiklerin ve listelerin bir hesapla saklanır.',
-    ['İzleme listesi', 'İzlediklerim', 'Beğendiklerim', 'Listeler'],
+    'Listem izleyeceklerini, Kütüphanem izlediklerini tutar. İkisi de sana özeldir ve bir hesapla saklanır.',
+    ['Listem: izleyeceklerin', 'Kütüphanem: izlediklerin', 'Kendi listelerin'],
   ),
   profile(
     'Profil',

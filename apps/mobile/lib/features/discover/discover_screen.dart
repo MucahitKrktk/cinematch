@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
+import '../../core/widgets/artwork.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/media_cards.dart';
 import '../../core/widgets/page.dart';
@@ -25,6 +26,22 @@ CatalogQuery presetQuery(String? key) => switch (key) {
   _ => const CatalogQuery(),
 };
 
+/// "Canın ne çekiyor?": feelings instead of categories, each one a plain any-of genre filter on the catalogue.
+class Feeling {
+  const Feeling(this.key, this.name, this.query);
+  final String key;
+  final String name;
+  final CatalogQuery query;
+}
+
+const feelings = [
+  Feeling('tuhaf', 'Tuhaf', CatalogQuery(collection: 'hidden-gems', sort: CatalogSort.rating, genres: {'Gizem', 'Fantastik'})),
+  Feeling('nefes-kesen', 'Nefes kesen', CatalogQuery(genres: {'Gerilim', 'Aksiyon'})),
+  Feeling('asik-eden', 'Âşık eden', CatalogQuery(genres: {'Romantik'})),
+  Feeling('kaybolmalik', 'Kaybolmalık', CatalogQuery(genres: {'Bilim Kurgu', 'Fantastik', 'Macera'})),
+  Feeling('karanlik', 'Karanlık', CatalogQuery(genres: {'Suç', 'Korku', 'Gizem'})),
+];
+
 final _shortcuts = [
   ('top-rated', 'Yüksek puanlılar', AppIcons.topRated),
   ('new', 'Yeni çıkanlar', AppIcons.fresh),
@@ -32,15 +49,136 @@ final _shortcuts = [
   ('hidden-gems', 'Gizli cevherler', AppIcons.gem),
 ];
 
-class DiscoverScreen extends StatefulWidget {
+/// Keşfet: without parameters the feelings, with any (`feel`, `genre`, `preset`, `browse=all`, …) the catalogue.
+class DiscoverScreen extends StatelessWidget {
   const DiscoverScreen({super.key, this.params = const {}});
   final Map<String, String> params;
 
   @override
-  State<DiscoverScreen> createState() => _DiscoverScreenState();
+  Widget build(BuildContext context) => params.isEmpty ? const _Feelings() : _Catalogue(params: params);
 }
 
-class _DiscoverScreenState extends State<DiscoverScreen> {
+class _Feelings extends StatelessWidget {
+  const _Feelings();
+
+  /// One still per feeling, no title twice.
+  Future<List<MediaSummary?>> _stills(BuildContext context) async {
+    final api = AppScope.read(context).api;
+    final pages = await Future.wait([for (final f in feelings) api.catalog(f.query)]);
+    final used = <String>{};
+    return [
+      for (final page in pages) page.items.map((r) => r.media).where((m) => m.backdropUrl != null).where((m) => used.add(m.id)).firstOrNull,
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cm;
+    final top = MediaQuery.paddingOf(context).top;
+    return Scaffold(
+      body: Loader<List<MediaSummary?>>(
+        load: () => _stills(context),
+        loading: _body(context, null),
+        builder: (context, stills, _) => Stack(
+          children: [
+            Positioned.fill(child: Ambient(stills.first?.backdropSmallUrl)),
+            _body(context, stills),
+            // Keeps the clock readable while the bands scroll under it.
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              height: top,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [c.canvas.withValues(alpha: 0.55), c.canvas.withValues(alpha: 0)],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, List<MediaSummary?>? stills) {
+    final c = context.cm;
+    return ListView(
+      padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 18, bottom: bottomClearance(context, 28)),
+      children: [
+        Gutter(
+          bottom: 20,
+          child: Semantics(
+            header: true,
+            child: DisplayHeading('Canın ne çekiyor?', style: CmType.display(43, color: c.fg)),
+          ),
+        ),
+        for (final (i, f) in feelings.indexed) _Band(name: f.name, still: stills?[i], onTap: () => context.go('/discover?feel=${f.key}')),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.gutter, 26, Space.gutter, 0),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 10,
+            children: [
+              PillChip(label: 'Bu hafta yükselenler', icon: AppIcons.trending, onTap: () => context.push('/discover/trends')),
+              for (final (key, label, icon) in _shortcuts)
+                PillChip(label: label, icon: icon, onTap: () => context.go('/discover?preset=$key')),
+              PillChip(label: 'Tüm katalog', icon: AppIcons.filters, onTap: () => context.go('/discover?browse=all')),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One feeling: a strip of film from edge to edge.
+class _Band extends StatelessWidget {
+  const _Band({required this.name, required this.still, required this.onTap});
+  final String name;
+  final MediaSummary? still;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    semanticLabel: '$name yapımlar',
+    excludeChildSemantics: true,
+    borderRadius: BorderRadius.zero,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 132),
+      child: Stack(
+        alignment: AlignmentDirectional.centerStart,
+        children: [
+          Positioned.fill(child: Artwork(still?.backdropUrl, cacheWidth: 1200, alignment: const Alignment(0, -0.35))),
+          const Positioned.fill(
+            child: Scrim(from: Alignment.centerLeft, to: Alignment.centerRight, stops: [0, 0.5, 1], strength: 0.75),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.gutter, vertical: 20),
+            child: DisplayHeading(name, style: CmType.display(38, color: Cm.mediaFg)),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _Catalogue extends StatefulWidget {
+  const _Catalogue({required this.params});
+  final Map<String, String> params;
+
+  @override
+  State<_Catalogue> createState() => _CatalogueState();
+}
+
+class _CatalogueState extends State<_Catalogue> {
   late CatalogQuery _query;
 
   /// Pages after the first ("Daha fazla göster"), for the first page they continue ([_base]).
@@ -82,14 +220,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   }
 
   @override
-  void didUpdateWidget(covariant DiscoverScreen old) {
+  void didUpdateWidget(covariant _Catalogue old) {
     super.didUpdateWidget(old);
     if (old.params.toString() != widget.params.toString()) setState(_fromParams);
   }
 
+  Feeling? get _feeling => feelings.where((f) => f.key == widget.params['feel']).firstOrNull;
+
   void _fromParams() {
     final p = widget.params;
-    var q = presetQuery(p['preset']);
+    var q = _feeling?.query ?? presetQuery(p['preset']);
     if (p['sort'] == 'match') q = q.copyWith(sort: CatalogSort.match);
     if (p['genre'] != null) q = q.copyWith(genres: {p['genre']!});
     if (p['person'] != null) q = q.copyWith(personId: () => p['person'], personName: () => p['personName']);
@@ -180,158 +320,173 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           }
           final items = [...page.items, ..._more];
           final hasMore = (_last ?? page).hasMore;
-          return CustomScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(Space.gutter, top + 24, Space.gutter, 0),
-                sliver: SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const EditorialHeader(
-                        eyebrow: 'Keşfet',
-                        title: 'Ne izlemek',
-                        accent: 'istiyorsun?',
-                        lead: 'Tür, dönem ya da süre seç; gerisini katalogdan getirelim.',
-                      ),
-                      const SizedBox(height: 20),
-                      _SearchField(onTap: () => context.push('/discover/search')),
-                    ],
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  // A row as tall as its chips (so large text is never cut), scrolling sideways.
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
-                    child: Row(
-                      children: [
-                        PillChip(label: 'Bu hafta yükselenler', icon: AppIcons.trending, onTap: () => context.push('/discover/trends')),
-                        for (final (key, label, icon) in _shortcuts) ...[
-                          const SizedBox(width: 8),
-                          PillChip(
-                            label: label,
-                            icon: _presetOn(key) ? null : icon,
-                            selected: _presetOn(key),
-                            onTap: () => _set(_presetOn(key) ? _withoutPreset(key) : presetQuery(key).copyWith(type: () => _query.type)),
+          final light = page.items.firstOrNull?.media;
+          return Stack(
+            children: [
+              Positioned.fill(child: Ambient(light?.backdropSmallUrl ?? light?.posterSmallUrl)),
+              CustomScrollView(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                slivers: [
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(Space.gutter, top + 4, Space.gutter, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GlassIconButton(
+                            icon: AppIcons.back,
+                            label: 'Keşfet’e dön',
+                            onArtwork: false,
+                            onTap: () => context.go('/discover'),
                           ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(Space.gutter, 14, Space.gutter, 0),
-                sliver: SliverToBoxAdapter(
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 10,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      SegmentedControl<MediaType?>(
-                        label: 'İçerik türü',
-                        options: const [(null, 'Tümü'), (MediaType.movie, 'Film'), (MediaType.tvShow, 'Dizi')],
-                        value: _query.type,
-                        onChanged: (t) => _set(_query.copyWith(type: () => t)),
-                      ),
-                      PillChip(
-                        label: _query.activeFilterCount == 0 ? 'Filtreler' : 'Filtreler · ${_query.activeFilterCount}',
-                        icon: AppIcons.filters,
-                        selected: false,
-                        onTap: () => _openFilters(page.facetsGenres),
-                      ),
-                      PillChip(
-                        label: _query.sort.label,
-                        semanticLabel: 'Sıralama: ${_query.sort.label}',
-                        trailing: Icon(AppIcons.expand, size: 15, color: c.fgMuted),
-                        onTap: _openSort,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _ActiveFilters(query: _query, onChange: (q) => _set(q)),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(Space.gutter, 14, Space.gutter, 14),
-                sliver: SliverToBoxAdapter(
-                  // While other filters load, the previous results stay (dimmed) and the line says so, also to VoiceOver.
-                  child: Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      LoaderRefreshing.of(context) ? 'Yükleniyor…' : '${page.totalCount} yapım',
-                      style: CmType.meta(c.fgMuted, size: 14),
-                    ),
-                  ),
-                ),
-              ),
-              if (page.items.isEmpty)
-                SliverToBoxAdapter(
-                  child: EmptyState(
-                    icon: AppIcons.noResults,
-                    title: 'Bu filtrelerle eşleşen yapım yok',
-                    body: 'Bir filtreyi kaldırmayı ya da türü değiştirmeyi dene.',
-                    action: CmButton(
-                      label: 'Filtreleri temizle',
-                      variant: ButtonVariant.outline,
-                      onPressed: () => _set(const CatalogQuery()),
-                    ),
-                  ),
-                )
-              else
-                SliverAnimatedOpacity(
-                  opacity: LoaderRefreshing.of(context) ? 0.5 : 1,
-                  duration: Motion.of(context, Motion.fast),
-                  sliver: SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
-                    sliver: SliverGrid.builder(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: MediaQuery.sizeOf(context).width >= 600 ? 4 : 2,
-                        mainAxisSpacing: 22,
-                        crossAxisSpacing: 14,
-                        // Poster 2:3 plus two text lines; grows with the text scale so titles never clip.
-                        mainAxisExtent:
-                            (MediaQuery.sizeOf(context).width - Space.gutter * 2 - 14) / 2 * 1.5 +
-                            10 +
-                            MediaQuery.textScalerOf(context).scale(64),
-                      ),
-                      itemCount: items.length,
-                      itemBuilder: (_, i) => PosterCard(media: items[i].media, matchPercent: items[i].match.percent),
-                    ),
-                  ),
-                ),
-              if (hasMore)
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(Space.gutter, 22, Space.gutter, 0),
-                  sliver: SliverToBoxAdapter(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_moreError != null) ...[
+                          const SizedBox(height: 16),
                           Semantics(
-                            liveRegion: true,
-                            child: Text(errorMessage(_moreError!), style: CmType.meta(c.fgMuted), textAlign: TextAlign.center),
+                            header: true,
+                            child: DisplayHeading(_feeling?.name ?? 'Katalog', style: CmType.display(43, color: c.fg)),
                           ),
-                          const SizedBox(height: 8),
                         ],
-                        CmButton(
-                          label: _moreError == null ? 'Daha fazla göster' : 'Tekrar dene',
-                          variant: ButtonVariant.outline,
-                          expand: true,
-                          busy: _loadingMore,
-                          onPressed: () => _loadMore(page),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              SliverToBoxAdapter(child: SizedBox(height: bottomClearance(context, 32))),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      // A row as tall as its chips (so large text is never cut), scrolling sideways.
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
+                        child: Row(
+                          children: [
+                            PillChip(label: 'Bu hafta yükselenler', icon: AppIcons.trending, onTap: () => context.push('/discover/trends')),
+                            for (final (key, label, icon) in _shortcuts) ...[
+                              const SizedBox(width: 8),
+                              PillChip(
+                                label: label,
+                                icon: _presetOn(key) ? null : icon,
+                                selected: _presetOn(key),
+                                onTap: () =>
+                                    _set(_presetOn(key) ? _withoutPreset(key) : presetQuery(key).copyWith(type: () => _query.type)),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(Space.gutter, 14, Space.gutter, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 10,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          SegmentedControl<MediaType?>(
+                            label: 'İçerik türü',
+                            options: const [(null, 'Tümü'), (MediaType.movie, 'Film'), (MediaType.tvShow, 'Dizi')],
+                            value: _query.type,
+                            onChanged: (t) => _set(_query.copyWith(type: () => t)),
+                          ),
+                          PillChip(
+                            label: _query.activeFilterCount == 0 ? 'Filtreler' : 'Filtreler · ${_query.activeFilterCount}',
+                            icon: AppIcons.filters,
+                            selected: false,
+                            onTap: () => _openFilters(page.facetsGenres),
+                          ),
+                          PillChip(
+                            label: _query.sort.label,
+                            semanticLabel: 'Sıralama: ${_query.sort.label}',
+                            trailing: Icon(AppIcons.expand, size: 15, color: c.fgMuted),
+                            onTap: _openSort,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: _ActiveFilters(
+                      query: _query,
+                      // The page's own title already says what the feeling's genres are.
+                      genres: _feeling == null || _query.genres.join() != _feeling!.query.genres.join(),
+                      onChange: (q) => _set(q),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(Space.gutter, 14, Space.gutter, 14),
+                    sliver: SliverToBoxAdapter(
+                      // While other filters load, the previous results stay (dimmed) and the line says so, also to VoiceOver.
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          LoaderRefreshing.of(context) ? 'Yükleniyor…' : '${page.totalCount} yapım',
+                          style: CmType.meta(c.fgMuted, size: 14),
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (page.items.isEmpty)
+                    SliverToBoxAdapter(
+                      child: EmptyState(
+                        icon: AppIcons.noResults,
+                        title: 'Bu filtrelerle eşleşen yapım yok',
+                        body: 'Bir filtreyi kaldırmayı ya da türü değiştirmeyi dene.',
+                        action: CmButton(
+                          label: 'Filtreleri temizle',
+                          variant: ButtonVariant.outline,
+                          onPressed: () => _set(const CatalogQuery()),
+                        ),
+                      ),
+                    )
+                  else
+                    SliverAnimatedOpacity(
+                      opacity: LoaderRefreshing.of(context) ? 0.5 : 1,
+                      duration: Motion.of(context, Motion.fast),
+                      sliver: SliverPadding(
+                        padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
+                        sliver: SliverGrid.builder(
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: MediaQuery.sizeOf(context).width >= 600 ? 4 : 2,
+                            mainAxisSpacing: 22,
+                            crossAxisSpacing: 14,
+                            // Poster 2:3 plus two text lines; grows with the text scale so titles never clip.
+                            mainAxisExtent:
+                                (MediaQuery.sizeOf(context).width - Space.gutter * 2 - 14) / 2 * 1.5 +
+                                10 +
+                                MediaQuery.textScalerOf(context).scale(64),
+                          ),
+                          itemCount: items.length,
+                          itemBuilder: (_, i) => PosterCard(media: items[i].media, matchPercent: items[i].match.percent),
+                        ),
+                      ),
+                    ),
+                  if (hasMore)
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(Space.gutter, 22, Space.gutter, 0),
+                      sliver: SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (_moreError != null) ...[
+                              Semantics(
+                                liveRegion: true,
+                                child: Text(errorMessage(_moreError!), style: CmType.meta(c.fgMuted), textAlign: TextAlign.center),
+                              ),
+                              const SizedBox(height: 8),
+                            ],
+                            CmButton(
+                              label: _moreError == null ? 'Daha fazla göster' : 'Tekrar dene',
+                              variant: ButtonVariant.outline,
+                              expand: true,
+                              busy: _loadingMore,
+                              onPressed: () => _loadMore(page),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  SliverToBoxAdapter(child: SizedBox(height: bottomClearance(context, 32))),
+                ],
+              ),
             ],
           );
         },
@@ -340,56 +495,18 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   }
 }
 
-class _SearchField extends StatelessWidget {
-  const _SearchField({required this.onTap});
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cm;
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: 'Ara: film, dizi, oyuncu, yönetmen',
-      excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(Radii.pill),
-      child: Container(
-        // Grows with large text instead of cutting the placeholder.
-        constraints: const BoxConstraints(minHeight: 50),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-        decoration: BoxDecoration(
-          color: c.surface.withValues(alpha: c.isDark ? 0.7 : 1),
-          borderRadius: BorderRadius.circular(Radii.pill),
-          border: Border.all(color: c.lineStrong),
-        ),
-        child: Row(
-          children: [
-            Icon(AppIcons.search, size: 18, color: c.fgMuted),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'Film, dizi, oyuncu, yönetmen ara…',
-                style: CmType.body(c.fgSubtle, size: 15),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _ActiveFilters extends StatelessWidget {
-  const _ActiveFilters({required this.query, required this.onChange});
+  const _ActiveFilters({required this.query, required this.genres, required this.onChange});
   final CatalogQuery query;
+  final bool genres;
   final ValueChanged<CatalogQuery> onChange;
 
   @override
   Widget build(BuildContext context) {
     final chips = <(String, CatalogQuery)>[
       if (query.personName != null) ('Kişi: ${query.personName}', query.copyWith(personId: () => null, personName: () => null)),
-      for (final g in query.genres) (g, query.copyWith(genres: {...query.genres}..remove(g))),
+      if (genres)
+        for (final g in query.genres) (g, query.copyWith(genres: {...query.genres}..remove(g))),
       if (query.yearFrom != null) ('${query.yearFrom}+', query.copyWith(yearFrom: () => null)),
       if (query.minRating != null)
         ('${query.minRating!.toStringAsFixed(query.minRating! % 1 == 0 ? 0 : 1)}+ puan', query.copyWith(minRating: () => null)),
@@ -415,7 +532,7 @@ class _ActiveFilters extends StatelessWidget {
   }
 }
 
-/// First load: the page's own geometry (header, search, controls, poster grid) instead of a lone spinner.
+/// First load: the page's own geometry (header, controls, poster grid) instead of a lone spinner.
 class _DiscoverSkeleton extends StatelessWidget {
   const _DiscoverSkeleton();
 
@@ -426,13 +543,9 @@ class _DiscoverSkeleton extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       padding: EdgeInsets.fromLTRB(Space.gutter, top + 28, Space.gutter, 0),
       children: [
-        const Align(alignment: Alignment.centerLeft, child: Skeleton(height: 12, width: 72, radius: 6)),
-        const SizedBox(height: 16),
-        const Align(alignment: Alignment.centerLeft, child: Skeleton(height: 34, width: 260, radius: 8)),
-        const SizedBox(height: 14),
-        const Skeleton(height: 16, radius: 6),
-        const SizedBox(height: 22),
-        const Skeleton(height: 48, radius: Radii.pill),
+        const Align(alignment: Alignment.centerLeft, child: Skeleton(height: 44, width: 44, radius: 22)),
+        const SizedBox(height: 18),
+        const Align(alignment: Alignment.centerLeft, child: Skeleton(height: 43, width: 220, radius: 10)),
         const SizedBox(height: 18),
         const Skeleton(height: 46, radius: Radii.pill),
         const SizedBox(height: 24),

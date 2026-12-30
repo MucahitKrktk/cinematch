@@ -12,6 +12,7 @@ interface CardStackProps {
   onGesture: (decision: Decision) => void
   onDrag: (decision: SwipeDecision | null, strength: number) => void
   onExited: (id: string) => void
+  onWatched: () => void
 }
 
 /*
@@ -33,7 +34,7 @@ const slotStyle: Record<'top' | 'next' | 'third', CSSProperties> = {
   },
 }
 
-export function CardStack({ deck, exiting, topRef, onGesture, onDrag, onExited }: CardStackProps) {
+export function CardStack({ deck, exiting, topRef, onGesture, onDrag, onExited, onWatched }: CardStackProps) {
   const order = ['top', 'next', 'third'] as const
   const slots: { card: SwipeCardData; slot: keyof typeof slotStyle | 'exiting' }[] = [
     ...(exiting ? [{ card: exiting, slot: 'exiting' as const }] : []),
@@ -41,7 +42,7 @@ export function CardStack({ deck, exiting, topRef, onGesture, onDrag, onExited }
   ]
 
   return (
-    <div className="relative aspect-[2/3] w-(--card-w)">
+    <div className="relative aspect-(--card-ar) w-(--card-w)">
       {slots.map(({ card, slot }) => (
         <div
           key={card.media.id}
@@ -57,6 +58,7 @@ export function CardStack({ deck, exiting, topRef, onGesture, onDrag, onExited }
             onGesture={onGesture}
             onDrag={onDrag}
             onExited={() => onExited(card.media.id)}
+            onWatched={onWatched}
             {...(slot === 'top' ? { ref: topRef } : {})}
           />
         </div>

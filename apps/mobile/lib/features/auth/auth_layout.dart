@@ -103,38 +103,40 @@ class AuthLayout extends StatelessWidget {
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
             SliverToBoxAdapter(
-              child: SizedBox(
-                height: top + 168,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    AuthBackdrop(index: backdropIndex),
-                    const Scrim(stops: [0, 0.6, 1], strength: 1),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      height: 60,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.bottomCenter,
-                            end: Alignment.topCenter,
-                            colors: [context.cm.canvas, context.cm.canvas.withValues(alpha: 0)],
-                          ),
+              child: OverStill(
+                child: SizedBox(
+                  height: top + 168,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // The still dissolves into the page, in either theme, instead of ending in a dark band.
+                      ShaderMask(
+                        blendMode: BlendMode.dstIn,
+                        shaderCallback: (rect) => const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0, 0.45, 1],
+                          colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+                        ).createShader(rect),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            AuthBackdrop(index: backdropIndex),
+                            const Scrim(from: Alignment.topCenter, to: Alignment.bottomCenter, stops: [0, 0.4, 0.9], strength: 0.7),
+                          ],
                         ),
                       ),
-                    ),
-                    Positioned(
-                      top: top + 4,
-                      left: 8,
-                      child: GlassIconButton(
-                        icon: AppIcons.back,
-                        label: 'Geri',
-                        onTap: () => context.canPop() ? context.pop() : context.go('/welcome'),
+                      Positioned(
+                        top: top + 4,
+                        left: 8,
+                        child: GlassIconButton(
+                          icon: AppIcons.back,
+                          label: 'Geri',
+                          onTap: () => context.canPop() ? context.pop() : context.go('/welcome'),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

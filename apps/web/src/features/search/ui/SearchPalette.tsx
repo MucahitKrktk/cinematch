@@ -197,7 +197,7 @@ export function SearchPalette({ initialQuery, onClose }: { initialQuery: string;
           <div className={cn('transition-opacity duration-(--motion-fast)', results.isPlaceholderData && 'opacity-60')}>
             {sections.map((section) => (
               <div key={section.title || 'footer'} role="group" aria-label={section.title || undefined} className="py-1">
-                {section.title && <p className="px-3 pt-2 pb-1.5 text-[11.5px] font-medium tracking-[0.14em] text-fg-subtle uppercase">{section.title}</p>}
+                {section.title && <p className="px-3 pt-2 pb-1.5 text-[11.5px] font-semibold text-fg-subtle">{section.title}</p>}
                 {section.items.map((item) => {
                   index++
                   const i = index

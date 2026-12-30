@@ -29,15 +29,15 @@ export function FirstSummary({ sessionId, liked, decidedIds, onContinue }: Props
   const best = [...liked].sort((a, b) => b.matchPercent - a.matchPercent).slice(0, 2)
 
   return (
-    <div data-testid="first-summary" className="flex w-full max-h-full max-w-[26rem] animate-rise-in flex-col rounded-[18px] border border-line-strong bg-surface p-5 sm:p-6">
+    <div data-testid="first-summary" className="flex w-full max-h-full max-w-[26rem] animate-rise-in flex-col rounded-[30px] bg-surface/80 p-5 shadow-[inset_0_0_0_1px_var(--glass-edge)] backdrop-blur-2xl sm:p-6">
       <div className="min-h-0 flex-1 overflow-y-auto">
       <h2 className="font-display text-[26px] leading-tight font-semibold text-fg">Seni tanımaya başladım.</h2>
       <p className="mt-2 text-[15px] leading-snug text-fg-muted">
-        {best.length > 0 ? 'İlk kararlarından bunları öğrendim; her kaydırmada biraz daha netleşecek.' : 'Henüz beğendiğin çıkmadı; birkaç kart daha kaydır, sana uyanı bulalım.'}
+        {best.length > 0 ? 'İlk kararlarından bunları öğrendim; her kaydırmada biraz daha netleşecek.' : 'Henüz sana göre olan çıkmadı; birkaç kart daha kaydır, sana uyanı bulalım.'}
       </p>
       {best.length > 0 && (
         <>
-          <h3 className="mt-5 text-[13px] font-medium text-fg-muted">Sevdiklerin</h3>
+          <h3 className="mt-5 text-[13px] font-medium text-fg-muted">Sana göre olanlar</h3>
           <Posters items={best} />
         </>
       )}
@@ -69,7 +69,7 @@ function Posters({ items, percent = false }: { items: readonly { media: MediaSum
           <Link to={routes.media(media)} className="group block">
             <Artwork src={media.posterSmallUrl} alt="" className="aspect-[2/3] w-full rounded-[10px] object-cover" />
             <span className="mt-1.5 line-clamp-2 text-[13px] leading-snug font-medium text-fg group-hover:underline">{media.title}</span>
-            {percent && <span className="text-[12.5px] text-match">%{matchPercent} uygun</span>}
+            {percent && <span className="text-[12.5px] text-fg-muted">%{matchPercent} uygun</span>}
           </Link>
         </li>
       ))}

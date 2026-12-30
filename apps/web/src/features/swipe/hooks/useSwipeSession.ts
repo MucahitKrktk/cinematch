@@ -26,7 +26,7 @@ const recentKind = { Liked: 'like', Disliked: 'dislike', Watched: 'watched', Wat
 
 /**
  * Owns a swipe session: candidate batches, optimistic decisions, persistence and prefetching.
- * Buttons, keyboard, gestures and "Listeme ekle" all end up in `decide` — there is one action pipeline (`model/pipeline`).
+ * Buttons, keyboard, gestures and "Zaten izledim" all end up in `decide` — there is one action pipeline (`model/pipeline`).
  */
 export function useSwipeSession() {
   const viewer = useViewerKey()
@@ -36,7 +36,6 @@ export function useSwipeSession() {
   const [summarySeen, setSummarySeen] = useState(() => state.evaluated >= SUMMARY_AT)
   const [epoch, setEpoch] = useState(0)
   const [type, setType] = useState<SwipeType>(DEFAULT_SWIPE_TYPE)
-  const watchlistInFlight = useRef(new Set<string>())
   /** Ids the next batch must skip: cards held but undecided and decisions still being saved (kept current by an effect). */
   const excludeRef = useRef<string[]>([])
 
@@ -75,17 +74,17 @@ export function useSwipeSession() {
     }
   }, [deck.length, hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage])
 
-  const invalidateHome = useCallback(
-    () => void queryClient.invalidateQueries({ queryKey: homeQueryKeys.all }),
-    [queryClient],
-  )
-
   // One pipeline per session hook: it holds the exit lock across renders.
   const [pipeline] = useState(() =>
     createDecisionPipeline({
       dispatch,
       persist: (mediaId, action) => applyInteraction(mediaId, action, 'Swipe'),
-      onPersisted: () => void queryClient.invalidateQueries({ queryKey: homeQueryKeys.all }),
+      onPersisted: () => {
+        void queryClient.invalidateQueries({ queryKey: homeQueryKeys.all })
+        // Listem, Kütüphanem and the taste profile read this decision the next time they open.
+        void queryClient.invalidateQueries({ queryKey: ['library'] })
+        void queryClient.invalidateQueries({ queryKey: ['profile'] })
+      },
     }),
   )
 
@@ -93,21 +92,11 @@ export function useSwipeSession() {
   const decide = useCallback((card: SwipeCardData, decision: SwipeDecision) => pipeline.decide(card, decision), [pipeline])
   const exited = useCallback((id: string) => pipeline.exited(id), [pipeline])
 
-  const toggleWatchlist = useCallback(
-    (card: SwipeCardData) => {
-      const { media } = card
-      if (watchlistInFlight.current.has(media.id)) return
-      const value = !state.watchlist[media.id]
-      watchlistInFlight.current.add(media.id)
-      dispatch({ type: 'watchlist', media, value })
-
-      applyInteraction(media.id, value ? 'WatchlistAdd' : 'WatchlistRemove', 'Swipe')
-        .then(invalidateHome)
-        .catch(() => dispatch({ type: 'watchlistFailed', media, value: !value }))
-        .finally(() => watchlistInFlight.current.delete(media.id))
-    },
-    [state.watchlist, invalidateHome],
-  )
+  const { last } = state
+  /** "Sevdin mi?" under the title just marked as watched; tapping again takes the heart back. */
+  const toggleLoved = useCallback(() => {
+    if (last?.decision === 'watched') pipeline.love(last.id, !last.loved)
+  }, [last, pipeline])
 
   const refreshCandidates = useCallback(() => setEpoch((e) => e + 1), [])
 
@@ -139,7 +128,6 @@ export function useSwipeSession() {
     decidedIds,
     exiting: state.exiting,
     evaluated: state.evaluated,
-    watchlist: state.watchlist,
     notice: state.notice,
     last: state.last,
     recent,
@@ -150,7 +138,7 @@ export function useSwipeSession() {
     retry: () => void (fetched.length === 0 ? query.refetch() : fetchNextPage()),
     decide,
     exited,
-    toggleWatchlist,
+    toggleLoved,
     refreshCandidates,
     type,
     changeType,

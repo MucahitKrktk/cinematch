@@ -59,7 +59,7 @@ export function BottomSheet({ open, onClose, total, children, title = 'Filtreler
 export function SheetSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <p className="mb-3 text-[12px] font-medium tracking-[0.12em] text-fg-subtle uppercase">{title}</p>
+      <p className="mb-3 text-[12px] font-semibold text-fg-subtle">{title}</p>
       {children}
     </section>
   )
